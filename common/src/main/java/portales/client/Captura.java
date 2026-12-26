@@ -32,7 +32,8 @@ final class Captura implements InvocationHandler, VertexConsumer {
     private final Recorte cut; private final Map<RenderType, Lote> out; private Lote lot;
     private final double[] q = new double[4 * Recorte.F]; private int k; private float nx, ny, nz; private int color, overlay, light; private boolean open;
 
-    Captura(Recorte cut, Map<RenderType, Lote> out) { this.cut = cut; this.out = out; }
+    /** Las normales tienen que quedar como estan del otro lado, aunque este portal mire para otra parte. */ private final portales.Marco from, to;
+    Captura(Recorte cut, Map<RenderType, Lote> out, portales.Marco from, portales.Marco to) { this.from = from; this.to = to; this.cut = cut; this.out = out; }
 
     @Override @SuppressWarnings({"unchecked", "rawtypes"}) public Object invoke(Object proxy, Method m, Object[] a) throws Throwable {
         switch (m.getName()) {
@@ -59,7 +60,7 @@ final class Captura implements InvocationHandler, VertexConsumer {
     private void end() { flush(); }
     /** Cierra el vertice abierto; cada cuatro se recorta una cara. */
     private void flush() {
-        if (!open) return; open = false; q[k * Recorte.F + 5] = 1; if (++k < 4) return; k = 0; Lote l = lot; int c = color, o = overlay, t = light; float a = nx, b = ny, d = nz;
+        if (!open) return; open = false; q[k * Recorte.F + 5] = 1; if (++k < 4) return; k = 0; Lote l = lot; int c = color, o = overlay, t = light; net.minecraft.world.phys.Vec3 g = from.localDir(to.worldDir(new net.minecraft.world.phys.Vec3(-nx, ny, -nz))); float a = (float) g.x, b = (float) g.y, d = (float) g.z;
         cut.quad(q, 0, (px, py, pz, u, v, s, id) -> l.add(px, py, pz, c, u, v, o, t, a, b, d));
     }
     @Override public VertexConsumer addVertex(float x, float y, float z) { flush(); open = true; int i = k * Recorte.F; q[i] = x; q[i + 1] = y; q[i + 2] = z; color = -1; overlay = OverlayTexture.NO_OVERLAY; return this; }

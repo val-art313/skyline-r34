@@ -1,13 +1,4 @@
 {
- "abrir": {
-  "subtitle": "subtitles.portales_arcanos.abrir",
-  "sounds": [
-   {
-    "name": "portales_arcanos:abrir",
-    "attenuation_distance": 48
-   }
-  ]
- },
  "cerrar": {
   "subtitle": "subtitles.portales_arcanos.cerrar",
   "sounds": [
@@ -23,15 +14,6 @@
    {
     "name": "portales_arcanos:chispas",
     "attenuation_distance": 18
-   }
-  ]
- },
- "cruzar": {
-  "subtitle": "subtitles.portales_arcanos.cruzar",
-  "sounds": [
-   {
-    "name": "portales_arcanos:cruzar",
-    "attenuation_distance": 24
    }
   ]
  },

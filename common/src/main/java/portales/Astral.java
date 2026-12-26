@@ -32,7 +32,7 @@ import net.minecraft.world.phys.Vec3;
 public final class Astral {
     private static final Map<UUID, Astral> ACTIVE = new HashMap<>();
     private static final String TAG = "portales_astral;";
-    private static final double REACH = 160;
+    /** A cuantos bloques del jugador aparece el portal. */ private static final double NEAR = 2;
 
     private final ServerPlayer player; private final Cuerpo body; private final GameType mode; private final float yaw, pitch;
     private PortalEntity first, second; private int age, back = -1, hitFlash; private boolean over; private float lastHealth;
@@ -69,27 +69,23 @@ public final class Astral {
         if (what == 1) a.end(); else if (what == 0 && a.back < 0) a.place();
     }
 
+    /** El portal aparece a 2 bloques de los ojos, de frente a la mirada: mirando al piso queda acostado, en diagonal queda en diagonal. */
     private void place() {
-        ServerLevel level = player.level(); Vec3 from = player.getEyePosition(), dir = player.getViewVector(1); double gone = 0;
-        // si el espectador esta metido adentro de una pared, se empieza a mirar desde donde termina
-        while (gone < REACH && blocked(level, from)) { from = from.add(dir.scale(.5)); gone += .5; }
-        BlockHitResult hit = level.clip(new ClipContext(from, from.add(dir.scale(REACH)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-        Vec3 look = new Vec3(-dir.x, 0, -dir.z); if (look.lengthSqr() < 1e-4) look = Vec3.directionFromRotation(0, player.getYRot() + 180); look = look.normalize();
-        Vec3 c; Vec3 n = look;
-        if (hit.getType() == HitResult.Type.MISS) c = from.add(dir.scale(6));
-        else { Direction f = hit.getDirection(); Vec3 h = hit.getLocation();
-            if (f == Direction.UP) c = h.add(0, PortalEntity.CENTER, 0);
-            else if (f == Direction.DOWN) c = h.subtract(0, PortalEntity.RADIUS + .15, 0);
-            else { n = new Vec3(f.getStepX(), 0, f.getStepZ()); c = h.add(n.scale(PortalEntity.WALL_GAP)); } }
-        BlockHitResult floor = level.clip(new ClipContext(c, c.subtract(0, PortalEntity.CENTER + 2.4, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-        double bottom = floor.getType() == HitResult.Type.MISS || floor.isInside() ? c.y - PortalEntity.CENTER : floor.getLocation().y;
-        if (!level.getWorldBorder().isWithinBounds(BlockPos.containing(c)) || bottom < level.getMinY() - 8) { player.sendOverlayMessage(Component.translatable("portales_arcanos.no_ahi")); return; }
-        if (first != null && first.level() == level && first.position().distanceToSqr(c.x, bottom, c.z) < 9) { player.sendOverlayMessage(Component.translatable("portales_arcanos.muy_cerca")); return; }
-        if (first == null) PortalEntity.closeAll(player); PortalEntity e = new PortalEntity(Portales.portal.get(), level); float a = (float) Math.toDegrees(Math.atan2(-n.x, n.z)); e.setup(player, c.x, bottom, c.z, a);
-        if (first == null) { first = e; level.addFreshEntity(e); }
-        else { second = e; level.addFreshEntity(e); PortalEntity.link(first, second); body.setGesture(1); back = 34; }
-        level.playSound(null, c.x, c.y, c.z, Portales.sound("abrir"), SoundSource.PLAYERS, 2, first == e ? 1 : .88F); send();
+        ServerLevel level = player.level(); Vec3 eye = player.getEyePosition(), dir = player.getViewVector(1), c; double d = NEAR;
+        if (blocked(level, eye)) { while (d < 24 && blocked(level, eye.add(dir.scale(d)))) d += .25; c = eye.add(dir.scale(d)); } // adentro de una pared: del otro lado
+        else { BlockHitResult h = clip(level, eye, eye.add(dir.scale(NEAR + .5))); if (h.getType() != HitResult.Type.MISS) d = Math.min(NEAR, Math.max(.3, h.getLocation().distanceTo(eye) - .05)); c = eye.add(dir.scale(d)); }
+        // se despega de paredes, techo y piso lo justo para que no quede enterrado y se pueda pasar
+        for (Direction f : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP, Direction.DOWN}) {
+            Vec3 a = new Vec3(f.getStepX(), f.getStepY(), f.getStepZ()); double k = Math.abs(dir.dot(a)), room = f.getAxis() == Direction.Axis.Y ? PortalEntity.RADIUS * Math.sqrt(Math.max(0, 1 - k * k)) + PortalEntity.FLOOR_GAP * k : PortalEntity.WALL_GAP * k; if (room < .05) continue;
+            BlockHitResult h = clip(level, c, c.add(a.scale(room))); if (h.getType() != HitResult.Type.MISS && !h.isInside()) c = c.subtract(a.scale(room - h.getLocation().distanceTo(c)));
+        }
+        if (!level.getWorldBorder().isWithinBounds(BlockPos.containing(c)) || c.y < level.getMinY() - 8) { player.sendOverlayMessage(Component.translatable("portales_arcanos.no_ahi")); return; }
+        if (first != null && first.level() == level && first.center().distanceToSqr(c) < 1) { player.sendOverlayMessage(Component.translatable("portales_arcanos.muy_cerca")); return; }
+        if (first == null) PortalEntity.closeAll(player); PortalEntity e = new PortalEntity(Portales.portal.get(), level); boolean blind = clip(level, c, c.add(dir.scale(1.3))).getType() != HitResult.Type.MISS; e.setup(player, c, player.getYRot(), player.getXRot(), blind);
+        if (first == null) { first = e; level.addFreshEntity(e); } else { second = e; level.addFreshEntity(e); PortalEntity.link(first, second); body.setGesture(1); back = 34; }
+        send();
     }
+    private BlockHitResult clip(ServerLevel l, Vec3 a, Vec3 b) { return l.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)); }
     private static boolean blocked(ServerLevel l, Vec3 p) { BlockPos b = BlockPos.containing(p); return !l.getBlockState(b).getCollisionShape(l, b).isEmpty(); }
 
     void onBodyHurt() { hitFlash = 1; player.setHealth(Math.max(.5F, body.getHealth())); lastHealth = player.getHealth(); send(); }

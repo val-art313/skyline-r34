@@ -6,11 +6,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import portales.Mensajes;
 
-/** Lo que se ve en pantalla mientras el jugador esta fuera del cuerpo, y el destello al cruzar. */
+/** Lo que se ve en pantalla mientras el jugador esta fuera del cuerpo. */
 public final class HudAstral {
     private HudAstral() { }
     public static void draw(GuiGraphicsExtractor g) {
-        int w = g.guiWidth(), h = g.guiHeight(); if (PortalesClient.flash > 0) g.fill(0, 0, w, h, PortalesClient.flash * 20 << 24 | 0xB77BFF);
+        int w = g.guiWidth(), h = g.guiHeight();
         Mensajes.Estado s = PortalesClient.state; if (!s.active()) return; Font f = Minecraft.getInstance().font; float in = Math.min(1, PortalesClient.astral / 12F); boolean hurt = PortalesClient.hurt > 0;
         edges(g, w, h, hurt ? (int) (60 + PortalesClient.hurt * 10) : (int) (44 * in), hurt ? 0xE01030 : 0x7A22E8);
         Component title = Component.translatable("portales_arcanos.astral"), help = Component.translatable("portales_arcanos.paso" + s.stage()), back = Component.translatable("portales_arcanos.volver");

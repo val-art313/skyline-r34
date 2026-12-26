@@ -18,7 +18,7 @@ import net.minecraft.world.item.Rarity;
 public final class Portales {
     public static final String ID = "portales_arcanos";
     /** 5 segundos. */ public static final int COOLDOWN = 100;
-    public static final String[] SOUNDS = {"abrir", "cerrar", "chispas", "cruzar", "astral"};
+    public static final String[] SOUNDS = {"cerrar", "chispas", "astral"};
     public static final ResourceKey<Item> ITEM_KEY = ResourceKey.create(Registries.ITEM, id("anillo_arcano"));
     public static final ResourceKey<EntityType<?>> PORTAL_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("portal")), BODY_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("cuerpo"));
 

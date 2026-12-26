@@ -56,14 +56,14 @@ public final class Recorte {
     private void lerp(int p, int q, double t, int m) { for (int k = 0; k < F; k++) b[m * F + k] = a[p + k] + (a[q + k] - a[p + k]) * t; }
     private void swap(int m) { double[] t = a; a = b; b = t; n = m; }
 
-    /** Un telon a una profundidad dada que tapa todo el circulo, en anillos. color recibe la altura de la mirada (-1..1). */
-    public interface Telon { int color(double up); }
+    /** Un telon a una profundidad dada que tapa todo el circulo, en anillos. color recibe la direccion de la mirada en ejes del portal. */
+    public interface Telon { int color(double x, double y, double z); }
     public void backdrop(double depth, Telon color, SalidaTelon out) { if (none) return;
         double s = slab(depth), k = all ? 1 : (dist + s) / dist, r = all ? 6 : radius * 1.02; int parts = 24, rings = 5;
         for (int i = 0; i < rings; i++) for (int j = 0; j < parts; j++) { corner(r * i / rings, j, parts, s, k, color, out); corner(r * (i + 1) / rings, j, parts, s, k, color, out); corner(r * (i + 1) / rings, j + 1, parts, s, k, color, out); corner(r * i / rings, j + 1, parts, s, k, color, out); }
     }
     public interface SalidaTelon { void vertex(double x, double y, double z, int color); }
     private void corner(double r, int j, int parts, double s, double k, Telon color, SalidaTelon out) {
-        double t = Math.PI * 2 * j / parts, cx = all ? ex : 0, cy = all ? ey : 0, u = cx + Math.cos(t) * r, v = cy + Math.sin(t) * r, x = ex + (u - ex) * k, y = ey + (v - ey) * k, dx = x - ex, dy = y - ey, dz = dist + s; out.vertex(x, y, -s * sign, color.color(dy / Math.sqrt(dx * dx + dy * dy + dz * dz)));
+        double t = Math.PI * 2 * j / parts, cx = all ? ex : 0, cy = all ? ey : 0, u = cx + Math.cos(t) * r, v = cy + Math.sin(t) * r, x = ex + (u - ex) * k, y = ey + (v - ey) * k, dx = x - ex, dy = y - ey, dz = dist + s; double l = Math.sqrt(dx * dx + dy * dy + dz * dz); out.vertex(x, y, -s * sign, color.color(dx / l, dy / l, -dz * sign / l));
     }
 }

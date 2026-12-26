@@ -25,16 +25,17 @@ public final class Mensajes {
         @Override public Type<Estado> type() { return TYPE; }
     }
     /** El jugador acaba de cruzar. */
-    public record Cruce() implements CustomPacketPayload {
+    public record Cruce(int portal) implements CustomPacketPayload {
         public static final Type<Cruce> TYPE = new Type<>(Portales.id("cruce"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Cruce> CODEC = StreamCodec.of((b, p) -> { }, b -> new Cruce());
+        public static final StreamCodec<RegistryFriendlyByteBuf, Cruce> CODEC = StreamCodec.of((b, p) -> b.writeVarInt(p.portal), b -> new Cruce(b.readVarInt()));
         @Override public Type<Cruce> type() { return TYPE; }
     }
     /** Los bloques que hay del otro lado, comprimidos. x, y, z y yaw son los del portal de salida. */
-    public record Vista(int portal, double x, double y, double z, float yaw, byte[] data) implements CustomPacketPayload {
+    public record Vista(int portal, double x, double y, double z, float yaw, float pitch, boolean blind, byte[] data) implements CustomPacketPayload {
         public static final Type<Vista> TYPE = new Type<>(Portales.id("vista"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Vista> CODEC = StreamCodec.of((b, p) -> { b.writeVarInt(p.portal); b.writeDouble(p.x); b.writeDouble(p.y); b.writeDouble(p.z); b.writeFloat(p.yaw); b.writeByteArray(p.data); },
-            b -> new Vista(b.readVarInt(), b.readDouble(), b.readDouble(), b.readDouble(), b.readFloat(), b.readByteArray()));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Vista> CODEC = StreamCodec.of((b, p) -> { b.writeVarInt(p.portal); b.writeDouble(p.x); b.writeDouble(p.y); b.writeDouble(p.z); b.writeFloat(p.yaw); b.writeFloat(p.pitch); b.writeBoolean(p.blind); b.writeByteArray(p.data); },
+            b -> new Vista(b.readVarInt(), b.readDouble(), b.readDouble(), b.readDouble(), b.readFloat(), b.readFloat(), b.readBoolean(), b.readByteArray()));
+        public Marco frame() { return new Marco(x, y, z, yaw, pitch); }
         @Override public Type<Vista> type() { return TYPE; }
     }
     /** Un ser que esta del otro lado. data es null cuando no cambio nada que valga la pena mandar. */

@@ -38,14 +38,14 @@ import portales.Mensajes;
 final class Malla {
     private static final Direction[] DIRS = Direction.values(); private static final int MAX = 140000;
     /** Por cara: 4 vertices de x, y, z, u, v, tono. */ float[] v = new float[4096 * 24]; int[] color = new int[4096], light = new int[4096]; /** centro x, y, z, radio, normal x, y, z */ float[] c = new float[4096 * 7]; boolean[] clear = new boolean[4096]; int n;
-    private final Foto.Abierta f; private final Mundo world; private final double bx, by, bz, cos, sin; private final float[] p = new float[12], uv = new float[8], tone = new float[4];
+    private final Foto.Abierta f; private final Mundo world; final portales.Marco frame; private final double bx, by, bz; private final float[] p = new float[12], uv = new float[8], tone = new float[4];
 
-    private Malla(Foto.Abierta f, Mensajes.Vista m, ClientLevel level) { this.f = f; world = new Mundo(f, level); bx = m.x() - f.ox; by = m.y() - f.oy; bz = m.z() - f.oz; double a = Math.toRadians(m.yaw()); cos = Math.cos(a); sin = Math.sin(a); }
+    private Malla(Foto.Abierta f, Mensajes.Vista m, ClientLevel level) { this.f = f; world = new Mundo(f, level); bx = m.x() - f.ox; by = m.y() - f.oy; bz = m.z() - f.oz; frame = m.frame(); }
 
     static Malla build(Foto.Abierta f, Mensajes.Vista m, ClientLevel level) {
         Malla r = new Malla(f, m, level); Minecraft mc = Minecraft.getInstance(); BlockStateModelSet models = mc.getModelManager().getBlockStateModelSet(); RandomSource random = RandomSource.create(0); List<BlockStateModelPart> parts = new ArrayList<>(); BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = 0; x < Foto.SX; x++) for (int z = 0; z < Foto.SZ; z++) for (int y = 0; y < Foto.SY && r.n < MAX; y++) { int k = f.index(x, y, z); if (k == 0) continue; BlockState s = f.palette[k]; if (s.isAir()) continue; r.fluid(x, y, z, s, mc); if (s.getBlock() instanceof net.minecraft.world.level.block.EntityBlock && r.chests.size() < 200) { r.chests.add(new BlockPos(f.ox + x, f.oy + y, f.oz + z)); r.chestStates.add(s); } if (s.getRenderShape() != RenderShape.MODEL) continue;
-            int open = 0; boolean leaves = s.getBlock() instanceof LeavesBlock; for (Direction d : DIRS) { int a = x + d.getStepX(), b = y + d.getStepY(), g = z + d.getStepZ(); if (!Foto.Abierta.inside(a, b, g)) continue; if (r.solid(a, b, g) && !Foto.core(x, y, z)) continue; BlockState o = f.state(a, b, g); if (o == s && (leaves || glass(s))) continue; open |= 1 << d.ordinal(); }
+            int open = 0; boolean leaves = s.getBlock() instanceof LeavesBlock; for (Direction d : DIRS) { int a = x + d.getStepX(), b = y + d.getStepY(), g = z + d.getStepZ(); if (!Foto.Abierta.inside(a, b, g)) continue; if (r.solid(a, b, g) && !Foto.core(x, y, z, f.cy)) continue; BlockState o = f.state(a, b, g); if (o == s && (leaves || glass(s))) continue; open |= 1 << d.ordinal(); }
             pos.set(f.ox + x, f.oy + y, f.oz + z); parts.clear(); random.setSeed(s.getSeed(pos)); models.get(s).collectParts(random, parts); Vec3 off = s.getOffset(pos); int[] tints = {-2, -2, -2, -2};
             for (BlockStateModelPart part : parts) for (int i = 0; i <= DIRS.length; i++) { Direction d = i < DIRS.length ? DIRS[i] : null; if (d != null && (open >> d.ordinal() & 1) == 0) continue;
                 for (BakedQuad q : part.getQuads(d)) r.block(q, d, x, y, z, s, pos, off, tints, mc); } }
@@ -86,7 +86,7 @@ final class Malla {
         if ((n + 1) * 24 > v.length) { int m = color.length * 2; v = Arrays.copyOf(v, m * 24); color = Arrays.copyOf(color, m); light = Arrays.copyOf(light, m); c = Arrays.copyOf(c, m * 7); clear = Arrays.copyOf(clear, m); }
         int o = n * 24; float cx = 0, cy = 0, cz = 0;
         for (int i = 0; i < 4; i++) { double x = ox + p[i * 3] - bx, y = oy + p[i * 3 + 1] - by, z = oz + p[i * 3 + 2] - bz; int k = o + i * 6; // ejes del portal de salida, y media vuelta
-            v[k] = (float) -(x * cos + z * sin); v[k + 1] = (float) y; v[k + 2] = (float) -(-x * sin + z * cos); v[k + 3] = uv[i * 2]; v[k + 4] = uv[i * 2 + 1]; v[k + 5] = tone[i]; cx += v[k] / 4; cy += v[k + 1] / 4; cz += v[k + 2] / 4; }
+            v[k] = (float) -(x * frame.r.x + y * frame.r.y + z * frame.r.z); v[k + 1] = (float) (x * frame.u.x + y * frame.u.y + z * frame.u.z); v[k + 2] = (float) -(x * frame.n.x + y * frame.n.y + z * frame.n.z); v[k + 3] = uv[i * 2]; v[k + 4] = uv[i * 2 + 1]; v[k + 5] = tone[i]; cx += v[k] / 4; cy += v[k + 1] / 4; cz += v[k + 2] / 4; }
         float r = 0; for (int i = 0; i < 4; i++) { float a = v[o + i * 6] - cx, b = v[o + i * 6 + 1] - cy, d = v[o + i * 6 + 2] - cz; r = Math.max(r, a * a + b * b + d * d); }
         float ax = v[o + 12] - v[o], ay = v[o + 13] - v[o + 1], az = v[o + 14] - v[o + 2], ex = v[o + 18] - v[o + 6], ey = v[o + 19] - v[o + 7], ez = v[o + 20] - v[o + 8]; int k = n * 7;
         c[k] = cx; c[k + 1] = cy; c[k + 2] = cz; c[k + 3] = (float) Math.sqrt(r); c[k + 4] = ay * ez - az * ey; c[k + 5] = az * ex - ax * ez; c[k + 6] = ax * ey - ay * ex; color[n] = col; light[n] = lt; clear[n] = trans; n++;
