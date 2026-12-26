@@ -60,9 +60,9 @@ public final class CarPainter {
         o.add(new Layer("blanco", true, s -> glassTint(f, lod, s)));
         o.add(new Layer(env, true, s -> { for (int mat : new int[]{WINDOW, LENS, RED_GLASS, AMBER_GLASS}) reflect(f, lod, mat, s); }));
         if (f.wet > .02f && lod == 0) o.add(new Layer("gotitas_a", true, s -> beads(f, s)));
-        if (f.wet > .02f && dist < 11) { o.add(new Layer("rastro", true, s -> trails(f, s))); o.add(new Layer("gota", true, s -> drops(f, s))); }
+        if (f.wet > .02f && dist < 11) { o.add(new Layer("rastro", true, s -> trails(f, s))); o.add(new Layer(f.inside ? "gota_vidrio" : "gota", true, s -> drops(f, s))); }
+        o.add(new Layer("brillo", true, s -> glows(f, s))); // antes que el haz, que si no lo tapa
         if (f.low || f.high) o.add(new Layer("blanco", true, s -> beams(f, s)));
-        o.add(new Layer("brillo", true, s -> glows(f, s)));
         return o;
     }
     private boolean has(int lod, int mat) { for (Mesh x : model.lods[lod]) if (x.mat == mat) return true; return false; }
@@ -181,7 +181,7 @@ public final class CarPainter {
         for (Mesh x : model.lods[0]) { if (x.mat != PAINT && x.mat != WINDOW || x.part != BODY || x.inner) continue; float[] t = xform(x); float[] n = x.nor, p = x.pos;
             for (int q = 0; q < x.quads.length; q += 4) { int i0 = x.quads[q]; float nx = 0, ny = 0, nz = 0, ao = 0; for (int k = 0; k < 4; k++) { int v = x.quads[q + k]; nx += Math.abs(n[v * 3]); ny += n[v * 3 + 1]; nz += Math.abs(n[v * 3 + 2]); ao += x.ao[v]; } if (x.mat == PAINT && cabin(p[i0 * 3], p[i0 * 3 + 1], p[i0 * 3 + 2])) continue; if (ny < -1.2f && x.mat == PAINT || ao < .6f) continue; int ax = nx > nz && nx > Math.abs(ny) * .8f ? 0 : Math.abs(ny) > nz * .8f ? 1 : 2;
                 for (int k = 0; k < 4; k++) { int v = x.quads[q + k], o = v * 6; float X = p[v * 3], Y = p[v * 3 + 1], Z = p[v * 3 + 2], u, w; if (ax == 1) { u = (Z + 2.4f) / 4.8f; w = (X + 1) / 4.8f; } else if (ax == 0) { u = (Z + 2.4f) / 4.8f; w = .44f + (1.4f - Y) / 4.8f; } else { u = (X + 1) / 4.8f; w = .74f + (1.35f - Y) / 5.6f; }
-                    float al = fade * f.wet * Math.min(1, x.ao[v] * 1.6f) * .80f; if (x.mat == WINDOW && Z > .1f) al *= wiped(X, Y, Z, f.wipe); float N = .0012f; float dx = f.cx - t[o], dy = f.cy - t[o + 1], dz = f.cz - t[o + 2], sg = dx * t[o + 3] + dy * t[o + 4] + dz * t[o + 5] < 0 ? -1 : 1;
+                    float al = fade * f.wet * Math.min(1, x.ao[v] * 1.6f) * .80f; if (x.mat == WINDOW && f.inside) al *= .30f; if (x.mat == WINDOW && Z > .1f) al *= wiped(X, Y, Z, f.wipe); float N = .0012f; float dx = f.cx - t[o], dy = f.cy - t[o + 1], dz = f.cz - t[o + 2], sg = dx * t[o + 3] + dy * t[o + 4] + dz * t[o + 5] < 0 ? -1 : 1;
                     s.vertex(t[o] + t[o + 3] * N * sg, t[o + 1] + t[o + 4] * N * sg, t[o + 2] + t[o + 5] * N * sg, rgb(1, 1, 1, al), u, w, f.light); } } }
     }
     private void glow(CarFrame f, Sink s, float x, float y, float z, float dz, float size, float r, float g, float b, float a) {

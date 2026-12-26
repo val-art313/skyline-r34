@@ -10,6 +10,9 @@ description='''
 Un Nissan Skyline GT-R R34 manejable: fisica real, traccion integral, gotas sobre la chapa y faros con haz de luz.
 '''
 
+[[mixins]]
+config="skyline_r34.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

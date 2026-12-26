@@ -9,5 +9,6 @@
   "icon": "assets/skyline_r34/icon.png",
   "environment": "*",
   "entrypoints": { "main": ["r34.fabric.R34Fabric"], "client": ["r34.fabric.R34FabricClient"] },
+  "mixins": ["skyline_r34.mixins.json"],
   "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
 }

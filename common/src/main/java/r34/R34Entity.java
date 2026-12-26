@@ -119,7 +119,7 @@ public class R34Entity extends Entity {
         float s = entityData.get(SPEED) / (float) CarPhysics.R / 20; for (int i = 0; i < 4; i++) { spin[i] += s; susp[i] *= .7f; }
     }
     private void animate() {
-        boolean rain = level().isRainingAt(BlockPos.containing(getX(), getY() + 2.3, getZ())); wet += rain ? (1 - wet) * .02f : -Math.min(wet, .0025f); if (wet > .995f) wet = 1;
+        boolean rain = level().isRainingAt(BlockPos.containing(getX(), getY() + 2.3, getZ())); wet += rain ? (1 - wet) * .02f : -Math.min(wet, .005f); if (wet > .995f) wet = 1;
         boolean run = engineOn() && rain; if (run || wipe > .01f) { wipeClock += .5 / 20 * Math.PI * 2 * .9; float w = (float) (.5 - .5 * Math.cos(wipeClock)); int side = w > .5f ? 1 : 0; if (side != wipeSide) { wipeSide = side; level().playLocalSound(getX(), getY() + 1, getZ(), R34.sound("escobilla"), SoundSource.NEUTRAL, .25F, side == 1 ? 1F : .9F, false); } if (!run && w < .02f) { w = 0; wipeClock = 0; } wipe = w; }
         // humo de las gomas y agua que levantan
         float slip = slip(), v = Math.abs(speed()); double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw), cy = Math.cos(yaw);
@@ -188,6 +188,9 @@ public class R34Entity extends Entity {
     private static void camera(Player p, boolean on) { modify(p.getAttribute(Attributes.CAMERA_DISTANCE), "camara", 5, on); }
     private static void modify(AttributeInstance a, String id, double v, boolean on) { if (a == null) return; if (!on) a.removeModifier(R34.id(id)); else if (!a.hasModifier(R34.id(id))) a.addTransientModifier(new AttributeModifier(R34.id(id), v, AttributeModifier.Operation.ADD_VALUE)); }
     @Override protected void removePassenger(Entity e) { super.removePassenger(e); if (!level().isClientSide() && e instanceof Player p) camera(p, false); }
+
+    /** Columna del mundo que tapa el techo: para que no llueva adentro de la cabina. */
+    public boolean covers(double x, double z) { double yaw = -Math.toRadians(getYRot()), s = Math.sin(yaw), c = Math.cos(yaw), dx = x - getX(), dz = z - getZ(); return Math.abs(dx * c - dz * s) < 1.05 * K && Math.abs(dx * s + dz * c + .3 * K) < 1.9 * K; }
 
     // ------------------------------------------------------------------------------------------------ resto
     /** Caja alineada a los ejes que encierra al auto girado: sirve para apuntarle y para que no desaparezca de la vista. */

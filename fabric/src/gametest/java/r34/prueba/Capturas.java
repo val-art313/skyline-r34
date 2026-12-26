@@ -17,7 +17,7 @@ public final class Capturas implements FabricClientGameTest {
             c.waitTicks(40); c.runOnClient(m -> m.gui.hud.toggle());
             foto(c, w, "/tp @a 4.6 -60 7.4 facing 0.4 -60.8 0", 20, "1-dia"); foto(c, w, "/tp @a -6 -60 -6.5 facing 0 -60.8 0", 20, "2-atras"); foto(c, w, "/tp @a 1.5 -59.6 3.7 facing 0.2 -59.9 1.0", 20, "2b-vidrio"); foto(c, w, "/tp @a -9 -60 0 facing 0 -60.7 0", 20, "2c-altura");
             cmd(w, "/weather rain"); foto(c, w, "/tp @a 1.6 -59.4 4.2 facing 0.3 -60.0 1.0", 280, "3-lluvia");
-            cmd(w, "/ride @p mount @e[type=skyline_r34:skyline,limit=1,sort=nearest]"); c.runOnClient(m -> m.gui.hud.toggle()); c.waitTicks(40); c.takeScreenshot("4-adentro");
+            cmd(w, "/ride @p mount @e[type=skyline_r34:skyline,limit=1,sort=nearest]"); c.runOnClient(m -> m.gui.hud.toggle()); c.waitTicks(40); c.takeScreenshot("4-adentro"); String adentro = c.computeOnClient(m -> String.valueOf(m.level.getPrecipitationAt(m.player.blockPosition()))); System.err.println("[Skyline R34] lluvia en la cabina: " + adentro);
             cmd(w, "/weather clear"); cmd(w, "/time set noon"); c.waitTicks(520); c.takeScreenshot("4b-adentro-seco"); cmd(w, "/time set midnight"); c.waitTicks(120); c.getInput().pressKey(R34Client.lights); c.waitTicks(40); c.takeScreenshot("5-noche-adentro");
             c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_BACK)); c.waitTicks(10); c.takeScreenshot("6-noche-atras");
             c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_FRONT)); c.waitTicks(10); c.takeScreenshot("6b-noche-frente");
