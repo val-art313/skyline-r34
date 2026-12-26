@@ -73,7 +73,7 @@ public abstract class CarSpec {
             mass = 1690; izz = 2350; ixx = 560; iyy = 2150; cgH = .43; cgZ = -.20; axleF = 1.2939; axleR = -1.344; track = .85; wheelR = .334;
             gears = new double[]{3.838, 2.433, 1.778, 1.427, 1.211, 1.038, .880, .747, .633}; reverse = 2.394; finalDrive = 3.583; cda = .33 * 2.12; cla = .75; idle = 900; redline = 7600; rearBase = .78; shiftTime = .06;
             torqueX = new double[]{900, 1600, 2200, 3000, 4500, 6000, 6800, 7300, 7800}; torqueY = new double[]{330, 480, 590, 640, 645, 610, 560, 470, 80};
-            halfWidth = .98; front = 2.34; rear = -2.20; seats = new double[][]{{.37, .97, -.33}, {-.37, .97, -.33}};
+            halfWidth = .98; front = 2.34; rear = -2.20; seats = new double[][]{{.37, .92, -.33}, {-.37, .92, -.33}};
             textures("blanco", "blanco", "piezas", "interior+", "blanco", "motor+", "calcos+", "carbono+", "rejilla1+", "rejilla2+", "rejilla3+", "rejilla4+", "luces+", "patente+", "rejilla6+", "rueda+", "blanco", "blanco", "rejilla5+", "blanco", "blanco", "blanco", "blanco");
             col[PAINT] = c(.200, .205, .215); ref[PAINT] = c(.13, .95); col[BASE] = c(.075, .075, .078); ref[BASE] = c(.015, .25); ref[COLOURED] = c(.05, .5); ref[CARBON] = c(.10, .9); ref[LIGHT] = c(.10, .5); ref[TIRE] = c(.03, .25);
             col[TILLING] = c(.17, .17, .18); ref[TILLING] = c(.10, .7); col[CAL_GLOSS] = c(.80, .05, .05); ref[CAL_GLOSS] = c(.05, .5); col[CAL_M] = c(.16, .16, .17); col[INTERIOR] = c(1.6, 1.6, 1.63); col[LIGHT] = c(.95, .96, .98);

@@ -49,8 +49,15 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
     @Override public void submit(R34State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
         super.submit(s, pose, out, camera); if (painter == null) painter = new CarPainter(R34Client.model(spec), spec);
         CarFrame f = s.frame; f.cx = (float) ((camera.pos.x - s.x) / CarModel.SCALE); f.cy = (float) ((camera.pos.y - s.y) / CarModel.SCALE); f.cz = (float) ((camera.pos.z - s.z) / CarModel.SCALE); List<CarPainter.Layer> layers = painter.layers(f); int order = 0;
-        if (s.map != null && (f.low || f.high)) { HeadlightMap map = s.map; double x = s.x, y = s.y, z = s.z; send(out, order++, pose, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), 1, sink -> map.emit(x, y, z, f, sink)); }
-        for (CarPainter.Layer l : layers) send(out, order++, pose, l.translucent ? RenderTypes.entityTranslucent(tex(l.texture)) : RenderTypes.entityCutout(tex(l.texture)), (float) CarModel.SCALE, l.emitter);
+        if (s.map != null && (f.low || f.high)) { HeadlightMap map = s.map; double x = s.x, y = s.y, z = s.z; send(out, order++, pose, RenderTypes.entityShadow(TextureAtlas.LOCATION_BLOCKS), 1, sink -> map.emit(x, y, z, f, facing(sink, f, (float) CarModel.SCALE))); }
+        for (CarPainter.Layer l : layers) if (l.soft) send(out, order++, pose, RenderTypes.entityShadow(tex(l.texture)), (float) CarModel.SCALE, s2 -> l.emitter.emit(facing(s2, f, 1))); else send(out, order++, pose, l.translucent ? RenderTypes.entityTranslucent(tex(l.texture)) : RenderTypes.entityCutout(tex(l.texture)), (float) CarModel.SCALE, l.emitter);
+    }
+    /** Este tipo de dibujo solo muestra la cara de adelante: cada quad se da vuelta si hace falta para mirar a la camara. */
+    private static CarPainter.Sink facing(CarPainter.Sink out, CarFrame f, float k) {
+        float[] p = new float[20]; int[] c = new int[8], n = {0};
+        return (x, y, z, color, u, v, light) -> { int i = n[0], o = i * 5; p[o] = x; p[o + 1] = y; p[o + 2] = z; p[o + 3] = u; p[o + 4] = v; c[i] = color; c[i + 4] = light; if (++n[0] < 4) return; n[0] = 0;
+            float ax = p[10] - p[0], ay = p[11] - p[1], az = p[12] - p[2], bx = p[15] - p[5], by = p[16] - p[6], bz = p[17] - p[7]; float d = (ay * bz - az * by) * (f.cx * k - p[0]) + (az * bx - ax * bz) * (f.cy * k - p[1]) + (ax * by - ay * bx) * (f.cz * k - p[2]);
+            for (int q = 0; q < 4; q++) { int j = d >= 0 ? q : 3 - q; out.vertex(p[j * 5], p[j * 5 + 1], p[j * 5 + 2], c[j], p[j * 5 + 3], p[j * 5 + 4], c[j + 4]); } };
     }
     private static Identifier tex(String n) { return TEX.computeIfAbsent(n, k -> R34.id("textures/" + k + ".png")); }
     private static void send(SubmitNodeCollector out, int order, PoseStack pose, RenderType type, float k, CarPainter.Emitter e) {

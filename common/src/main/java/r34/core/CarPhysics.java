@@ -81,7 +81,7 @@ public final class CarPhysics {
         double tq = 0;
         if (shift <= 0) { if (wheelRpm < REDLINE) tq = torque(rpm) * th; if (th < .05 && wheelRpm > IDLE * 1.1) tq = -28 - wheelRpm * .006; }
         hand = in.handbrake ? 1 : Math.max(0, hand - dt * 1.6); // con freno de mano las ayudas se apagan y se puede derrapar
-        if (tq > 0 && !in.handbrake) { double over = 0; for (int i = 0; i < 4; i++) over = Math.max(over, wheelW[i] * R - Math.abs(vf)); tq *= 1 - .85 * clamp((over - 1.6 - sp * .06) / 2.5, 0, 1) * (1 - hand); } // control de traccion
+        if (tq > 0 && !in.handbrake) { double over = 0; for (int i = 0; i < 4; i++) over = Math.max(over, wheelW[i] * R - Math.abs(vf)); tq *= 1 - .85 * clamp((over - .5 - sp * .085) / 1.6, 0, 1) * (1 - hand); } // control de traccion
         double axle = tq * drv * EFF;
         // ATTESA: trasera hasta que patina, luego manda hasta 50% adelante
         double slipR = .5 * (wheelW[2] + wheelW[3]) * R - vf, wantR = clamp(c.rearBase - Math.max(0, Math.abs(slipR) - .15) * .55 - (c.rearBase > .9 ? Math.abs(ax) * .035 : 0) + Math.max(0, .5 * (wheelW[0] + wheelW[1]) * R - vf - .15) * .4, .5, .98); // si patina adelante, manda mas atras

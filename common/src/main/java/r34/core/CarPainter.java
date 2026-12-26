@@ -13,7 +13,7 @@ public final class CarPainter {
     /** Recibe vertices en ejes del mundo, relativos al auto. Cada 4 forman un quad. */
     public interface Sink { void vertex(float x, float y, float z, int argb, float u, float v, int light); }
     public interface Emitter { void emit(Sink s); }
-    public static final class Layer { public final String texture; public final boolean translucent; public final Emitter emitter; Layer(String t, boolean tr, Emitter e) { texture = t; translucent = tr; emitter = e; } }
+    public static final class Layer { public final String texture; public final boolean translucent; /** Transparencias muy suaves, sin luz del mundo: sombra, resplandores y haz. */ public final boolean soft; public final Emitter emitter; Layer(String t, boolean tr, Emitter e) { this(t, tr, false, e); } Layer(String t, boolean tr, boolean so, Emitter e) { texture = t; translucent = tr; soft = so; emitter = e; } }
 
     private final CarModel model; private final CarSpec c; private int[] glossy, glassy; private final float[][] m = new float[12][12]; private float[] tmp = new float[70000 * 6];
     public CarPainter(CarModel model, CarSpec spec) { this.model = model; c = spec; glossy = java.util.stream.IntStream.range(0, WINDOW).filter(m -> c.ref[m] != null).toArray(); glassy = java.util.stream.IntStream.range(WINDOW, 23).filter(m -> c.ref[m] != null).toArray(); }
@@ -47,7 +47,7 @@ public final class CarPainter {
     public static int lodFor(CarFrame f) { double d = Math.sqrt(f.cx * f.cx + f.cy * f.cy + f.cz * f.cz); return d < 13 ? 0 : d < 34 ? 1 : 2; }
     public List<Layer> layers(CarFrame f) {
         List<Layer> o = new ArrayList<>(); int lod = lodFor(f); boolean lo = lod > 0; double dist = Math.sqrt(f.cx * f.cx + f.cy * f.cy + f.cz * f.cz);
-        o.add(new Layer("auto/sombra", true, s -> shadow(f, s)));
+        o.add(new Layer("auto/sombra", true, true, s -> shadow(f, s)));
         for (int k = 0; k < WINDOW; k++) { int mat = k; if (has(lod, mat)) o.add(new Layer(c.tex[mat] + ((lo || mat == CARBON && dist > 3.4) && c.lo[mat] ? "_lo" : ""), false, s -> solid(f, lod, mat, s))); }
         String env = f.wet > .35f ? "auto/entorno_lluvia" : "auto/entorno";
         o.add(new Layer(env, true, s -> { for (int mat : glossy) reflect(f, lod, mat, s); }));
@@ -59,8 +59,8 @@ public final class CarPainter {
         if (dirty(f)) dirtLayers(f, lod, true, o);
         if (f.wet > .02f && lod == 0) o.add(new Layer("auto/gotitas_a", true, s -> beads(f, s)));
         if (f.wet > .02f && dist < 11) { o.add(new Layer("auto/rastro", true, s -> trails(f, s))); o.add(new Layer(f.inside ? "auto/gota_vidrio" : "auto/gota", true, s -> drops(f, s))); }
-        o.add(new Layer("auto/brillo", true, s -> glows(f, s))); // antes que el haz, que si no lo tapa
-        if (f.low || f.high) o.add(new Layer("auto/blanco", true, s -> beams(f, s)));
+        o.add(new Layer("auto/brillo", true, true, s -> glows(f, s))); // antes que el haz, que si no lo tapa
+        if (f.low || f.high) o.add(new Layer("auto/blanco", true, true, s -> beams(f, s)));
         return o;
     }
     private boolean has(int lod, int mat) { for (Mesh x : model.lods[lod]) if (x.mat == mat) return true; return false; }
