@@ -38,10 +38,12 @@ final class Estela {
                 to.add(eye.x + (w[0] - eye.x) * .998 - s.x, eye.y + (w[1] - eye.y) * .998 - s.y, eye.z + (w[2] - eye.z) * .998 - s.z, PortalRenderer.shade(m.color[i], m.v[o + 5]), m.v[o + 3], m.v[o + 4], OverlayTexture.NO_OVERLAY, m.light[i], 0, 1, 0); } }
         if (age > 5 && solid.n == 0) { done = true; return; }
         PortalRenderer.send(out, 0, pose, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), solid); PortalRenderer.send(out, 7, pose, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), clear);
-        for (Map.Entry<Integer, Lado.Doble> d : side.beings.entrySet()) { Entity e = d.getValue().e; if (e == null || d.getValue().real || level.getEntity(d.getKey()) != null || !Lado.ok(e)) continue;
+        for (Map.Entry<Integer, Lado.Doble> d : side.beings.entrySet()) { Entity e = d.getValue().e; if (e == null || d.getValue().real || seen(mc, level.getEntity(d.getKey())) || !Lado.ok(e)) continue;
             try { Vec3 q = e.getPosition(s.partial); EntityRenderState es = dispatcher.extractEntity(e, s.partial); es.lightCoords = photo.light(Mth.floor(q.x) - photo.ox, Mth.floor(q.y + .5) - photo.oy, Mth.floor(q.z) - photo.oz); es.shadowPieces.clear(); es.nameTag = null; dispatcher.submit(es, camera, q.x - s.x, q.y - s.y, q.z - s.z, pose, out); } catch (RuntimeException | LinkageError ex) { Lado.broken(e, ex); } }
         for (var e : side.boxes) { BlockPos b = e.getBlockPos(); int a = (b.getX() >> 4) - sx, g = (b.getY() >> 4) - sy, c = (b.getZ() >> 4) - sz; if (a < 0 || g < 0 || c < 0 || a > 7 || g > 7 || c > 7 || ready[a << 6 | g << 3 | c]) continue;
             pose.pushPose(); pose.translate(b.getX() - s.x, b.getY() - s.y, b.getZ() - s.z); try { PortalRenderer.box(e, s.partial, camera, pose, out, photo.light(b.getX() - photo.ox, b.getY() - photo.oy, b.getZ() - photo.oz)); } catch (RuntimeException | LinkageError ignored) { } pose.popPose(); }
     }
+    /** El juego no dibuja un animal que ya llego hasta que aparece el pedazo de terreno en que esta. */
+    private static boolean seen(Minecraft mc, Entity e) { return e != null && mc.levelRenderer.isSectionCompiledAndVisible(e.blockPosition(), 750L); }
     private static void world(Marco f, double x, double y, double z, double[] w) { x = -x; z = -z; w[0] = f.cx + f.r.x * x + f.u.x * y + f.n.x * z; w[1] = f.cy + f.r.y * x + f.u.y * y + f.n.y * z; w[2] = f.cz + f.r.z * x + f.u.z * y + f.n.z * z; }
 }

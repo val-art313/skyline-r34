@@ -100,7 +100,7 @@ public class PortalEntity extends Entity {
     // ------------------------------------------------------------------ cruzar
     /** En los portales parados se cruza cuando pasan los ojos; en los acostados, apenas el cuerpo los toca (con los pies, saltando o cayendo). */
     private void cross(ServerLevel level) {
-        if (other == null || other.closing >= 0) return; Map<Integer, Vec3> now = new HashMap<>(); boolean flat = frame().flat(); Set<Integer> near = new HashSet<>();
+        if (other == null || other.closing >= 0) return; Map<Integer, Vec3> now = new HashMap<>(); boolean flat = byTouch(); Set<Integer> near = new HashSet<>();
         for (Entity e : level.getEntities(this, getBoundingBox().inflate(3), e -> !(e instanceof PortalEntity) && !e.isSpectator() && !e.isPassenger() && e.isAlive())) {
             int id = e.getId(); near.add(id); Vec3 mid = new Vec3(0, e.getBbHeight() * .5, 0), eye = e instanceof ServerPlayer ? new Vec3(0, e.getEyeHeight(), 0) : mid, b = local(e.position().add(mid)), a = last.get(id); boolean seen = a != null; if (!seen) a = local(new Vec3(e.xo, e.yo, e.zo).add(mid)); now.put(id, b);
             boolean touch = Math.abs(b.z) < reach(e, frame()) + .02 && b.x * b.x + b.y * b.y < (RADIUS - .1) * (RADIUS - .1); Integer wait = inside.get(id);
@@ -112,6 +112,7 @@ public class PortalEntity extends Entity {
         }
         last = now; inside.keySet().retainAll(near);
     }
+    /** Acostado, o inclinado contra una pared que no deja llegar con los ojos. */ private boolean byTouch() { return frame().flat() || blind && Math.abs(frame().n.y) > .15; }
     /** Pasa por adentro del circulo entre un tick y el otro. */
     private static boolean hits(Vec3 a, Vec3 b) { if (a.z == 0 || a.z > 0 == b.z > 0) return false; double t = a.z / (a.z - b.z), x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t; return x * x + y * y < RADIUS * RADIUS; }
     /** Cuanto ocupa el cuerpo, desde su centro, en la direccion del frente del portal. */
@@ -121,7 +122,7 @@ public class PortalEntity extends Entity {
         ServerLevel to = (ServerLevel) other.level(); Marco a = frame(), b = other.frame(); if (other.blind && from < 0) { a = a.back(); at = Marco.flip(at); from = 1; } Vec3 v = b.worldDir(Marco.flip(a.localDir(e instanceof ServerPlayer p ? p.getKnownMovement() : e.getDeltaMovement())));
         Vec3 look = Vec3.directionFromRotation(e.getXRot(), e.getYRot()), top = Vec3.directionFromRotation(e.getXRot() - 90, e.getYRot()), l2 = b.worldDir(Marco.flip(a.localDir(look))), t2 = b.worldDir(Marco.flip(a.localDir(top)));
         Vec3 way = Math.abs(l2.y) < .999 ? l2 : l2.y < 0 ? t2 : t2.scale(-1); float yaw = (float) Math.toDegrees(Math.atan2(-way.x, way.z)), pitch = (float) -Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, l2.y)))); double h = e.getBbHeight(), w = e.getBbWidth() * .5, need = reach(e, b) + .1; Vec3 mid = new Vec3(0, h * .5, 0), out = null;
-        boolean loose = a.flat() || b.flat(); Vec3 q = Marco.flip(at);
+        boolean loose = byTouch() || b.flat(); Vec3 q = Marco.flip(at);
         search: for (int side = from; ; side = -side) { Vec3 feet = loose ? b.world(new Vec3(q.x * .5, q.y * .5, side * need)).subtract(mid) : b.world(new Vec3(q.x, q.y, side * Math.max(.04, Math.abs(q.z)))).subtract(eye); double dy = b.n.y * side < -.3 ? -.1 : .1;
             for (double push = 0; push < 1.6; push += .2) for (int k = 0; k <= 20; k++) { Vec3 f = feet.add(b.n.scale(side * push)).add(0, k * dy, 0); if (to.noCollision(e, new AABB(f.x - w, f.y + .02, f.z - w, f.x + w, f.y + h, f.z + w))) { out = f; break search; } }
             if (side != from) break; }
