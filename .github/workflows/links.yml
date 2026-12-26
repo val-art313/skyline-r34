@@ -1,0 +1,35 @@
+# Prueba el reproductor (sin Minecraft) con links de verdad en Windows, Linux y Mac.
+name: links
+on: { push: { branches: [parlante], paths: ['common/src/main/java/parlante/core/**', 'pruebas/**', '.github/workflows/links.yml'] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: links, cancel-in-progress: true }
+jobs:
+  links:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-24.04, windows-2025, macos-15] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - shell: bash
+        run: |
+          mkdir -p sal cls; javac -d cls common/src/main/java/parlante/core/*.java pruebas/PruebaNucleo.java
+          set -o pipefail; java -cp cls PruebaNucleo prog pruebas/links.txt bajar 2>&1 | tee sal/${{ matrix.os }}.txt; r=$?
+          rm -f fotos/*.pcm; mkdir -p sal/${{ matrix.os }}; cp fotos/*.png sal/${{ matrix.os }}/; exit $r
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: "${{ matrix.os }}", path: sal }
+  guardar:
+    needs: [links]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { path: todo }
+      - shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir s; cp -r todo/*/. s/; cd s; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Parlante: links de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:parlante-links
