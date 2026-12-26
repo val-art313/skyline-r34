@@ -37,4 +37,4 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 
 // Con -Pprueba se agrega la prueba automatica (nunca va en el .jar que se reparte)
-if (project.hasProperty('prueba')) sourceSets.main { java.srcDir '../common/src/prueba/java'; java.srcDir 'src/prueba/java' }
+if (project.hasProperty('prueba')) sourceSets.main { java.srcDir '../common/src/prueba/java' }
