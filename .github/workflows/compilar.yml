@@ -41,17 +41,21 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 25 }
-      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers xvfb
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers xvfb ffmpeg
       - name: abrir el juego y sacar fotos
         shell: bash
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew -p fabric capturas --stacktrace 2>&1 | tee registro-capturas.txt
+          # sin placa de sonido: el juego graba a un archivo lo que se escucharia
+          printf '[general]\ndrivers = wave\nfrequency = 44100\n[wave]\nfile = /tmp/juego.wav\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=wave
+          r=0; ./gradlew -p fabric capturas --stacktrace 2>&1 | tee registro-capturas.txt || r=1
           mkdir -p fotos && find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
           find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
+          ffmpeg -loglevel error -y -i /tmp/juego.wav -q:a 4 fotos/sonido.ogg || true
           ls -la fotos
           test "$(find fabric -path '*screenshots*' -name '*.png' | wc -l)" -ge 10 || { echo 'La prueba no saco las fotos'; exit 1; }
+          exit $r
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
