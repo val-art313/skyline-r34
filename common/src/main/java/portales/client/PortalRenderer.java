@@ -47,7 +47,7 @@ public class PortalRenderer extends EntityRenderer<PortalEntity, PortalState> {
         pose.pushPose(); pose.translate(0F, (float) PortalEntity.CENTER, 0F); pose.mulPose(new Matrix4f().rotationY((float) -Math.toRadians(s.yaw)));
         if (hole > .01F) scene(s, l, hole, pose, out, camera);
         l.skin.clear(); l.spark.clear(); if (hole < r - .02F) Chispas.skin(l.skin, hole, r, s.time, view ? 1 - .5F * s.hole : 1);
-        float far = (float) Math.sqrt(camera.pos.distanceToSqr(s.x, s.y + PortalEntity.CENTER, s.z)); int n = far < 24 ? 170 : far < 60 ? 100 : 50;
+        float far = (float) Math.sqrt(camera.pos.distanceToSqr(s.x, s.y + PortalEntity.CENTER, s.z)); int n = far < 24 ? 300 : far < 60 ? 170 : 80;
         Chispas.ring(l.spark, r, s.time, Math.min(1, s.ring * 3), s.burst, n, 1); if (hole > .02F && hole < r - .06F) Chispas.ring(l.spark, hole, s.time * 1.3F + 40, 1, .6F, 80, .6F);
         if (s.ring < .5F) Chispas.glow(l.spark, 0, 0, .02, .5F + r, (int) (255 * Math.max(0, 1 - s.ring * 2)) << 24 | 0xD9A0FF);
         // las chispas de cerca se verian enormes cuando uno cruza: se apagan solas por estar pegadas a la camara

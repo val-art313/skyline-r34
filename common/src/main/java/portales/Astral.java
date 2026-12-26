@@ -81,7 +81,7 @@ public final class Astral {
             if (f == Direction.UP) c = h.add(0, PortalEntity.CENTER, 0);
             else if (f == Direction.DOWN) c = h.subtract(0, PortalEntity.RADIUS + .15, 0);
             else { n = new Vec3(f.getStepX(), 0, f.getStepZ()); c = h.add(n.scale(PortalEntity.WALL_GAP)); } }
-        BlockHitResult floor = level.clip(new ClipContext(c, c.subtract(0, PortalEntity.CENTER, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        BlockHitResult floor = level.clip(new ClipContext(c, c.subtract(0, PortalEntity.CENTER + 2.4, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
         double bottom = floor.getType() == HitResult.Type.MISS || floor.isInside() ? c.y - PortalEntity.CENTER : floor.getLocation().y;
         if (!level.getWorldBorder().isWithinBounds(BlockPos.containing(c)) || bottom < level.getMinY() - 8) { player.sendOverlayMessage(Component.translatable("portales_arcanos.no_ahi")); return; }
         if (first != null && first.level() == level && first.position().distanceToSqr(c.x, bottom, c.z) < 9) { player.sendOverlayMessage(Component.translatable("portales_arcanos.muy_cerca")); return; }

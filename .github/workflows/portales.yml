@@ -23,6 +23,30 @@ jobs:
             registro-${{ matrix.loader }}.txt
             ${{ matrix.loader }}/build/libs/*.jar
             !${{ matrix.loader }}/build/libs/*-sources.jar
+  # NeoForge y Forge: un servidor crea un mundo plano y despues el juego lo abre y usa el anillo
+  otros:
+    strategy: { fail-fast: false, matrix: { loader: [neoforge, forge] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libgl1-mesa-dri xvfb ffmpeg
+      - shell: bash
+        env: { L: "${{ matrix.loader }}" }
+        run: |
+          chmod +x gradlew; mkdir -p $L/run salida; echo eula=true > $L/run/eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\nspawn-monsters=false\n' > $L/run/server.properties
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\n' > $L/run/options.txt
+          (sleep 5; for i in $(seq 1 240); do grep -q 'Done (' $L/run/logs/latest.log 2>/dev/null && break; sleep 2; done; sleep 5; echo stop) | timeout 600 ./gradlew -p $L runServer --console=plain > salida/servidor-$L.txt 2>&1
+          mkdir -p $L/run/saves; cp -r $L/run/world $L/run/saves/prueba
+          Xvfb :99 -screen 0 1280x720x24 & export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1; (timeout 600 ./gradlew -p $L -Pprueba runClient --console=plain > salida/juego-$L.txt 2>&1; echo fin >> salida/juego-$L.txt) &
+          for n in FOTO FOTO2; do for i in $(seq 1 280); do grep -qE "$n\$" salida/juego-$L.txt && break; grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; [ $n = FOTO2 ] || sleep 1; ffmpeg -loglevel error -y -f x11grab -video_size 1280x720 -i :99 -frames:v 1 salida/$L-$n.png; done
+          for i in $(seq 1 40); do grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null
+          grep -q 'TERMINO con 0 fallas' salida/juego-$L.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: "otros-${{ matrix.loader }}", path: salida }
   fotos:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -42,7 +66,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with: { name: fotos, path: fotos }
   guardar:
-    needs: [jar, fotos]
+    needs: [jar, fotos, otros]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     permissions: { contents: write }
@@ -52,6 +76,6 @@ jobs:
       - shell: bash
         env: { TOKEN: "${{ github.token }}" }
         run: |
-          mkdir salida; find todo -name '*.jar' -exec cp {} salida/ \;; find todo -name 'registro-*.txt' -exec cp {} salida/ \;; [ -d todo/fotos ] && cp -r todo/fotos salida/fotos
+          mkdir salida; find todo -name '*.jar' -exec cp {} salida/ \;; find todo -name 'registro-*.txt' -exec cp {} salida/ \;; mkdir -p salida/otros; cp todo/otros-*/* salida/otros/; [ -d todo/fotos ] && cp -r todo/fotos salida/fotos
           cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Portales: jars y fotos de ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:portales-descargas

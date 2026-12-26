@@ -7,7 +7,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
@@ -50,7 +49,7 @@ public final class PortalesClient {
         if (mc.player.isSpectator()) { s.left = 0; s.z = Double.NaN; } else { Vec3 a = p.local(mc.player.getEyePosition()); if (s.left > 0) { s.left--; if (a.z * s.side > .02 || a.lengthSqr() > 16) s.left = 0; } if (!Double.isNaN(s.z) && p.linked() && s.z > 0 != a.z > 0 && Math.abs(s.z - a.z) < 3 && a.x * a.x + a.y * a.y < PortalEntity.RADIUS * PortalEntity.RADIUS) { s.side = s.z > 0 ? 1 : -1; s.left = 12; } s.z = a.z; }
         if (mc.player.distanceToSqr(p) > 48 * 48) return; Vec3 c = p.center(); float r = (float) PortalEntity.RADIUS * p.ring; if (r < .05F) return;
         int n = p.open < 20 ? 6 : 1; for (int i = 0; i < n; i++) { double a = RANDOM.nextDouble() * Math.PI * 2, k = Math.cos(a), h = Math.sin(a), v = .08 + RANDOM.nextDouble() * .16; Vec3 at = PortalEntity.dirToWorld(new Vec3(k * r, h * r, (RANDOM.nextDouble() - .5) * .2), p.getYRot()).add(c), go = PortalEntity.dirToWorld(new Vec3((k + h) * v, (h - k) * v, (RANDOM.nextDouble() - .5) * v), p.getYRot());
-            if (RANDOM.nextInt(3) == 0) p.level().addParticle(ParticleTypes.WITCH, at.x, at.y, at.z, go.x, go.y, go.z); else p.level().addParticle(new DustParticleOptions(RANDOM.nextBoolean() ? 0xB45CFF : 0xE3BDFF, .55F), at.x, at.y, at.z, go.x, go.y, go.z); }
+            p.level().addParticle(new DustParticleOptions(RANDOM.nextBoolean() ? 0xA544FF : 0xD9A8FF, .42F), at.x, at.y, at.z, go.x, go.y, go.z); }
         if (p.age % 38 == 3 && !p.closing()) p.level().playLocalSound(c.x, c.y, c.z, Portales.sound("chispas"), SoundSource.AMBIENT, .5F, .95F + RANDOM.nextFloat() * .1F, false);
     }
 }

@@ -10,20 +10,20 @@ final class Chispas {
     private Chispas() { }
     private static float h(int i, int k) { int x = i * 374761393 + k * 668265263; x = (x ^ x >>> 13) * 1274126177; return ((x ^ x >>> 16) & 0xFFFFFF) / 16777216F; }
     private static int argb(float a, int rgb) { return (int) (Math.max(0, Math.min(1, a)) * 255) << 24 | rgb; }
-    private static int tint(float k) { return k < .12F ? 0xFFFFFF : k < .42F ? 0xF0D2FF : k < .72F ? 0xC46BFF : 0x8A2BFF; }
+    private static int tint(float k) { return k < .07F ? 0xFFF4FF : k < .28F ? 0xE2A8FF : k < .62F ? 0xB84DFF : 0x8420FF; }
 
     /** r radio, force 0..1 (cuanto brilla), burst 0..1 (recien abierto: salen mas chispas), n cantidad. */
     static void ring(Lote o, float r, float t, float force, float burst, int n, float size) {
         if (r < .01F || force <= 0) return; float w = size;
         // resplandor del borde: tres franjas que laten y giran distinto
-        for (int layer = 0; layer < 3; layer++) { float wide = w * (layer == 0 ? .52F : layer == 1 ? .22F : .075F), a = force * (layer == 0 ? .42F : layer == 1 ? .75F : 1); int rgb = layer == 0 ? 0x6A12E0 : layer == 1 ? 0xB04DFF : 0xF6E4FF, seg = 56;
+        for (int layer = 0; layer < 3; layer++) { float wide = w * (layer == 0 ? .78F : layer == 1 ? .30F : .085F), a = force * (layer == 0 ? .55F : layer == 1 ? .85F : 1); int rgb = layer == 0 ? 0x6A12E0 : layer == 1 ? 0xB04DFF : 0xF6E4FF, seg = 56;
             for (int i = 0; i < seg; i++) { double p = Math.PI * 2 * i / seg, q = Math.PI * 2 * (i + 1) / seg; float a0 = a * wave(p, t, layer), a1 = a * wave(q, t, layer), r0 = r + wob(p, t, w), r1 = r + wob(q, t, w), z = (layer - 1) * .004F; band(o, p, q, r0 - wide * .5F, r0 + wide * .5F, r1 - wide * .5F, r1 + wide * .5F, z, argb(a0, rgb), argb(a1, rgb)); } }
         // chispas que corren por el aro dejando estela
         for (int i = 0; i < n; i++) { float s = h(i, 1), life = 5 + 9 * h(i, 2), age = (t + life * h(i, 3)) / life; int turn = (int) Math.floor(age); age -= turn; float seed = h(i + turn * 131, 4), speed = .10F + .16F * h(i + turn * 131, 5);
-            double a = Math.PI * 2 * seed - age * life * speed; float out = (h(i + turn * 131, 6) - .42F) * .26F * w + age * age * .22F * w * s; float len = (.22F + .42F * h(i, 7)) * w * (.5F + r * .4F), fade = (1 - age) * Math.min(1, age * 8) * force; streak(o, a, r + out, len, .030F * w * (1.3F - age * .6F), (h(i + turn, 8) - .5F) * .12F * w, argb(fade, tint(h(i + turn * 7, 9) * .5F + age * .5F))); }
+            double a = Math.PI * 2 * seed - age * life * speed; float out = (h(i + turn * 131, 6) - .36F) * .30F * w + age * age * .42F * w * s; float len = (.30F + .62F * h(i, 7)) * w * (.5F + r * .4F), fade = (1 - age) * Math.min(1, age * 8) * force; streak(o, a, r + out, len, .040F * w * (1.3F - age * .6F), (h(i + turn, 8) - .5F) * .12F * w, argb(fade, tint(h(i + turn * 7, 9) * .5F + age * .5F))); }
         // chispas que se sueltan y caen
-        int fly = (int) (n * (.55F + burst * 1.6F)); for (int i = 0; i < fly; i++) { float life = 9 + 13 * h(i, 11), age = (t + life * h(i, 12)) / life; int turn = (int) Math.floor(age); age -= turn; int k = i * 7 + turn * 977; double a = Math.PI * 2 * h(k, 13); float time = age * life / 20, v = (1.1F + 2.6F * h(k, 14)) * w * (1 + burst), tan = v * (.55F + .4F * h(k, 15)), rad = v * (.25F + .75F * h(k, 16));
-            double c = Math.cos(a), s = Math.sin(a), vx = c * rad + s * tan, vy = s * rad - c * tan; double x = c * r + vx * time, y = s * r + vy * time - 3.2 * w * time * time, z = (h(k, 17) - .5) * 1.1 * w * time; double dx = vx, dy = vy - 6.4 * w * time, l = Math.sqrt(dx * dx + dy * dy) + 1e-6, len = Math.min(.42, l * .075) * w + .02 * w; line(o, x, y, z, x - dx / l * len, y - dy / l * len, z, .024F * w * (1.2F - age * .7F), argb((1 - age * age) * force, tint(h(k, 18) * .4F + age * .7F))); }
+        int fly = (int) (n * (.60F + burst)); for (int i = 0; i < fly; i++) { float life = 9 + 13 * h(i, 11), age = (t + life * h(i, 12)) / life; int turn = (int) Math.floor(age); age -= turn; int k = i * 7 + turn * 977; double a = Math.PI * 2 * h(k, 13); float time = age * life / 20, v = (1.1F + 2.6F * h(k, 14)) * w * (1 + burst), tan = v * (.55F + .4F * h(k, 15)), rad = v * (.25F + .75F * h(k, 16));
+            double c = Math.cos(a), s = Math.sin(a), vx = c * rad + s * tan, vy = s * rad - c * tan; double x = c * r + vx * time, y = s * r + vy * time - 3.2 * w * time * time, z = (h(k, 17) - .5) * 1.1 * w * time; double dx = vx, dy = vy - 6.4 * w * time, l = Math.sqrt(dx * dx + dy * dy) + 1e-6, len = Math.min(.55, l * .10) * w + .02 * w; line(o, x, y, z, x - dx / l * len, y - dy / l * len, z, .034F * w * (1.2F - age * .7F), argb((1 - age * age) * force, tint(h(k, 18) * .4F + age * .7F))); }
     }
     private static float wave(double a, float t, int l) { return (float) (.72 + .28 * Math.sin(a * (3 + l * 2) + t * (.32 + l * .11)) * Math.sin(a * 5 - t * .21)); }
     private static float wob(double a, float t, float w) { return (float) (Math.sin(a * 6 + t * .5) * .012 + Math.sin(a * 11 - t * .8) * .008) * w; }

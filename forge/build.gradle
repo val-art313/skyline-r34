@@ -16,7 +16,7 @@ sourceSets.main {
 minecraft {
     runs {
         configureEach { workingDir = layout.projectDirectory.dir('run'); args '--mixin.config', 'portales_arcanos.mixins.json' }
-        register('client')
+        register('client') { if (project.hasProperty('prueba')) args '--quickPlaySingleplayer', 'prueba' }
         register('server') { args '--nogui' }
     }
 }
@@ -33,3 +33,6 @@ dependencies { implementation minecraft.dependency("net.minecraftforge:forge:${m
 processResources { def v = project.version; inputs.property 'version', v; filesMatching('META-INF/mods.toml') { expand 'version': v } }
 jar { manifest.attributes(['MixinConfigs': 'portales_arcanos.mixins.json']) }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Con -Pprueba se agrega la prueba automatica (nunca va en el .jar que se reparte)
+if (project.hasProperty('prueba')) sourceSets.main { java.srcDir '../common/src/prueba/java'; java.srcDir 'src/prueba/java' }

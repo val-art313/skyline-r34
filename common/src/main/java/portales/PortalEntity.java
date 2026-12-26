@@ -33,7 +33,7 @@ import net.minecraft.world.phys.Vec3;
  * Ejes: n (yaw) es el frente, r la derecha. Lo que entra por el frente de uno sale por el frente del otro.
  */
 public class PortalEntity extends Entity {
-    public static final double RADIUS = 1.6, CENTER = 1.42, WALL_GAP = .5;
+    public static final double RADIUS = 1.6, CENTER = 1.6, WALL_GAP = .5;
     /** Ticks que tarda en abrirse del centro hacia afuera, y en cerrarse. */ public static final int OPEN = 26, CLOSE = 12;
     private static final EntityDataAccessor<Boolean> LINKED = SynchedEntityData.defineId(PortalEntity.class, EntityDataSerializers.BOOLEAN), CLOSING = SynchedEntityData.defineId(PortalEntity.class, EntityDataSerializers.BOOLEAN);
     private static final Set<PortalEntity> ALL = new HashSet<>();

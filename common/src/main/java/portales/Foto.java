@@ -50,12 +50,14 @@ public final class Foto {
                 cells[base + y] = b; if (b != lastState) { lastState = b; lastSolid = b.isSolidRender(); } solid[base + y] = lastSolid; }
             if (x % 4 == 2 && z % 4 == 2) biomes[x / 4 * BZ + z / 4] = sec == null ? 0 : ids.getId(level.getBiome(new BlockPos(wx, Math.max(min, oy + 28), wz)).value()); }
     }
+    /** Pegado al portal se guardan todos los bloques, aunque esten tapados: el circulo los puede cortar al medio. */
+    public static boolean core(int x, int y, int z) { return Math.abs(x - SX / 2) < 4 && Math.abs(y - 28) < 4 && Math.abs(z - SZ / 2) < 4; }
     private boolean solid(int x, int y, int z) { return x < 0 || y < 0 || z < 0 || x >= SX || y >= SY || z >= SZ || solid[at(x, y, z)]; }
     private boolean open(int x, int y, int z) { return x < 0 || y < 0 || z < 0 || x >= SX || y >= SY || z >= SZ || cells[at(x, y, z)].isAir(); }
     private void lights(int x) {
         LayerLightEventListener sky = level.getLightEngine().getLayerListener(LightLayer.SKY), block = level.getLightEngine().getLayerListener(LightLayer.BLOCK); BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int z = 0; z < SZ; z++) for (int y = 0; y < SY; y++) { int i = at(x, y, z);
-            if (solid[i]) { hidden[i] = solid(x - 1, y, z) && solid(x + 1, y, z) && solid(x, y - 1, z) && solid(x, y + 1, z) && solid(x, y, z - 1) && solid(x, y, z + 1); continue; }
+            if (solid[i]) { hidden[i] = !core(x, y, z) && solid(x - 1, y, z) && solid(x + 1, y, z) && solid(x, y - 1, z) && solid(x, y + 1, z) && solid(x, y, z - 1) && solid(x, y, z + 1); continue; }
             if (cells[i].isAir() && open(x - 1, y, z) && open(x + 1, y, z) && open(x, y - 1, z) && open(x, y + 1, z) && open(x, y, z - 1) && open(x, y, z + 1)) continue;
             p.set(ox + x, oy + y, oz + z); light[i] = (byte) (sky.getLightValue(p) << 4 | block.getLightValue(p)); }
     }

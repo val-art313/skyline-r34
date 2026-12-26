@@ -17,7 +17,7 @@ sourceSets.main {
 neoForge {
     version = project.neo_version
     runs {
-        client { client() }
+        client { client(); if (project.hasProperty('prueba')) programArguments.addAll('--quickPlaySingleplayer', 'prueba') }
         server { server(); programArgument '--nogui' }
     }
     mods { "${mod_id}" { sourceSet(sourceSets.main) } }
@@ -35,3 +35,6 @@ neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
+
+// Con -Pprueba se agrega la prueba automatica (nunca va en el .jar que se reparte)
+if (project.hasProperty('prueba')) sourceSets.main { java.srcDir '../common/src/prueba/java'; java.srcDir 'src/prueba/java' }
