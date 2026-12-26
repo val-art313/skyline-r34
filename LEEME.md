@@ -1,6 +1,8 @@
 # Skyline GT-R R34 para Minecraft 26.4.1 (Fabric y NeoForge)
 
-ESTADO: codigo completo, **todavia sin compilar contra Minecraft**. Falta ese paso y la primera prueba dentro del juego.
+ESTADO: compila en Fabric y NeoForge 26.4.1. La version de Fabric se probo dentro del juego con capturas automaticas; la de NeoForge compila pero todavia no se probo jugando, y los sonidos tampoco.
+
+Los .jar ya hechos estan en la rama `descargas`.
 
 ## Sacar los .jar
 
@@ -39,7 +41,7 @@ Para levantarlo hay que pegarle (en creativo, un golpe).
 - `extras.zip`: herramientas del modelo y pruebas (un Minecraft simulado con las firmas de la API para chequear tipos y manejar la entidad).
 
 ## Falta
-Forge (su repositorio publico esta en la 26.4, no en la 26.4.1), estela y salpicadura propias, y ajustar a ojo dentro del juego.
+Forge (su repositorio publico esta en la 26.4, no en la 26.4.1), estela y salpicadura propias.
 
 ## Antes de publicar en CurseForge
 Hace falta permiso del autor del modelo 3D para redistribuirlo; el auto lleva ademas marcas reales (Nissan y los calcos).
