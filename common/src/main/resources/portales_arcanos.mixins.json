@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "portales.mixin",
-  "compatibilityLevel": "JAVA_25",
-  "mixins": ["MobMixin"],
-  "injectors": { "defaultRequire": 0 }
-}

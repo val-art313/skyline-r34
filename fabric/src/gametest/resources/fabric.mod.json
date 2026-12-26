@@ -1,1 +1,1 @@
-{ "schemaVersion": 1, "id": "portales_prueba", "version": "1.0.0", "name": "Portales Arcanos - prueba automatica", "environment": "client", "entrypoints": { "fabric-client-gametest": ["portales.prueba.Capturas"] } }
+{ "schemaVersion": 1, "id": "garras_prueba", "version": "1.0.0", "name": "Garras Mecanicas - prueba automatica", "environment": "client", "entrypoints": { "fabric-client-gametest": ["garras.prueba.Capturas"] } }

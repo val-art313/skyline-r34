@@ -1,0 +1,16 @@
+{
+ "item.garras_mecanicas.garras": "Mechanical Claws",
+ "entity.garras_mecanicas.brazos": "Mechanical Arms",
+ "key.garras_mecanicas.guardar": "Stow or deploy the claws",
+ "key.category.garras_mecanicas.garras": "Mechanical Claws",
+ "garras_mecanicas.ayuda1": "Worn on the chest. Walk into a wall to climb it",
+ "garras_mecanicas.ayuda2": "In mid-air, %1$s: grab. While climbing, %1$s: leap; %2$s: let go",
+ "garras_mecanicas.ayuda3": "%3$s: stow or deploy the arms",
+ "garras_mecanicas.puestas": "Walk into a wall to climb · In mid-air, %1$s to grab · %2$s stows the arms",
+ "garras_mecanicas.guardadas": "Claws stowed",
+ "garras_mecanicas.desplegadas": "Claws deployed",
+ "subtitles.garras_mecanicas.clavar": "A claw digs in",
+ "subtitles.garras_mecanicas.motor": "A mechanical arm whirs",
+ "subtitles.garras_mecanicas.desplegar": "Claws deploy",
+ "subtitles.garras_mecanicas.guardar": "Claws stow away"
+}

@@ -1,0 +1,16 @@
+{
+ "item.garras_mecanicas.garras": "Garras mecánicas",
+ "entity.garras_mecanicas.brazos": "Brazos mecánicos",
+ "key.garras_mecanicas.guardar": "Guardar o desplegar las garras",
+ "key.category.garras_mecanicas.garras": "Garras mecánicas",
+ "garras_mecanicas.ayuda1": "Se ponen en el pecho. Camina contra una pared para trepar",
+ "garras_mecanicas.ayuda2": "En el aire, %1$s: agarrarse. Trepando, %1$s: saltar; %2$s: soltarse",
+ "garras_mecanicas.ayuda3": "%3$s: guardar o desplegar los brazos",
+ "garras_mecanicas.puestas": "Camina contra una pared para trepar · En el aire, %1$s para agarrarte · %2$s guarda los brazos",
+ "garras_mecanicas.guardadas": "Garras guardadas",
+ "garras_mecanicas.desplegadas": "Garras desplegadas",
+ "subtitles.garras_mecanicas.clavar": "Una garra se clava",
+ "subtitles.garras_mecanicas.motor": "Zumba un brazo mecánico",
+ "subtitles.garras_mecanicas.desplegar": "Se despliegan unas garras",
+ "subtitles.garras_mecanicas.guardar": "Se guardan unas garras"
+}

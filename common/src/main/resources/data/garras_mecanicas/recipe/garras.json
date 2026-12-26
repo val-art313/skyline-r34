@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "RCR",
+  "CIC",
+  "RCR"
+ ],
+ "key": {
+  "R": "minecraft:redstone",
+  "C": "minecraft:iron_chain",
+  "I": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "garras_mecanicas:garras",
+  "count": 1
+ }
+}

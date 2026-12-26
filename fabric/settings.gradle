@@ -5,4 +5,4 @@ pluginManagement {
 		gradlePluginPortal()
 	}
 }
-rootProject.name = 'portales-arcanos-fabric'
+rootProject.name = 'garras-mecanicas-fabric'

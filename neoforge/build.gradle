@@ -4,8 +4,8 @@ plugins {
 }
 
 version = mod_version
-group = 'portales'
-base { archivesName = "portales-arcanos-neoforge-${minecraft_version}" }
+group = 'garras'
+base { archivesName = "garras-mecanicas-neoforge-${minecraft_version}" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // El codigo y los recursos comunes estan en ../common

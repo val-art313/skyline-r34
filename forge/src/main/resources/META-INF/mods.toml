@@ -3,21 +3,21 @@ loaderVersion="[68,)"
 license="All Rights Reserved"
 
 [[mods]]
-modId="portales_arcanos"
+modId="garras_mecanicas"
 version="${version}"
-displayName="Portales Arcanos"
-logoFile="assets/portales_arcanos/icon.png"
+displayName="Garras Mecanicas"
+logoFile="assets/garras_mecanicas/icon.png"
 authors="val_313"
-description='''Portales magicos morados: sal de tu cuerpo, abre dos portales a cualquier distancia y mira a traves de ellos.'''
+description='''Cuatro brazos mecanicos con garras para trepar paredes y caminar por los techos.'''
 
-[[dependencies.portales_arcanos]]
+[[dependencies.garras_mecanicas]]
     modId="forge"
     mandatory=true
     versionRange="[68,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.portales_arcanos]]
+[[dependencies.garras_mecanicas]]
     modId="minecraft"
     mandatory=true
     versionRange="[26.4.1]"

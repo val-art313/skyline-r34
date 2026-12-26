@@ -2,7 +2,7 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-base { archivesName = "portales-arcanos-fabric-${minecraft_version}" }
+base { archivesName = "garras-mecanicas-fabric-${minecraft_version}" }
 
 // El codigo y los recursos comunes estan en ../common
 sourceSets.main {
@@ -13,7 +13,7 @@ sourceSets.main {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = 'portales_prueba'
+		modId = 'garras_prueba'
 		enableGameTests = false
 		enableClientGameTests = true
 		eula = true
@@ -34,7 +34,7 @@ def pruebaJar = tasks.register('pruebaJar', Jar) {
 	destinationDirectory = layout.buildDirectory.dir('prueba')
 }
 
-// Abre el juego real, usa el anillo y guarda capturas en build/run/clientGameTest/screenshots
+// Abre el juego real, usa las garras y guarda capturas en build/run/clientGameTest/screenshots
 tasks.register('capturas', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 	mods.from pruebaJar
 	jvmArgs.add('-Dfabric.client.gametest')

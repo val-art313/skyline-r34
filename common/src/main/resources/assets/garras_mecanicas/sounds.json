@@ -1,0 +1,28 @@
+{
+ "clavar": {
+  "subtitle": "subtitles.garras_mecanicas.clavar",
+  "sounds": [
+   "garras_mecanicas:clavar1",
+   "garras_mecanicas:clavar2",
+   "garras_mecanicas:clavar3"
+  ]
+ },
+ "motor": {
+  "subtitle": "subtitles.garras_mecanicas.motor",
+  "sounds": [
+   "garras_mecanicas:motor"
+  ]
+ },
+ "desplegar": {
+  "subtitle": "subtitles.garras_mecanicas.desplegar",
+  "sounds": [
+   "garras_mecanicas:desplegar"
+  ]
+ },
+ "guardar": {
+  "subtitle": "subtitles.garras_mecanicas.guardar",
+  "sounds": [
+   "garras_mecanicas:guardar"
+  ]
+ }
+}

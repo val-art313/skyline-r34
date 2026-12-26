@@ -3,15 +3,12 @@ license="All Rights Reserved"
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
-displayName="Portales Arcanos"
-iconFile="assets/portales_arcanos/icon.png"
+displayName="Garras Mecanicas"
+iconFile="assets/garras_mecanicas/icon.png"
 authors="val_313"
 description='''
-Portales magicos morados: sal de tu cuerpo, abre dos portales a cualquier distancia y mira a traves de ellos.
+Cuatro brazos mecanicos con garras para trepar paredes y caminar por los techos.
 '''
-
-[[mixins]]
-config="portales_arcanos.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
