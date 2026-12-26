@@ -22,12 +22,9 @@ public final class Red {
         }
     }
     public static boolean privada(String url) {
-        try {
-            for (InetAddress a : InetAddress.getAllByName(uri(url).getHost())) {
-                byte[] b = a.getAddress();
-                if (a.isLoopbackAddress() || a.isAnyLocalAddress() || a.isLinkLocalAddress() || a.isSiteLocalAddress() || a.isMulticastAddress() || b.length == 16 && (b[0] & 0xFE) == 0xFC || b.length == 4 && (b[0] & 255) == 100 && (b[1] & 0xC0) == 64) return true;
-            }
-            return false;
-        } catch (java.io.IOException | RuntimeException e) { return false; } // si no existe, falla despues con su propio aviso
+        try { for (InetAddress a : InetAddress.getAllByName(uri(url).getHost())) if (privada(a)) return true; return false; } catch (java.io.IOException | RuntimeException e) { return false; } // si no existe, falla despues con su propio aviso
+    }
+    static boolean privada(InetAddress a) {
+        byte[] b = a.getAddress(); return a.isLoopbackAddress() || a.isAnyLocalAddress() || a.isLinkLocalAddress() || a.isSiteLocalAddress() || a.isMulticastAddress() || b.length == 16 && (b[0] & 0xFE) == 0xFC || b.length == 4 && ((b[0] & 255) == 100 && (b[1] & 0xC0) == 64 || b[0] == 0);
     }
 }

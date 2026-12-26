@@ -1,7 +1,7 @@
 # debe = si falla, la prueba falla. no = se informa y nada mas (los servidores de GitHub suelen estar bloqueados por algunas paginas)
 debe https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
 debe https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3
-debe https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PNG_transparency_demonstration_1.png/640px-PNG_transparency_demonstration_1.png
+debe https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png
 no https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
 no https://upload.wikimedia.org/wikipedia/commons/2/2c/Rotating_earth_%28large%29.gif
 no https://www.youtube.com/watch?v=aqz-KE-bpKQ
