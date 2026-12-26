@@ -19,7 +19,7 @@ public final class Capturas implements FabricClientGameTest {
     private ClientGameTestContext c; private TestSingleplayerContext w; private int bad;
 
     @Override public void runTest(ClientGameTestContext c) {
-        this.c = c; c.getInput().resizeWindow(1600, 900); c.runOnClient(m -> { m.options.getLanguage(); });
+        this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule doMobSpawning false"); cmd("/time set 2000"); cmd("/difficulty normal");
             escena(0); craftear(); primero(); cruzar(); ataque(); lejos(); muerte(); cerrar();
