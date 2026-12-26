@@ -9,8 +9,6 @@
  "garras_mecanicas.puestas": "Walk into a wall to climb · In mid-air, %1$s to grab · %2$s stows the arms",
  "garras_mecanicas.guardadas": "Claws stowed",
  "garras_mecanicas.desplegadas": "Claws deployed",
- "subtitles.garras_mecanicas.clavar": "A claw digs in",
- "subtitles.garras_mecanicas.motor": "A mechanical arm whirs",
  "subtitles.garras_mecanicas.desplegar": "Claws deploy",
  "subtitles.garras_mecanicas.guardar": "Claws stow away"
 }

@@ -26,7 +26,7 @@ import net.minecraft.world.item.equipment.Equippable;
 /** Punto comun de los modloaders: cada uno registra las cosas y completa los Supplier. */
 public final class Garras {
     public static final String ID = "garras_mecanicas";
-    public static final String[] SONIDOS = {"clavar", "motor", "desplegar", "guardar"};
+    public static final String[] SONIDOS = {"desplegar", "guardar"};
     public static final ResourceKey<Item> ITEM_KEY = ResourceKey.create(Registries.ITEM, id("garras"));
     public static final ResourceKey<EntityType<?>> BRAZOS_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("brazos"));
     public static Supplier<Item> item; public static Supplier<EntityType<BrazosEntity>> brazos;

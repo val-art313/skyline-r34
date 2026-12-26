@@ -39,7 +39,7 @@ public final class GarrasClient {
     public static final class Datos { public final Player p; public final Arnes arnes; final Figura figura = new Figura(); BrazosEntity e; boolean listo; float agachado, agachadoO; Datos(Player p) { this.p = p; arnes = new Arnes(p.getUUID().getLeastSignificantBits()); } }
     private static final Map<Integer, Datos> TODOS = new HashMap<>(); private static final Terreno TERRENO = new Terreno();
     public static final Trepador trepador = new Trepador(); private static final Trepador.Teclas TECLAS = new Trepador.Teclas();
-    public static KeyMapping guardar; public static boolean guardadas; private static boolean salto, llevaba; private static ClientLevel nivel; private static LocalPlayer yo; private static Estado mandado; private static int desde;
+    public static KeyMapping guardar; public static boolean guardadas; private static boolean salto, llevaba, volaba; private static ClientLevel nivel; private static LocalPlayer yo; private static Estado mandado; private static int desde;
 
     private GarrasClient() { }
     public static KeyMapping crearTecla(KeyMapping.Category c) { return guardar = new KeyMapping("key.garras_mecanicas.guardar", InputConstants.KEY_R, c); }
@@ -50,14 +50,16 @@ public final class GarrasClient {
     public static void antes(Minecraft mc) {
         if (mc.level != nivel) { nivel = mc.level; TODOS.clear(); trepador.soltar(0); mandado = null; } LocalPlayer p = mc.player; if (p != yo) { yo = p; trepador.soltar(0); mandado = null; llevaba = false; }
         if (p == null || mc.level == null || mc.isPaused()) return; boolean puestas = Garras.puestas(p); if (puestas && !llevaba) { guardadas = false; p.sendOverlayMessage(Component.translatable("garras_mecanicas.puestas", Component.keybind("key.jump"), guardar.getTranslatedKeyMessage())); } llevaba = puestas;
+        // en creativo, dos toques de espacio son "volar": mientras trepa o recien salto con las garras, no
+        if (p.getAbilities().flying && !volaba && (trepador.activo || trepador.saltando()) && !p.isSpectator() && puestas) { p.getAbilities().flying = false; p.onUpdateAbilities(); } volaba = p.getAbilities().flying;
         boolean tecla = false; while (guardar.consumeClick()) tecla = true;
         if (tecla && puestas && !p.isPassenger() && !p.isSpectator()) { guardadas = !guardadas; p.sendOverlayMessage(Component.translatable(guardadas ? "garras_mecanicas.guardadas" : "garras_mecanicas.desplegadas")); sonar(p.level(), p.position(), guardadas ? "guardar" : "desplegar", .5F, 1); }
         boolean toque = false; while (mc.options.keyJump.consumeClick()) toque = true; boolean ahora = mc.options.keyJump.isDown(), puede = puestas && !guardadas && p.isAlive() && !p.isSpectator() && !p.getAbilities().flying && !p.isPassenger() && !p.isSleeping() && !p.isFallFlying() && !p.isSwimming() && !p.isInWater() && !p.isInLava() && p.getPose() != Pose.SWIMMING;
         if (!puede) trepador.soltar(0);
         else {
             TECLAS.adelante = (mc.options.keyUp.isDown() ? 1 : 0) - (mc.options.keyDown.isDown() ? 1 : 0); TECLAS.costado = (mc.options.keyRight.isDown() ? 1 : 0) - (mc.options.keyLeft.isDown() ? 1 : 0); TECLAS.salto = !salto && (ahora || toque); /* un toque muy corto no se ve con isDown */ TECLAS.soltar = mc.options.keyShift.isDown(); TECLAS.rapido = mc.options.keySprint.isDown() || p.isSprinting();
-            boolean busca = trepador.activo || TECLAS.adelante > 0 && p.horizontalCollision || !p.onGround() && (TECLAS.salto || trepador.pidiendo()); if (!busca) trepador.descansar();
-            if (busca) { terreno(p); Vec3 v = p.getDeltaMovement(); Vec r = trepador.tick(TERRENO, vec(p.position()), vec(v), p.getYRot(), p.getXRot(), TECLAS, p.onGround(), p.horizontalCollision, !p.getAbilities().mayfly); if (r != null && r.sano()) { p.setDeltaMovement(r.x(), r.y(), r.z()); p.resetFallDistance(); } }
+            boolean busca = trepador.activo || TECLAS.adelante > 0 && p.horizontalCollision || !p.onGround() && (TECLAS.salto || trepador.pidiendo()); if (!busca) trepador.descansar(TECLAS.salto, p.onGround());
+            if (busca) { terreno(p); Vec3 v = p.getDeltaMovement(); Vec r = trepador.tick(TERRENO, vec(p.position()), vec(v), p.getYRot(), p.getXRot(), TECLAS, p.onGround(), p.horizontalCollision, !p.getAbilities().mayfly || trepador.saltando()); if (r != null && r.sano()) { p.setDeltaMovement(r.x(), r.y(), r.z()); p.resetFallDistance(); } }
         }
         // al soltarse vuelve a caer enseguida, sin esperar al servidor
         if (!trepador.activo) { AttributeInstance g = p.getAttribute(Attributes.GRAVITY); if (g != null) g.removeModifier(Servidor.SIN_PESO); }
@@ -77,9 +79,8 @@ public final class GarrasClient {
         d.e.setOldPosAndRot(); d.e.setPos(p.getX(), p.getY(), p.getZ()); d.agachadoO = d.agachado; d.agachado += ((p.getPose() == Pose.CROUCHING ? 1 : 0) - d.agachado) * .5F;
         boolean trepa = propio ? trepador.activo : Servidor.trepando(p), dentro = (propio ? guardadas : Servidor.guardadas(p)) || p.isPassenger() || p.isSleeping() || acostado(p); if (trepa) terreno(p); else TERRENO.vaciar();
         d.arnes.tick(TERRENO, marco(p, d, 1), vec(p.position()), p.getYRot(), p.getXRot(), trepa, dentro); d.listo = true;
-        for (Arnes.Golpe g : d.arnes.golpes) { Vec3 at = new Vec3(g.p().x(), g.p().y(), g.p().z()); sonar(l, at, "clavar", propio ? .32F : .42F, .9F + l.getRandom().nextFloat() * .25F); BlockState s = l.getBlockState(BlockPos.containing(at.x - g.n().x() * .1, at.y - g.n().y() * .1, at.z - g.n().z() * .1));
+        for (Arnes.Golpe g : d.arnes.golpes) { Vec3 at = new Vec3(g.p().x(), g.p().y(), g.p().z()); BlockState s = l.getBlockState(BlockPos.containing(at.x - g.n().x() * .1, at.y - g.n().y() * .1, at.z - g.n().z() * .1));
             if (!s.isAir()) for (int i = 0; i < 5; i++) l.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, s), at.x + g.n().x() * .05 + (l.getRandom().nextDouble() - .5) * .3, at.y + g.n().y() * .05 + (l.getRandom().nextDouble() - .5) * .3, at.z + g.n().z() * .05 + (l.getRandom().nextDouble() - .5) * .3, g.n().x() * .12, g.n().y() * .12, g.n().z() * .12); }
-        if (d.arnes.sueltas > 0 && l.getRandom().nextInt(3) != 0) sonar(l, p.position().add(0, 1.1, 0), "motor", .16F, .85F + l.getRandom().nextFloat() * .4F);
     }
     private static boolean acostado(Player p) { return p.isFallFlying() || p.isVisuallySwimming(); }
     static Marco marco(Player p, Datos d, float pt) {
