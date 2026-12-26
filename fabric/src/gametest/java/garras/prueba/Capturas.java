@@ -36,7 +36,8 @@ public final class Capturas implements FabricClientGameTest {
         try (var s = c.worldBuilder().createServer(q)) { try (var n = s.connect()) {
             n.waitForChunksRender(); s.runCommand("/gamemode survival @a"); s.runCommand("/tp @a 0.5 -60 5 0 0"); s.runCommand("/fill -7 -60 9 7 -45 9 stone_bricks"); s.runCommand("/item replace entity @a armor.chest with garras_mecanicas:garras"); c.waitTicks(30); ok("el servidor no deja volar", s.computeOnServer(v -> !v.allowFlight()));
             c.getInput().holdKey(o -> o.keyUp); c.waitTicks(60); c.getInput().releaseKey(o -> o.keyUp); c.waitTicks(260); ok("el servidor no lo echa por volar", c.computeOnClient(m -> m.player != null && m.getConnection() != null) && trepa()); ok("esta arriba tambien para el servidor", s.computeOnServer(v -> v.getPlayerList().getPlayers().size() == 1 && jugador(v).getY() > -56 && Servidor.trepando(jugador(v)))); foto("28-servidor");
-            c.getInput().pressKey(o -> o.keyJump); c.waitTicks(3); ok("un toque corto de salto tambien sirve", !trepa()); c.waitTicks(40); ok("sigue conectado", c.computeOnClient(m -> m.player != null));
+            c.getInput().pressKey(o -> o.keyJump); c.waitTicks(3); ok("un toque corto de salto tambien sirve", dentro() && !trepa()); c.waitTicks(60); ok("despues de saltar sigue conectado", dentro());
+            for (int i = 0; i < 2; i++) { s.runCommand("/tp @a 0.5 -60 6 0 0"); s.runCommand("/effect give @a instant_health 1 5"); c.waitTicks(20); c.getInput().holdKey(o -> o.keyUp); c.waitTicks(50); c.getInput().releaseKey(o -> o.keyUp); c.waitTicks(150); ok("se cuelga otra vez", dentro() && trepa()); if (i == 0) { c.getInput().holdKeyFor(o -> o.keyShift, 4); } else s.runCommand("/item replace entity @a armor.chest with air"); c.waitTicks(60); ok(i == 0 ? "despues de soltarse sigue conectado" : "sacandole las garras sigue conectado", dentro()); ok("recupera el peso", s.computeOnServer(v -> jugador(v).getGravity() > .07) && c.computeOnClient(m -> m.player.getGravity() > .07)); }
         } }
     }
     private void craftear() {
@@ -65,7 +66,7 @@ public final class Capturas implements FabricClientGameTest {
         va(4.5, -60, 5, 0, 0); c.getInput().holdKey(o -> o.keyUp); c.waitTicks(34); c.getInput().releaseKey(o -> o.keyUp); mira(180, -15); c.waitTicks(5); ok("esta en la pared", trepa()); c.getInput().pressKey(o -> o.keyJump); c.waitTicks(3); ok("salta desde la pared", !trepa() && z() < 7.6); costado("14-saltando", 3.6, -.6, 0); c.getInput().pressKey(o -> o.keyJump); c.waitTicks(3); boolean s = trepa(); costado("15-se-agarra-en-el-aire", 3.6, -.6, 0); c.waitTicks(20); ok("se agarra del techo en el aire", s && trepa()); costado("16-ya-agarrado", 3.2, -.6, 1); ok("sin dano al agarrarse", vida() >= 20);
         mira(180, 0); double z0 = z(); c.getInput().pressKey(o -> o.keyJump); c.waitTicks(6); ok("desde el techo salta para donde mira", !trepa() && z() < z0 - 1); c.getInput().pressKey(o -> o.keyJump); c.waitTicks(12); ok("y se vuelve a agarrar", trepa());
         // soltarse: tiene que caer como siempre
-        c.getInput().holdKeyFor(o -> o.keyShift, 3); c.waitTicks(1); ok("agachado se suelta", !trepa()); c.waitTicks(30); ok("cae al piso", c.computeOnClient(m -> m.player.onGround())); ok("vuelve la gravedad", w.getServer().computeOnServer(v -> !Servidor.trepando(jugador(v)))); cmd("/effect give @p instant_health 1 5"); c.waitTicks(5);
+        c.getInput().holdKeyFor(o -> o.keyShift, 3); c.waitTicks(1); ok("agachado se suelta", !trepa()); c.waitTicks(30); ok("cae al piso", c.computeOnClient(m -> m.player.onGround())); ok("vuelve la gravedad", w.getServer().computeOnServer(v -> !Servidor.trepando(jugador(v)) && jugador(v).getGravity() > .07)); cmd("/effect give @p instant_health 1 5"); c.waitTicks(5);
     }
     private void borde() {
         va(-4.5, -60, 5, 0, 0); c.getInput().holdKey(o -> o.keyUp); for (int i = 0; i < 140; i++) { c.waitTicks(1); if (i >= 72 && i % 6 == 0) costado("17-borde-" + i, -3.6, 1.4, -2.6); if (y() >= -47.05 && c.computeOnClient(m -> m.player.onGround())) break; } c.getInput().releaseKey(o -> o.keyUp); c.waitTicks(10); ok("sube arriba de la pared y queda parado", y() > -47.1 && c.computeOnClient(m -> m.player.onGround()) && !trepa()); costado("18-arriba", -3, 1.2, -3); ok("subir no lastima", vida() >= 20);
@@ -96,6 +97,7 @@ public final class Capturas implements FabricClientGameTest {
     }
     // ------------------------------------------------------------------ ayudas
     private static ServerPlayer jugador(net.minecraft.server.MinecraftServer s) { return s.getPlayerList().getPlayers().get(0); }
+    private boolean dentro() { return c.computeOnClient(m -> m.player != null && m.getConnection() != null); }
     private boolean trepa() { return c.computeOnClient(m -> GarrasClient.trepador.activo); }
     private double x() { return c.computeOnClient(m -> m.player.getX()); } private double y() { return c.computeOnClient(m -> m.player.getY()); } private double z() { return c.computeOnClient(m -> m.player.getZ()); } private float vida() { return c.computeOnClient(m -> m.player.getHealth()); }
     private void ok(String what, boolean v) { System.err.println("[Garras] " + (v ? "BIEN  " : "MAL   ") + what + (v ? "" : String.format(Locale.ROOT, "  [%.2f %.2f %.2f trepa %b vida %.1f]", x(), y(), z(), trepa(), vida()))); if (!v) bad++; }
