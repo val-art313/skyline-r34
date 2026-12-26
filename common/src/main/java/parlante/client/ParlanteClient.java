@@ -32,13 +32,13 @@ public final class ParlanteClient {
         }
         private void tick(Minecraft mc) {
             boolean sonar = estado.sonando() && !mc.isPaused(); if (esperando && programas.listo()) { esperando = false; double d = espera; medio.altura(Opciones.calidad); medio.poner(url, d, sonar); }
-            medio.altura(Opciones.calidad); medio.sonar(sonar); medio.avanzar(); dibujar(); Vec3 en = lugar(mc); boolean mio = estado.lugar() == Mensajes.JUGADOR && mc.player != null && estado.entidad() == mc.player.getId();
+            medio.altura(Opciones.calidad); medio.sonar(sonar); medio.avanzar(); if (medio.estado() == Medio.Estado.ERROR) pantalla.apagar(); else dibujar(); Vec3 en = lugar(mc); boolean mio = estado.lugar() == Mensajes.JUGADOR && mc.player != null && estado.entidad() == mc.player.getId();
             double d = mio ? 0 : mc.gameRenderer.mainCamera().position().distanceTo(en); volumen = (float) (estado.volumen() * Math.max(0, 1 - d / Parlantes.RADIO)); sonido.poner(volumen * mc.options.getSoundSourceVolume(SoundSource.RECORDS) * mc.options.getSoundSourceVolume(SoundSource.MASTER), en, mio);
             if (medio.empezo()) Parlantes.alServidor.accept(new Mensajes.Accion(0, estado.id(), Mensajes.EMPEZO, version, medio.posicion(), "")); if (medio.estado() == Medio.Estado.FIN && estado.sonando() && !avisado) { avisado = true; Parlantes.alServidor.accept(new Mensajes.Accion(0, estado.id(), Mensajes.TERMINO, version, 0, "")); }
         }
         /** El centro del parlante, o la mano de quien lo lleva. */
         Vec3 lugar(Minecraft mc) { Entity e = mc.level == null ? null : mc.level.getEntity(estado.entidad()); if (e == null) return new Vec3(estado.x(), estado.y() + .3, estado.z()); return e.position().add(0, estado.lugar() == Mensajes.JUGADOR ? 1.1 : .3, 0); }
-        void dibujar() { if (estado.lugar() == Mensajes.PISO) pantalla.avanzar(medio); else { var c = medio.cuadro(); if (c != null) { medio.devolver(c); } } }
+        void dibujar() { if (medio.estado() == Medio.Estado.ERROR) return; if (estado.lugar() == Mensajes.PISO) pantalla.avanzar(medio); else { var c = medio.cuadro(); if (c != null) { medio.devolver(c); } } }
         private void cerrar() { medio.cerrar(); pantalla.cerrar(); }
         boolean oye() { return estado.sonando() && medio.estado() == Medio.Estado.SONANDO && !medio.imagen() && volumen > .01F; }
         /** Para la prueba. */ public int subidos() { return pantalla.subidos; } public float real() { return sonido.real(); } public boolean conImagen() { return pantalla.id() != null; } public long mandados() { return SonidoAL.mandados; } public long fuerza() { return SonidoAL.fuerza; }

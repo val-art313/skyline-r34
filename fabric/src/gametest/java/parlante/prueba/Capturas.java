@@ -25,10 +25,11 @@ public final class Capturas implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext c) {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
-            this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/time set 2500"); cmd("/weather clear 1000000"); escena(); craftear(); activar(); mano(); piso(); interfaz(); distancia(); agarrar(); otros(); recarga(); copias(); reales();
+            this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/time set 2500"); cmd("/weather clear 1000000"); idioma(); escena(); craftear(); activar(); mano(); piso(); interfaz(); distancia(); agarrar(); otros(); recarga(); copias(); reales();
             System.err.println("[Parlante] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal + " controles");
         }
     }
+    private void idioma() { var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20); }
     private void escena() {
         cmd("/tp @p 0.5 -60 0.5 0 0"); espera(20); cmd("/fill -14 -61 -6 14 -61 18 grass_block"); cmd("/fill -5 -61 3 5 -61 9 spruce_planks"); cmd("/fill -6 -60 10 6 -60 10 oak_leaves[persistent=true]"); for (int x : new int[]{-9, 9}) cmd("/place feature minecraft:oak " + x + " -60 8"); cmd("/place feature minecraft:cherry -12 -60 14"); cmd("/fill -4 -60 9 -4 -60 9 lantern"); cmd("/fill 4 -60 9 4 -60 9 lantern"); cmd("/gamemode survival @p"); cmd("/clear @p"); espera(30);
     }
@@ -72,7 +73,7 @@ public final class Capturas implements FabricClientGameTest {
         poner("vertical.mp4", "vertical"); ok("vertical: se ve", conImagen()); ver(0.5, -60, -1.5, 0, -6, "43-vertical"); poner("vivo.m3u8", "directo"); ok("directo: lo reconoce", c.computeOnClient(m -> uno.medio.vivo())); espera(60); ok("directo: sigue", sonando()); ver(0.5, -60, -1.5, 0, -6, "44-directo"); abrirPiso(); espera(5); foto("45-interfaz-directo"); link(WEB + "nada.mp4"); c.clickScreenButton("parlante_portatil.reproducir"); ok("link roto: avisa", hasta(60, () -> c.computeOnClient(m -> uno.medio.estado() == Medio.Estado.ERROR))); espera(5); foto("46-link-roto"); cerrar(); ver(0.5, -60, 0, 0, 5, "47-cartel-de-error"); poner("v.mp4", "despues de un error");
     }
     private void recarga() {
-        int a = c.computeOnClient(m -> uno.subidos()); c.runOnClient(m -> m.getSoundManager().reload()); espera(40); ok("reiniciar el sonido no lo corta", sonando() && real() > .3); var f = c.computeOnClient(m -> m.reloadResourcePacks()); hasta(60, f::isDone); espera(40); ok("recargar texturas (F3+T) no lo corta", sonando() && conImagen() && c.computeOnClient(m -> uno.subidos()) > a); ver(0.5, -60, -1.5, 0, -6, "50-despues-de-recargar");
+        int a = c.computeOnClient(m -> uno.subidos()); c.runOnClient(m -> m.getSoundManager().reload()); espera(40); ok("reiniciar el sonido no lo corta", sonando() && real() > .3); var f = c.computeOnClient(m -> m.reloadResourcePacks()); hasta(60, f::isDone); ok("recargar texturas (F3+T) no lo corta", hasta(15, () -> sonando() && c.computeOnClient(m -> uno.subidos()) > a + 5) && conImagen() && c.computeOnClient(m -> uno.subidos()) > a); ver(0.5, -60, -1.5, 0, -6, "50-despues-de-recargar");
         c.runOnClient(m -> m.pauseGame(false)); espera(10); double p = pos(); long t = System.nanoTime(); while (System.nanoTime() - t < 2e9) espera(1); ok("el menu de pausa lo frena", cerca(pos(), p, .3)); c.runOnClient(m -> m.gui.setScreen(null)); ok("y despues sigue", hasta(10, () -> pos() > p + 1));
         w.getServer().runOnServer(s -> { ParlanteEntity e = en(s); Ajustes b = Ajustes.leer(e.ajustes().guardar(Central.ahora()), Central.ahora()); okS("se guarda con el mundo", b.id.equals(e.ajustes().id) && b.url.equals(e.ajustes().url) && b.sonando == e.ajustes().sonando && b.pantalla == e.ajustes().pantalla && Math.abs(b.posicion(Central.ahora()) - e.ajustes().posicion(Central.ahora())) < .1); });
     }
@@ -83,7 +84,7 @@ public final class Capturas implements FabricClientGameTest {
     }
     /** Links de internet: se informan, pero no hacen fallar la prueba (GitHub suele estar bloqueado). */
     private void reales() {
-        int n = 60; for (String l : new String[]{"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "https://www.twitch.tv/monstercat", "https://archive.org/details/BigBuckBunny_124"}) { abrirPiso(); link(l); c.clickScreenButton("parlante_portatil.reproducir"); boolean s = hasta(70, () -> c.computeOnClient(m -> uno() != null && uno.medio.estado() == Medio.Estado.SONANDO || uno.medio.estado() == Medio.Estado.ERROR)) && sonando(); espera(60); System.err.println("[Parlante] " + (s ? "REAL SI " : "REAL NO ") + l + " " + c.computeOnClient(m -> uno.medio.titulo() + " | " + uno.medio.clave + " " + uno.medio.detalle)); foto(n + "-real-interfaz"); cerrar(); ver(0.5, -60, -1.5, 0, -6, n++ + "-real"); }
+        int n = 60; for (String l : new String[]{"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "https://www.twitch.tv/relaxbeats", "https://kick.com/korekore_ch", "https://kick.com/kingteka", "https://archive.org/details/BigBuckBunny_124"}) { abrirPiso(); link(l); c.clickScreenButton("parlante_portatil.reproducir"); boolean s = hasta(70, () -> c.computeOnClient(m -> uno() != null && uno.medio.estado() == Medio.Estado.SONANDO || uno.medio.estado() == Medio.Estado.ERROR)) && sonando(); espera(60); System.err.println("[Parlante] " + (s ? "REAL SI " : "REAL NO ") + l + " " + c.computeOnClient(m -> uno.medio.titulo() + " | " + uno.medio.clave + " " + uno.medio.detalle)); foto(n + "-real-interfaz"); cerrar(); ver(0.5, -60, -1.5, 0, -6, n++ + "-real"); }
     }
 
     // ------------------------------------------------------------------ ayudantes

@@ -38,7 +38,7 @@ public class PruebaNucleo {
             if (ok) { foto("fotos/" + i + ".png");
                 if (!m.vivo() && !m.imagen() && m.duracion() > 12) { double d = Math.min(m.duracion() / 2, 60); m.saltar(d); boolean s = esperar(m, 40, Medio.Estado.SONANDO); correr(m, 1); System.out.printf(Locale.ROOT, "     salto a %.1f: %s, ahora %.2f, cuadro %.2f%n", d, s, m.posicion(), ultimo == null ? -1 : ultimo.t()); ok &= s && Math.abs(m.posicion() - d - 1) < .8; foto("fotos/" + i + "b.png");
                     double x = m.posicion(); m.sonar(false); correr(m, 1); ok &= Math.abs(m.posicion() - x) < .1; m.sonar(true); correr(m, 1); System.out.printf(Locale.ROOT, "     pausa y sigue: %.2f -> %.2f %s%n", x, m.posicion(), m.estado()); ok &= m.posicion() > x + .5; } }
-            m.cerrar(); if (!ok && debe) malas++; Files.write(Path.of("fotos/" + i + ".pcm"), r.todo.toByteArray());
+            if (!ok && !m.registro().isEmpty()) System.out.println("     --- FFmpeg: " + m.registro().replaceAll("(?m)^ {4,}.*\\R", "").replace("\n", "\n     | ")); m.cerrar(); if (!ok && debe) malas++; Files.write(Path.of("fotos/" + i + ".pcm"), r.todo.toByteArray());
         }
         System.out.println(malas == 0 ? "TODO BIEN" : "FALLARON " + malas); System.exit(malas == 0 ? 0 : 1);
     }

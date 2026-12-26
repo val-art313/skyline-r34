@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 /** Lado del servidor: sabe donde esta cada parlante (en el piso, encima de alguien o tirado) y se lo cuenta a los que estan cerca. */
 public final class Central {
     /** Un poco mas que el alcance del sonido, para que ya este cargado al entrar. */ private static final double AVISO = Parlantes.RADIO + 14;
-    private static final class Ficha { Ajustes a; Entity donde, antes; int lugar; long visto, vistoAntes; int sello, ultimo; final Map<UUID, long[]> avisados = new HashMap<>(); }
+    private static final class Ficha { Ajustes a; Entity donde, antes, copia; int lugar; long visto, vistoAntes; int sello, ultimo; final Map<UUID, long[]> avisados = new HashMap<>(); }
     private static final Map<UUID, Ficha> FICHAS = new HashMap<>(); private static long ahora;
     /** Parlantes que se perdieron de vista hace poco (en un cofre, o en el cursor del modo creativo): siguen donde habian quedado. */ private static final Map<UUID, Ajustes> VIEJOS = new java.util.LinkedHashMap<>();
 
@@ -28,11 +28,12 @@ public final class Central {
 
     /** Anota que el parlante sigue ahi. Falso si el mismo parlante esta en dos lados a la vez (una copia del modo creativo). */
     static boolean anotar(Ajustes a, int lugar, Entity e) {
-        Ficha f = FICHAS.computeIfAbsent(a.id, k -> new Ficha()); if (f.donde != null && f.donde != e) { if (f.antes == e && ahora - f.vistoAntes < 25 && !f.donde.isRemoved()) return false; f.antes = f.donde; f.vistoAntes = f.visto; f.sello++; }
+        Ficha f = FICHAS.computeIfAbsent(a.id, k -> new Ficha()); if (f.copia == e) { f.copia = null; return false; }
+        if (f.donde != null && f.donde != e) { boolean dos = f.antes == e && ahora - f.vistoAntes < 25 && !f.donde.isRemoved(); if (dos) f.copia = f.donde; /* el que estaba primero es el verdadero */ f.antes = f.donde; f.vistoAntes = dos ? -100 : f.visto; f.sello++; }
         if (f.lugar != lugar) f.sello++; f.a = a; f.donde = e; f.lugar = lugar; f.visto = ahora; return true;
     }
     /** El parlante cambia de lugar a proposito. */
-    static void soltar(UUID id) { Ficha f = FICHAS.get(id); if (f != null) { f.donde = f.antes = null; f.sello++; } }
+    static void soltar(UUID id) { Ficha f = FICHAS.get(id); if (f != null) { f.donde = f.antes = f.copia = null; f.sello++; } }
     /** Los ajustes vivos de un objeto; si es nuevo le pone numero. */
     static Ajustes de(ItemStack s) {
         UUID id = Ajustes.idDe(s); if (id != null) { Ficha f = FICHAS.get(id); if (f != null) return f.a; Ajustes v = VIEJOS.remove(id); if (v != null) { v.posicion(v.quieto, ahora); v.medido = false; v.version++; return v; } }

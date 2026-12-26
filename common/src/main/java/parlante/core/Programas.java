@@ -53,7 +53,9 @@ public final class Programas {
         else eq = null;
         if (eq == null) { estado = Estado.ERROR; error = so + " " + cpu; } else revisar();
     }
-    public Path ffmpeg() { return dir.resolve(win ? "ffmpeg.exe" : "ffmpeg"); }
+    /** En Linux, si el sistema ya tiene FFmpeg, se usa ese. */ private Path delSistema() { if (win || !System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("linux")) return null; for (String d : new String[]{"/usr/bin", "/usr/local/bin", "/bin", "/run/current-system/sw/bin"}) { Path p = Path.of(d, "ffmpeg"); if (Files.isExecutable(p)) return p; } return null; }
+    private Path ff;
+    public Path ffmpeg() { if (ff == null) ff = delSistema(); return ff != null ? ff : dir.resolve(win ? "ffmpeg.exe" : "ffmpeg"); }
     public Path deno() { return dir.resolve(win ? "deno.exe" : "deno"); }
     public Path ytdlp() { return yt; }
     public Path carpeta() { return dir; }
