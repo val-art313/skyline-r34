@@ -13,15 +13,12 @@ jobs:
         run: |
           set +e; chmod +x gradlew; mkdir -p salida
           ./gradlew -p fabric rutas --no-configuration-cache --stacktrace > salida/registro.txt 2>&1 || true
-          for c in $(cat clases.txt); do echo "#### $c"; javap -protected -cp "$(cat fabric/rutas.txt)" "net.minecraft.$c" 2>&1; done > salida/firmas.txt
-          CP="$(cat fabric/rutas.txt)"
-          for c in com.mojang.blaze3d.vertex.VertexConsumer com.mojang.blaze3d.platform.NativeImage 'com.mojang.blaze3d.platform.NativeImage$Format' com.mojang.blaze3d.systems.RenderSystem com.mojang.blaze3d.systems.SamplerCache com.mojang.blaze3d.audio.Library com.mojang.blaze3d.audio.Channel com.mojang.blaze3d.audio.Listener com.mojang.blaze3d.platform.InputConstants com.mojang.blaze3d.platform.cursor.CursorTypes; do echo "#### $c"; javap -protected -cp "$CP" "$c" 2>&1; done >> salida/firmas.txt
-          echo '#### codigo DynamicTexture' >> salida/firmas.txt; javap -c -p -cp "$CP" net.minecraft.client.renderer.texture.DynamicTexture | grep -vE 'aload|astore|dup|pop' >> salida/firmas.txt
-          echo '#### codigo SpecialModelRenderers' >> salida/firmas.txt; javap -c -p -cp "$CP" net.minecraft.client.renderer.special.SpecialModelRenderers | head -60 >> salida/firmas.txt
-          echo '#### codigo RenderTypes' >> salida/firmas.txt; javap -c -p -constants -cp "$CP" net.minecraft.client.renderer.rendertype.RenderTypes | grep -E 'lambda.static|invoke|String|getstatic' | head -500 >> salida/firmas.txt
-          jar=$(tr ':' '\n' < fabric/rutas.txt | grep minecraft-merged | head -1); unzip -l $jar | awk '{print $4}' | grep -E 'assets/minecraft/items/(trident|shield|jukebox)|client/renderer/special/|mojang/renderpearl/api/.*(Sampler|Filter|Address|Texture)' >> salida/firmas.txt
-          unzip -p $jar assets/minecraft/items/trident.json >> salida/firmas.txt; unzip -p $jar assets/minecraft/models/item/trident_in_hand.json >> salida/firmas.txt; unzip -p $jar assets/minecraft/items/shield.json >> salida/firmas.txt; unzip -p $jar data/minecraft/recipe/jukebox.json >> salida/firmas.txt
-          for c in $(unzip -l $jar | awk '{print $4}' | grep -E 'mojang/renderpearl/api/.*(GpuSampler|FilterMode|AddressMode|GpuTexture|CommandEncoder|GpuDevice)\.class' | sed 's/.class$//; s#/#.#g'); do echo "#### $c"; javap -protected -cp "$CP" "$c" 2>&1; done >> salida/firmas.txt
+          CP="$(cat fabric/rutas.txt)"; jar=$(tr ':' '\n' < fabric/rutas.txt | grep minecraft-merged | head -1)
+          unzip -l $jar | awk '{print $4}' | grep '\.class$' > salida/clases-todas.txt
+          for c in $(grep -E '^net/minecraft/client/renderer/texture/[^/]*\.class|MapTextureManager|client/gui/GuiPipeline|renderer/GameRenderer.class|client/resources/SkinManager|entity/HangingEntity|vehicle/VehicleEntity|Interaction\.class|renderpearl/api/textures/|renderpearl/api/commands/CommandEncoder\.|renderpearl/api/device/GpuDevice\.' salida/clases-todas.txt | sed 's/.class$//; s#/#.#g'); do echo "#### $c"; javap -p -cp "$CP" "$c" 2>&1; done > salida/firmas2.txt
+          for c in 'net.minecraft.client.resources.MapTextureManager' 'net.minecraft.client.resources.MapTextureManager$MapInstance' $(grep -E '^net/minecraft/client/renderer/texture/(TextureManager|[^/]*(Dynamic|Upload|Writable|Direct|Owned|Reloadable|Simple)[^/]*)\.class' salida/clases-todas.txt | sed 's/.class$//; s#/#.#g') net.minecraft.client.gui.screens.FaviconTexture; do echo "#### codigo $c"; javap -c -p -cp "$CP" "$c" 2>&1 | grep -vE '^ +[0-9]+: (aload|astore|dup|pop|iload|istore|goto|return|areturn)' ; done > salida/codigo.txt
+          for m in ENTITY_CUTOUT ENTITY_TRANSLUCENT_EMISSIVE TEXT; do echo "== $m"; javap -c -p -cp "$CP" net.minecraft.client.renderer.rendertype.RenderTypes | grep -B45 "putstatic.*Field $m:" | grep -E 'invoke|ldc|putstatic|getstatic'; done >> salida/codigo.txt
+          javap -c -p -cp "$CP" net.minecraft.client.renderer.rendertype.RenderTypes | grep -A45 'lambda.static' | grep -E 'lambda.static|ldc|getstatic|invoke(virtual|static)' | cut -c1-190 >> salida/codigo.txt
           true
           tr ':' '\n' < fabric/rutas.txt >> salida/registro.txt
           cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm firmas
