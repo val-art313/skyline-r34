@@ -19,7 +19,7 @@ public final class Vuelo {
     void mover(Minecraft mc, Vec3 parlante, float fijo, float w, float h, int modo, int turno, float pt) {
         LocalPlayer p = mc.player; if (p == null) return; long n = System.nanoTime(); double dt = listo ? Math.min(.1, (n - antes) / 1e9) : 1; antes = n; Vec3 ojo = p.getEyePosition(pt), quieto = parlante.add(0, 1.05 + h / 2, 0); double lejos = ojo.distanceTo(parlante);
         double aparte = Math.abs(Mth.wrapDegrees(Math.toDegrees(Math.atan2(ojo.x - parlante.x, parlante.z - ojo.z)) - p.getViewYRot(pt))); // cuanto se corrio la vista del parlante
-        siguiendo = modo == 0 && (lejos > (siguiendo ? CERCA : LEJOS) || lejos > 1.5 && aparte > (siguiendo ? 45 : 70)); mezcla = Mth.clamp(mezcla + (siguiendo ? dt : -dt) * 1.6, 0, 1); double k = mezcla * mezcla * (3 - 2 * mezcla);
+        siguiendo = modo == 0 && (lejos > (siguiendo ? CERCA : LEJOS) || lejos > 1.5 && aparte > (siguiendo ? 45 : 70)); mezcla = Math.clamp(mezcla + (siguiendo ? dt : -dt) * 1.6, 0.0, 1.0); double k = mezcla * mezcla * (3 - 2 * mezcla);
         // al costado de la mira, para que no tape lo que uno esta haciendo; una segunda pantalla va del otro lado
         double d = Math.max(DISTANCIA, w * 1.1), medio = Math.toDegrees(Math.atan2(w / 2, d)), lado = (Math.min(30, medio + 7) + turno / 2 * 45) * (turno % 2 == 0 ? 1 : -1), meta = p.getViewYRot(pt) + lado;
         if (!listo || mezcla == 0) rumbo = meta; else rumbo += Mth.wrapDegrees(meta - rumbo) * (1 - Math.exp(-dt * 7)); Vec3 hacia = Vec3.directionFromRotation(-9, (float) rumbo);
