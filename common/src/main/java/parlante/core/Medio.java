@@ -59,11 +59,11 @@ public final class Medio {
     public void avanzar() {
         for (Runnable r; (r = avisos.poll()) != null; ) r.run(); if (flujo == null) return; Flujo f = flujo;
         if (f.nada()) { if (!programas.listo()) return; if (intentos++ < 1 && !fuente.imagen) { double p = t; buscar(p, true); return; } fallar("no_abre", resumen(f.errores())); return; }
-        while (sonido.encolado() < 1) { byte[] b = f.sonido(); if (b == null) break; sonido.agregar(b); }
+        while (sonido.encolado() < 1) { byte[] b = f.sonido(); if (b == null) break; sonido.agregar(b); } if (f.terminado() && f.audioListo() <= 0) sonido.fin();
         long n = System.nanoTime(); double dt = Math.min(.25, (n - antes) / 1e9); antes = n;
         if (!arranco) {
             if (!f.hayFormato()) return; boolean v = !f.conVideo() || visto || f.videoListo() > 0 || f.terminado() || n - carga > 6e9 && sonido.encolado() > .5, a = !f.conAudio() || sonido.encolado() > .3 || f.terminado() || f.trabado();
-            if (!v || !a) return; arranco = true; estado = sonar ? Estado.SONANDO : Estado.PAUSA; if (!sonar) desdePausa = n; empezo = true; sonido.pausar(!sonar); return;
+            if (!v || !a) return; arranco = true; if (f.sinFinal && !fuente.imagen && fuente.duracion <= 0 && f.duracion <= 0) fuente.vivo = true; estado = sonar ? Estado.SONANDO : Estado.PAUSA; if (!sonar) desdePausa = n; empezo = true; sonido.pausar(!sonar); return;
         }
         if (estado != Estado.SONANDO || fuente.imagen) return; boolean oye = f.conAudio() && !(f.terminado() && sonido.encolado() <= 0 && f.audioListo() <= 0);
         if (!oye || sonido.encolado() <= 0 && f.trabado()) desfase += dt; double r = f.conAudio() ? inicio + sonido.sonado() + desfase : inicio + desfase; if (r > t || t - r > .5) t = r;
@@ -71,7 +71,7 @@ public final class Medio {
         if (f.vacio() && sonido.encolado() <= .02) terminar(f);
     }
     private void terminar(Flujo f) {
-        double d = duracion(); if (vivo()) { if (intentos++ < 5) buscar(0, true); else { estado = Estado.FIN; cortar(); } return; } if (d > 0 && t < d - 6 && intentos++ < 3) { buscar(t, true); return; }
+        double d = duracion(); if (vivo()) { if (intentos++ < 5 && (fuente.video != null || t > 60)) buscar(0, true); else { estado = Estado.FIN; cortar(); } return; } if (d > 0 && t < d - 6 && intentos++ < 3) { buscar(t, true); return; }
         if (repetir) { saltar(0); return; } if (d > 0) t = d; estado = Estado.FIN; cortar();
     }
     private static String resumen(String e) { String u = ""; for (String l : e.split("\n")) { String s = l.trim(); if (s.contains("HTTP error") || s.contains("Server returned") || s.contains("Invalid data") || s.contains("rror opening") || s.contains("Failed") || s.contains("timed out")) u = s; } u = u.replaceAll("^\\[[^\\]]*\\]\\s*", "").replaceAll("https?://\\S+", "").trim(); return u.length() > 140 ? u.substring(0, 140) : u; }

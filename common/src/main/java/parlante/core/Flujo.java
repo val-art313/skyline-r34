@@ -15,7 +15,7 @@ public final class Flujo implements Avi.Destino {
 
     private final Object llave = new Object(); private final ArrayDeque<byte[]> audio = new ArrayDeque<>(), libres = new ArrayDeque<>(); private final ArrayDeque<Cuadro> video = new ArrayDeque<>();
     private Process proceso; private volatile boolean cerrado; private boolean terminado; private long bytesAudio, bytesVideo, cuadros; private final StringBuilder errores = new StringBuilder();
-    private int ancho, alto; private double fps = CUADROS; private boolean formato, hayVideo, hayAudio; public volatile double duracion; private int recibidos;
+    private int ancho, alto; private double fps = CUADROS; private boolean formato, hayVideo, hayAudio; public volatile double duracion; public volatile boolean sinFinal; private int recibidos;
     private final Fuente fuente; public final double desde;
 
     /** solo: 0 todo, 1 una imagen quieta. */
@@ -47,7 +47,7 @@ public final class Flujo implements Avi.Destino {
             Process q = Programas.abrir(orden, p.carpeta()); synchronized (llave) { proceso = q; } if (cerrado) { Programas.matar(q); return; }
             Thread e = new Thread(() -> {
                 try (var r = q.errorReader(java.nio.charset.StandardCharsets.UTF_8)) {
-                    for (String l; (l = r.readLine()) != null; ) { Matcher m = DURA.matcher(l); if (m.find()) duracion = Math.max(duracion, Integer.parseInt(m.group(1)) * 3600 + Integer.parseInt(m.group(2)) * 60 + Double.parseDouble(m.group(3))); synchronized (errores) { errores.append(l).append('\n'); if (errores.length() > 8000) errores.delete(0, 4000); } }
+                    for (String l; (l = r.readLine()) != null; ) { if (l.contains("Duration: N/A")) sinFinal = true; Matcher m = DURA.matcher(l); if (m.find()) duracion = Math.max(duracion, Integer.parseInt(m.group(1)) * 3600 + Integer.parseInt(m.group(2)) * 60 + Double.parseDouble(m.group(3))); synchronized (errores) { errores.append(l).append('\n'); if (errores.length() > 8000) errores.delete(0, 4000); } }
                 } catch (IOException x) { /* cerrado */ }
             }, "Parlante FFmpeg avisos"); e.setDaemon(true); e.start();
             new Avi(new java.io.BufferedInputStream(q.getInputStream(), 1 << 18), this).leer();
