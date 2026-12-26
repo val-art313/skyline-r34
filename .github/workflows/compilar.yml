@@ -48,6 +48,9 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew -p fabric capturas --stacktrace 2>&1 | tee registro-capturas.txt
+          mkdir -p fotos && find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
+          find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
+          ls -la fotos
           test "$(find fabric -path '*screenshots*' -name '*.png' | wc -l)" -ge 7 || { echo 'La prueba no saco las fotos'; exit 1; }
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -55,9 +58,7 @@ jobs:
           name: capturas-del-juego
           path: |
             registro-capturas.txt
-            fabric/build/run/clientGameTest/screenshots
-            fabric/build/run/clientGameTest/logs
-            fabric/build/run/clientGameTest/crash-reports
+            fotos
   # Deja los .jar y las fotos en la rama "descargas", para bajarlos con un enlace directo.
   descargas:
     needs: [jar, capturas]
