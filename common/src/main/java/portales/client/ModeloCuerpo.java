@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 final class ModeloCuerpo extends PlayerModel {
     ModeloCuerpo(ModelPart root, boolean slim) { super(root, slim); }
     @Override public void setupAnim(AvatarRenderState s) {
-        super.setupAnim(s); if (!(s instanceof CuerpoState c)) return; float t = s.ageInTicks, k = c.done, a = t * .34F;
+        super.setupAnim(s); if (!(s instanceof CuerpoRenderer.Pose c)) return; float t = s.ageInTicks, k = c.done, a = t * .34F;
         // conjurando
         float rx = -1.52F + (float) Math.sin(a) * .40F, ry = -.22F + (float) Math.cos(a) * .46F, lx = -1.50F + (float) Math.sin(t * .09F) * .03F, ly = .20F;
         // portales conectados: abre los brazos

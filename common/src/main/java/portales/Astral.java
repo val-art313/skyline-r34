@@ -85,8 +85,8 @@ public final class Astral {
         double bottom = floor.getType() == HitResult.Type.MISS || floor.isInside() ? c.y - PortalEntity.CENTER : floor.getLocation().y;
         if (!level.getWorldBorder().isWithinBounds(BlockPos.containing(c)) || bottom < level.getMinY() - 8) { player.sendOverlayMessage(Component.translatable("portales_arcanos.no_ahi")); return; }
         if (first != null && first.level() == level && first.position().distanceToSqr(c.x, bottom, c.z) < 9) { player.sendOverlayMessage(Component.translatable("portales_arcanos.muy_cerca")); return; }
-        PortalEntity e = new PortalEntity(Portales.portal.get(), level); float a = (float) Math.toDegrees(Math.atan2(-n.x, n.z)); e.setup(player, c.x, bottom, c.z, a);
-        if (first == null) { PortalEntity.closeAll(player); first = e; level.addFreshEntity(e); }
+        if (first == null) PortalEntity.closeAll(player); PortalEntity e = new PortalEntity(Portales.portal.get(), level); float a = (float) Math.toDegrees(Math.atan2(-n.x, n.z)); e.setup(player, c.x, bottom, c.z, a);
+        if (first == null) { first = e; level.addFreshEntity(e); }
         else { second = e; level.addFreshEntity(e); PortalEntity.link(first, second); body.setGesture(1); back = 34; }
         level.playSound(null, c.x, c.y, c.z, Portales.sound("abrir"), SoundSource.PLAYERS, 2, first == e ? 1 : .88F); send();
     }

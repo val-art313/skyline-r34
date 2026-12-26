@@ -12,7 +12,7 @@ public final class HudAstral {
     public static void draw(GuiGraphicsExtractor g) {
         int w = g.guiWidth(), h = g.guiHeight(); if (PortalesClient.flash > 0) g.fill(0, 0, w, h, PortalesClient.flash * 20 << 24 | 0xB77BFF);
         Mensajes.Estado s = PortalesClient.state; if (!s.active()) return; Font f = Minecraft.getInstance().font; float in = Math.min(1, PortalesClient.astral / 12F); boolean hurt = PortalesClient.hurt > 0;
-        edges(g, w, h, hurt ? (int) (60 + PortalesClient.hurt * 10) : (int) (64 * in), hurt ? 0xE01030 : 0x7A22E8);
+        edges(g, w, h, hurt ? (int) (60 + PortalesClient.hurt * 10) : (int) (44 * in), hurt ? 0xE01030 : 0x7A22E8);
         Component title = Component.translatable("portales_arcanos.astral"), help = Component.translatable("portales_arcanos.paso" + s.stage()), back = Component.translatable("portales_arcanos.volver");
         center(g, f, title, w, 12, 0xFFE9CCFF); center(g, f, help, w, 25, 0xFFFFFFFF); if (s.stage() < 2) center(g, f, back, w, 37, 0xFFB9A6CC);
         int cx = w / 2, cy = h / 2, c = s.stage() == 0 ? 0xFFD58CFF : 0xFFF4E0FF; if (s.stage() < 2) { g.fill(cx - 7, cy, cx - 3, cy + 1, c); g.fill(cx + 4, cy, cx + 8, cy + 1, c); g.fill(cx, cy - 7, cx + 1, cy - 3, c); g.fill(cx, cy + 4, cx + 1, cy + 8, c); g.fill(cx, cy, cx + 1, cy + 1, 0xFFFFFFFF); }

@@ -1,5 +1,6 @@
 package portales.client;
 
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 
-public class CuerpoState extends AvatarRenderState { public float done; public boolean slim; }
+/** El juego le da el renderizador de jugadores a cualquier AvatarRenderState, por eso el estado del modelo va adentro. */
+public class CuerpoState extends EntityRenderState { final CuerpoRenderer.Pose model = new CuerpoRenderer.Pose(); }
