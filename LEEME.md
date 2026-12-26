@@ -19,7 +19,7 @@ Instala Java 25 (JDK) y abri `compilar.bat`. Los .jar quedan en la carpeta `list
 
 ## Usarlo
 Fabric necesita ademas Fabric API. Pestana creativa "Herramientas y utilidades" > Llave del Skyline R34, y se usa sobre el piso.
-Receta: hierro-vidrio-hierro / piston-bloque de redstone-piston / bloque de carbon-diamante-bloque de carbon.
+Receta (casillas de la mesa, 1 a 9): 3 lingotes de hierro en 4, 5 y 8; cristal opaco (tinted glass) en 6; lana negra en 7 y 9. Aparece en el libro de recetas al conseguir hierro.
 
 Novedades de la 1.2.0: sube y baja escalones de un bloque sin frenarse (dos bloques o una valla lo paran), control de estabilidad y de traccion (con el freno de mano se apagan y derrapa), lluvia oida desde la cabina, y suciedad de arena y nieve que se junta al andar y se lava con lluvia o agua.
 
