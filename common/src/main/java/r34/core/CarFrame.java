@@ -8,6 +8,7 @@ public final class CarFrame {
     /** luz empaquetada de Minecraft. */ public int light = FULL;
     public boolean low, high, brake, reverse, inside; public float turnL, turnR;
     /** 0..1 */ public float rain, wet; public float time;
+    /** Suciedad 0..1: nieve de las ruedas, nieve caida encima, arena, cuanto es arena roja. */ public float snow, cover, sand, red;
     /** 0 = pleno dia, 1 = noche cerrada: solo afecta resplandores. */ public float dark;
     public static final int FULL = 0xF000F0;
 }

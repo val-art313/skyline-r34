@@ -106,5 +106,23 @@
     "attenuation_distance": 32
    }
   ]
+ },
+ "lluvia_cabina": {
+  "subtitle": "subtitles.skyline_r34.lluvia_cabina",
+  "sounds": [
+   {
+    "name": "skyline_r34:lluvia_cabina",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "agua_ruedas": {
+  "subtitle": "subtitles.skyline_r34.agua_ruedas",
+  "sounds": [
+   {
+    "name": "skyline_r34:agua_ruedas",
+    "attenuation_distance": 40
+   }
+  ]
  }
 }

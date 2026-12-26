@@ -12,6 +12,7 @@ public final class CarModel {
     public static final class Mesh {
         public int part, mat; public boolean inner;
         public float[] pos, nor, uv, ao; public int[] quads; // 4 indices por quad
+        /** Los usa CarPainter para la suciedad. */ float[] spray; boolean[] swept;
     }
     // piezas
     public static final int BODY = 0, STEERING = 1, WIPER_R = 2, WIPER_L = 3, WHEEL = 4, HUB = 8;

@@ -2,6 +2,7 @@ package r34;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -21,6 +22,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -45,29 +48,36 @@ public class R34Entity extends Entity {
     private static final EntityDataAccessor<Float> SPEED = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> SLIP = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> DARK = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> SNOW = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> COVER = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> SAND = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> RED = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> FLAGS = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> GEAR = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.INT);
 
     /** Asientos: conductor a la derecha. Metros en ejes del auto (x izquierda, z adelante); y es la altura de los ojos. */
     private static final double[][] SEATS = {{-.37, 1.03, -.28}, {.37, 1.03, -.28}, {-.33, .98, -.95}, {.33, .98, -.95}};
 
+    /** Escalon que sube, en metros del auto: un bloque entero (0,66) si; una valla o dos bloques, no. */ public static final double CLIMB = .80;
     private static final double K = CarModel.SCALE; // la fisica y las medidas de abajo van en metros del auto; el mundo, en bloques
     public final CarPhysics physics = new CarPhysics();
-    private final BlockGround ground; private final ScaledGround scaled; private final CarPhysics.Input input = new CarPhysics.Input();
+    private final LevelBlocks blocks; private final BlockGround ground; private final ScaledGround scaled; private final CarPhysics.Input input = new CarPhysics.Input();
+    /** Suciedad 0..1: nieve que levantan las ruedas, nieve que cae encima, arena, y cuanto de esa arena es roja. */ private float snow, cover, sand, red;
+    /** Le esta lloviendo encima. */ public boolean rainOn;
     private boolean ready, wasLocal, hornHeld; private float hits; private int sinceHit;
     // solo para dibujar
     public final float[] spin = new float[4], spinO = new float[4], susp = new float[4], suspO = new float[4];
     public float rollO, rollNow, steerO, steerNow, wipe, wipeO, wet, wetO; private double wipeClock; private int wipeSide;
 
-    public R34Entity(EntityType<? extends R34Entity> type, Level level) { super(type, level); this.blocksBuilding = true; this.ground = new BlockGround(new LevelBlocks(level)); this.scaled = new ScaledGround(ground); physics.cell = 1 / K; physics.climb = .56; /* sube losas y escaleras; un bloque entero lo frena */ }
+    public R34Entity(EntityType<? extends R34Entity> type, Level level) { super(type, level); this.blocksBuilding = true; this.blocks = new LevelBlocks(level); this.ground = new BlockGround(blocks); this.scaled = new ScaledGround(ground); physics.cell = 1 / K; physics.climb = CLIMB; }
 
     public void place(double x, double y, double z, float yaw) { setPos(x, y, z); setYRot(yaw); setXRot(0); setOldPosAndRot(); ready = false; box(); }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) {
-        b.define(ROLL, 0F); b.define(STEER, 0F); b.define(RPM, 0F); b.define(SPEED, 0F); b.define(SLIP, 0F); b.define(DARK, 0F); b.define(FLAGS, 0); b.define(GEAR, 1);
+        b.define(ROLL, 0F); b.define(STEER, 0F); b.define(RPM, 0F); b.define(SPEED, 0F); b.define(SLIP, 0F); b.define(DARK, 0F); b.define(SNOW, 0F); b.define(COVER, 0F); b.define(SAND, 0F); b.define(RED, 0F); b.define(FLAGS, 0); b.define(GEAR, 1);
     }
-    @Override protected void readAdditionalSaveData(ValueInput in) { entityData.set(FLAGS, in.getIntOr("luces", 0) & 3); hits = 0; }
-    @Override protected void addAdditionalSaveData(ValueOutput out) { out.putInt("luces", flags() & 3); }
+    @Override protected void readAdditionalSaveData(ValueInput in) { entityData.set(FLAGS, in.getIntOr("luces", 0) & 3); hits = 0; snow = in.getFloatOr("nieve", 0); cover = in.getFloatOr("nieve_encima", 0); sand = in.getFloatOr("arena", 0); red = in.getFloatOr("arena_roja", 0); syncDirt(true); }
+    @Override protected void addAdditionalSaveData(ValueOutput out) { out.putInt("luces", flags() & 3); out.putFloat("nieve", snow); out.putFloat("nieve_encima", cover); out.putFloat("arena", sand); out.putFloat("arena_roja", red); }
 
     public float rpm() { return isLocalDriver() ? (float) physics.rpm : entityData.get(RPM); }
     /** m/s, negativo en marcha atras. */ public float speed() { return isLocalDriver() ? (float) physics.forward() : entityData.get(SPEED); }
@@ -75,6 +85,7 @@ public class R34Entity extends Entity {
     public int gear() { return isLocalDriver() ? physics.gear : entityData.get(GEAR); }
     public int flags() { return entityData.get(FLAGS); }
     public float dark() { return entityData.get(DARK); }
+    public float snow() { return entityData.get(SNOW); } public float cover() { return entityData.get(COVER); } public float sand() { return entityData.get(SAND); } public float red() { return entityData.get(RED); }
     public boolean engineOn() { return (flags() & DrivePayload.ENGINE) != 0; }
     public boolean isLocalDriver() { return level().isClientSide() && driver != null && !getPassengers().isEmpty() && driver.isLocal(getPassengers().get(0)); }
     private float slipNow() { double s = 0; for (int i = 0; i < 4; i++) if (physics.contact[i]) s = Math.max(s, physics.slip[i]); return Math.hypot(physics.vx, physics.vz) < 2 ? 0 : (float) Math.min(2, Math.max(0, s - .8)); }
@@ -119,14 +130,35 @@ public class R34Entity extends Entity {
         float s = entityData.get(SPEED) / (float) CarPhysics.R / 20; for (int i = 0; i < 4; i++) { spin[i] += s; susp[i] *= .7f; }
     }
     private void animate() {
-        boolean rain = level().isRainingAt(BlockPos.containing(getX(), getY() + 2.3, getZ())); wet += rain ? (1 - wet) * .02f : -Math.min(wet, .005f); if (wet > .995f) wet = 1;
+        boolean rain = rainOn = level().isRainingAt(BlockPos.containing(getX(), getY() + 2.3, getZ())); wet += rain ? (1 - wet) * .02f : -Math.min(wet, .005f); if (wet > .995f) wet = 1;
         boolean run = engineOn() && rain; if (run || wipe > .01f) { wipeClock += .5 / 20 * Math.PI * 2 * .9; float w = (float) (.5 - .5 * Math.cos(wipeClock)); int side = w > .5f ? 1 : 0; if (side != wipeSide) { wipeSide = side; level().playLocalSound(getX(), getY() + 1, getZ(), R34.sound("escobilla"), SoundSource.NEUTRAL, .25F, side == 1 ? 1F : .9F, false); } if (!run && w < .02f) { w = 0; wipeClock = 0; } wipe = w; }
+        dust();
         // humo de las gomas y agua que levantan
         float slip = slip(), v = Math.abs(speed()); double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw), cy = Math.cos(yaw);
         if (slip > .35f || rain && v > 8) for (int i = 0; i < 2; i++) { double lx = (i == 0 ? .74 : -.74) * K, lz = -1.4 * K, x = getX() + lx * cy + lz * sy, z = getZ() - lx * sy + lz * cy;
             if (rain && v > 8) level().addParticle(ParticleTypes.SPLASH, x + random.nextGaussian() * .15, getY() + .1, z + random.nextGaussian() * .15, -sy * v * .03, .1, -cy * v * .03);
             else if (random.nextFloat() < slip) level().addParticle(ParticleTypes.CLOUD, x, getY() + .15, z, random.nextGaussian() * .02, .02, random.nextGaussian() * .02); }
     }
+    /** Nieve o arena que tiran las ruedas para atras. */
+    private void dust() {
+        float v = Math.abs(speed()); if (v < 3) return; double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw), cy = Math.cos(yaw), dir = Math.signum(speed());
+        for (int i = 0; i < 4; i++) { if (random.nextFloat() > v / 14 + slip() * .5f) continue; double lx = (i % 2 == 0 ? .74 : -.74) * K, lz = (i < 2 ? 1.3 : -1.4) * K, x = getX() + lx * cy + lz * sy, z = getZ() - lx * sy + lz * cy; int d = blocks.dirt(x, getY(), z); if (d == 0) continue;
+            BlockParticleOption p = new BlockParticleOption(ParticleTypes.BLOCK, (d == 1 ? Blocks.SNOW_BLOCK : d == 2 ? Blocks.SAND : Blocks.RED_SAND).defaultBlockState());
+            for (int k = 0; k < 2; k++) level().addParticle(p, x + random.nextGaussian() * .15, getY() + .12, z + random.nextGaussian() * .15, -sy * dir * v * .12, .8 + v * .04, -cy * dir * v * .12); }
+    }
+    /** Se ensucia al andar por nieve o arena y cuando le nieva encima; se lava con lluvia o agua. */
+    private void dirtTick(ServerLevel level) {
+        float v = Math.min(Math.abs(entityData.get(SPEED)) / 12, 1.4f); double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw) * 1.3 * K, cy = Math.cos(yaw) * 1.3 * K; boolean onSnow = false;
+        for (int i = -1; i <= 1; i += 2) { int d = blocks.dirt(getX() + sy * i, getY(), getZ() + cy * i); if (d == 1) { onSnow = true; snow += (1 - snow) * .0014f * v; sand -= sand * .0006f * v; } else if (d > 0) { red += ((d == 3 ? 1 : 0) - red) * (sand < .02f ? 1 : .004f * v); sand += (1 - sand) * .0014f * v; } }
+        BlockPos up = BlockPos.containing(getX(), getY() + 2.3, getZ()); Biome.Precipitation sky = level.precipitationAt(up);
+        if (sky == Biome.Precipitation.SNOW) cover += (1 - cover) * .0012f; else { cover -= .0003f + .0006f * v; if (!onSnow) snow -= .00022f; }
+        float wash = sky == Biome.Precipitation.RAIN ? .0025f : 0; if (level.getFluidState(BlockPos.containing(getX(), getY() + .4, getZ())).isEmpty() == false) wash = .02f;
+        snow = clean(snow, wash); cover = clean(cover, wash * 2); sand = clean(sand, wash); if (tickCount % 5 == 0) syncDirt(false);
+    }
+    private static float clean(float a, float k) { return Math.max(0, Math.min(1, a - k)); }
+    private void syncDirt(boolean all) { dirt(SNOW, snow, all); dirt(COVER, cover, all); dirt(SAND, sand, all); dirt(RED, red, all); }
+    private void dirt(EntityDataAccessor<Float> k, float v, boolean all) { if (all || Math.abs(entityData.get(k) - v) > .012f || v == 0 && entityData.get(k) != 0) entityData.set(k, v); }
+    /** Para pruebas y comandos. */ public void setDirt(float snow, float cover, float sand, float red) { this.snow = snow; this.cover = cover; this.sand = sand; this.red = red; syncDirt(true); }
     private void serverTick() {
         ServerLevel level = (ServerLevel) level(); boolean driven = !getPassengers().isEmpty() && getPassengers().get(0) instanceof Player;
         if (!driven) {
@@ -136,6 +168,7 @@ public class R34Entity extends Entity {
             entityData.set(FLAGS, flags() & 3);
         } else ready = false;
         if (tickCount % 20 == 0) set(DARK, (float) Math.clamp((13 - level.getMaxLocalRawBrightness(BlockPos.containing(getX(), getY() + 2.3, getZ()))) / 9.0, 0, 1));
+        dirtTick(level);
         if (sinceHit++ > 60) hits = 0;
         for (Entity e : getPassengers()) if (e instanceof Player p) camera(p, true);
         runOver(level);

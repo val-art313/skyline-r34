@@ -42,10 +42,19 @@ public final class CarPhysics {
     /** Escalon maximo que sube, en bloques. 0.62 = realista (losas y escaleras); 1.05 = modo asistido (bloque entero). */
     public double climb = .62;
     /** Lado de un bloque en metros del auto. */ public double cell = 1;
-    /** La huella y el flanco de la cubierta redondean los escalones. */
-    private double patch(Ground g, double wx, double wz, double sy, double cy, double max) {
-        double s = 0, w = 0; for (int k = -3; k <= 3; k++) { double d = k * .13, q = 4 - Math.abs(k), h = g.height(wx + d * sy, wz + d * cy, max); if (h > max - climb - 1.2) { s += h * q; w += q; } }
-        return w == 0 ? Double.NEGATIVE_INFINITY : s / w; }
+    /** Altura de apoyo de cada rueda ya suavizada. */ private final double[] sup = new double[4]; private final boolean[] had = new boolean[4]; private double hand;
+    /**
+     * Piso que siente una rueda: una rampa suave que nace antes del escalon y termina justo en su borde, y lo mismo al bajar.
+     * fwd y back son hasta donde mira; crecen con la velocidad para que un bloque se suba en vez de golpearlo.
+     */
+    private double patch(Ground g, double wx, double wz, double sy, double cy, double max, double fwd, double back) {
+        double h0 = g.height(wx, wz, max), best = h0; if (h0 < max - climb - 3) h0 = max - climb - .1;
+        for (int side = 0; side < 2; side++) { double L = side == 0 ? fwd : back, sg = side == 0 ? 1 : -1, ref = Math.max(h0, max - climb - .3); int n = 10;
+            for (int k = 1; k <= n; k++) { double d = L * k / n, x = wx + d * sg * sy, z = wz + d * sg * cy, h = g.height(x, z, ref + climb);
+                if (g.solid(x, Math.max(h, ref) + .12, z) && g.solid(x, ref + climb + .1, z)) break; // pared: no se sube
+                if (h > ref) ref = h; double t = d / L, f = h - cellStep() * t * t * (3 - 2 * t) * Math.max(1, (h - h0) / cellStep()); if (f > best) best = f; } }
+        return best; }
+    private double cellStep() { return Math.max(.5, cell); }
     public double forward() { return vx * Math.sin(yaw) + vz * Math.cos(yaw); }
     public double speedKmh() { return Math.hypot(vx, vz) * 3.6; }
     /** Un tick de Minecraft (1/20 s) = 25 pasos internos. */
@@ -54,7 +63,7 @@ public final class CarPhysics {
     void step(Input in, Ground g, double dt) {
         double sy = Math.sin(yaw), cy = Math.cos(yaw), vf = vx * sy + vz * cy, vl = vx * cy - vz * sy, sp = Math.abs(vf);
         // direccion: menos angulo y mas lenta a alta velocidad
-        double maxS = Math.toRadians(26.5) / (1 + sp * sp / 170.0) + Math.toRadians(1.3), want = clamp(in.steer, -1, 1) * maxS, rate = (sp > 20 ? 1.6 : 2.6) * dt;
+        double maxS = Math.toRadians(41) / (1 + sp * sp / 95.0) + Math.toRadians(1.6), want = clamp(in.steer, -1, 1) * maxS, rate = (sp > 20 ? 2.0 : 3.2) * (want * steer < 0 || Math.abs(want) < Math.abs(steer) ? 1.8 : 1) * dt; // vuelve al centro mas rapido de lo que gira
         steer += clamp(want - steer, -rate, rate);
         // acelerador/freno con sentido segun marcha
         double th = clamp(in.throttle, 0, 1), br = clamp(in.brake, 0, 1);
@@ -75,6 +84,8 @@ public final class CarPhysics {
         rpm += (Math.min(target, REDLINE) - rpm) * Math.min(1, dt * 14);
         double tq = 0;
         if (shift <= 0) { if (wheelRpm < REDLINE) tq = torque(rpm) * th; if (th < .05 && wheelRpm > IDLE * 1.1) tq = -28 - wheelRpm * .006; }
+        hand = in.handbrake ? 1 : Math.max(0, hand - dt * 1.6); // con freno de mano las ayudas se apagan y se puede derrapar
+        if (tq > 0 && !in.handbrake) { double over = 0; for (int i = 0; i < 4; i++) over = Math.max(over, wheelW[i] * R - Math.abs(vf)); tq *= 1 - .85 * clamp((over - 1.6 - sp * .06) / 2.5, 0, 1) * (1 - hand); } // control de traccion
         double axle = tq * drv * EFF;
         // ATTESA: trasera hasta que patina, luego manda hasta 50% adelante
         double slipR = .5 * (wheelW[2] + wheelW[3]) * R - vf, wantR = clamp(.98 - Math.max(0, Math.abs(slipR) - .15) * .55 - Math.abs(ax) * .035, .5, .98);
@@ -86,7 +97,9 @@ public final class CarPhysics {
         for (int i = 0; i < 4; i++) {
             double wx = cgx + px[i] * cy + pz[i] * sy, wz = cgz - px[i] * sy + pz[i] * cy;
             double hub = y - pz[i] * Math.sin(pitch) + px[i] * Math.sin(roll);     // piso del modelo en esa esquina
-            double gh = patch(g, wx, wz, sy, cy, hub + climb), c = gh - (hub - REST);
+            double out = 1.45 + sp * .055, in0 = .85 + sp * .055, gh = patch(g, wx, wz, sy, cy, hub + climb, i < 2 ? out : in0, i < 2 ? in0 : out);
+            if (had[i] && gh > sup[i]) gh = Math.min(gh, Math.max(sup[i], hub - TRAVEL) + (2.4 + sp * .45) * dt); sup[i] = gh; had[i] = gh > Double.NEGATIVE_INFINITY; // de costado tampoco salta de golpe
+            double c = gh - (hub - REST);
             double v = vy - pz[i] * wPitch + px[i] * wRoll; contact[i] = c > 0;
             double prev = comp[i]; comp[i] = clamp(c, 0, TRAVEL); cv[i] = clamp((comp[i] - prev) / dt, -3, 3);
             if (!contact[i]) { comp[i] = 0; continue; }
@@ -120,26 +133,35 @@ public final class CarPhysics {
             spin[i] += wheelW[i] * dt; fx[i] = fL;
             double bF = fL * cs - fS * sn, bL = fL * sn + fS * cs; Fx += bF; Fz += bL; My += bL * pz[i] - bF * px[i];
         }
+        // pegado al piso: si salta apenas por un escalon, baja enseguida; las caidas de verdad quedan igual
+        int on = 0; double low = 9; for (int i = 0; i < 4; i++) { if (contact[i]) on++; double hub = y - pz[i] * Math.sin(pitch) + px[i] * Math.sin(roll); low = Math.min(low, hub - sup[i]); }
+        if (on < 4 && low < 1.0 && sp > 1) Fy -= MASS * 9.81 * (on == 0 ? 2.2 : .9) * (vy > -1.5 ? 1 : .2);
+        // control de estabilidad: el auto gira lo que pide el volante y no se cruza
+        if (on >= 2 && sp > 2 && !in.handbrake) { double mu = 0; for (int i = 0; i < 4; i++) mu += .25 * g.grip(cgx + px[i] * cy + pz[i] * sy, cgz - px[i] * sy + pz[i] * cy); mu *= in.rain ? .75 : 1;
+            double lim = 1.0 * mu * 9.81 / sp, des = clamp(1.12 * vf * Math.tan(steer) / (LF + LR), -lim, lim), k = (1 - hand) * on / 4; wYaw += (des - wYaw) * Math.min(1, dt * 7 * k);
+            double slide = Math.abs(vl) - sp * .05; if (slide > 0) { double q = Math.min(slide, (2 + 9 * mu) * k * dt) * Math.signum(vl); Fz -= q * MASS / dt; Fx += Math.abs(q) * MASS / dt * .5 * Math.signum(vf) * Math.min(1, Math.abs(vl) / sp); } }
         Fy -= df; Mp -= Fx * CG_H; Mr += Fz * CG_H; // transferencia: acelera = levanta la trompa, curva = rola hacia afuera
         ax += ((Fx / MASS) - ax) * Math.min(1, dt * 20);
         vx += (Fx * sy + Fz * cy) / MASS * dt; vz += (Fx * cy - Fz * sy) / MASS * dt; vy += Fy / MASS * dt;
         wYaw += My / IZZ * dt; wPitch += Mp / IYY * dt; wRoll += Mr / IXX * dt;
-        wYaw -= wYaw * dt * .12; wPitch -= wPitch * dt * 4.0; wRoll -= wRoll * dt * 1.5;
+        wYaw -= wYaw * dt * .12; wPitch -= wPitch * dt * (on == 4 ? 4.0 : 6.0); wRoll -= wRoll * dt * 1.5;
         if (tot == 0) { wPitch *= 1 - dt * .6; wRoll *= 1 - dt * .6; }
         if (deep > 0) { y += deep * .5; if (vy < 0) { lastImpact = Math.max(lastImpact, -vy * .5); vy *= .6; wPitch *= .95; wRoll *= .95; } }
         collide(g, dt);
         x += vx * dt; y += vy * dt; z += vz * dt; yaw += wYaw * dt; pitch = clamp(pitch + wPitch * dt, -1.1, 1.1); roll = clamp(roll + wRoll * dt, -1.1, 1.1);
     }
 
-    /** Paragolpes y costados contra bloques: frena, empuja y hace girar. Bloques de hasta ~0.6 m los sube la suspension. */
+    /** Piso pisable: la cara de un bloque que tiene otro encima no cuenta. */
+    private static double top(Ground g, double x, double z, double max) { double h = g.height(x, z, max); return g.solid(x, h + .06, z) ? Double.NEGATIVE_INFINITY : h; }
+    /** Paragolpes y costados contra bloques: frena, empuja y hace girar. Los escalones de hasta climb los sube la suspension. */
     private void collide(Ground g, double dt) {
         double sy = Math.sin(yaw), cy = Math.cos(yaw), cz = -.18 + .18; double ox = 0, oz = 0, ow = 0, px = 0, pz = 0; int n = 0; double[] X = {.9, .75, .6, .45, .3, .15, 0, -.15, -.3, -.45, -.6, -.75, -.9}, Z = {2.46, 1.0, 0, -1.1, -2.10};
         for (double lx : X) for (double lz0 : Z) { if (Math.abs(lx) < .9 && Math.abs(lz0) < 2) continue; // en los paragolpes, un punto cada 15 cm: ni un poste pasa entre medio
             double lz = lz0 - .18 + cz, wx = x + lx * cy + lz * sy, wz = z - lx * sy + lz * cy, py = y + climb + .04 - lz * Math.sin(pitch) + lx * Math.sin(roll);
             if (!g.solid(wx, py, wz)) continue;
             if (Math.abs(lz) > 1.4) { // recorre el voladizo: una escalera subible no es una pared
-                double a0 = lz > 0 ? LF : -LR, h = y - a0 * Math.sin(pitch); h = Math.max(h - .3, g.height(x + lx * cy + a0 * sy, z - lx * sy + a0 * cy, h + climb));
-                for (int k = 1; k <= 5; k++) { double q = a0 + (lz - a0) * k / 5; h = Math.max(h, g.height(x + lx * cy + q * sy, z - lx * sy + q * cy, h + climb)); }
+                double a0 = lz > 0 ? LF : -LR, h = y - a0 * Math.sin(pitch); h = Math.max(h - .3, top(g, x + lx * cy + a0 * sy, z - lx * sy + a0 * cy, h + climb));
+                for (int k = 1; k <= 5; k++) { double q = a0 + (lz - a0) * k / 5; h = Math.max(h, top(g, x + lx * cy + q * sy, z - lx * sy + q * cy, h + climb)); }
                 if (!g.solid(wx, h + climb + .04, wz)) continue; }
             double rx = wx - x, rz = wz - z, ux = vx + wYaw * rz, uz = vz - wYaw * rx;
             // normal: cara mas cercana del bloque

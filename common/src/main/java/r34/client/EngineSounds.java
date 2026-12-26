@@ -7,16 +7,16 @@ import net.minecraft.sounds.SoundSource;
 import r34.R34;
 import r34.R34Entity;
 
-/** Mezcla tres grabaciones del motor segun las vueltas, mas turbo, gomas y rodadura. */
+/** Mezcla tres grabaciones del motor segun las vueltas, mas turbo, gomas, rodadura y la lluvia contra el techo para quien viaja adentro. */
 final class EngineSounds {
     private static final class Loop extends AbstractTickableSoundInstance {
-        private final R34Entity car; float vol, pit = 1; int idle;
-        Loop(R34Entity car, String name) { super(R34.sound(name), SoundSource.NEUTRAL, SoundInstance.createUnseededRandom()); this.car = car; looping = true; delay = 0; volume = .001F; pitch = 1; relative = false; attenuation = Attenuation.LINEAR; move(); }
-        private void move() { x = car.getX(); y = car.getY() + .6; z = car.getZ(); }
+        private final R34Entity car; private final boolean cabin; float vol, pit = 1; int idle;
+        Loop(R34Entity car, String name) { super(R34.sound(name), name.equals("lluvia_cabina") ? SoundSource.WEATHER : SoundSource.NEUTRAL, SoundInstance.createUnseededRandom()); this.car = car; cabin = name.equals("lluvia_cabina"); looping = true; delay = 0; volume = .001F; pitch = 1; relative = cabin; attenuation = cabin ? Attenuation.NONE : Attenuation.LINEAR; move(); }
+        private void move() { if (cabin) { x = y = z = 0; return; } x = car.getX(); y = car.getY() + .6; z = car.getZ(); }
         @Override public boolean canStartSilent() { return true; }
-        @Override public void tick() { if (car.isRemoved() || ++idle > 40) { stop(); return; } move(); volume = Math.max(.0001F, volume + (vol - volume) * .5F); pitch = Math.max(.5F, Math.min(2F, pit)); }
+        @Override public void tick() { if (car.isRemoved() || ++idle > 40) { stop(); return; } move(); if (cabin) R34Client.cabinRain = vol; volume = Math.max(.0001F, volume + (vol - volume) * (cabin ? .12F : .5F)); pitch = Math.max(.5F, Math.min(2F, pit)); }
     }
-    private static final String[] NAMES = {"motor_bajo", "motor_medio", "motor_alto", "turbo", "derrape", "rodadura"};
+    private static final String[] NAMES = {"motor_bajo", "motor_medio", "motor_alto", "turbo", "derrape", "rodadura", "lluvia_cabina", "agua_ruedas"};
     private final java.lang.ref.WeakReference<R34Entity> ref; private final Loop[] loops = new Loop[NAMES.length]; private boolean was; private int since; private float load, boost, last, rpm = 950;
     EngineSounds(R34Entity car) { ref = new java.lang.ref.WeakReference<>(car); was = car.engineOn(); since = was ? 100 : 0; }
 
@@ -29,6 +29,8 @@ final class EngineSounds {
         float fade = on ? sm(14, 34, since) : 0, lo = 1 - sm(1450, 2100, r), hi = sm(3700, 5200, r), mid = Math.max(0, 1 - lo - hi), g = fade * (.38f + .62f * load), v = Math.abs(car.speed());
         set(car, mc, 0, lo * fade * .75f, r / 1000); set(car, mc, 1, mid * g * .95f, r / 3000); set(car, mc, 2, hi * g * 1.1f, r / 6000); set(car, mc, 3, fade * boost * .22f, .6f + r / 8000 * .8f);
         set(car, mc, 4, Math.min(1, car.slip() * .8f), .85f + Math.min(.3f, v * .008f)); set(car, mc, 5, sm(2, 45, v) * .7f, .7f + v * .012f);
+        boolean inside = mc.player != null && mc.player.getVehicle() == car; // andando, la lluvia pega mas fuerte en el parabrisas
+        set(car, mc, 6, inside && car.rainOn ? .62f + .38f * sm(4, 32, v) : 0, 1); set(car, mc, 7, car.rainOn ? sm(3, 25, v) * (inside ? .45f : .8f) : 0, .8f + Math.min(.5f, v * .012f));
     }
     private void set(R34Entity car, Minecraft mc, int i, float vol, float pitch) {
         Loop l = loops[i]; if (l != null && l.isStopped()) l = loops[i] = null; if (l == null) { if (vol < .01f) return; l = loops[i] = new Loop(car, NAMES[i]); l.pit = pitch; mc.getSoundManager().play(l); } l.idle = 0; l.vol = vol; l.pit = pitch;

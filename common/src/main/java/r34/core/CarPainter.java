@@ -55,10 +55,12 @@ public final class CarPainter {
         for (int k = 0; k < WINDOW; k++) { int mat = k; if (has(lod, mat)) o.add(new Layer(TEX[mat] + (lo && HAS_LO[mat] ? "_lo" : ""), false, s -> solid(f, lod, mat, s))); }
         String env = f.wet > .35f ? "entorno_lluvia" : "entorno";
         o.add(new Layer(env, true, s -> { for (int mat : new int[]{PAINT, BASE, COLOURED, CARBON, TIRE, LIGHT, CAL_GLOSS}) reflect(f, lod, mat, s); }));
+        if (dirty(f)) dirtLayers(f, lod, false, o);
         if ((f.low || f.high || f.brake || f.reverse || f.turnL + f.turnR > 0)) o.add(new Layer("luz_encendida", true, s -> lit(f, lod, s)));
         if (lod == 0 && f.low) o.add(new Layer("tablero", true, s -> dash(f, s)));
         o.add(new Layer("blanco", true, s -> glassTint(f, lod, s)));
         o.add(new Layer(env, true, s -> { for (int mat : new int[]{WINDOW, LENS, RED_GLASS, AMBER_GLASS}) reflect(f, lod, mat, s); }));
+        if (dirty(f)) dirtLayers(f, lod, true, o);
         if (f.wet > .02f && lod == 0) o.add(new Layer("gotitas_a", true, s -> beads(f, s)));
         if (f.wet > .02f && dist < 11) { o.add(new Layer("rastro", true, s -> trails(f, s))); o.add(new Layer(f.inside ? "gota_vidrio" : "gota", true, s -> drops(f, s))); }
         o.add(new Layer("brillo", true, s -> glows(f, s))); // antes que el haz, que si no lo tapa
@@ -184,6 +186,39 @@ public final class CarPainter {
                     float al = fade * f.wet * Math.min(1, x.ao[v] * 1.6f) * .80f; if (x.mat == WINDOW && f.inside) al *= .30f; if (x.mat == WINDOW && Z > .1f) al *= wiped(X, Y, Z, f.wipe); float N = .0012f; float dx = f.cx - t[o], dy = f.cy - t[o + 1], dz = f.cz - t[o + 2], sg = dx * t[o + 3] + dy * t[o + 4] + dz * t[o + 5] < 0 ? -1 : 1;
                     s.vertex(t[o] + t[o + 3] * N * sg, t[o + 1] + t[o + 4] * N * sg, t[o + 2] + t[o + 5] * N * sg, rgb(1, 1, 1, al), u, w, f.light); } } }
     }
+    // ---------------------------------------------------------------- suciedad
+    private static boolean dirty(CarFrame f) { return f.snow > .01f || f.cover > .01f || f.sand > .01f; }
+    private void dirtLayers(CarFrame f, int lod, boolean glass, List<Layer> o) {
+        if (f.sand > .01f) o.add(new Layer("arena", true, s -> dirt(f, lod, glass, 0, f.sand, s)));
+        if (f.snow > .01f) o.add(new Layer("nieve", true, s -> dirt(f, lod, glass, 1, f.snow, s)));
+        if (f.cover > .01f) o.add(new Layer("nieve_capa", true, s -> dirt(f, lod, glass, 2, f.cover, s)));
+    }
+    private static boolean takesDirt(int mat, boolean glass) { return glass ? mat >= WINDOW : mat == PAINT || mat == BASE || mat == COLOURED || mat == CARBON || mat == LIGHT || mat == PLATE || mat == TEXTURED || mat == TIRE || mat == BADGE; }
+    /** Cuanto junta cada parte del auto: abajo, detras de las ruedas y en la cola, que es donde salpica. */
+    private static float spray(float x, float y, float z, float ny) {
+        float ax = Math.abs(x), low = 1 - sm(.22f, .95f, y), a = 0; for (int i = 0; i < 2; i++) { float d = (i == 0 ? 1.395f : -1.274f) - z - .42f; a = Math.max(a, (float) Math.exp(-d * d * 4.5f)); } a *= (1 - sm(.35f, 1.05f, y)) * sm(.45f, .8f, ax);
+        float rear = z < -1.75f ? (1 - sm(.75f, 1.40f, y)) * .72f : 0, front = z > 1.9f ? (1 - sm(.35f, .85f, y)) * .5f : 0;
+        return .20f + .10f * Math.max(0, ny) + .55f * low + .55f * a + rear + front; }
+    /** kind: 0 arena, 1 nieve que tiran las ruedas, 2 nieve que cae encima. Se va extendiendo desde donde mas salpica. */
+    private void dirt(CarFrame f, int lod, boolean glass, int kind, float amount, Sink s) {
+        matrices(f); float D = (float) Math.sqrt(f.cx * f.cx + f.cy * f.cy + f.cz * f.cz), N = .0016f + D * .00035f, direct = .42f * (1 - f.wet * .75f), cr = kind == 0 ? .88f - .16f * f.red : .97f, cg = kind == 0 ? .80f - .40f * f.red : .985f, cb = kind == 0 ? .60f - .47f * f.red : 1f;
+        for (Mesh x : model.lods[lod]) { if (!takesDirt(x.mat, glass) || x.inner && !glass || x.mat == TIRE && x.part < WHEEL || x.part == STEERING || f.inside && !glass && (x.part != BODY || x.mat != PAINT) || kind == 2 && x.part >= WHEEL) continue; float[] t = xform(x), p = x.pos, n = x.nor, base = x.spray != null ? x.spray : prepare(x);
+            for (int i = 0, o = 0, k = 0; i < x.ao.length; i++, o += 6, k += 3) { float X = p[k], Y = p[k + 1], Z = p[k + 2], ny = t[o + 4], a;
+                if (x.part >= WHEEL) { float rr = (float) Math.hypot(Y, Z); a = amount * (.30f + .75f * sm(.17f, .33f, rr)); }
+                else if (kind == 2) a = sm(.30f, .85f, n[k + 1]) * (n[k + 1] > 0 ? 1 : 0) * Math.min(1, amount * 1.5f);
+                else { float e = base[i]; a = Math.max(0, Math.min(1, e * (.35f + 1.05f * amount) - .55f * (1 - amount))) * (.55f + .45f * amount); }
+                if (x.mat == WINDOW) { if (Z > .1f) a *= x.swept[i] ? .05f : .75f; if (f.inside) a *= .55f; else if (kind != 2) a *= .8f; }
+                if ((x.mat == LIGHT || x.mat == LENS || x.mat == RED_GLASS) && (f.low || f.high)) a *= .45f; // el calor de las luces las limpia
+                float vx = f.cx - t[o], vy = f.cy - t[o + 1], vz = f.cz - t[o + 2], nx = t[o + 3], nz = t[o + 5], sg = nx * vx + ny * vy + nz * vz < 0 ? -1 : 1; nx *= sg; ny *= sg; nz *= sg; float ao = .35f + .65f * x.ao[i], l = Math.min(1.05f, ((.60f + .26f * ny) * ao + Math.max(0, nx * SX + ny * SY + nz * SZ) * direct * Math.min(1, x.ao[i] * 1.4f)) * 1.05f); if (glass && f.inside) l = .98f; // a contraluz
+                col[i] = rgb(cr * l, cg * l, cb * l, a); float h = kind == 2 && sg > 0 ? N + .012f * a : N; t[o] += nx * h; t[o + 1] += ny * h; t[o + 2] += nz * h; }
+            for (int q = 0; q < x.quads.length; q += 4) { int al = 0; float nx = 0, ny = 0, nz = 0; for (int k = 0; k < 4; k++) { int v = x.quads[q + k]; al = Math.max(al, col[v] >>> 24); nx += Math.abs(n[v * 3]); ny += Math.abs(n[v * 3 + 1]); nz += Math.abs(n[v * 3 + 2]); } int i0 = x.quads[q] * 3; if (al < 6 || !glass && x.part == BODY && cabin(p[i0], p[i0 + 1], p[i0 + 2])) continue; int ax = nx > nz && nx > ny * .8f ? 0 : ny > nz * .8f ? 1 : 2;
+                for (int k = 0; k < 4; k++) { int v = x.quads[q + k], o = v * 6; float X = p[v * 3], Y = p[v * 3 + 1], Z = p[v * 3 + 2], u, w; if (ax == 1) { u = (Z + 2.4f) / 4.8f; w = (X + 1) / 4.8f; } else if (ax == 0) { u = (Z + 2.4f) / 4.8f; w = .44f + (1.4f - Y) / 4.8f; } else { u = (X + 1) / 4.8f; w = .74f + (1.35f - Y) / 5.6f; }
+                    s.vertex(t[o], t[o + 1], t[o + 2], col[v], u, w, f.light); } } }
+    }
+    /** No cambia nunca: se calcula una sola vez por malla. */
+    private static float[] prepare(Mesh x) { float[] a = new float[x.ao.length]; x.swept = new boolean[a.length]; for (int i = 0; i < a.length; i++) { float X = x.pos[i * 3], Y = x.pos[i * 3 + 1], Z = x.pos[i * 3 + 2]; a[i] = spray(X, Y, Z, x.nor[i * 3 + 1]); x.swept[i] = x.mat == WINDOW && Z > .1f && arc(X, Y, Z); } return x.spray = a; }
+    /** Zona del parabrisas que barren las escobillas. */
+    private static boolean arc(float x, float y, float z) { for (int i = 0; i < 2; i++) { double[] p = PIVOT[i == 0 ? WIPER_R : WIPER_L]; float dx = x - (float) p[0], dy = y - (float) p[1], dz = z - (float) p[2], l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz), a = (float) Math.atan2(dy * .386 - dz * .92, dx); if (l > .1f && l < .63f && a > 0 && a < 1.75f) return true; } return false; }
     private void glow(CarFrame f, Sink s, float x, float y, float z, float dz, float size, float r, float g, float b, float a) {
         float[] p = pt(0, x, y, z), q = m[0]; float vx = f.cx - p[0], vy = f.cy - p[1], vz = f.cz - p[2], l = (float) Math.sqrt(vx * vx + vy * vy + vz * vz); vx /= l; vy /= l; vz /= l; float face = (q[2] * vx + q[6] * vy + q[10] * vz) * dz; if (face <= .02f || l < .3f) return; a *= Math.min(1, face * 1.6f); size *= .55f + .45f * face + l * .012f;
         float o = Math.min(.12f, l * .5f); float cx = p[0] + vx * o, cy = p[1] + vy * o, cz = p[2] + vz * o; float rx = vz, rz = -vx, rl = 1 / (float) Math.sqrt(rx * rx + rz * rz + 1e-9f); rx *= rl; rz *= rl; float ux = vy * rz, uy = vz * rx - vx * rz, uz = -vy * rx; int c = rgb(r, g, b, a);

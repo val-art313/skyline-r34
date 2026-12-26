@@ -38,7 +38,7 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
         f.yaw = (float) -Math.toRadians(e.yRotO + Mth.wrapDegrees(e.getYRot() - e.yRotO) * pt); f.pitch = (float) Math.toRadians(e.xRotO + (e.getXRot() - e.xRotO) * pt); f.roll = (float) Math.toRadians(e.rollO + (e.rollNow - e.rollO) * pt);
         f.steer = e.steerO + (e.steerNow - e.steerO) * pt; f.wipe = e.wipeO + (e.wipe - e.wipeO) * pt; f.wet = e.wetO + (e.wet - e.wetO) * pt; f.rain = e.wet > e.wetO || e.wet >= 1 ? 1 : 0;
         for (int i = 0; i < 4; i++) { f.spin[i] = e.spinO[i] + (e.spin[i] - e.spinO[i]) * pt; f.susp[i] = e.suspO[i] + (e.susp[i] - e.suspO[i]) * pt; }
-        f.time = (e.tickCount + pt) / 20F; f.low = (g & DrivePayload.LOW) != 0; f.high = (g & DrivePayload.HIGH) != 0; f.brake = (g & DrivePayload.BRAKE) != 0; f.reverse = (g & DrivePayload.REVERSE) != 0; f.dark = e.dark();
+        f.time = (e.tickCount + pt) / 20F; f.low = (g & DrivePayload.LOW) != 0; f.high = (g & DrivePayload.HIGH) != 0; f.brake = (g & DrivePayload.BRAKE) != 0; f.reverse = (g & DrivePayload.REVERSE) != 0; f.dark = e.dark(); f.snow = e.snow(); f.cover = e.cover(); f.sand = e.sand(); f.red = e.red();
         float blink = blink(e.tickCount + pt); f.turnL = (g & DrivePayload.LEFT) != 0 ? blink : 0; f.turnR = (g & DrivePayload.RIGHT) != 0 ? blink : 0;
         Minecraft mc = Minecraft.getInstance(); f.inside = mc.options.getCameraType().isFirstPerson() && mc.player != null && mc.player.getVehicle() == e; f.light = s.lightCoords; s.map = R34Client.INSTANCE.map(e);
     }

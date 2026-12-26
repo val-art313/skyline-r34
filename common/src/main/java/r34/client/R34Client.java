@@ -21,6 +21,7 @@ import r34.core.HeadlightMap;
 public final class R34Client implements R34Entity.Driver {
     public static final R34Client INSTANCE = new R34Client();
     public static KeyMapping lights, horn, left, right;
+    /** Cuantas veces se callo la lluvia de afuera (lo mira la prueba). */ public static int rainMuted; public static float cabinRain;
     private static CarModel model;
     private final WeakHashMap<R34Entity, HeadlightMap> maps = new WeakHashMap<>(); private final WeakHashMap<R34Entity, EngineSounds> sounds = new WeakHashMap<>();
     private int beam; private boolean turnL, turnR; private float turned; private R34Entity current; private double throttle;
