@@ -1,0 +1,57 @@
+# Compila el mod de portales y lo prueba dentro del juego. Los .jar y las fotos quedan en la rama "portales-descargas".
+name: portales
+on: { push: { branches: [portales] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: portales, cancel-in-progress: true }
+jobs:
+  jar:
+    strategy: { fail-fast: false, matrix: { loader: [fabric, neoforge, forge] } }
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew; ./gradlew -p ${{ matrix.loader }} build --stacktrace 2>&1 | tee registro-${{ matrix.loader }}.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: jar-${{ matrix.loader }}
+          path: |
+            registro-${{ matrix.loader }}.txt
+            ${{ matrix.loader }}/build/libs/*.jar
+            !${{ matrix.loader }}/build/libs/*-sources.jar
+  fotos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers xvfb
+      - shell: bash
+        run: |
+          set -o pipefail; chmod +x gradlew; mkdir -p fotos; r=0
+          timeout 1900 ./gradlew -p fabric capturas --stacktrace 2>&1 | tee fotos/registro-juego.txt || r=1
+          find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
+          find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
+          exit $r
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: fotos, path: fotos }
+  guardar:
+    needs: [jar, fotos]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { path: todo }
+      - shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir salida; find todo -name '*.jar' -exec cp {} salida/ \;; find todo -name 'registro-*.txt' -exec cp {} salida/ \;; [ -d todo/fotos ] && cp -r todo/fotos salida/fotos
+          cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Portales: jars y fotos de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:portales-descargas

@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="portales_arcanos"
+version="${version}"
+displayName="Portales Arcanos"
+logoFile="assets/portales_arcanos/icon.png"
+authors="val_313"
+description='''Portales magicos morados: sal de tu cuerpo, abre dos portales a cualquier distancia y mira a traves de ellos.'''
+
+[[dependencies.portales_arcanos]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.portales_arcanos]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

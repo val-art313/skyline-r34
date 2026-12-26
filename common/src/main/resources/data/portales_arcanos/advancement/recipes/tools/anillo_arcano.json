@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_amethyst": { "trigger": "minecraft:inventory_changed", "conditions": { "items": [ { "items": "minecraft:amethyst_shard" } ] } },
+    "has_the_recipe": { "trigger": "minecraft:recipe_unlocked", "conditions": { "recipes": [ "portales_arcanos:anillo_arcano" ] } }
+  },
+  "requirements": [ [ "has_the_recipe", "has_amethyst" ] ],
+  "rewards": { "recipes": [ "portales_arcanos:anillo_arcano" ] }
+}

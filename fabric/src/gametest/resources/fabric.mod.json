@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "portales_prueba", "version": "1.0.0", "name": "Portales Arcanos - prueba automatica", "environment": "client", "entrypoints": { "fabric-client-gametest": ["portales.prueba.Capturas"] } }

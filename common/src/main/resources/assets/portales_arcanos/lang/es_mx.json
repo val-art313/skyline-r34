@@ -1,0 +1,22 @@
+{
+ "item.portales_arcanos.anillo_arcano": "Anillo arcano",
+ "entity.portales_arcanos.portal": "Portal arcano",
+ "entity.portales_arcanos.cuerpo": "Cuerpo en trance",
+ "portales_arcanos.ayuda1": "Clic derecho: salir del cuerpo y abrir dos portales",
+ "portales_arcanos.ayuda2": "Agachado + clic derecho: cerrar tus portales",
+ "portales_arcanos.astral": "FORMA ASTRAL",
+ "portales_arcanos.paso0": "Clic derecho: abrir el primer portal donde miras",
+ "portales_arcanos.paso1": "Clic derecho: abrir el segundo portal donde miras",
+ "portales_arcanos.paso2": "¡Portales conectados!",
+ "portales_arcanos.volver": "Clic izquierdo: volver al cuerpo",
+ "portales_arcanos.cuerpo": "Tu cuerpo",
+ "portales_arcanos.ataque": "¡Están atacando tu cuerpo!",
+ "portales_arcanos.no_ahi": "Ahí no se puede abrir un portal",
+ "portales_arcanos.muy_cerca": "Muy cerca del primer portal",
+ "portales_arcanos.sin_portales": "No tienes portales abiertos",
+ "subtitles.portales_arcanos.abrir": "Se abre un portal",
+ "subtitles.portales_arcanos.cerrar": "Se cierra un portal",
+ "subtitles.portales_arcanos.chispas": "Chispas arcanas",
+ "subtitles.portales_arcanos.cruzar": "Alguien cruza un portal",
+ "subtitles.portales_arcanos.astral": "Un alma sale del cuerpo"
+}

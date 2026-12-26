@@ -1,0 +1,22 @@
+{
+ "item.portales_arcanos.anillo_arcano": "Arcane Ring",
+ "entity.portales_arcanos.portal": "Arcane Portal",
+ "entity.portales_arcanos.cuerpo": "Entranced Body",
+ "portales_arcanos.ayuda1": "Right click: leave your body and open two portals",
+ "portales_arcanos.ayuda2": "Sneak + right click: close your portals",
+ "portales_arcanos.astral": "ASTRAL FORM",
+ "portales_arcanos.paso0": "Right click: open the first portal where you look",
+ "portales_arcanos.paso1": "Right click: open the second portal where you look",
+ "portales_arcanos.paso2": "Portals connected!",
+ "portales_arcanos.volver": "Left click: return to your body",
+ "portales_arcanos.cuerpo": "Your body",
+ "portales_arcanos.ataque": "Your body is under attack!",
+ "portales_arcanos.no_ahi": "A portal can't open there",
+ "portales_arcanos.muy_cerca": "Too close to the first portal",
+ "portales_arcanos.sin_portales": "You have no open portals",
+ "subtitles.portales_arcanos.abrir": "Portal opens",
+ "subtitles.portales_arcanos.cerrar": "Portal closes",
+ "subtitles.portales_arcanos.chispas": "Arcane sparks",
+ "subtitles.portales_arcanos.cruzar": "Someone crosses a portal",
+ "subtitles.portales_arcanos.astral": "A soul leaves its body"
+}

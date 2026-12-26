@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+group = 'portales'
+base { archivesName = "portales-arcanos-forge-${minecraft_version}" }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// El codigo y los recursos comunes estan en ../common
+sourceSets.main {
+    java.srcDir '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+
+minecraft {
+    runs {
+        configureEach { workingDir = layout.projectDirectory.dir('run'); args '--mixin.config', 'portales_arcanos.mixins.json' }
+        register('client')
+        register('server') { args '--nogui' }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies { implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}") ; compileOnly 'org.spongepowered:mixin:0.8.7' }
+
+processResources { def v = project.version; inputs.property 'version', v; filesMatching('META-INF/mods.toml') { expand 'version': v } }
+jar { manifest.attributes(['MixinConfigs': 'portales_arcanos.mixins.json']) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

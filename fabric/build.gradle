@@ -34,7 +34,7 @@ def pruebaJar = tasks.register('pruebaJar', Jar) {
 	destinationDirectory = layout.buildDirectory.dir('prueba')
 }
 
-// Abre el juego real, maneja el auto y guarda capturas en build/run/clientGameTest/screenshots
+// Abre el juego real, usa el anillo y guarda capturas en build/run/clientGameTest/screenshots
 tasks.register('capturas', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 	mods.from pruebaJar
 	jvmArgs.add('-Dfabric.client.gametest')
