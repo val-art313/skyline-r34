@@ -1,0 +1,45 @@
+# Skyline GT-R R34 para Minecraft 26.4.1 (Fabric y NeoForge)
+
+ESTADO: codigo completo, **todavia sin compilar contra Minecraft**. Falta ese paso y la primera prueba dentro del juego.
+
+## Sacar los .jar
+
+### Opcion A: GitHub (no instalas nada)
+1. Crea una cuenta en github.com y un repositorio nuevo (puede ser privado).
+2. "uploading an existing file" y arrastra TODO el contenido de esta carpeta, incluida `.github` (si no la ves, activa los archivos ocultos).
+3. Pestana **Actions** > "compilar" > espera a que termine > abajo, en **Artifacts**:
+   - `skyline-r34-fabric` y `skyline-r34-neoforge`: los mods.
+   - `capturas-del-juego`: fotos sacadas dentro de Minecraft con el auto andando.
+   - si algo falla, `error-fabric` o `error-neoforge`: mandame ese archivo.
+
+### Opcion B: en tu PC
+Instala Java 25 (JDK) y abri `compilar.bat`. Los .jar quedan en la carpeta `listo`.
+
+## Usarlo
+Fabric necesita ademas Fabric API. Pestana creativa "Herramientas y utilidades" > Llave del Skyline R34, y se usa sobre el piso.
+Receta: hierro-vidrio-hierro / piston-bloque de redstone-piston / bloque de carbon-diamante-bloque de carbon.
+
+| Tecla | Que hace |
+|---|---|
+| Clic derecho | subir (4 asientos, volante a la derecha) |
+| W / S | acelerar / frenar y marcha atras |
+| A / D | doblar |
+| Espacio | freno de mano |
+| R | luces: baja, alta, apagadas |
+| Z / X | guinos |
+| H | bocina |
+| Shift | bajar |
+
+Para levantarlo hay que pegarle (en creativo, un golpe).
+
+## Como esta hecho
+- `common/`: todo el mod. `r34/core` no depende de Minecraft (fisica, dibujo, faros sobre bloques) y es lo que se probo.
+- `fabric/`, `neoforge/`: solo registro, teclas y red.
+- El auto se dibuja con los tipos de render del juego, sin shaders propios: por eso no depende de OpenGL o Vulkan.
+- `extras.zip`: herramientas del modelo y pruebas (un Minecraft simulado con las firmas de la API para chequear tipos y manejar la entidad).
+
+## Falta
+Forge (su repositorio publico esta en la 26.4, no en la 26.4.1), estela y salpicadura propias, y ajustar a ojo dentro del juego.
+
+## Antes de publicar en CurseForge
+Hace falta permiso del autor del modelo 3D para redistribuirlo; el auto lleva ademas marcas reales (Nissan y los calcos).
