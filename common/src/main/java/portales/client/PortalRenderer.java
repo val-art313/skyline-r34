@@ -38,7 +38,7 @@ public class PortalRenderer extends EntityRenderer<PortalEntity, PortalState> {
 
     @Override public void extractRenderState(PortalEntity e, PortalState s, float pt) {
         super.extractRenderState(e, s, pt); s.yaw = e.getYRot(); s.ring = Mth.lerp(pt, e.ringO, e.ring); s.hole = PortalEntity.ease(Mth.lerp(pt, e.holeO, e.hole)); s.time = e.age + pt; s.linked = e.linked(); s.partial = pt; s.lado = PortalesClient.lado(e.getId(), true);
-        s.burst = Math.max(Math.max(0, 1 - (e.open + pt) / 34F), s.linked ? Math.max(0, 1 - e.hole) : 0); PortalesClient.Paso p = PortalesClient.paso(e); s.side = p.side; s.through = p.left > 0;
+        s.burst = Math.max(Math.max(0, 1 - (e.open + pt) / 34F), s.linked ? Math.max(0, 1 - e.hole) : 0); PortalesClient.Paso p = PortalesClient.paso(e); boolean near = !Double.isNaN(p.z) && Math.abs(p.z) < 1.5; s.side = p.left > 0 || !near ? p.side : p.z > 0 ? 1 : -1; s.through = p.left > 0 || near;
     }
 
     @Override public void submit(PortalState s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
@@ -56,7 +56,7 @@ public class PortalRenderer extends EntityRenderer<PortalEntity, PortalState> {
     private static void send(SubmitNodeCollector out, int order, PoseStack pose, RenderType t, Lote l) { if (l.n >= 4) out.order(order).submitCustomGeometry(pose, t, l::draw); }
 
     private void scene(PortalState s, Lado l, float hole, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
-        Vec3 eye = PortalEntity.toLocal(camera.pos, s.x, s.y + PortalEntity.CENTER, s.z, s.yaw); boolean through = s.through && eye.z * s.side < .02; cut.eye(eye.x, eye.y, eye.z, hole, through, s.side); Malla m = l.mesh; double sign = cut.sign();
+        Vec3 eye = PortalEntity.toLocal(camera.pos, s.x, s.y + PortalEntity.CENTER, s.z, s.yaw); boolean through = s.through && s.linked && eye.z * s.side < .02 && eye.x * eye.x + eye.y * eye.y < PortalEntity.RADIUS * PortalEntity.RADIUS; cut.eye(eye.x, eye.y, eye.z, hole, through, s.side); Malla m = l.mesh; double sign = cut.sign();
         l.back.clear(); l.solid.clear(); l.clear.clear(); l.haze.clear();
         // cielo y neblina, con el color que tiene el aire en este momento
         Vector4f fog = camera.fogData == null || camera.fogData.color == null ? new Vector4f(.7F, .8F, 1, 1) : camera.fogData.color; int low = rgb(fog.x, fog.y, fog.z, 1), high = rgb(fog.x * .60F, fog.y * .75F, Math.min(1, fog.z * 1.02F), 1);
@@ -74,10 +74,16 @@ public class PortalRenderer extends EntityRenderer<PortalEntity, PortalState> {
     private void beings(PortalState s, Lado l, Vec3 eye, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
         for (Lote t : l.models.values()) t.clear(); Mensajes.Vista v = l.view; Captura cap = new Captura(cut, l.models); int count = 0;
         for (Lado.Doble d : l.beings.values()) { Entity e = d.e; if (e == null || e.isRemoved() || !Lado.ok(e)) continue; Vec3 at = e.getPosition(s.partial), a = PortalEntity.toLocal(at.add(0, e.getBbHeight() * .5, 0), v.x(), v.y(), v.z(), v.yaw()), b = new Vec3(-a.x, a.y, -a.z); if (cut.misses(b.x, b.y, b.z, e.getBbHeight() + e.getBbWidth())) continue;
-            try { EntityRenderState es = entityRenderDispatcher.extractEntity(e, s.partial); int x = Mth.floor(at.x) - l.photo.ox, y = Mth.floor(at.y + e.getBbHeight() * .5) - l.photo.oy, z = Mth.floor(at.z) - l.photo.oz; es.lightCoords = LightCoordsUtil.pack(l.photo.block(x, y, z), Math.max(l.photo.sky(x, y, z), l.photo.sky(x, y + 1, z))); es.nameTag = null; es.shadowPieces.clear(); es.outlineColor = 0;
+            try { EntityRenderState es = entityRenderDispatcher.extractEntity(e, s.partial); int x = Mth.floor(at.x) - l.photo.ox, y = Mth.floor(at.y + e.getBbHeight() * .5) - l.photo.oy, z = Mth.floor(at.z) - l.photo.oz; es.lightCoords = l.photo.light(x, y, z); es.nameTag = null; es.shadowPieces.clear(); es.outlineColor = 0;
                 PoseStack p = new PoseStack(); p.translate((float) b.x, (float) (a.y - e.getBbHeight() * .5), (float) b.z); p.mulPose(new Matrix4f().rotationY((float) Math.toRadians(v.yaw() + 180))); entityRenderDispatcher.submit(es, camera, 0, 0, 0, p, cap.collector); count++;
             } catch (RuntimeException | LinkageError ex) { Lado.broken(e, ex); } }
+        // cofres, camas, carteles: el juego los dibuja aparte de los bloques
+        for (net.minecraft.world.level.block.entity.BlockEntity e : l.boxes) { var at = e.getBlockPos(); Vec3 a = PortalEntity.toLocal(new Vec3(at.getX(), at.getY(), at.getZ()), v.x(), v.y(), v.z(), v.yaw()), m = PortalEntity.toLocal(Vec3.atCenterOf(at), v.x(), v.y(), v.z(), v.yaw()); if (cut.misses(-m.x, m.y, -m.z, 1.6)) continue;
+            try { PoseStack p = new PoseStack(); p.translate((float) -a.x, (float) a.y, (float) -a.z); p.mulPose(new Matrix4f().rotationY((float) Math.toRadians(v.yaw() + 180))); box(e, s.partial, camera, p, cap.collector, l.photo.light(at.getX() - l.photo.ox, at.getY() - l.photo.oy, at.getZ() - l.photo.oz)); } catch (RuntimeException | LinkageError ex) { l.boxes.remove(e); org.slf4j.LoggerFactory.getLogger("Portales Arcanos").warn("Este bloque no se puede dibujar a traves del portal: {}", ex.toString()); break; } }
         lastBeings = count; int o = 2; for (Map.Entry<RenderType, Lote> t : l.models.entrySet()) send(out, t.getKey().hasBlending() ? 5 : o, pose, t.getKey(), t.getValue());
+    }
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity, S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void box(T e, float pt, CameraRenderState camera, PoseStack p, SubmitNodeCollector out, int light) {
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderer<T, S> r = net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(e); if (r == null) return; S s = r.createRenderState(); r.extractRenderState(e, s, pt, Vec3.atCenterOf(e.getBlockPos()), null); s.lightCoords = light; r.submit(s, p, out, camera);
     }
     private static int shade(int c, float k) { return c & 0xFF000000 | (int) ((c >> 16 & 255) * k) << 16 | (int) ((c >> 8 & 255) * k) << 8 | (int) ((c & 255) * k); }
     private static int rgb(float r, float g, float b, float a) { return ch(a) << 24 | ch(r) << 16 | ch(g) << 8 | ch(b); }

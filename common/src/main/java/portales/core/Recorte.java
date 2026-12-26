@@ -9,7 +9,7 @@ public final class Recorte {
     /** Recibe un vertice: posicion en ejes del portal, textura y tono (0..1) por el que se multiplica el color. */
     public interface Salida { void vertex(double x, double y, double z, float u, float v, float shade, int quad); }
     /** Por vertice: x, y, profundidad, u, v, tono. */ public static final int F = 6;
-    public static final double SLAB = .30, NEAR = .30;
+    public static final double SLAB = .30, NEAR = .14;
     private static final int SIDES = 28;
     private final double[] cos = new double[SIDES], sin = new double[SIDES];
     private double ex, ey, dist, sign, radius, push; private boolean all, none;
@@ -23,7 +23,7 @@ public final class Recorte {
     }
     /** +1 si se mira desde el frente. */ public double sign() { return sign; }
     public double depth(double z) { return -z * sign; }
-    private double slab(double d) { return .015 + push + (SLAB - .02) * d / (d + 14); }
+    private double slab(double d) { return .015 + push + (dist < 0 ? .13 : SLAB - .02) * d / (d + 14); }
     /** Descarte rapido con la esfera que envuelve a la cara. */
     public boolean misses(double x, double y, double z, double r) {
         if (none) return true; double d = -z * sign; if (d + r < 0 || dist + d + r < .02) return true; if (all) return false; double back = dist + d - r; if (back < .05) return false;

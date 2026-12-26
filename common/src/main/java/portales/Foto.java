@@ -82,6 +82,8 @@ public final class Foto {
         public BlockState state(int x, int y, int z) { return inside(x, y, z) ? palette[index(x, y, z)] : Blocks.AIR.defaultBlockState(); }
         public int sky(int x, int y, int z) { return inside(x, y, z) ? (raw[li + at(x, y, z)] & 255) >> 4 : 15; }
         public int block(int x, int y, int z) { return inside(x, y, z) ? raw[li + at(x, y, z)] & 15 : 0; }
+        /** Luz para algo que esta en el aire: baja hasta la primera celda cerca de un bloque, que es donde se midio. */
+        public int light(int x, int y, int z) { int s = 0, b = 0, k = 0; for (; k < 24 && y - k >= 0; k++) { s = sky(x, y - k, z); b = block(x, y - k, z); if (s + b > 0 || inside(x, y - k, z) && !palette[index(x, y - k, z)].isAir()) break; } return net.minecraft.util.LightCoordsUtil.pack(Math.max(0, b - k), s + b == 0 && k >= 24 ? 15 : s); }
         public Biome biome(net.minecraft.core.Registry<Biome> r, int x, int z) { return r.byId(biomes[Math.clamp(x / 4, 0, BX - 1) * BZ + Math.clamp(z / 4, 0, BZ - 1)]); }
     }
 }

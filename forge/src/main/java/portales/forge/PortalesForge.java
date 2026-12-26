@@ -39,7 +39,7 @@ public final class PortalesForge {
         var bus = context.getModBusGroup(); for (String n : Portales.SOUNDS) Portales.SOUND.put(n, SOUNDS.register(n, () -> Portales.createSound(n)));
         Portales.portal = PORTAL; Portales.body = BODY; Portales.ring = RING; ENTITIES.register(bus); ITEMS.register(bus); SOUNDS.register(bus);
         BuildCreativeModeTabContentsEvent.BUS.addListener(e -> { if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) e.accept(RING); }); EntityAttributeCreationEvent.BUS.addListener(e -> { e.put(BODY.get(), LivingEntity.createLivingAttributes().build()); });
-        TickEvent.ServerTickEvent.Post.BUS.addListener(e -> { Astral.serverTick(e.server()); }); ServerStoppedEvent.BUS.addListener(e -> { Astral.clear(); });
+        TickEvent.ServerTickEvent.Post.BUS.addListener(e -> { Astral.serverTick(e.server()); }); net.minecraftforge.event.entity.living.MobSpawnEvent.AllowDespawn.BUS.addListener(e -> { if (Astral.near(e.getEntity())) e.setResult(net.minecraftforge.common.util.Result.DENY); }); ServerStoppedEvent.BUS.addListener(e -> { Astral.clear(); });
         Portales.toClient = (p, m) -> NET.send(m, PacketDistributor.PLAYER.with(p)); if (FMLEnvironment.dist == Dist.CLIENT) PortalesForgeClient.init(bus);
     }
     private static void action(Mensajes.Accion m, CustomPayloadEvent.Context c) { if (c.getSender() != null) Astral.action(c.getSender(), m.what()); }

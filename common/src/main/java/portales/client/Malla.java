@@ -44,13 +44,15 @@ final class Malla {
 
     static Malla build(Foto.Abierta f, Mensajes.Vista m, ClientLevel level) {
         Malla r = new Malla(f, m, level); Minecraft mc = Minecraft.getInstance(); BlockStateModelSet models = mc.getModelManager().getBlockStateModelSet(); RandomSource random = RandomSource.create(0); List<BlockStateModelPart> parts = new ArrayList<>(); BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int x = 0; x < Foto.SX; x++) for (int z = 0; z < Foto.SZ; z++) for (int y = 0; y < Foto.SY && r.n < MAX; y++) { int k = f.index(x, y, z); if (k == 0) continue; BlockState s = f.palette[k]; if (s.isAir()) continue; r.fluid(x, y, z, s, mc); if (s.getRenderShape() != RenderShape.MODEL) continue;
+        for (int x = 0; x < Foto.SX; x++) for (int z = 0; z < Foto.SZ; z++) for (int y = 0; y < Foto.SY && r.n < MAX; y++) { int k = f.index(x, y, z); if (k == 0) continue; BlockState s = f.palette[k]; if (s.isAir()) continue; r.fluid(x, y, z, s, mc); if (s.getBlock() instanceof net.minecraft.world.level.block.EntityBlock && r.chests.size() < 200) { r.chests.add(new BlockPos(f.ox + x, f.oy + y, f.oz + z)); r.chestStates.add(s); } if (s.getRenderShape() != RenderShape.MODEL) continue;
             int open = 0; boolean leaves = s.getBlock() instanceof LeavesBlock; for (Direction d : DIRS) { int a = x + d.getStepX(), b = y + d.getStepY(), g = z + d.getStepZ(); if (!Foto.Abierta.inside(a, b, g)) continue; if (r.solid(a, b, g) && !Foto.core(x, y, z)) continue; BlockState o = f.state(a, b, g); if (o == s && (leaves || glass(s))) continue; open |= 1 << d.ordinal(); }
             pos.set(f.ox + x, f.oy + y, f.oz + z); parts.clear(); random.setSeed(s.getSeed(pos)); models.get(s).collectParts(random, parts); Vec3 off = s.getOffset(pos); int[] tints = {-2, -2, -2, -2};
             for (BlockStateModelPart part : parts) for (int i = 0; i <= DIRS.length; i++) { Direction d = i < DIRS.length ? DIRS[i] : null; if (d != null && (open >> d.ordinal() & 1) == 0) continue;
                 for (BakedQuad q : part.getQuads(d)) r.block(q, d, x, y, z, s, pos, off, tints, mc); } }
         return r;
     }
+    private final List<BlockPos> chests = new ArrayList<>(); private final List<BlockState> chestStates = new ArrayList<>();
+    List<BlockEntity> boxes(ClientLevel level) { List<BlockEntity> r = new ArrayList<>(); for (int i = 0; i < chests.size(); i++) try { BlockEntity e = ((net.minecraft.world.level.block.EntityBlock) chestStates.get(i).getBlock()).newBlockEntity(chests.get(i), chestStates.get(i)); if (e != null) { e.setLevel(level); r.add(e); } } catch (RuntimeException ignored) { } return r; }
     private static boolean glass(BlockState s) { String n = s.getBlock().getClass().getSimpleName(); return n.contains("Glass") || n.contains("Transparent"); }
     private boolean solid(int x, int y, int z) { if (!Foto.Abierta.inside(x, y, z)) return false; int k = f.index(x, y, z); return k == 0 || f.palette[k].isSolidRender(); }
 

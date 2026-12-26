@@ -18,7 +18,7 @@ import portales.Portales;
 public final class PortalesClient {
     /** Mientras el jugador cruza, el portal se sigue viendo desde el lado de antes. */ static final class Paso { int side = 1, left; double z = Double.NaN; }
     private static final Map<Integer, Lado> SIDES = new HashMap<>(); private static final WeakHashMap<PortalEntity, Paso> STEPS = new WeakHashMap<>(); private static final RandomSource RANDOM = RandomSource.create(); private static ClientLevel level;
-    public static Mensajes.Estado state = new Mensajes.Estado(false, 0, 0, 0, 0, false); public static int flash, hurt, astral;
+    public static Mensajes.Estado state = new Mensajes.Estado(false, 0, 0, 0, 0, false); public static int flash, hurt, astral; private static int hold;
 
     private PortalesClient() { }
     public static void init() { PortalEntity.client = PortalesClient::portal; }
@@ -29,7 +29,7 @@ public final class PortalesClient {
 
     // ---------------------------------------------------------------- mensajes
     public static void on(Mensajes.Estado s) { if (s.active() && !state.active()) astral = 0; if (s.hit()) hurt = 14; state = s; }
-    public static void on(Mensajes.Cruce c) { flash = 9; }
+    public static void on(Mensajes.Cruce c) { flash = 9; hold = 30; }
     public static void on(Mensajes.Vista v) { lado(v.portal(), true).accept(v); }
     public static void on(Mensajes.Seres s) { ClientLevel l = Minecraft.getInstance().level; if (l != null) lado(s.portal(), true).accept(s, l); }
 
@@ -41,7 +41,7 @@ public final class PortalesClient {
         if (back) Portales.toServer.accept(new Mensajes.Accion(1)); else if (put) Portales.toServer.accept(new Mensajes.Accion(0));
     }
     public static void after(Minecraft mc) {
-        if (mc.level == null || mc.isPaused()) return; if (flash > 0) flash--; if (hurt > 0) hurt--; astral++;
+        if (mc.level == null || mc.isPaused()) return; if (flash > 0) { boolean here = mc.level.getChunkSource().hasChunk(mc.player.getBlockX() >> 4, mc.player.getBlockZ() >> 4); if (here || --hold < 0) flash--; } if (hurt > 0) hurt--; astral++;
         for (var it = SIDES.entrySet().iterator(); it.hasNext(); ) { var e = it.next(); e.getValue().tick(mc.level); if (e.getKey() >= 0 && mc.level.getEntity(e.getKey()) == null && ++e.getValue().unused > 100) it.remove(); }
     }
     private static void portal(PortalEntity p) {
