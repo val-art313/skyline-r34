@@ -39,7 +39,7 @@ public final class GarrasClient {
     public static final class Datos { public final Player p; public final Arnes arnes; final Figura figura = new Figura(); BrazosEntity e; boolean listo; float agachado, agachadoO; Datos(Player p) { this.p = p; arnes = new Arnes(p.getUUID().getLeastSignificantBits()); } }
     private static final Map<Integer, Datos> TODOS = new HashMap<>(); private static final Terreno TERRENO = new Terreno();
     public static final Trepador trepador = new Trepador(); private static final Trepador.Teclas TECLAS = new Trepador.Teclas();
-    public static KeyMapping guardar; public static boolean guardadas; private static boolean salto, llevaba, volaba; private static ClientLevel nivel; private static LocalPlayer yo; private static Estado mandado; private static int desde;
+    public static KeyMapping guardar; public static boolean guardadas; private static boolean salto, llevaba, volaba; private static LocalPlayer sinVolar; private static ClientLevel nivel; private static LocalPlayer yo; private static Estado mandado; private static int desde;
 
     private GarrasClient() { }
     public static KeyMapping crearTecla(KeyMapping.Category c) { return guardar = new KeyMapping("key.garras_mecanicas.guardar", InputConstants.KEY_R, c); }
@@ -48,6 +48,7 @@ public final class GarrasClient {
     // ---------------------------------------------------------------- escalada
     /** Antes del tick del juego: decide la velocidad con la que se va a mover el jugador. */
     public static void antes(Minecraft mc) {
+        if (sinVolar != null) { sinVolar.getAbilities().mayfly = true; sinVolar = null; }
         if (mc.level != nivel) { nivel = mc.level; TODOS.clear(); trepador.soltar(0); mandado = null; } LocalPlayer p = mc.player; if (p != yo) { yo = p; trepador.soltar(0); mandado = null; llevaba = false; }
         if (p == null || mc.level == null || mc.isPaused()) return; boolean puestas = Garras.puestas(p); if (puestas && !llevaba) { guardadas = false; p.sendOverlayMessage(Component.translatable("garras_mecanicas.puestas", Component.keybind("key.jump"), guardar.getTranslatedKeyMessage())); } llevaba = puestas;
         // en creativo, dos toques de espacio son "volar": mientras trepa o recien salto con las garras, no
@@ -63,12 +64,14 @@ public final class GarrasClient {
         }
         // al soltarse vuelve a caer enseguida, sin esperar al servidor
         if (!trepador.activo) { AttributeInstance g = p.getAttribute(Attributes.GRAVITY); if (g != null) g.removeModifier(Servidor.SIN_PESO); }
+        if (p.getAbilities().mayfly && !p.getAbilities().flying && (trepador.activo || trepador.saltando()) && puestas) { sinVolar = p; p.getAbilities().mayfly = false; } // solo durante este tick
         salto = ahora; Estado e = new Estado(trepador.activo, guardadas); if (puestas || mandado != null) if (!e.equals(mandado) || ++desde > 40 && puestas) { mandado = e; desde = 0; Garras.alServidor.accept(e); }
     }
 
     // ---------------------------------------------------------------- brazos
     /** Despues del tick: mueve los brazos de todos los que las llevan puestas. */
     public static void despues(Minecraft mc) {
+        if (sinVolar != null) { sinVolar.getAbilities().mayfly = true; sinVolar = null; }
         ClientLevel l = mc.level; if (l == null || mc.player == null || mc.isPaused()) return;
         for (Player p : l.players()) { boolean si = Garras.puestas(p) && !p.isSpectator() && p.isAlive() && p.distanceToSqr(mc.player) < 128 * 128; Datos d = TODOS.get(p.getId()); if (d != null && (d.p != p || !si)) { quitar(d); TODOS.remove(p.getId()); d = null; } if (si) { if (d == null) TODOS.put(p.getId(), d = new Datos(p)); mover(d, l, p == mc.player); } }
         TODOS.values().removeIf(d -> { boolean fuera = l.getEntity(d.p.getId()) != d.p; if (fuera) quitar(d); return fuera; });
