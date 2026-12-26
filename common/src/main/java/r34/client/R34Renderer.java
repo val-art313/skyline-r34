@@ -23,14 +23,15 @@ import r34.R34Entity;
 import r34.core.CarFrame;
 import r34.core.CarModel;
 import r34.core.CarPainter;
+import r34.core.CarSpec;
 import r34.core.HeadlightMap;
 
 /** Pasa las capas de CarPainter a Minecraft usando solo tipos de render que trae el juego: anda con OpenGL y con Vulkan. */
 public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
     private static final Map<String, Identifier> TEX = new HashMap<>();
-    private CarPainter painter;
+    private final CarSpec spec; private CarPainter painter;
 
-    public R34Renderer(EntityRendererProvider.Context c) { super(c); this.shadowRadius = 0; }
+    public R34Renderer(EntityRendererProvider.Context c, CarSpec spec) { super(c); this.spec = spec; this.shadowRadius = 0; }
     @Override public R34State createRenderState() { return new R34State(); }
 
     @Override public void extractRenderState(R34Entity e, R34State s, float pt) {
@@ -46,12 +47,12 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
     private static float blink(float t) { float k = t % 14; return k < 7 ? Math.min(1, k / 1.6f) : Math.max(0, 1 - (k - 7) / 1.6f); }
 
     @Override public void submit(R34State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
-        super.submit(s, pose, out, camera); if (painter == null) painter = new CarPainter(R34Client.model());
+        super.submit(s, pose, out, camera); if (painter == null) painter = new CarPainter(R34Client.model(spec), spec);
         CarFrame f = s.frame; f.cx = (float) ((camera.pos.x - s.x) / CarModel.SCALE); f.cy = (float) ((camera.pos.y - s.y) / CarModel.SCALE); f.cz = (float) ((camera.pos.z - s.z) / CarModel.SCALE); List<CarPainter.Layer> layers = painter.layers(f); int order = 0;
         if (s.map != null && (f.low || f.high)) { HeadlightMap map = s.map; double x = s.x, y = s.y, z = s.z; send(out, order++, pose, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), 1, sink -> map.emit(x, y, z, f, sink)); }
         for (CarPainter.Layer l : layers) send(out, order++, pose, l.translucent ? RenderTypes.entityTranslucent(tex(l.texture)) : RenderTypes.entityCutout(tex(l.texture)), (float) CarModel.SCALE, l.emitter);
     }
-    private static Identifier tex(String n) { return TEX.computeIfAbsent(n, k -> R34.id("textures/auto/" + k + ".png")); }
+    private static Identifier tex(String n) { return TEX.computeIfAbsent(n, k -> R34.id("textures/" + k + ".png")); }
     private static void send(SubmitNodeCollector out, int order, PoseStack pose, RenderType type, float k, CarPainter.Emitter e) {
         out.order(order).submitCustomGeometry(pose, type, (p, buffer) -> e.emit(sink(p, buffer, k)));
     }

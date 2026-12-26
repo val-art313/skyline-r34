@@ -16,7 +16,7 @@ final class EngineSounds {
         @Override public boolean canStartSilent() { return true; }
         @Override public void tick() { if (car.isRemoved() || ++idle > 40) { stop(); return; } move(); if (cabin) R34Client.cabinRain = vol; volume = Math.max(.0001F, volume + (vol - volume) * (cabin ? .12F : .5F)); pitch = Math.max(.5F, Math.min(2F, pit)); }
     }
-    private static final String[] NAMES = {"motor_bajo", "motor_medio", "motor_alto", "turbo", "derrape", "rodadura", "lluvia_cabina", "agua_ruedas"};
+    private static final String[] NAMES = {"_bajo", "_medio", "_alto", "turbo", "derrape", "rodadura", "lluvia_cabina", "agua_ruedas"};
     private final java.lang.ref.WeakReference<R34Entity> ref; private final Loop[] loops = new Loop[NAMES.length]; private boolean was; private int since; private float load, boost, last, rpm = 950;
     EngineSounds(R34Entity car) { ref = new java.lang.ref.WeakReference<>(car); was = car.engineOn(); since = was ? 100 : 0; }
 
@@ -33,7 +33,7 @@ final class EngineSounds {
         set(car, mc, 6, inside && car.rainOn ? .78f + .22f * sm(4, 32, v) : 0, 1); set(car, mc, 7, car.rainOn && !inside ? sm(3, 25, v) * .8f : 0, .8f + Math.min(.5f, v * .012f));
     }
     private void set(R34Entity car, Minecraft mc, int i, float vol, float pitch) {
-        Loop l = loops[i]; if (l != null && l.isStopped()) l = loops[i] = null; if (l == null) { if (vol < .01f) return; l = loops[i] = new Loop(car, NAMES[i]); l.pit = pitch; mc.getSoundManager().play(l); } l.idle = 0; l.vol = vol; l.pit = pitch;
+        Loop l = loops[i]; if (l != null && l.isStopped()) l = loops[i] = null; if (l == null) { if (vol < .01f) return; l = loops[i] = new Loop(car, i < 3 ? car.spec.motor + NAMES[i] : NAMES[i]); l.pit = pitch; mc.getSoundManager().play(l); } l.idle = 0; l.vol = vol; l.pit = pitch;
     }
     private static void play(R34Entity car, String n, float v, float p) { car.level().playLocalSound(car.getX(), car.getY() + .5, car.getZ(), R34.sound(n), SoundSource.NEUTRAL, v, p, false); }
 }

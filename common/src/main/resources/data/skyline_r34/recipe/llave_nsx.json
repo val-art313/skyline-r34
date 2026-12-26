@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["L  ", "HHV", "LHL"],
+  "key": { "H": "minecraft:iron_ingot", "V": "minecraft:tinted_glass", "L": "minecraft:black_wool" },
+  "result": { "id": "skyline_r34:llave_nsx", "count": 1 }
+}

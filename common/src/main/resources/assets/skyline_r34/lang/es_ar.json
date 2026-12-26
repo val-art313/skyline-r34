@@ -19,5 +19,7 @@
  "subtitles.skyline_r34.escobilla": "Limpiaparabrisas",
  "subtitles.skyline_r34.giro": "Guiño",
  "subtitles.skyline_r34.lluvia_cabina": "Lluvia contra el techo del auto",
- "subtitles.skyline_r34.agua_ruedas": "Las ruedas levantan agua"
+ "subtitles.skyline_r34.agua_ruedas": "Las ruedas levantan agua",
+ "item.skyline_r34.llave_nsx": "Llave del Acura NSX",
+ "entity.skyline_r34.nsx": "Acura NSX Aimgain GT"
 }

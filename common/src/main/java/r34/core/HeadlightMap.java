@@ -11,14 +11,15 @@ public final class HeadlightMap {
     public interface FaceSink { void face(Face f); }
     public interface World { /** caras visibles (sin las tapadas por vecinos) del bloque. */ void faces(int x, int y, int z, FaceSink out); boolean solid(double x, double y, double z); }
     private static final int S = 12; // x y z u v color(bits) nx ny nz (por vertice) + relleno
-    private float[] v = new float[60000]; private int n; private double ox, oy, oz;
+    private float[] v = new float[60000]; private int n; private double ox, oy, oz; private final CarSpec c; private final double lx0, ly0, lz0;
+    public HeadlightMap(CarSpec spec) { c = spec; lx0 = c.low[0]; ly0 = c.low[1]; lz0 = c.low[2]; }
     public int vertices() { return n / S; }
     public void clear() { n = 0; }
 
     /** Junta las caras que puede tocar el haz. Llamar cada pocos ticks. */
     public void update(double cx, double cy, double cz, CarFrame f, World w) {
         n = 0; ox = Math.floor(cx); oy = Math.floor(cy); oz = Math.floor(cz); float[] m = CarPainter.carMatrix(f.yaw, f.pitch, f.roll);
-        double lx = cx + (m[1] * .625 + m[2] * 2.3) * K, ly = cy + (m[5] * .625 + m[6] * 2.3) * K, lz = cz + (m[9] * .625 + m[10] * 2.3) * K, fx = m[2], fz = m[10], fl = Math.hypot(fx, fz); fx /= fl; fz /= fl;
+        double lx = cx + (m[1] * ly0 + m[2] * lz0) * K, ly = cy + (m[5] * ly0 + m[6] * lz0) * K, lz = cz + (m[9] * ly0 + m[10] * lz0) * K, fx = m[2], fz = m[10], fl = Math.hypot(fx, fz); fx /= fl; fz /= fl;
         int R = f.high ? 42 : 30, by = (int) Math.floor(ly); double hw = f.high ? .75 : 1.05;
         int x0 = (int) Math.floor(Math.min(lx, lx + fx * R) - R * .5), x1 = (int) Math.ceil(Math.max(lx, lx + fx * R) + R * .5), z0 = (int) Math.floor(Math.min(lz, lz + fz * R) - R * .5), z1 = (int) Math.ceil(Math.max(lz, lz + fz * R) + R * .5);
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
@@ -49,7 +50,7 @@ public final class HeadlightMap {
         if (n == 0) return; float[] m = CarPainter.carMatrix(f.yaw, f.pitch, f.roll); float dx = (float) (ox - cx), dy = (float) (oy - cy), dz = (float) (oz - cz); float[] al = new float[4];
         for (int q = 0; q < n; q += 4 * S) { float mx = 0;
             for (int k = 0; k < 4; k++) { int o = q + k * S; float x = v[o] + dx, y = v[o + 1] + dy, z = v[o + 2] + dz; double lum = 0;
-                for (int i = -1; i <= 1; i += 2) { double px = x - (m[0] * .6 * i + m[1] * .625 + m[2] * 2.25) * K, py = y - (m[4] * .6 * i + m[5] * .625 + m[6] * 2.25) * K, pz = z - (m[8] * .6 * i + m[9] * .625 + m[10] * 2.25) * K; double d2 = px * px + py * py + pz * pz, d = Math.sqrt(d2) + 1e-6;
+                for (int i = -1; i <= 1; i += 2) { double px = x - (m[0] * lx0 * i + m[1] * ly0 + m[2] * lz0) * K, py = y - (m[4] * lx0 * i + m[5] * ly0 + m[6] * lz0) * K, pz = z - (m[8] * lx0 * i + m[9] * ly0 + m[10] * lz0) * K; double d2 = px * px + py * py + pz * pz, d = Math.sqrt(d2) + 1e-6;
                     double b = beam(m[0] * px + m[4] * py + m[8] * pz, m[1] * px + m[5] * py + m[9] * pz, m[2] * px + m[6] * py + m[10] * pz, f.low, f.high); if (b < 1e-4) continue; double nl = Math.max(0, -(px * v[o + 7] + py * v[o + 8] + pz * v[o + 9]) / d); lum += b * 1700 / (d2 + 70) * (nl * .92 + .05); }
                 float a = (float) (1 - Math.exp(-lum * 1.15)) * .97f; al[k] = a; mx = Math.max(mx, a); }
             if (mx < .006f) continue;

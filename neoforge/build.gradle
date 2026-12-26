@@ -14,13 +14,20 @@ sourceSets.main {
     resources.srcDir '../common/src/main/resources'
 }
 
+// Prueba automatica del juego con NeoForge: no va en el .jar del mod
+sourceSets { prueba { compileClasspath += main.output; runtimeClasspath += main.output } }
+
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo(sourceSets.prueba)
     runs {
-        client { client() }
+        client { client(); if (System.getenv('CI') != null) programArguments.addAll('--quickPlaySingleplayer', 'prueba') }
         server { server(); programArgument '--nogui' }
     }
-    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+        skyline_r34_prueba { sourceSet(sourceSets.prueba) }
+    }
 }
 
 var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {

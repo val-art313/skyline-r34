@@ -17,13 +17,16 @@ import r34.R34Entity;
 import r34.client.Hud;
 import r34.client.R34Client;
 import r34.client.R34Renderer;
+import r34.core.CarSpec;
 
 public final class R34FabricClient implements ClientModInitializer {
-    @Override @SuppressWarnings({"unchecked", "rawtypes"}) public void onInitializeClient() {
-        R34Client.init(); R34.sendToServer = ClientPlayNetworking::send;
-        EntityRendererProvider<R34Entity> provider = R34Renderer::new;
-        ResourceKey key = ResourceKey.create(ClientRegistries.ENTITY_RENDERER, R34.id("skyline"));
+    @SuppressWarnings({"unchecked", "rawtypes"}) private static void renderer(String name, CarSpec spec) {
+        EntityRendererProvider<R34Entity> provider = c -> new R34Renderer(c, spec); ResourceKey key = ResourceKey.create(ClientRegistries.ENTITY_RENDERER, R34.id(name));
         Registry.register((WritableRegistry) BuiltInClientRegistries.ENTITY_RENDERER, key, provider);
+    }
+    @Override public void onInitializeClient() {
+        R34Client.init(); R34.sendToServer = ClientPlayNetworking::send;
+        renderer("skyline", CarSpec.R34); renderer("nsx", CarSpec.NSX);
         for (KeyMapping k : R34Client.keys(KeyMapping.Category.register(R34.id("auto")))) KeyMappingHelper.registerKeyMapping(k);
         ClientTickEvents.END_CLIENT_TICK.register(R34Client::tick);
         HudElementRegistry.addLast(R34.id("tablero"), Hud::draw);

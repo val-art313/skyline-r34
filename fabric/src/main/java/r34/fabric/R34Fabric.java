@@ -13,13 +13,14 @@ import net.minecraft.world.item.Item;
 import r34.DrivePayload;
 import r34.R34;
 import r34.R34Entity;
+import r34.core.CarSpec;
 
 public final class R34Fabric implements ModInitializer {
     @Override public void onInitialize() {
         for (String n : R34.SOUND_NAMES) { SoundEvent s = Registry.register(BuiltInRegistries.SOUND_EVENT, R34.id(n), R34.createSound(n)); R34.SOUNDS.put(n, () -> s); }
-        EntityType<R34Entity> type = R34.createEntityType(); Registry.register(BuiltInRegistries.ENTITY_TYPE, R34.id("skyline"), type); R34.entity = () -> type;
-        Item item = R34.createItem(); Registry.register(BuiltInRegistries.ITEM, R34.ITEM_KEY, item); R34.item = () -> item;
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> tab.accept(item));
+        EntityType<R34Entity> type = R34.createEntityType(CarSpec.R34), nsx = R34.createEntityType(CarSpec.NSX); Registry.register(BuiltInRegistries.ENTITY_TYPE, R34.id("skyline"), type); Registry.register(BuiltInRegistries.ENTITY_TYPE, R34.id("nsx"), nsx); R34.entity = () -> type; R34.nsxEntity = () -> nsx;
+        Item item = R34.createItem(CarSpec.R34), nsxItem = R34.createItem(CarSpec.NSX); Registry.register(BuiltInRegistries.ITEM, R34.ITEM_KEY, item); Registry.register(BuiltInRegistries.ITEM, R34.NSX_ITEM_KEY, nsxItem); R34.item = () -> item; R34.nsxItem = () -> nsxItem;
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> { tab.accept(item); tab.accept(nsxItem); });
         PayloadTypeRegistry.serverboundPlay().register(DrivePayload.TYPE, DrivePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(DrivePayload.TYPE, (payload, context) -> R34.handle(payload, context.player()));
     }

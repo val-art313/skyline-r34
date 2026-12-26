@@ -36,7 +36,7 @@ jobs:
     needs: jar
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -63,9 +63,41 @@ jobs:
           path: |
             registro-capturas.txt
             fotos
+  # Servidor dedicado y juego completo con NeoForge.
+  neoforge:
+    needs: jar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libgl1-mesa-dri xvfb imagemagick
+      - name: servidor y juego
+        shell: bash
+        run: |
+          chmod +x gradlew; mkdir -p neoforge/run/saves fotos-neo; cd neoforge/run
+          echo eula=true > eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\ngenerate-structures=false\nlevel-name=world\nmax-tick-time=-1\n' > server.properties
+          printf 'onboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\npauseOnLostFocus:false\nrenderDistance:6\n' > options.txt; cd ../..
+          timeout 900 ./gradlew -p neoforge runServer --stacktrace > registro-servidor.txt 2>&1; echo "servidor: $?"
+          cp -r neoforge/run/world neoforge/run/saves/prueba && rm -f neoforge/run/saves/prueba/session.lock
+          export CI=1; Xvfb :7 -screen 0 1600x900x24 & sleep 2; export DISPLAY=:7
+          ( for i in $(seq 1 90); do sleep 6; import -window root fotos-neo/$(printf %03d $i).jpg 2>/dev/null; done ) & F=$!
+          timeout 700 ./gradlew -p neoforge runClient --stacktrace > registro-cliente.txt 2>&1; echo "juego: $?"; kill $F
+          cp -r neoforge/run/crash-reports fotos-neo/ 2>/dev/null; grep -h "Skyline R34\]" registro-servidor.txt registro-cliente.txt
+          grep -q "terminado" registro-cliente.txt && ! grep -h "Skyline R34\]" registro-servidor.txt registro-cliente.txt | grep -q MAL
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: neoforge-jugando
+          path: |
+            registro-servidor.txt
+            registro-cliente.txt
+            fotos-neo
   # Deja los .jar y las fotos en la rama "descargas", para bajarlos con un enlace directo.
   descargas:
-    needs: [jar, capturas]
+    needs: [jar, capturas, neoforge]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     permissions:
@@ -80,6 +112,7 @@ jobs:
           mkdir salida && cd salida
           find ../todo -name '*.jar' -exec cp {} . \;
           mkdir -p capturas && cp -r ../todo/capturas-del-juego/. capturas/ || true
+          mkdir -p neoforge && cp -r ../todo/neoforge-jugando/. neoforge/ || true
           git init -q -b descargas && git add -A
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Mods y capturas de ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" descargas

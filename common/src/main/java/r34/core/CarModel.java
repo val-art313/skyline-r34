@@ -19,10 +19,6 @@ public final class CarModel {
     // materiales
     public static final int PAINT = 0, BASE = 1, COLOURED = 2, INTERIOR = 3, TILLING = 4, ENGINE = 5, BADGE = 6, CARBON = 7, GRILLE1 = 8, GRILLE2 = 9, GRILLE3 = 10,
             GRILLE4 = 11, LIGHT = 12, PLATE = 13, TEXTURED = 14, TIRE = 15, CAL_GLOSS = 16, CAL_M = 17, CAL_BADGE = 18, WINDOW = 19, LENS = 20, RED_GLASS = 21, AMBER_GLASS = 22;
-    public static final double[][] PIVOT = {{0, 0, 0}, {-.361, .828, .322}, {-.654, .85, .868}, {.026, .875, 1.007},
-            {.739, .3118, 1.395}, {-.739, .3118, 1.395}, {.744, .309, -1.274}, {-.744, .309, -1.274}, {.739, .3118, 1.395}, {-.739, .3118, 1.395}, {.744, .309, -1.274}, {-.744, .309, -1.274}};
-    static final double[] STEER_AXIS = {0, -.29998, .95394}, WIPER_AXIS = {0, .92213, .38689};
-
     public final Mesh[][] lods;
     /** gotas quietas: x y z nx ny nz vidrio(0/1). */ public final float[] still; public final int stillCount;
     /** gotas que resbalan: recorridos de pathLen puntos x y z nx ny nz. */ public final float[] paths; public final int pathCount, pathLen;

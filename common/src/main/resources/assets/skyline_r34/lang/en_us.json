@@ -19,5 +19,7 @@
  "subtitles.skyline_r34.escobilla": "Wipers",
  "subtitles.skyline_r34.giro": "Turn signal",
  "subtitles.skyline_r34.lluvia_cabina": "Rain drums on the car roof",
- "subtitles.skyline_r34.agua_ruedas": "Wheels splash water"
+ "subtitles.skyline_r34.agua_ruedas": "Wheels splash water",
+ "item.skyline_r34.llave_nsx": "Acura NSX Key",
+ "entity.skyline_r34.nsx": "Acura NSX Aimgain GT"
 }

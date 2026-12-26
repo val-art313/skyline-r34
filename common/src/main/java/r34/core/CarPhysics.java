@@ -1,7 +1,7 @@
 package r34.core;
 
 /**
- * Dinamica del Skyline GT-R R34. No depende de Minecraft: la usan igual Fabric, NeoForge y Forge.
+ * Dinamica de los autos. No depende de Minecraft: la usan igual Fabric, NeoForge y Forge.
  * Unidades SI. Ejes locales: +Z adelante, +X izquierda (igual que el modelo), +Y arriba.
  */
 public final class CarPhysics {
@@ -15,26 +15,19 @@ public final class CarPhysics {
     }
     public static final class Input { public double throttle, brake, steer; public boolean handbrake; public boolean rain; }
 
-    // Ficha del R34 GT-R; posiciones de rueda medidas en el modelo
-    public static final double MASS = 1560, IZZ = 2650, IXX = 520, IYY = 2350, CG_H = 0.48;
-    public static final double LF = 1.395 - 0.18, LR = 1.274 + 0.18, TRACK = 0.742, R = 0.325;
-    static final double[] GEAR = {3.827, 2.360, 1.685, 1.312, 1.000, 0.793};
-    static final double REVERSE = 3.280, FINAL = 3.545, EFF = 0.86, CDA = 0.34 * 2.08, RHO = 1.2, CLA = 0.35;
-    static final double IDLE = 950, REDLINE = 8000;
-    static final double WHEEL_I = 1.25, SPRING = 42000, DAMP_C = 4300, DAMP_R = 5600, ARB = 18000, REST = 0.095, TRAVEL = 0.20;
-    // rpm -> Nm (RB26DETT, 392 Nm a 4400)
-    static final double[] TX = {900, 2000, 3000, 3600, 4400, 5600, 6800, 7600, 8200};
-    static final double[] TY = {165, 245, 320, 375, 392, 375, 325, 255, 60};
+    static final double EFF = .86, RHO = 1.2, WHEEL_I = 1.25, DAMP_C = 4300, DAMP_R = 5600, ARB = 18000, REST = .095, TRAVEL = .20;
+    public final CarSpec c; private final double MASS, IZZ, IXX, IYY, CG_H, LF, LR, TRACK, R, SPRING, REVERSE, FINAL, CDA, CLA, IDLE, REDLINE; private final double[] GEAR, TX, TY;
+    public CarPhysics(CarSpec spec) { c = spec; MASS = c.mass; IZZ = c.izz; IXX = c.ixx; IYY = c.iyy; CG_H = c.cgH; LF = c.axleF - c.cgZ; LR = c.cgZ - c.axleR; TRACK = c.track; R = c.wheelR; SPRING = 42000 * c.mass / 1560; REVERSE = c.reverse; FINAL = c.finalDrive; CDA = c.cda; CLA = c.cla; IDLE = c.idle; REDLINE = c.redline; GEAR = c.gears; TX = c.torqueX; TY = c.torqueY; rpm = IDLE; rearShare = c.rearBase; }
 
     public double x, y, z, yaw, pitch, roll;      // y = piso del modelo (y=0 del modelo)
     public double vx, vy, vz, wYaw, wPitch, wRoll;
-    public double steer, rpm = IDLE; public int gear = 1; // -1 marcha atras
+    public double steer, rpm; public int gear = 1; // -1 marcha atras
     public final double[] wheelW = new double[4], spin = new double[4], comp = new double[4], slip = new double[4];
     public final boolean[] contact = new boolean[4];
     public double lastImpact; public boolean abs;
-    private double shift, clutch, ax, rearShare = 0.98; private final double[] fx = new double[4];
+    private double shift, clutch, ax, rearShare; private final double[] fx = new double[4];
 
-    static double torque(double rpm) {
+    double torque(double rpm) {
         for (int i = 1; i < TX.length; i++) if (rpm <= TX[i]) {
             double k = Math.max(0, (rpm - TX[i - 1]) / (TX[i] - TX[i - 1])); return TY[i - 1] + (TY[i] - TY[i - 1]) * k; }
         return 0;
@@ -55,6 +48,9 @@ public final class CarPhysics {
                 if (h > ref) ref = h; double t = d / L, f = h - cellStep() * t * t * (3 - 2 * t) * Math.max(1, (h - h0) / cellStep()); if (f > best) best = f; } }
         return best; }
     private double cellStep() { return Math.max(.5, cell); }
+    /** El centro de masa no es el origen del modelo: estas cuentas pasan de uno al otro. */
+    public double modelX() { return x - c.cgZ * Math.sin(yaw) * Math.cos(pitch); } public double modelZ() { return z - c.cgZ * Math.cos(yaw) * Math.cos(pitch); } public double modelY() { return y + c.cgZ * Math.sin(pitch); }
+    public void setModel(double mx, double my, double mz) { x = mx + c.cgZ * Math.sin(yaw) * Math.cos(pitch); z = mz + c.cgZ * Math.cos(yaw) * Math.cos(pitch); y = my - c.cgZ * Math.sin(pitch); }
     public double forward() { return vx * Math.sin(yaw) + vz * Math.cos(yaw); }
     public double speedKmh() { return Math.hypot(vx, vz) * 3.6; }
     /** Un tick de Minecraft (1/20 s) = 25 pasos internos. */
@@ -76,9 +72,9 @@ public final class CarPhysics {
         if (shift > 0) shift -= dt;
         else if (gear > 0) {
             double bodyRpm = Math.max(0, vf) / R * drv * 60 / (2 * Math.PI);
-            double up = th > .8 ? 7700 : 3200 + 4000 * th, dn = th > .8 ? 4300 : 1500 + 1500 * th;
-            if (gear < 6 && wheelRpm > up && bodyRpm > up * .80) { gear++; shift = .22; }
-            else if (gear > 1 && bodyRpm < dn && bodyRpm * GEAR[gear - 2] / GEAR[gear - 1] < up * .72) { gear--; shift = .18; }
+            double up = th > .8 ? REDLINE - 300 : 3200 + 4000 * th, dn = th > .8 ? 4300 : 1500 + 1500 * th;
+            if (gear < GEAR.length && wheelRpm > up && bodyRpm > up * .80) { gear++; shift = c.shiftTime; }
+            else if (gear > 1 && bodyRpm < dn && bodyRpm * GEAR[gear - 2] / GEAR[gear - 1] < up * .72) { gear--; shift = c.shiftTime * .8; }
         }
         double launch = th > .05 ? IDLE + (4200 - IDLE) * th : IDLE, target = Math.max(wheelRpm, launch * (shift > 0 ? .8 : 1));
         rpm += (Math.min(target, REDLINE) - rpm) * Math.min(1, dt * 14);
@@ -88,7 +84,7 @@ public final class CarPhysics {
         if (tq > 0 && !in.handbrake) { double over = 0; for (int i = 0; i < 4; i++) over = Math.max(over, wheelW[i] * R - Math.abs(vf)); tq *= 1 - .85 * clamp((over - 1.6 - sp * .06) / 2.5, 0, 1) * (1 - hand); } // control de traccion
         double axle = tq * drv * EFF;
         // ATTESA: trasera hasta que patina, luego manda hasta 50% adelante
-        double slipR = .5 * (wheelW[2] + wheelW[3]) * R - vf, wantR = clamp(.98 - Math.max(0, Math.abs(slipR) - .15) * .55 - Math.abs(ax) * .035, .5, .98);
+        double slipR = .5 * (wheelW[2] + wheelW[3]) * R - vf, wantR = clamp(c.rearBase - Math.max(0, Math.abs(slipR) - .15) * .55 - (c.rearBase > .9 ? Math.abs(ax) * .035 : 0) + Math.max(0, .5 * (wheelW[0] + wheelW[1]) * R - vf - .15) * .4, .5, .98); // si patina adelante, manda mas atras
         rearShare += (wantR - rearShare) * Math.min(1, dt * 18);
 
         double Fx = -.5 * RHO * CDA * vf * Math.abs(vf), Fz = -.9 * RHO * vl * Math.abs(vl), Fy = -MASS * 9.81, My = 0, Mp = 0, Mr = 0;
@@ -155,11 +151,11 @@ public final class CarPhysics {
     private static double top(Ground g, double x, double z, double max) { double h = g.height(x, z, max); return g.solid(x, h + .06, z) ? Double.NEGATIVE_INFINITY : h; }
     /** Paragolpes y costados contra bloques: frena, empuja y hace girar. Los escalones de hasta climb los sube la suspension. */
     private void collide(Ground g, double dt) {
-        double sy = Math.sin(yaw), cy = Math.cos(yaw), cz = -.18 + .18; double ox = 0, oz = 0, ow = 0, px = 0, pz = 0; int n = 0; double[] X = {.9, .75, .6, .45, .3, .15, 0, -.15, -.3, -.45, -.6, -.75, -.9}, Z = {2.46, 1.0, 0, -1.1, -2.10};
-        for (double lx : X) for (double lz0 : Z) { if (Math.abs(lx) < .9 && Math.abs(lz0) < 2) continue; // en los paragolpes, un punto cada 15 cm: ni un poste pasa entre medio
-            double lz = lz0 - .18 + cz, wx = x + lx * cy + lz * sy, wz = z - lx * sy + lz * cy, py = y + climb + .04 - lz * Math.sin(pitch) + lx * Math.sin(roll);
+        double sy = Math.sin(yaw), cy = Math.cos(yaw), ox = 0, oz = 0, ow = 0, px = 0, pz = 0; int n = 0; double hw = c.halfWidth; int nx0 = (int) Math.ceil(hw / .15);
+        for (int ix = -nx0; ix <= nx0; ix++) for (int iz = 0; iz < 5; iz++) { if (Math.abs(ix) < nx0 && iz > 0 && iz < 4) continue; // en los paragolpes, un punto cada 15 cm: ni un poste pasa entre medio
+            double lx = hw * ix / nx0, lz = (iz == 0 ? c.front : iz == 4 ? c.rear : c.front + (c.rear - c.front) * iz / 4) - c.cgZ, wx = x + lx * cy + lz * sy, wz = z - lx * sy + lz * cy, py = y + climb + .04 - lz * Math.sin(pitch) + lx * Math.sin(roll);
             if (!g.solid(wx, py, wz)) continue;
-            if (Math.abs(lz) > 1.4) { // recorre el voladizo: una escalera subible no es una pared
+            if (iz == 0 || iz == 4) { // recorre el voladizo: una escalera subible no es una pared
                 double a0 = lz > 0 ? LF : -LR, h = y - a0 * Math.sin(pitch); h = Math.max(h - .3, top(g, x + lx * cy + a0 * sy, z - lx * sy + a0 * cy, h + climb));
                 for (int k = 1; k <= 5; k++) { double q = a0 + (lz - a0) * k / 5; h = Math.max(h, top(g, x + lx * cy + q * sy, z - lx * sy + q * cy, h + climb)); }
                 if (!g.solid(wx, h + climb + .04, wz)) continue; }

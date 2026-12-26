@@ -15,6 +15,7 @@ import r34.R34Entity;
 import r34.core.CarFrame;
 import r34.core.CarModel;
 import r34.core.CarPhysics;
+import r34.core.CarSpec;
 import r34.core.HeadlightMap;
 
 /** Lado del jugador: teclas, luces, sonidos y datos que necesita el dibujo. */
@@ -22,7 +23,7 @@ public final class R34Client implements R34Entity.Driver {
     public static final R34Client INSTANCE = new R34Client();
     public static KeyMapping lights, horn, left, right;
     /** Cuantas veces se callo la lluvia de afuera (lo mira la prueba). */ public static int rainMuted; public static float cabinRain;
-    private static CarModel model;
+    private static final java.util.Map<CarSpec, CarModel> MODELS = new java.util.HashMap<>();
     private final WeakHashMap<R34Entity, HeadlightMap> maps = new WeakHashMap<>(); private final WeakHashMap<R34Entity, EngineSounds> sounds = new WeakHashMap<>();
     private int beam; private boolean turnL, turnR; private float turned; private R34Entity current; private double throttle;
 
@@ -36,9 +37,8 @@ public final class R34Client implements R34Entity.Driver {
     }
     public static void init() { R34Entity.driver = INSTANCE; }
 
-    public static CarModel model() {
-        if (model == null) try (InputStream a = R34.class.getResourceAsStream("/assets/skyline_r34/auto/auto.bin"); InputStream b = R34.class.getResourceAsStream("/assets/skyline_r34/auto/gotas.bin")) { if (a == null || b == null) throw new IOException("faltan los archivos del modelo"); model = CarModel.load(a, b); } catch (IOException e) { throw new IllegalStateException("Skyline R34: no se pudo leer el modelo", e); }
-        return model;
+    public static synchronized CarModel model(CarSpec s) {
+        return MODELS.computeIfAbsent(s, k -> { String d = "/assets/skyline_r34/" + k.dir + "/"; try (InputStream a = R34.class.getResourceAsStream(d + "auto.bin"); InputStream b = R34.class.getResourceAsStream(d + "gotas.bin")) { if (a == null || b == null) throw new IOException("faltan los archivos del modelo " + k.dir); return CarModel.load(a, b); } catch (IOException e) { throw new IllegalStateException("Skyline R34: no se pudo leer el modelo", e); } });
     }
     static R34Entity driving() { LocalPlayer p = Minecraft.getInstance().player; return p != null && p.getVehicle() instanceof R34Entity c && c.isLocalDriver() ? c : null; }
 
@@ -60,7 +60,7 @@ public final class R34Client implements R34Entity.Driver {
     }
     @Override public void clientTick(R34Entity car) {
         Minecraft mc = Minecraft.getInstance(); if (mc.player == null) return; double d = car.distanceToSqr(mc.player); boolean on = (car.flags() & 3) != 0;
-        if (on && car.dark() > .1f && d < 56 * 56) { if ((car.tickCount + car.getId()) % 3 == 0) { CarFrame f = new CarFrame(); f.yaw = (float) -Math.toRadians(car.getYRot()); f.pitch = (float) Math.toRadians(car.getXRot()); f.roll = (float) Math.toRadians(car.rollNow); f.low = true; f.high = (car.flags() & DrivePayload.HIGH) != 0; maps.computeIfAbsent(car, c -> new HeadlightMap()).update(car.getX(), car.getY(), car.getZ(), f, new BlockFaces(car.level())); } } else maps.remove(car);
+        if (on && car.dark() > .1f && d < 56 * 56) { if ((car.tickCount + car.getId()) % 3 == 0) { CarFrame f = new CarFrame(); f.yaw = (float) -Math.toRadians(car.getYRot()); f.pitch = (float) Math.toRadians(car.getXRot()); f.roll = (float) Math.toRadians(car.rollNow); f.low = true; f.high = (car.flags() & DrivePayload.HIGH) != 0; maps.computeIfAbsent(car, c -> new HeadlightMap(c.spec)).update(car.getX(), car.getY(), car.getZ(), f, new BlockFaces(car.level())); } } else maps.remove(car);
         if (car.isLocalDriver() && (car.flags() & (DrivePayload.LEFT | DrivePayload.RIGHT)) != 0 && car.tickCount % 7 == 0) car.level().playLocalSound(car.getX(), car.getY() + 1, car.getZ(), R34.sound("giro"), SoundSource.NEUTRAL, .3F, car.tickCount % 14 == 0 ? 1.05F : .92F, false);
         if (d < 72 * 72) sounds.computeIfAbsent(car, EngineSounds::new).tick(car.isLocalDriver() ? (float) throttle : -1); else sounds.remove(car);
     }

@@ -124,5 +124,32 @@
     "attenuation_distance": 40
    }
   ]
+ },
+ "nsx_bajo": {
+  "subtitle": "subtitles.skyline_r34.motor_bajo",
+  "sounds": [
+   {
+    "name": "skyline_r34:nsx_bajo",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "nsx_medio": {
+  "subtitle": "subtitles.skyline_r34.motor_medio",
+  "sounds": [
+   {
+    "name": "skyline_r34:nsx_medio",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "nsx_alto": {
+  "subtitle": "subtitles.skyline_r34.motor_alto",
+  "sounds": [
+   {
+    "name": "skyline_r34:nsx_alto",
+    "attenuation_distance": 64
+   }
+  ]
  }
 }

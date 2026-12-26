@@ -31,6 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import r34.core.BlockGround;
 import r34.core.CarModel;
 import r34.core.CarPhysics;
+import r34.core.CarSpec;
 import r34.core.ScaledGround;
 
 /**
@@ -55,21 +56,20 @@ public class R34Entity extends Entity {
     private static final EntityDataAccessor<Integer> FLAGS = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> GEAR = SynchedEntityData.defineId(R34Entity.class, EntityDataSerializers.INT);
 
-    /** Asientos: conductor a la derecha. Metros en ejes del auto (x izquierda, z adelante); y es la altura de los ojos. */
-    private static final double[][] SEATS = {{-.37, 1.03, -.28}, {.37, 1.03, -.28}, {-.33, .98, -.95}, {.33, .98, -.95}};
+    /** Que auto es: medidas, motor y asientos. */ public final CarSpec spec;
 
     /** Escalon que sube, en metros del auto: un bloque entero (0,66) si; una valla o dos bloques, no. */ public static final double CLIMB = .80;
     private static final double K = CarModel.SCALE; // la fisica y las medidas de abajo van en metros del auto; el mundo, en bloques
-    public final CarPhysics physics = new CarPhysics();
+    public final CarPhysics physics;
     private final LevelBlocks blocks; private final BlockGround ground; private final ScaledGround scaled; private final CarPhysics.Input input = new CarPhysics.Input();
     /** Suciedad 0..1: nieve que levantan las ruedas, nieve que cae encima, arena, y cuanto de esa arena es roja. */ private float snow, cover, sand, red;
     /** Le esta lloviendo encima. */ public boolean rainOn;
-    private boolean ready, wasLocal, hornHeld; private float hits; private int sinceHit;
+    private boolean ready, wasLocal, hornHeld; private int still; private float hits; private int sinceHit;
     // solo para dibujar
     public final float[] spin = new float[4], spinO = new float[4], susp = new float[4], suspO = new float[4];
     public float rollO, rollNow, steerO, steerNow, wipe, wipeO, wet, wetO; private double wipeClock; private int wipeSide;
 
-    public R34Entity(EntityType<? extends R34Entity> type, Level level) { super(type, level); this.blocksBuilding = true; this.blocks = new LevelBlocks(level); this.ground = new BlockGround(blocks); this.scaled = new ScaledGround(ground); physics.cell = 1 / K; physics.climb = CLIMB; }
+    public R34Entity(EntityType<? extends R34Entity> type, Level level, CarSpec spec) { super(type, level); this.spec = spec; this.physics = new CarPhysics(spec); this.blocksBuilding = true; this.blocks = new LevelBlocks(level); this.ground = new BlockGround(blocks); this.scaled = new ScaledGround(ground); physics.cell = 1 / K; physics.climb = CLIMB; }
 
     public void place(double x, double y, double z, float yaw) { setPos(x, y, z); setYRot(yaw); setXRot(0); setOldPosAndRot(); ready = false; box(); }
 
@@ -102,8 +102,8 @@ public class R34Entity extends Entity {
 
     /** Copia posicion y velocidad de la entidad a la fisica. */
     private void syncPhysics(float speed) {
-        CarPhysics p = physics; p.x = getX() / K; p.y = getY() / K; p.z = getZ() / K; p.yaw = -Math.toRadians(getYRot()); p.pitch = Math.toRadians(getXRot()); p.roll = Math.toRadians(entityData.get(ROLL));
-        p.vx = Math.sin(p.yaw) * speed; p.vz = Math.cos(p.yaw) * speed; p.vy = 0; p.wYaw = p.wPitch = p.wRoll = 0; for (int i = 0; i < 4; i++) p.wheelW[i] = speed / CarPhysics.R; ready = true;
+        CarPhysics p = physics; p.yaw = -Math.toRadians(getYRot()); p.pitch = Math.toRadians(getXRot()); p.setModel(getX() / K, getY() / K, getZ() / K); p.roll = Math.toRadians(entityData.get(ROLL));
+        p.vx = Math.sin(p.yaw) * speed; p.vz = Math.cos(p.yaw) * speed; p.vy = 0; p.wYaw = p.wPitch = p.wRoll = 0; for (int i = 0; i < 4; i++) p.wheelW[i] = speed / spec.wheelR; ready = true;
     }
     private void simulate() {
         // sin el terreno cargado no se simula: el auto caeria al vacio
@@ -113,7 +113,7 @@ public class R34Entity extends Entity {
         if (water) { input.throttle = 0; physics.vx *= .90; physics.vz *= .90; physics.vy = Math.max(physics.vy * .85, -2.5); }
         ground.begin(getY()); physics.tick(input, scaled);
         if (!Double.isFinite(physics.x + physics.y + physics.z + physics.yaw + physics.vx)) { syncPhysics(0); return; }
-        setPos(physics.x * K, physics.y * K, physics.z * K); setYRot((float) -Math.toDegrees(physics.yaw)); setXRot((float) Math.toDegrees(physics.pitch));
+        setPos(physics.modelX() * K, physics.modelY() * K, physics.modelZ() * K); setYRot((float) -Math.toDegrees(physics.yaw)); setXRot((float) Math.toDegrees(physics.pitch));
         setDeltaMovement(physics.vx * K / 20, physics.vy * K / 20, physics.vz * K / 20);
     }
     private void driveLocal() {
@@ -127,7 +127,7 @@ public class R34Entity extends Entity {
     }
     private void followServer() {
         ready = false; rollNow += (entityData.get(ROLL) - rollNow) * .5f; steerNow += (entityData.get(STEER) - steerNow) * .5f;
-        float s = entityData.get(SPEED) / (float) CarPhysics.R / 20; for (int i = 0; i < 4; i++) { spin[i] += s; susp[i] *= .7f; }
+        float s = entityData.get(SPEED) / (float) spec.wheelR / 20; for (int i = 0; i < 4; i++) { spin[i] += s; susp[i] *= .7f; }
     }
     private void animate() {
         boolean rain = rainOn = level().isRainingAt(BlockPos.containing(getX(), getY() + 2.3, getZ())); wet += rain ? (1 - wet) * .02f : -Math.min(wet, .005f); if (wet > .995f) wet = 1;
@@ -135,14 +135,14 @@ public class R34Entity extends Entity {
         dust();
         // humo de las gomas y agua que levantan
         float slip = slip(), v = Math.abs(speed()); double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw), cy = Math.cos(yaw);
-        if (slip > .35f || rain && v > 8) for (int i = 0; i < 2; i++) { double lx = (i == 0 ? .74 : -.74) * K, lz = -1.4 * K, x = getX() + lx * cy + lz * sy, z = getZ() - lx * sy + lz * cy;
+        if (slip > .35f || rain && v > 8) for (int i = 0; i < 2; i++) { double lx = (i == 0 ? spec.track : -spec.track) * K, lz = (spec.axleR - .12) * K, x = getX() + lx * cy + lz * sy, z = getZ() - lx * sy + lz * cy;
             if (rain && v > 8) level().addParticle(ParticleTypes.SPLASH, x + random.nextGaussian() * .15, getY() + .1, z + random.nextGaussian() * .15, -sy * v * .03, .1, -cy * v * .03);
             else if (random.nextFloat() < slip) level().addParticle(ParticleTypes.CLOUD, x, getY() + .15, z, random.nextGaussian() * .02, .02, random.nextGaussian() * .02); }
     }
     /** Nieve o arena que tiran las ruedas para atras. */
     private void dust() {
         float v = Math.abs(speed()); if (v < 3) return; double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw), cy = Math.cos(yaw), dir = Math.signum(speed());
-        for (int i = 0; i < 4; i++) { if (random.nextFloat() > v / 14 + slip() * .5f) continue; double lx = (i % 2 == 0 ? .74 : -.74) * K, lz = (i < 2 ? 1.3 : -1.4) * K, x = getX() + lx * cy + lz * sy, z = getZ() - lx * sy + lz * cy; int d = blocks.dirt(x, getY(), z); if (d == 0) continue;
+        for (int i = 0; i < 4; i++) { if (random.nextFloat() > v / 14 + slip() * .5f) continue; double lx = (i % 2 == 0 ? spec.track : -spec.track) * K, lz = (i < 2 ? spec.axleF : spec.axleR) * K - .15, x = getX() + lx * cy + lz * sy, z = getZ() - lx * sy + lz * cy; int d = blocks.dirt(x, getY(), z); if (d == 0) continue;
             BlockParticleOption p = new BlockParticleOption(ParticleTypes.FALLING_DUST, (d == 1 ? Blocks.SNOW_BLOCK : d == 2 ? Blocks.SAND : Blocks.RED_SAND).defaultBlockState());
             for (int k = 0; k < 3; k++) { double back = random.nextFloat() * 1.2; level().addParticle(p, x + random.nextGaussian() * .2 - sy * dir * back, getY() + .1 + random.nextFloat() * (.25 + v * .035), z + random.nextGaussian() * .2 - cy * dir * back, 0, 0, 0); } }
     }
@@ -163,10 +163,12 @@ public class R34Entity extends Entity {
         ServerLevel level = (ServerLevel) level(); boolean driven = !getPassengers().isEmpty() && getPassengers().get(0) instanceof Player;
         if (!driven) {
             if (!ready) syncPhysics(entityData.get(SPEED));
-            input.throttle = 0; input.brake = 0; input.steer = 0; input.handbrake = true; simulate();
+            input.throttle = 0; input.brake = 0; input.steer = 0; input.handbrake = true;
+            // estacionado y quieto descansa: revisa el piso dos veces por segundo, asi muchos autos no pesan
+            if (still < 40 || (tickCount + getId()) % 10 == 0) { double ox = getX(), oy = getY(), oz = getZ(); simulate(); still = distanceToSqr(ox, oy, oz) < 1e-7 ? still + 1 : 0; }
             set(ROLL, (float) Math.toDegrees(physics.roll)); set(STEER, (float) physics.steer); set(SPEED, (float) physics.forward()); set(RPM, 0F); set(SLIP, 0F); entityData.set(GEAR, 1);
             entityData.set(FLAGS, flags() & 3);
-        } else ready = false;
+        } else { ready = false; still = 0; }
         if (tickCount % 20 == 0) set(DARK, (float) Math.clamp((13 - level.getMaxLocalRawBrightness(BlockPos.containing(getX(), getY() + 2.3, getZ()))) / 9.0, 0, 1));
         dirtTick(level);
         if (sinceHit++ > 60) hits = 0;
@@ -189,14 +191,14 @@ public class R34Entity extends Entity {
     private void runOver(ServerLevel level) {
         float v = entityData.get(SPEED); if (Math.abs(v) < 5) return; double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw), cy = Math.cos(yaw);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(.6))) { if (e.getVehicle() == this || e.isPassenger()) continue; double dx = e.getX() - getX(), dz = e.getZ() - getZ(), lx = dx * cy - dz * sy, lz = dx * sy + dz * cy, m = e.getBbWidth() * .5;
-            if (Math.abs(lx) > .95 * K + m || lz > 2.45 * K + m || lz < -2.4 * K - m || e.getY() > getY() + 1.9) continue;
+            if (Math.abs(lx) > (spec.halfWidth + .05) * K + m || lz > (spec.front + .15) * K + m || lz < (spec.rear - .12) * K - m || e.getY() > getY() + 1.9) continue;
             e.hurtServer(level, damageSources().generic(), Math.min(30, (Math.abs(v) - 3) * .9F)); e.push(sy * v * .05, .28, cy * v * .05); }
     }
 
     // ------------------------------------------------------------------------------------------------ pasajeros
     /** En el servidor no hay "controlador": asi Minecraft no aplica su chequeo de botes, que rebotaria al auto en las rampas. */
     @Override public LivingEntity getControllingPassenger() { return isLocalDriver() && getPassengers().get(0) instanceof LivingEntity l ? l : null; }
-    @Override protected boolean canAddPassenger(Entity e) { return getPassengers().size() < SEATS.length; }
+    @Override protected boolean canAddPassenger(Entity e) { return getPassengers().size() < spec.seats.length; }
     @Override public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         if (player.isShiftKeyDown() || player.getVehicle() == this) return InteractionResult.PASS;
         if (!level().isClientSide()) return player.startRiding(this) ? InteractionResult.SUCCESS : InteractionResult.PASS;
@@ -208,12 +210,12 @@ public class R34Entity extends Entity {
         return new Vec3(getX() + x1 * Math.cos(yaw) + z2 * Math.sin(yaw), getY() + y2, getZ() - x1 * Math.sin(yaw) + z2 * Math.cos(yaw));
     }
     @Override protected void positionRider(Entity e, MoveFunction move) {
-        int i = getPassengers().indexOf(e); if (i < 0) return; double[] s = SEATS[Math.min(i, SEATS.length - 1)]; Vec3 eye = local(s[0], s[1], s[2]);
+        int i = getPassengers().indexOf(e); if (i < 0) return; double[] s = spec.seats[Math.min(i, spec.seats.length - 1)]; Vec3 eye = local(s[0], s[1], s[2]);
         move.accept(e, eye.x, eye.y - e.getEyeHeight(), eye.z);
         float turn = getYRot() - yRotO; if (Math.abs(turn) < 90) { e.setYRot(e.getYRot() + turn); e.setYHeadRot(e.getYHeadRot() + turn); } e.setYBodyRot(getYRot());
     }
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity e) {
-        int seat = getPassengers().indexOf(e); double[] sides = seat == 1 || seat == 3 ? new double[]{1.55, -1.55} : new double[]{-1.55, 1.55};
+        int seat = getPassengers().indexOf(e); double door = Math.copySign(spec.halfWidth + .65, spec.seats[Math.max(0, Math.min(seat, spec.seats.length - 1))][0]); double[] sides = {door, -door}; // cada uno baja por su puerta
         for (double x : sides) for (double dy : new double[]{.05, .6, 1.05, -.5}) { Vec3 v = local(x, 0, -.3); v = new Vec3(v.x, getY() + dy, v.z); double w = e.getBbWidth() * .5; if (level().noCollision(e, new AABB(v.x - w, v.y, v.z - w, v.x + w, v.y + e.getBbHeight(), v.z + w))) return v; }
         return new Vec3(getX(), getY() + 2.05, getZ());
     }
@@ -227,12 +229,12 @@ public class R34Entity extends Entity {
 
     // ------------------------------------------------------------------------------------------------ resto
     /** Caja alineada a los ejes que encierra al auto girado: sirve para apuntarle y para que no desaparezca de la vista. */
-    private void box() { double y = -Math.toRadians(getYRot()), s = Math.abs(Math.sin(y)), c = Math.abs(Math.cos(y)), hx = (c * .92 + s * 2.3) * K, hz = (s * .92 + c * 2.3) * K; setBoundingBox(new AABB(getX() - hx, getY(), getZ() - hz, getX() + hx, getY() + 2, getZ() + hz)); }
+    private void box() { double y = -Math.toRadians(getYRot()), s = Math.abs(Math.sin(y)), c = Math.abs(Math.cos(y)), w = spec.halfWidth + .02, l = Math.max(spec.front, -spec.rear) + .02, hx = (c * w + s * l) * K, hz = (s * w + c * l) * K; setBoundingBox(new AABB(getX() - hx, getY(), getZ() - hz, getX() + hx, getY() + 2, getZ() + hz)); }
     @Override public boolean isPickable() { return !isRemoved(); }
     @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (isRemoved() || !(source.getEntity() instanceof Player p) || p.getVehicle() == this) return false;
         boolean free = p.hasInfiniteMaterials(); hits += amount; sinceHit = 0;
-        if (free || hits >= 10) { ejectPassengers(); if (!free) spawnAtLocation(level, new ItemStack(R34.item.get())); discard(); }
+        if (free || hits >= 10) { ejectPassengers(); if (!free) spawnAtLocation(level, new ItemStack(R34.keyOf(spec).get())); discard(); }
         return true;
     }
 }
