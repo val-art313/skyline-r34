@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "skyline_r34_prueba",
+  "version": "1.0.0",
+  "name": "Skyline R34 - prueba automatica",
+  "environment": "client",
+  "entrypoints": { "fabric-client-gametest": ["r34.prueba.Capturas"] }
+}

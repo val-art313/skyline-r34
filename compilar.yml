@@ -1,0 +1,59 @@
+# Compila el mod en los servidores de GitHub cada vez que se sube algo. Los .jar quedan en Actions > (la corrida) > Artifacts.
+name: compilar
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  jar:
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [fabric, neoforge]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - name: compilar
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew -p ${{ matrix.loader }} build --stacktrace 2>&1 | tee registro-${{ matrix.loader }}.txt
+      - if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: skyline-r34-${{ matrix.loader }}
+          path: |
+            ${{ matrix.loader }}/build/libs/*.jar
+            !${{ matrix.loader }}/build/libs/*-sources.jar
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: error-${{ matrix.loader }}
+          path: registro-${{ matrix.loader }}.txt
+  capturas:
+    needs: jar
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers xvfb
+      - name: abrir el juego y sacar fotos
+        shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew -p fabric capturas --stacktrace 2>&1 | tee registro-capturas.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: capturas-del-juego
+          path: |
+            registro-capturas.txt
+            fabric/build/run/clientGameTest/screenshots
+            fabric/build/run/clientGameTest/logs
+            fabric/build/run/clientGameTest/crash-reports

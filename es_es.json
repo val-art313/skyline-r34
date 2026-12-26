@@ -1,0 +1,21 @@
+{
+ "item.skyline_r34.llave_r34": "Llave del Skyline R34",
+ "entity.skyline_r34.skyline": "Nissan Skyline GT-R R34",
+ "key.category.skyline_r34.auto": "Skyline R34",
+ "key.skyline_r34.luces": "Luces (baja / alta / apagadas)",
+ "key.skyline_r34.bocina": "Bocina",
+ "key.skyline_r34.giro_izq": "Guiño izquierdo",
+ "key.skyline_r34.giro_der": "Guiño derecho",
+ "subtitles.skyline_r34.motor_bajo": "Motor regulando",
+ "subtitles.skyline_r34.motor_medio": "Motor acelera",
+ "subtitles.skyline_r34.motor_alto": "Motor a fondo",
+ "subtitles.skyline_r34.turbo": "Turbo silba",
+ "subtitles.skyline_r34.derrape": "Gomas chillan",
+ "subtitles.skyline_r34.rodadura": "Auto pasa",
+ "subtitles.skyline_r34.bocina": "Bocina",
+ "subtitles.skyline_r34.arranque": "Auto arranca",
+ "subtitles.skyline_r34.descarga": "Turbo descarga",
+ "subtitles.skyline_r34.choque": "Choque",
+ "subtitles.skyline_r34.escobilla": "Limpiaparabrisas",
+ "subtitles.skyline_r34.giro": "Guiño"
+}

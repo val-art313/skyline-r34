@@ -1,0 +1,25 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Skyline GT-R R34"
+logoFile="assets/skyline_r34/icon.png"
+authors="val_313"
+description='''
+Un Nissan Skyline GT-R R34 manejable: fisica real, traccion integral, gotas sobre la chapa y faros con haz de luz.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_minimo},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

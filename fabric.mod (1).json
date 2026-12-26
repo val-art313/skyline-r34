@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "skyline_r34",
+  "version": "${version}",
+  "name": "Skyline GT-R R34",
+  "description": "Un Nissan Skyline GT-R R34 manejable: fisica real, traccion integral, gotas sobre la chapa y faros con haz de luz.",
+  "authors": ["val_313"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/skyline_r34/icon.png",
+  "environment": "*",
+  "entrypoints": { "main": ["r34.fabric.R34Fabric"], "client": ["r34.fabric.R34FabricClient"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

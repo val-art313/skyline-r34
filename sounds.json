@@ -1,0 +1,110 @@
+{
+ "motor_bajo": {
+  "subtitle": "subtitles.skyline_r34.motor_bajo",
+  "sounds": [
+   {
+    "name": "skyline_r34:motor_bajo",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "motor_medio": {
+  "subtitle": "subtitles.skyline_r34.motor_medio",
+  "sounds": [
+   {
+    "name": "skyline_r34:motor_medio",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "motor_alto": {
+  "subtitle": "subtitles.skyline_r34.motor_alto",
+  "sounds": [
+   {
+    "name": "skyline_r34:motor_alto",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "turbo": {
+  "subtitle": "subtitles.skyline_r34.turbo",
+  "sounds": [
+   {
+    "name": "skyline_r34:turbo",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "derrape": {
+  "subtitle": "subtitles.skyline_r34.derrape",
+  "sounds": [
+   {
+    "name": "skyline_r34:derrape",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "rodadura": {
+  "subtitle": "subtitles.skyline_r34.rodadura",
+  "sounds": [
+   {
+    "name": "skyline_r34:rodadura",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "bocina": {
+  "subtitle": "subtitles.skyline_r34.bocina",
+  "sounds": [
+   {
+    "name": "skyline_r34:bocina",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "arranque": {
+  "subtitle": "subtitles.skyline_r34.arranque",
+  "sounds": [
+   {
+    "name": "skyline_r34:arranque",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "descarga": {
+  "subtitle": "subtitles.skyline_r34.descarga",
+  "sounds": [
+   {
+    "name": "skyline_r34:descarga",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "choque": {
+  "subtitle": "subtitles.skyline_r34.choque",
+  "sounds": [
+   {
+    "name": "skyline_r34:choque",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "escobilla": {
+  "subtitle": "subtitles.skyline_r34.escobilla",
+  "sounds": [
+   {
+    "name": "skyline_r34:escobilla",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "giro": {
+  "subtitle": "subtitles.skyline_r34.giro",
+  "sounds": [
+   {
+    "name": "skyline_r34:giro",
+    "attenuation_distance": 32
+   }
+  ]
+ }
+}

@@ -1,0 +1,159 @@
+package r34.core;
+
+/**
+ * Dinamica del Skyline GT-R R34. No depende de Minecraft: la usan igual Fabric, NeoForge y Forge.
+ * Unidades SI. Ejes locales: +Z adelante, +X izquierda (igual que el modelo), +Y arriba.
+ */
+public final class CarPhysics {
+    /** Altura del piso (m) en (x,z) mirando hacia abajo desde maxY; -Infinity si no hay. */
+    public interface Ground {
+        double height(double x, double z, double maxY);
+        /** 1 = asfalto/piedra, ~0.6 pasto, ~0.45 arena, ~0.12 hielo. */
+        double grip(double x, double z);
+        /** true si hay un bloque solido en ese punto. */
+        boolean solid(double x, double y, double z);
+    }
+    public static final class Input { public double throttle, brake, steer; public boolean handbrake; public boolean rain; }
+
+    // Ficha del R34 GT-R; posiciones de rueda medidas en el modelo
+    public static final double MASS = 1560, IZZ = 2650, IXX = 520, IYY = 2350, CG_H = 0.48;
+    public static final double LF = 1.395 - 0.18, LR = 1.274 + 0.18, TRACK = 0.742, R = 0.325;
+    static final double[] GEAR = {3.827, 2.360, 1.685, 1.312, 1.000, 0.793};
+    static final double REVERSE = 3.280, FINAL = 3.545, EFF = 0.86, CDA = 0.34 * 2.08, RHO = 1.2, CLA = 0.35;
+    static final double IDLE = 950, REDLINE = 8000;
+    static final double WHEEL_I = 1.25, SPRING = 42000, DAMP_C = 4300, DAMP_R = 5600, ARB = 18000, REST = 0.095, TRAVEL = 0.20;
+    // rpm -> Nm (RB26DETT, 392 Nm a 4400)
+    static final double[] TX = {900, 2000, 3000, 3600, 4400, 5600, 6800, 7600, 8200};
+    static final double[] TY = {165, 245, 320, 375, 392, 375, 325, 255, 60};
+
+    public double x, y, z, yaw, pitch, roll;      // y = piso del modelo (y=0 del modelo)
+    public double vx, vy, vz, wYaw, wPitch, wRoll;
+    public double steer, rpm = IDLE; public int gear = 1; // -1 marcha atras
+    public final double[] wheelW = new double[4], spin = new double[4], comp = new double[4], slip = new double[4];
+    public final boolean[] contact = new boolean[4];
+    public double lastImpact; public boolean abs;
+    private double shift, clutch, ax, rearShare = 0.98; private final double[] fx = new double[4];
+
+    static double torque(double rpm) {
+        for (int i = 1; i < TX.length; i++) if (rpm <= TX[i]) {
+            double k = Math.max(0, (rpm - TX[i - 1]) / (TX[i] - TX[i - 1])); return TY[i - 1] + (TY[i] - TY[i - 1]) * k; }
+        return 0;
+    }
+    /** Escalon maximo que sube, en bloques. 0.62 = realista (losas y escaleras); 1.05 = modo asistido (bloque entero). */
+    public double climb = .62;
+    /** La huella y el flanco de la cubierta redondean los escalones. */
+    private double patch(Ground g, double wx, double wz, double sy, double cy, double max) {
+        double s = 0, w = 0; for (int k = -3; k <= 3; k++) { double d = k * .13, q = 4 - Math.abs(k), h = g.height(wx + d * sy, wz + d * cy, max); if (h > max - climb - 1.2) { s += h * q; w += q; } }
+        return w == 0 ? Double.NEGATIVE_INFINITY : s / w; }
+    public double forward() { return vx * Math.sin(yaw) + vz * Math.cos(yaw); }
+    public double speedKmh() { return Math.hypot(vx, vz) * 3.6; }
+    /** Un tick de Minecraft (1/20 s) = 25 pasos internos. */
+    public void tick(Input in, Ground g) { lastImpact = 0; for (int i = 0; i < 25; i++) step(in, g, 0.002); }
+
+    void step(Input in, Ground g, double dt) {
+        double sy = Math.sin(yaw), cy = Math.cos(yaw), vf = vx * sy + vz * cy, vl = vx * cy - vz * sy, sp = Math.abs(vf);
+        // direccion: menos angulo y mas lenta a alta velocidad
+        double maxS = Math.toRadians(26.5) / (1 + sp * sp / 170.0) + Math.toRadians(1.3), want = clamp(in.steer, -1, 1) * maxS, rate = (sp > 20 ? 1.6 : 2.6) * dt;
+        steer += clamp(want - steer, -rate, rate);
+        // acelerador/freno con sentido segun marcha
+        double th = clamp(in.throttle, 0, 1), br = clamp(in.brake, 0, 1);
+        if (gear > 0 && br > 0 && th == 0 && vf < 0.4) { gear = -1; }
+        if (gear < 0 && th > 0 && vf > -0.4) { gear = 1; }
+        if (gear < 0) { double s = th; th = br * clamp((14 + vf) / 2, 0, 1); br = s; } // marcha atras limitada a 50 km/h
+        // caja
+        double drv = (gear < 0 ? -REVERSE : GEAR[gear - 1]) * FINAL, meanW = 0; for (double w : wheelW) meanW += w * .25;
+        double wheelRpm = Math.abs(meanW * drv) * 60 / (2 * Math.PI);
+        if (shift > 0) shift -= dt;
+        else if (gear > 0) {
+            double bodyRpm = Math.max(0, vf) / R * drv * 60 / (2 * Math.PI);
+            double up = th > .8 ? 7700 : 3200 + 4000 * th, dn = th > .8 ? 4300 : 1500 + 1500 * th;
+            if (gear < 6 && wheelRpm > up && bodyRpm > up * .80) { gear++; shift = .22; }
+            else if (gear > 1 && bodyRpm < dn && bodyRpm * GEAR[gear - 2] / GEAR[gear - 1] < up * .72) { gear--; shift = .18; }
+        }
+        double launch = th > .05 ? IDLE + (4200 - IDLE) * th : IDLE, target = Math.max(wheelRpm, launch * (shift > 0 ? .8 : 1));
+        rpm += (Math.min(target, REDLINE) - rpm) * Math.min(1, dt * 14);
+        double tq = 0;
+        if (shift <= 0) { if (wheelRpm < REDLINE) tq = torque(rpm) * th; if (th < .05 && wheelRpm > IDLE * 1.1) tq = -28 - wheelRpm * .006; }
+        double axle = tq * drv * EFF;
+        // ATTESA: trasera hasta que patina, luego manda hasta 50% adelante
+        double slipR = .5 * (wheelW[2] + wheelW[3]) * R - vf, wantR = clamp(.98 - Math.max(0, Math.abs(slipR) - .15) * .55 - Math.abs(ax) * .035, .5, .98);
+        rearShare += (wantR - rearShare) * Math.min(1, dt * 18);
+
+        double Fx = -.5 * RHO * CDA * vf * Math.abs(vf), Fz = -.9 * RHO * vl * Math.abs(vl), Fy = -MASS * 9.81, My = 0, Mp = 0, Mr = 0;
+        double[] px = {TRACK, -TRACK, TRACK, -TRACK}, pz = {LF, LF, -LR, -LR}; double[] N = new double[4], cv = new double[4];
+        double cgx = x, cgz = z, tot = 0, deep = 0; abs = false;
+        for (int i = 0; i < 4; i++) {
+            double wx = cgx + px[i] * cy + pz[i] * sy, wz = cgz - px[i] * sy + pz[i] * cy;
+            double hub = y - pz[i] * Math.sin(pitch) + px[i] * Math.sin(roll);     // piso del modelo en esa esquina
+            double gh = patch(g, wx, wz, sy, cy, hub + climb), c = gh - (hub - REST);
+            double v = vy - pz[i] * wPitch + px[i] * wRoll; contact[i] = c > 0;
+            double prev = comp[i]; comp[i] = clamp(c, 0, TRAVEL); cv[i] = clamp((comp[i] - prev) / dt, -3, 3);
+            if (!contact[i]) { comp[i] = 0; continue; }
+            N[i] = SPRING * comp[i] + (cv[i] > 0 ? DAMP_C : DAMP_R) * cv[i];
+            if (c > TRAVEL + .12) deep = Math.max(deep, c - TRAVEL - .12); // tope de goma: nunca se hunde en el piso
+            if (c > TRAVEL) N[i] += 120000 * Math.min(c - TRAVEL, .15) + 6000 * Math.max(0, -v);
+        }
+        for (int a = 0; a < 4; a += 2) { double t = ARB * (comp[a] - comp[a + 1]); if (contact[a]) N[a] += t; if (contact[a + 1]) N[a + 1] -= t; }
+        double df = .5 * RHO * CLA * vf * vf;
+        for (int i = 0; i < 4; i++) {
+            N[i] = clamp(N[i], 0, 32000); Fy += N[i]; tot += N[i]; Mp -= N[i] * pz[i]; Mr += N[i] * px[i];
+            double wx = cgx + px[i] * cy + pz[i] * sy, wz = cgz - px[i] * sy + pz[i] * cy;
+            boolean front = i < 2; double st = front ? steer : 0, cs = Math.cos(st), sn = Math.sin(st);
+            double lx = vf - wYaw * px[i], ly = vl + wYaw * pz[i];
+            double lf = lx * cs + ly * sn, ll = ly * cs - lx * sn;
+            double T = axle * (front ? (1 - rearShare) * .5 : rearShare * .5);
+            double grip = g.grip(wx, wz), mu = 1.04 * grip * (in.rain ? .72 : 1);
+            double Bt = br * (front ? 2500 : 1150) + (in.handbrake && !front ? 2600 : 0) + 6 + (grip < .8 ? 45 : 0) + N[i] * .0035;
+            double load = N[i] * (1 - .000012 * Math.max(0, N[i] - 3800)), vr = Math.max(Math.abs(lf), 1.2);
+            // neumatico: curva saturada combinada, implicita en la velocidad de rueda para que sea estable
+            double sx = (wheelW[i] * R - lf) / Math.max(vr, 3.0), sa = -Math.atan2(ll, vr);
+            double nx = sx / .10, ny = sa / .135, k = Math.hypot(nx, ny);
+            double curve = k < 1e-6 ? 0 : Math.sin(1.42 * Math.atan(1.55 * k)) / k;
+            double fL = mu * load * curve * nx, fS = mu * load * curve * ny; slip[i] = N[i] > 0 ? k : 0;
+            double bT = Bt; if (br > 0 && !in.handbrake && Math.abs(lf) > 2.5 && sx * Math.signum(lf) < -.105) { bT = Bt * .12; abs = true; }
+            double dF = mu * load * 14 / Math.max(vr, 3.0) * R * R; // derivada aprox. para integracion semi-implicita
+            double nw = wheelW[i] + (T - fL * R) * dt / (WHEEL_I + dF * dt);
+            double bd = bT * dt / (WHEEL_I + dF * dt); wheelW[i] = Math.abs(nw) <= bd ? 0 : nw - Math.signum(nw) * bd;
+            if (sp < .25 && Math.hypot(vl, wYaw) < .3 && th == 0) { // parado: friccion estatica
+                fL = clamp(-lf * MASS * 9, -mu * load, mu * load) * (br > 0 || in.handbrake || sp < .1 ? 1 : .1); fS = clamp(-ll * MASS * 9, -mu * load, mu * load); wheelW[i] = lf / R; }
+            spin[i] += wheelW[i] * dt; fx[i] = fL;
+            double bF = fL * cs - fS * sn, bL = fL * sn + fS * cs; Fx += bF; Fz += bL; My += bL * pz[i] - bF * px[i];
+        }
+        Fy -= df; Mp -= Fx * CG_H; Mr += Fz * CG_H; // transferencia: acelera = levanta la trompa, curva = rola hacia afuera
+        ax += ((Fx / MASS) - ax) * Math.min(1, dt * 20);
+        vx += (Fx * sy + Fz * cy) / MASS * dt; vz += (Fx * cy - Fz * sy) / MASS * dt; vy += Fy / MASS * dt;
+        wYaw += My / IZZ * dt; wPitch += Mp / IYY * dt; wRoll += Mr / IXX * dt;
+        wYaw -= wYaw * dt * .12; wPitch -= wPitch * dt * 4.0; wRoll -= wRoll * dt * 1.5;
+        if (tot == 0) { wPitch *= 1 - dt * .6; wRoll *= 1 - dt * .6; }
+        if (deep > 0) { y += deep * .5; if (vy < 0) { lastImpact = Math.max(lastImpact, -vy * .5); vy *= .6; wPitch *= .95; wRoll *= .95; } }
+        collide(g, dt);
+        x += vx * dt; y += vy * dt; z += vz * dt; yaw += wYaw * dt; pitch = clamp(pitch + wPitch * dt, -1.1, 1.1); roll = clamp(roll + wRoll * dt, -1.1, 1.1);
+    }
+
+    /** Paragolpes y costados contra bloques: frena, empuja y hace girar. Bloques de hasta ~0.6 m los sube la suspension. */
+    private void collide(Ground g, double dt) {
+        double sy = Math.sin(yaw), cy = Math.cos(yaw), cz = -.18 + .18; double ox = 0, oz = 0, ow = 0, px = 0, pz = 0; int n = 0; double[] X = {.9, 0, -.9}, Z = {2.46, 1.0, 0, -1.1, -2.10};
+        for (double lx : X) for (double lz0 : Z) { if (lx == 0 && Math.abs(lz0) < 2) continue;
+            double lz = lz0 - .18 + cz, wx = x + lx * cy + lz * sy, wz = z - lx * sy + lz * cy, py = y + climb + .04 - lz * Math.sin(pitch) + lx * Math.sin(roll);
+            if (!g.solid(wx, py, wz)) continue;
+            if (Math.abs(lz) > 1.4) { // recorre el voladizo: una escalera subible no es una pared
+                double a0 = lz > 0 ? LF : -LR, h = y - a0 * Math.sin(pitch); h = Math.max(h - .3, g.height(x + lx * cy + a0 * sy, z - lx * sy + a0 * cy, h + climb));
+                for (int k = 1; k <= 5; k++) { double q = a0 + (lz - a0) * k / 5; h = Math.max(h, g.height(x + lx * cy + q * sy, z - lx * sy + q * cy, h + climb)); }
+                if (!g.solid(wx, h + climb + .04, wz)) continue; }
+            double rx = wx - x, rz = wz - z, ux = vx + wYaw * rz, uz = vz - wYaw * rx;
+            // normal: cara mas cercana del bloque
+            double fxp = wx - Math.floor(wx), fzp = wz - Math.floor(wz), best = 9, nx = 0, nz = 0;
+            double[][] c = {{fxp, -1, 0}, {1 - fxp, 1, 0}, {fzp, 0, -1}, {1 - fzp, 0, 1}};
+            for (double[] q : c) if (q[0] < best && !g.solid(wx + q[1] * (q[0] + .02), py, wz + q[2] * (q[0] + .02))) { best = q[0]; nx = q[1]; nz = q[2]; }
+            if (best > 1) continue;
+            double vn = ux * nx + uz * nz, rn = rz * nx - rx * nz; px += nx * best * .25; pz += nz * best * .25; n++;
+            if (vn >= 0) continue;
+            double j = -(1.12) * vn / (1 / MASS + rn * rn / IZZ); lastImpact = Math.max(lastImpact, -vn);
+            ox += nx * j / MASS; oz += nz * j / MASS; ow += rn * j / IZZ;
+            double tx = -nz, tz = nx, vt = ux * tx + uz * tz, jt = clamp(-vt * MASS * .3, -.35 * j, .35 * j); ox += tx * jt / MASS; oz += tz * jt / MASS;
+        }
+        // contactos simultaneos promediados: un choque de frente no hace girar el auto
+        if (n > 0) { x += px / n; z += pz / n; vx += ox / n; vz += oz / n; wYaw += ow / n; }
+    }
+    static double clamp(double v, double a, double b) { return v < a ? a : Math.min(v, b); }
+}
