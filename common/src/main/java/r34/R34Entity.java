@@ -143,8 +143,8 @@ public class R34Entity extends Entity {
     private void dust() {
         float v = Math.abs(speed()); if (v < 3) return; double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw), cy = Math.cos(yaw), dir = Math.signum(speed());
         for (int i = 0; i < 4; i++) { if (random.nextFloat() > v / 14 + slip() * .5f) continue; double lx = (i % 2 == 0 ? .74 : -.74) * K, lz = (i < 2 ? 1.3 : -1.4) * K, x = getX() + lx * cy + lz * sy, z = getZ() - lx * sy + lz * cy; int d = blocks.dirt(x, getY(), z); if (d == 0) continue;
-            BlockParticleOption p = new BlockParticleOption(ParticleTypes.BLOCK, (d == 1 ? Blocks.SNOW_BLOCK : d == 2 ? Blocks.SAND : Blocks.RED_SAND).defaultBlockState());
-            for (int k = 0; k < 2; k++) level().addParticle(p, x + random.nextGaussian() * .15, getY() + .12, z + random.nextGaussian() * .15, -sy * dir * v * .12, .8 + v * .04, -cy * dir * v * .12); }
+            BlockParticleOption p = new BlockParticleOption(ParticleTypes.FALLING_DUST, (d == 1 ? Blocks.SNOW_BLOCK : d == 2 ? Blocks.SAND : Blocks.RED_SAND).defaultBlockState());
+            for (int k = 0; k < 3; k++) { double back = random.nextFloat() * 1.2; level().addParticle(p, x + random.nextGaussian() * .2 - sy * dir * back, getY() + .1 + random.nextFloat() * (.25 + v * .035), z + random.nextGaussian() * .2 - cy * dir * back, 0, 0, 0); } }
     }
     /** Se ensucia al andar por nieve o arena y cuando le nieva encima; se lava con lluvia o agua. */
     private void dirtTick(ServerLevel level) {

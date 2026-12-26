@@ -206,7 +206,7 @@ public final class CarPainter {
             for (int i = 0, o = 0, k = 0; i < x.ao.length; i++, o += 6, k += 3) { float X = p[k], Y = p[k + 1], Z = p[k + 2], ny = t[o + 4], a;
                 if (x.part >= WHEEL) { float rr = (float) Math.hypot(Y, Z); a = amount * (.30f + .75f * sm(.17f, .33f, rr)); }
                 else if (kind == 2) a = sm(.30f, .85f, n[k + 1]) * (n[k + 1] > 0 ? 1 : 0) * Math.min(1, amount * 1.5f);
-                else { float e = base[i]; a = Math.max(0, Math.min(1, e * (.35f + 1.05f * amount) - .55f * (1 - amount))) * (.55f + .45f * amount); }
+                else { float e = base[i]; a = Math.max(0, Math.min(1, e * (.50f + .90f * amount) - .42f * (1 - amount))) * (.55f + .45f * amount); }
                 if (x.mat == WINDOW) { if (Z > .1f) a *= x.swept[i] ? .05f : .75f; if (f.inside) a *= .55f; else if (kind != 2) a *= .8f; }
                 if ((x.mat == LIGHT || x.mat == LENS || x.mat == RED_GLASS) && (f.low || f.high)) a *= .45f; // el calor de las luces las limpia
                 float vx = f.cx - t[o], vy = f.cy - t[o + 1], vz = f.cz - t[o + 2], nx = t[o + 3], nz = t[o + 5], sg = nx * vx + ny * vy + nz * vz < 0 ? -1 : 1; nx *= sg; ny *= sg; nz *= sg; float ao = .35f + .65f * x.ao[i], l = Math.min(1.05f, ((.60f + .26f * ny) * ao + Math.max(0, nx * SX + ny * SY + nz * SZ) * direct * Math.min(1, x.ao[i] * 1.4f)) * 1.05f); if (glass && f.inside) l = .98f; // a contraluz
