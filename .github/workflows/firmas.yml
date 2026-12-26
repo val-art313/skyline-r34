@@ -2,24 +2,15 @@ name: firmas
 on: { push: { branches: [parlante-firmas] } }
 permissions: { contents: write }
 jobs:
-  firmas:
+  sumas:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: 25 }
       - shell: bash
-        env: { TOKEN: "${{ github.token }}" }
+        env: { TOKEN: "${{ github.token }}", GH_TOKEN: "${{ github.token }}" }
         run: |
-          set +e; chmod +x gradlew; mkdir -p salida
-          ./gradlew -p fabric rutas --no-configuration-cache --stacktrace > salida/registro.txt 2>&1 || true
-          CP="$(cat fabric/rutas.txt)"; jar=$(tr ':' '\n' < fabric/rutas.txt | grep minecraft-merged | head -1)
-          unzip -l $jar | awk '{print $4}' | grep '\.class$' > salida/clases-todas.txt
-          for c in $(grep -E '^net/minecraft/client/renderer/texture/[^/]*\.class|MapTextureManager|client/gui/GuiPipeline|renderer/GameRenderer.class|client/resources/SkinManager|entity/HangingEntity|vehicle/VehicleEntity|Interaction\.class|renderpearl/api/textures/|renderpearl/api/commands/CommandEncoder\.|renderpearl/api/device/GpuDevice\.' salida/clases-todas.txt | sed 's/.class$//; s#/#.#g'); do echo "#### $c"; javap -p -cp "$CP" "$c" 2>&1; done > salida/firmas2.txt
-          for c in 'net.minecraft.client.resources.MapTextureManager' 'net.minecraft.client.resources.MapTextureManager$MapInstance' $(grep -E '^net/minecraft/client/renderer/texture/(TextureManager|[^/]*(Dynamic|Upload|Writable|Direct|Owned|Reloadable|Simple)[^/]*)\.class' salida/clases-todas.txt | sed 's/.class$//; s#/#.#g') net.minecraft.client.gui.screens.FaviconTexture; do echo "#### codigo $c"; javap -c -p -cp "$CP" "$c" 2>&1 | grep -vE '^ +[0-9]+: (aload|astore|dup|pop|iload|istore|goto|return|areturn)' ; done > salida/codigo.txt
-          for m in ENTITY_CUTOUT ENTITY_TRANSLUCENT_EMISSIVE TEXT; do echo "== $m"; javap -c -p -cp "$CP" net.minecraft.client.renderer.rendertype.RenderTypes | grep -B45 "putstatic.*Field $m:" | grep -E 'invoke|ldc|putstatic|getstatic'; done >> salida/codigo.txt
-          javap -c -p -cp "$CP" net.minecraft.client.renderer.rendertype.RenderTypes | grep -A45 'lambda.static' | grep -E 'lambda.static|ldc|getstatic|invoke(virtual|static)' | cut -c1-190 >> salida/codigo.txt
-          true
-          tr ':' '\n' < fabric/rutas.txt >> salida/registro.txt
-          cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm firmas
+          mkdir salida; cd salida
+          gh api repos/eugeneware/ffmpeg-static/releases/tags/b6.1.1 --jq '.assets[] | "\(.name) \(.size) \(.digest)"' > ffmpeg.txt
+          gh api repos/denoland/deno/releases/tags/v2.9.8 --jq '.assets[] | "\(.name) \(.size) \(.digest)"' > deno.txt
+          gh api repos/yt-dlp/yt-dlp/releases/latest --jq '.tag_name, (.assets[] | "\(.name) \(.size) \(.digest)")' > ytdlp.txt
+          git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm sumas
           git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:parlante-firmas-salida
