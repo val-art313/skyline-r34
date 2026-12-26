@@ -11,7 +11,7 @@ jobs:
       - shell: bash
         env: { TOKEN: "${{ github.token }}" }
         run: |
-          chmod +x gradlew; mkdir -p salida
+          set +e; chmod +x gradlew; mkdir -p salida
           ./gradlew -p fabric rutas --no-configuration-cache --stacktrace > salida/registro.txt 2>&1 || true
           for c in $(cat clases.txt); do echo "#### $c"; javap -protected -cp "$(cat fabric/rutas.txt)" "net.minecraft.$c" 2>&1; done > salida/firmas.txt
           for c in com.mojang.blaze3d.vertex.VertexConsumer com.mojang.blaze3d.vertex.PoseStack 'com.mojang.blaze3d.vertex.PoseStack$Pose' com.mojang.blaze3d.vertex.DefaultVertexFormat com.mojang.blaze3d.platform.InputConstants; do echo "#### $c"; javap -protected -cp "$(cat fabric/rutas.txt)" "$c" 2>&1; done >> salida/firmas.txt
