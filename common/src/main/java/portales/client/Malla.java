@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.CardinalLighting;
@@ -69,13 +70,14 @@ final class Malla {
         return 1 - .2F * ((s ? 1 : 0) + (t ? 1 : 0) + (k || s && t ? 1 : 0));
     }
     private void fluid(int x, int y, int z, BlockState s, Minecraft mc) {
-        FluidState w = s.getFluidState(); if (w.isEmpty()) return; TextureAtlasSprite t = mc.getModelManager().getFluidStateModelSet().get(w).stillMaterial().sprite(); boolean water = w.getType().isSame(net.minecraft.world.level.material.Fluids.WATER); int col = water ? world.getBlockTint(new BlockPos(f.ox + x, f.oy + y, f.oz + z), (b, a, c) -> b.getWaterColor()) | 0xFF000000 : -1;
-        boolean up = f.state(x, y + 1, z).getFluidState().getType().isSame(w.getType()); float h = up ? 1 : Math.max(.12F, w.getOwnHeight()), e = .001F;
-        for (Direction d : DIRS) { int a = x + d.getStepX(), b = y + d.getStepY(), c = z + d.getStepZ(); if (!Foto.Abierta.inside(a, b, c) || f.state(a, b, c).getFluidState().getType().isSame(w.getType()) || d != Direction.UP && solid(a, b, c)) continue;
+        FluidState w = s.getFluidState(); if (w.isEmpty()) return; TextureAtlasSprite t = mc.getModelManager().getFluidStateModelSet().get(w).stillMaterial().sprite(); boolean water = w.is(FluidTags.WATER); int col = water ? world.getBlockTint(new BlockPos(f.ox + x, f.oy + y, f.oz + z), (b, a, c) -> b.getWaterColor()) | 0xFF000000 : -1;
+        boolean up = same(f.state(x, y + 1, z).getFluidState(), w); float h = up ? 1 : Math.max(.12F, w.getOwnHeight()), e = .001F;
+        for (Direction d : DIRS) { int a = x + d.getStepX(), b = y + d.getStepY(), c = z + d.getStepZ(); if (!Foto.Abierta.inside(a, b, c) || same(f.state(a, b, c).getFluidState(), w) || d != Direction.UP && solid(a, b, c)) continue;
             float o = 1 - e; float[] g = switch (d) { case UP -> new float[]{0, h, 0, 0, h, 1, 1, h, 1, 1, h, 0}; case DOWN -> new float[]{0, e, 1, 0, e, 0, 1, e, 0, 1, e, 1}; case NORTH -> new float[]{1, h, e, 1, 0, e, 0, 0, e, 0, h, e}; case SOUTH -> new float[]{0, h, o, 0, 0, o, 1, 0, o, 1, h, o}; case WEST -> new float[]{e, h, 0, e, 0, 0, e, 0, 1, e, h, 1}; case EAST -> new float[]{o, h, 1, o, 0, 1, o, 0, 0, o, h, 0}; };
             System.arraycopy(g, 0, p, 0, 12); float u0 = t.getU0(), u1 = t.getU1(), v0 = t.getV0(), v1 = t.getV1(); uv[0] = u0; uv[1] = v0; uv[2] = u0; uv[3] = v1; uv[4] = u1; uv[5] = v1; uv[6] = u1; uv[7] = v0; Arrays.fill(tone, shade(d));
             put(x, y, z, col, LightCoordsUtil.pack(Math.max(f.block(x, y, z), s.getLightEmission()), Math.max(f.sky(x, y, z), f.sky(a, b, c))), water); if (d == Direction.UP) { flip(); put(x, y, z, col, light[n - 1], water); } }
     }
+    private static boolean same(FluidState a, FluidState b) { return a.is(FluidTags.WATER) && b.is(FluidTags.WATER) || a.is(FluidTags.LAVA) && b.is(FluidTags.LAVA) || !a.isEmpty() && a.getType() == b.getType(); }
     private void flip() { for (int k = 0; k < 3; k++) { float t = p[3 + k]; p[3 + k] = p[9 + k]; p[9 + k] = t; } for (int k = 0; k < 2; k++) { float t = uv[2 + k]; uv[2 + k] = uv[6 + k]; uv[6 + k] = t; } }
 
     private void put(double ox, double oy, double oz, int col, int lt, boolean trans) {
