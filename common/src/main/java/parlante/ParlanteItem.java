@@ -34,7 +34,7 @@ public class ParlanteItem extends Item {
         for (double[] o : new double[][]{{x, y, z}, {x, y + .32, z}, {d.getStepX() == 0 ? cx : x, y, d.getStepZ() == 0 ? cz : z}}) { e.snapTo(o[0], o[1] + .001, o[2], p == null ? 0 : p.getYRot() + 180, 0); AABB b = e.getBoundingBox(); if (nivel.noCollision(e, b.deflate(.02))) { entra = true; break; } }
         if (!entra) { if (p instanceof net.minecraft.server.level.ServerPlayer s) s.sendOverlayMessage(Component.translatable("parlante_portatil.sin_lugar")); return InteractionResult.FAIL; }
         ItemStack i = c.getItemInHand(); Ajustes a = Central.de(i); Central.soltar(a.id); e.ajustes(a); if (i.getHoverName() != null && i.getCustomName() != null) e.setCustomName(i.getCustomName());
-        nivel.addFreshEntity(e); if (p != null && p.hasInfiniteMaterials()) Ajustes.borrar(i); else i.shrink(1); nivel.playSound(null, x, y, z, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, .8F, .9F); return InteractionResult.SUCCESS;
+        nivel.addFreshEntity(e); if (p != null && p.hasInfiniteMaterials()) Ajustes.borrar(i); else i.shrink(1); nivel.playSound(null, x, y, z, SoundEvents.CUSHION_PLACE, SoundSource.BLOCKS, .8F, .9F); return InteractionResult.SUCCESS;
     }
     @Override public void appendHoverText(ItemStack s, Item.TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
         for (int i = 1; i < 4; i++) out.accept(Component.translatable("parlante_portatil.ayuda" + i).withStyle(ChatFormatting.GRAY));
