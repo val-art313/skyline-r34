@@ -56,7 +56,7 @@ public final class GarrasClient {
         if (!puede) trepador.soltar(0);
         else {
             TECLAS.adelante = (mc.options.keyUp.isDown() ? 1 : 0) - (mc.options.keyDown.isDown() ? 1 : 0); TECLAS.costado = (mc.options.keyRight.isDown() ? 1 : 0) - (mc.options.keyLeft.isDown() ? 1 : 0); TECLAS.salto = !salto && (ahora || toque); /* un toque muy corto no se ve con isDown */ TECLAS.soltar = mc.options.keyShift.isDown(); TECLAS.rapido = mc.options.keySprint.isDown() || p.isSprinting();
-            boolean busca = trepador.activo || TECLAS.adelante > 0 && p.horizontalCollision || TECLAS.salto && !p.onGround();
+            boolean busca = trepador.activo || TECLAS.adelante > 0 && p.horizontalCollision || !p.onGround() && (TECLAS.salto || trepador.pidiendo()); if (!busca) trepador.descansar();
             if (busca) { terreno(p); Vec3 v = p.getDeltaMovement(); Vec r = trepador.tick(TERRENO, vec(p.position()), vec(v), p.getYRot(), p.getXRot(), TECLAS, p.onGround(), p.horizontalCollision, !p.getAbilities().mayfly); if (r != null && r.sano()) { p.setDeltaMovement(r.x(), r.y(), r.z()); p.resetFallDistance(); } }
         }
         // al soltarse vuelve a caer enseguida, sin esperar al servidor
