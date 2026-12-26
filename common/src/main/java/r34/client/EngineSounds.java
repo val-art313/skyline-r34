@@ -30,7 +30,7 @@ final class EngineSounds {
         set(car, mc, 0, lo * fade * .42f * cab, r / 1000); set(car, mc, 1, mid * g * .95f * cab, r / 3000); set(car, mc, 2, hi * g * 1.1f * cab, r / 6000); set(car, mc, 3, fade * boost * .22f, .6f + r / 8000 * .8f);
         set(car, mc, 4, Math.min(1, car.slip() * .8f), .85f + Math.min(.3f, v * .008f)); set(car, mc, 5, sm(2, 45, v) * .7f, .7f + v * .012f);
         // andando, la lluvia pega mas fuerte en el parabrisas
-        set(car, mc, 6, inside && car.rainOn ? .50f + .35f * sm(4, 32, v) : 0, 1); set(car, mc, 7, car.rainOn ? sm(3, 25, v) * (inside ? .45f : .8f) : 0, .8f + Math.min(.5f, v * .012f));
+        set(car, mc, 6, inside && car.rainOn ? .78f + .22f * sm(4, 32, v) : 0, 1); set(car, mc, 7, car.rainOn && !inside ? sm(3, 25, v) * .8f : 0, .8f + Math.min(.5f, v * .012f));
     }
     private void set(R34Entity car, Minecraft mc, int i, float vol, float pitch) {
         Loop l = loops[i]; if (l != null && l.isStopped()) l = loops[i] = null; if (l == null) { if (vol < .01f) return; l = loops[i] = new Loop(car, NAMES[i]); l.pit = pitch; mc.getSoundManager().play(l); } l.idle = 0; l.vol = vol; l.pit = pitch;
