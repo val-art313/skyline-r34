@@ -45,5 +45,6 @@
  "parlante_portatil.falla.conexion": "No se pudo conectar con la página",
  "parlante_portatil.falla.programa": "No arrancó un programa del parlante",
  "parlante_portatil.falla.no_abre": "No se pudo abrir el video",
- "parlante_portatil.falla.otro": "No se pudo reproducir"
+ "parlante_portatil.falla.otro": "No se pudo reproducir",
+ "parlante_portatil.falla.linux": "FFmpeg falló: instala el paquete ffmpeg de tu Linux"
 }

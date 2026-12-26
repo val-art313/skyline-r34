@@ -45,5 +45,6 @@
  "parlante_portatil.falla.conexion": "Could not connect to the site",
  "parlante_portatil.falla.programa": "A speaker program did not start",
  "parlante_portatil.falla.no_abre": "Could not open the video",
- "parlante_portatil.falla.otro": "Could not play it"
+ "parlante_portatil.falla.otro": "Could not play it",
+ "parlante_portatil.falla.linux": "FFmpeg crashed: install the ffmpeg package of your Linux"
 }
