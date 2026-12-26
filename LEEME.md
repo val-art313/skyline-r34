@@ -10,6 +10,7 @@ Fabric necesita ademas Fabric API. Receta: hierro en las esquinas, redstone arri
 |---|---|
 | Apoyarlo | clic derecho en un bloque |
 | Interfaz | clic derecho al aire con el parlante, o clic derecho al parlante apoyado |
+| Pantalla | te sigue, te mira o queda fija: se elige en la interfaz |
 | Agarrarlo | agachado y clic derecho, o un golpe |
 
 La primera vez la interfaz pide permiso para bajar yt-dlp, FFmpeg y Deno (unos 100 MB) de sus paginas oficiales de GitHub a la carpeta `parlante_portatil`. Se comprueba la suma SHA-256 de cada uno.

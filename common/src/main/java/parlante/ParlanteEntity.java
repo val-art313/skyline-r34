@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** El parlante apoyado en el piso. Clic derecho: interfaz. Agachado y clic derecho, o un golpe: agarrarlo. */
 public class ParlanteEntity extends Entity {
-    private Ajustes ajustes = new Ajustes();
+    private Ajustes ajustes = new Ajustes(); /** Solo en el cliente: no es un parlante, es la pantalla de uno (existe solo para dibujarla cerca del jugador). */ public java.util.UUID pantallaDe;
     public ParlanteEntity(EntityType<? extends ParlanteEntity> tipo, Level nivel) { super(tipo, nivel); }
 
     /** Solo en el servidor. */ public Ajustes ajustes() { return ajustes; }
@@ -29,9 +29,9 @@ public class ParlanteEntity extends Entity {
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { }
     @Override protected void addAdditionalSaveData(ValueOutput o) { o.store("parlante", CompoundTag.CODEC, ajustes.guardar(Central.ahora())); }
     @Override protected void readAdditionalSaveData(ValueInput i) { i.read("parlante", CompoundTag.CODEC).ifPresent(t -> ajustes = Ajustes.leer(t, Central.ahora())); }
-    @Override public boolean isPickable() { return !isRemoved(); }
+    @Override public boolean isPickable() { return !isRemoved() && pantallaDe == null; }
     @Override public boolean canBeCollidedWith(Entity otro) { return false; }
-    @Override public boolean isAttackable() { return true; }
+    @Override public boolean isAttackable() { return pantallaDe == null; }
     @Override protected double getDefaultGravity() { return .04; }
     @Override protected MovementEmission getMovementEmission() { return MovementEmission.NONE; }
     @Override public ItemStack getPickResult() { return new ItemStack(Parlantes.item.get()); }

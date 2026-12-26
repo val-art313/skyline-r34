@@ -2,7 +2,6 @@ package parlante.client;
 
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
-import net.minecraft.world.phys.Vec3;
 import org.lwjgl.openal.AL10;
 import org.lwjgl.openal.AL11;
 import org.lwjgl.openal.ALC10;
@@ -11,9 +10,9 @@ import parlante.core.Sonido;
 
 /** Una fuente de OpenAL propia, dentro del mismo dispositivo de sonido del juego. Si no hay sonido, lleva la cuenta con el reloj. */
 final class SonidoAL implements Sonido {
-    private static final int SEGUNDO = 48000 * 4, TROZO = SEGUNDO / 20, ESPACIAL = 0x1214, AUTO = 2; /** Una marca para reconocer nuestra fuente: si el juego reinicia el sonido, otra puede quedar con el mismo numero. */ private static final float SENA = 31.40625F;
+    private static final int SEGUNDO = 48000 * 4, TROZO = SEGUNDO / 20, ESPACIAL = 0x1214; /** Una marca para reconocer nuestra fuente: si el juego reinicia el sonido, otra puede quedar con el mismo numero. */ private static final float SENA = 31.40625F;
     private int fuente; private long contexto; private final ArrayDeque<Integer> libres = new ArrayDeque<>(); private final ArrayDeque<int[]> cola = new ArrayDeque<>(); private byte[] resto = new byte[TROZO]; private int hay;
-    private double base, mudo; private long antes = System.nanoTime(); private boolean pausa = true; private float volumen = 1; private boolean propio; private Vec3 lugar = Vec3.ZERO; /** Para la prueba: lo ultimo que se mando y su fuerza. */ static long mandados, fuerza;
+    private double base, mudo; private long antes = System.nanoTime(); private boolean pausa = true; private float volumen = 1; /** Para la prueba: lo ultimo que se mando y su fuerza. */ static long mandados, fuerza;
 
     private boolean listo() {
         long c = ALC10.alcGetCurrentContext();
@@ -45,11 +44,8 @@ final class SonidoAL implements Sonido {
     @Override public void vaciar() { if (listo()) { AL10.alSourceStop(fuente); juntar(); AL10.alSourcei(fuente, AL10.AL_BUFFER, 0); for (int[] c : cola) libres.add(c[0]); cola.clear(); AL10.alSourceRewind(fuente); } base = mudo = 0; hay = 0; }
     @Override public void cerrar() { if (listo()) { vaciar(); AL10.alDeleteSources(fuente); for (int b : libres) AL10.alDeleteBuffers(b); AL10.alGetError(); } libres.clear(); fuente = 0; contexto = -1; }
 
-    /** volumen 0..1; propio: lo lleva uno mismo, entonces suena en estereo y no viene de ningun lado. */
-    void poner(float v, Vec3 en, boolean propio) { volumen = v; lugar = en; this.propio = propio; if (contexto != -1 && listo()) aplicar(); }
-    private void aplicar() {
-        AL10.alSourcef(fuente, AL10.AL_GAIN, Math.max(0, Math.min(1, volumen))); AL10.alSourcei(fuente, AL10.AL_SOURCE_RELATIVE, propio ? 1 : 0); if (propio) AL10.alSource3f(fuente, AL10.AL_POSITION, 0, 0, 0); else AL10.alSource3f(fuente, AL10.AL_POSITION, (float) lugar.x, (float) lugar.y, (float) lugar.z);
-        AL10.alSourcei(fuente, ESPACIAL, propio ? AUTO : 1); AL10.alGetError();
-    }
+    /** De 0 a 1. Suena siempre en estereo y de frente, sin importar para donde mire el jugador: solo cuenta la distancia. */
+    void poner(float v) { volumen = v; if (contexto != -1 && listo()) aplicar(); }
+    private void aplicar() { AL10.alSourcef(fuente, AL10.AL_GAIN, Math.max(0, Math.min(1, volumen))); AL10.alSourcei(fuente, AL10.AL_SOURCE_RELATIVE, 1); AL10.alSource3f(fuente, AL10.AL_POSITION, 0, 0, 0); AL10.alSourcei(fuente, ESPACIAL, 0); AL10.alGetError(); }
     /** Lo que OpenAL tiene puesto de verdad (para la prueba). */ float real() { return listo() ? AL10.alGetSourcef(fuente, AL10.AL_GAIN) : -1; }
 }

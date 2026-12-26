@@ -11,7 +11,7 @@
  "parlante_portatil.quitar": "Clear",
  "parlante_portatil.volumen": "Volume %s%%",
  "parlante_portatil.pantalla": "Screen %s",
- "parlante_portatil.calidad": "Quality: %sp",
+ "parlante_portatil.calidad": "%sp",
  "parlante_portatil.repetir_si": "Loop: on",
  "parlante_portatil.repetir_no": "Loop: off",
  "parlante_portatil.en_piso": "On the ground",
@@ -46,5 +46,8 @@
  "parlante_portatil.falla.programa": "A speaker program did not start",
  "parlante_portatil.falla.no_abre": "Could not open the video",
  "parlante_portatil.falla.otro": "Could not play it",
- "parlante_portatil.falla.linux": "FFmpeg crashed: install the ffmpeg package of your Linux"
+ "parlante_portatil.falla.linux": "FFmpeg crashed: install the ffmpeg package of your Linux",
+ "parlante_portatil.modo.sigue": "Screen: follows you",
+ "parlante_portatil.modo.gira": "Screen: faces you",
+ "parlante_portatil.modo.fija": "Screen: fixed"
 }

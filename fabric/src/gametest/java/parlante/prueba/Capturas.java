@@ -25,7 +25,7 @@ public final class Capturas implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext c) {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
-            this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/time set 2500"); cmd("/weather clear 1000000"); idioma(); escena(); craftear(); activar(); mano(); piso(); interfaz(); distancia(); agarrar(); otros(); recarga(); copias(); reales();
+            this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/time set 2500"); cmd("/weather clear 1000000"); idioma(); escena(); craftear(); activar(); mano(); piso(); interfaz(); sigue(); distancia(); agarrar(); otros(); recarga(); enLaMano(); copias(); reales();
             System.err.println("[Parlante] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal + " controles");
         }
     }
@@ -59,6 +59,20 @@ public final class Capturas implements FabricClientGameTest {
         toque("-", 0); toque("-", 0); espera(8); ok("baja el volumen", cerca(c.computeOnClient(m -> (double) uno.estado.volumen()), .6, .01)); toque("+", 0); espera(8); ok("sube el volumen", cerca(c.computeOnClient(m -> (double) uno.estado.volumen()), .7, .01)); toque("+", 1); toque("+", 1); toque("+", 1); toque("+", 1); espera(8); ok("agranda la pantalla", cerca(c.computeOnClient(m -> (double) uno.estado.pantalla()), 6, .01));
         c.clickScreenButton("parlante_portatil.repetir_no"); espera(8); ok("repetir", c.computeOnClient(m -> uno.estado.repetir())); foto("23-interfaz-cambiada"); arrastrar(.8); ok("la barra lleva a donde se suelta", suena(20) && hasta(3, () -> Math.abs(pos() - 73) < 4)); arrastrar(.2); ok("la barra tambien va para atras", suena(20) && hasta(3, () -> Math.abs(pos() - 18) < 4)); arrastrar(.95); ok("al terminar vuelve a empezar", hasta(25, () -> pos() < 20 && sonando())); cerrar(); ver(0.5, -60, -3, 0, -8, "24-pantalla-grande");
     }
+    private int dibujadas(int ticks) { c.runOnClient(m -> ParlanteRenderer.pantallas = 0); espera(ticks); return c.computeOnClient(m -> ParlanteRenderer.pantallas); }
+    private boolean siguiendo() { return c.computeOnClient(m -> uno() != null && uno.vuelo.siguiendo); }
+    private void ir(double z, float yaw, float pitch) { cmd(String.format(Locale.ROOT, "/tp @p 0.5 -60 %.1f %.1f %.1f", z, yaw, pitch)); espera(40); }
+    /** La pantalla acompana al jugador y el volumen no depende de para donde mira. */
+    private void sigue() {
+        abrirPiso(); for (int i = 0; i < 4; i++) toque("-", 1); cerrar();
+        ir(0.5, 0, -4); ok("de cerca y mirandolo, queda arriba del parlante", !siguiendo() && dibujadas(10) > 0); double v = real(); foto("25-mirando");
+        ir(0.5, 180, 0); ok("al darse vuelta, la pantalla lo sigue", siguiendo() && dibujadas(10) > 0); ok("al darse vuelta, el volumen es el mismo", cerca(real(), v, .005)); foto("26-de-espaldas-al-parlante");
+        ir(0.5, 90, 0); ok("de costado, el volumen es el mismo", cerca(real(), v, .005)); ir(-25, 180, 0); ok("lejos y de espaldas, sigue a la vista", siguiendo() && dibujadas(10) > 0); foto("27-lejos-de-espaldas");
+        c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_BACK)); espera(10); foto("28-tercera-persona"); double t = real(); c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_FRONT)); espera(10); ok("la camara no cambia el volumen", cerca(real(), t, .005)); c.runOnClient(m -> m.options.setCameraType(CameraType.FIRST_PERSON));
+        cmd("/fill -6 -60 -30 6 -56 -29 stone_bricks"); cmd("/fill -6 -60 -23 6 -56 -22 stone_bricks"); espera(20); ok("en un lugar chico no se mete en la pared", dibujadas(20) > 0 && c.computeOnClient(m -> uno.vuelo.escala < .95 && uno.vuelo.centro.z > -28.99)); foto("29-lugar-chico"); cmd("/fill -6 -60 -30 6 -56 -22 air"); ir(-10, 0, 0);
+        ParlanteClient.Uno.modo(2); ir(0.5, 180, 0); ok("fija: no lo sigue", !siguiendo() && dibujadas(10) == 0); ParlanteClient.Uno.modo(1); cmd("/tp @p -4.5 -60 4.5 -90 -8"); espera(30); foto("29b-gira-hacia-el-jugador"); ok("gira: mira al jugador", c.computeOnClient(m -> { var o = m.player.getEyePosition().subtract(uno.vuelo.centro); double g = Math.toRadians(uno.vuelo.giro); return (-Math.sin(g) * o.x + Math.cos(g) * o.z) / Math.hypot(o.x, o.z) > .99; }));
+        abrirPiso(); toque("Pantalla: te mira"); toque("Pantalla: fija"); foto("29c-boton"); ok("el boton cambia el modo", c.computeOnClient(m -> { for (var x : m.gui.screen().children()) if (x instanceof net.minecraft.client.gui.components.Button b && b.getMessage().getString().equals("Pantalla: te sigue")) return true; return false; })); for (int i = 0; i < 4; i++) toque("+", 1); cerrar();
+    }
     private void distancia() {
         for (double[] d : new double[][]{{10, .56}, {25, .35}, {40, .14}, {48, .028}, {53, 0}}) { cmd(String.format(Locale.ROOT, "/tp @p 0.5 -60 %.1f 0 0", 4.5 - d[0])); espera(16); double g = real(); System.err.printf(Locale.ROOT, "[Parlante] a %.0f bloques: volumen %.3f%n", d[0], g); ok("volumen a " + (int) d[0] + " bloques", cerca(g, d[1], .03)); }
         cmd("/tp @p 0.5 -60 -80 0 0"); ok("de lejos se apaga", hasta(6, () -> c.computeOnClient(m -> uno() == null))); cmd("/tp @p 0.5 -60 1.5 0 0"); ok("al volver suena otra vez", suena(20)); ok("sigue por donde iba", pos() > 1);
@@ -77,6 +91,10 @@ public final class Capturas implements FabricClientGameTest {
         c.runOnClient(m -> m.pauseGame(false)); espera(10); double p = pos(); long t = System.nanoTime(); while (System.nanoTime() - t < 2e9) espera(1); ok("el menu de pausa lo frena", cerca(pos(), p, .3)); c.runOnClient(m -> m.gui.setScreen(null)); ok("y despues sigue", hasta(10, () -> pos() > p + 1));
         w.getServer().runOnServer(s -> { ParlanteEntity e = en(s); Ajustes b = Ajustes.leer(e.ajustes().guardar(Central.ahora()), Central.ahora()); okS("se guarda con el mundo", b.id.equals(e.ajustes().id) && b.url.equals(e.ajustes().url) && b.sonando == e.ajustes().sonando && b.pantalla == e.ajustes().pantalla && Math.abs(b.posicion(Central.ahora()) - e.ajustes().posicion(Central.ahora())) < .1); });
     }
+    /** Una imagen puesta con el parlante en la mano tiene que verse al apoyarlo. */
+    private void enLaMano() {
+        cmd("/tp @p 0.5 -60 1.5 0 30"); espera(10); mirarParlante(); c.getInput().pressKey(o -> o.keyAttack); espera(10); mira(0, -30); usar(); espera(5); link(WEB + "c.png"); c.clickScreenButton("parlante_portatil.reproducir"); espera(8); ok("imagen en la mano: carga", suena(30)); espera(30); cerrar(); mirarBloque(0, -61, 4); usar(); ok("imagen en la mano: se ve al apoyarlo", conImagen()); ver(0.5, -60, -1.5, 0, -6, "51-imagen-puesta-en-la-mano"); poner("v.mp4", "vuelve el video");
+    }
     private void copias() {
         cmd("/tp @p 0.5 -60 0.5 0 0"); w.getServer().runOnServer(s -> { ServerPlayer p = jugador(s); ParlanteEntity e = en(s); ItemStack i = new ItemStack(Parlantes.item.get()); var g = e.ajustes().guardar(Central.ahora()); var t = new net.minecraft.nbt.CompoundTag(); t.put("parlante_portatil", g); i.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(t)); p.getInventory().add(i); }); espera(60);
         ok("una copia es otro parlante", w.getServer().computeOnServer(s -> { var id = Ajustes.idDe(jugador(s).getInventory().getItem(0)); return id != null && en(s) != null && !id.equals(en(s).ajustes().id); })); ok("quedan dos parlantes", w.getServer().computeOnServer(s -> Central.cuantos()) == 2);
@@ -91,7 +109,7 @@ public final class Capturas implements FabricClientGameTest {
     private static ServerPlayer jugador(MinecraftServer s) { return s.getPlayerList().getPlayers().get(0); }
     private static ParlanteEntity en(MinecraftServer s) { for (var l : s.getAllLevels()) for (var e : l.getAllEntities()) if (e instanceof ParlanteEntity p && !p.isRemoved()) return p; return null; }
     private double[] entidad() { return w.getServer().computeOnServer(s -> { ParlanteEntity e = en(s); return e == null ? null : new double[]{e.getX(), e.getY(), e.getZ()}; }); }
-    private ParlanteClient.Uno uno() { Minecraft m = Minecraft.getInstance(); ParlanteClient.Uno u = null; for (var e : m.level.entitiesForRendering()) if (e instanceof ParlanteEntity p) u = ParlanteClient.de(p.getId()); if (u == null) for (int i = 0; i < m.player.getInventory().getContainerSize() && u == null; i++) { ItemStack s = m.player.getInventory().getItem(i); if (s.is(Parlantes.item.get())) u = ParlanteClient.de(Ajustes.idDe(s)); } if (u == null && uno != null) u = ParlanteClient.de(uno.estado.id()); if (u != null) uno = u; return u; }
+    private ParlanteClient.Uno uno() { Minecraft m = Minecraft.getInstance(); ParlanteClient.Uno u = null; for (var e : m.level.entitiesForRendering()) if (e instanceof ParlanteEntity p && p.pantallaDe == null) u = ParlanteClient.de(p.getId()); if (u == null) for (int i = 0; i < m.player.getInventory().getContainerSize() && u == null; i++) { ItemStack s = m.player.getInventory().getItem(i); if (s.is(Parlantes.item.get())) u = ParlanteClient.de(Ajustes.idDe(s)); } if (u == null && uno != null) u = ParlanteClient.de(uno.estado.id()); if (u != null) uno = u; return u; }
     private boolean suena(double s) { return hasta(s, () -> c.computeOnClient(m -> uno() != null && uno.medio.estado() == Medio.Estado.SONANDO)); }
     private boolean sonando() { return c.computeOnClient(m -> uno() != null && uno.medio.estado() == Medio.Estado.SONANDO); }
     private boolean conImagen() { return hasta(10, () -> c.computeOnClient(m -> uno() != null && uno.conImagen())); }

@@ -11,7 +11,7 @@
  "parlante_portatil.quitar": "Quitar",
  "parlante_portatil.volumen": "Volumen %s%%",
  "parlante_portatil.pantalla": "Pantalla %s",
- "parlante_portatil.calidad": "Calidad: %sp",
+ "parlante_portatil.calidad": "%sp",
  "parlante_portatil.repetir_si": "Repetir: sí",
  "parlante_portatil.repetir_no": "Repetir: no",
  "parlante_portatil.en_piso": "En el piso",
@@ -46,5 +46,8 @@
  "parlante_portatil.falla.programa": "No arrancó un programa del parlante",
  "parlante_portatil.falla.no_abre": "No se pudo abrir el video",
  "parlante_portatil.falla.otro": "No se pudo reproducir",
- "parlante_portatil.falla.linux": "FFmpeg falló: instalá el paquete ffmpeg de tu Linux"
+ "parlante_portatil.falla.linux": "FFmpeg falló: instalá el paquete ffmpeg de tu Linux",
+ "parlante_portatil.modo.sigue": "Pantalla: te sigue",
+ "parlante_portatil.modo.gira": "Pantalla: te mira",
+ "parlante_portatil.modo.fija": "Pantalla: fija"
 }
