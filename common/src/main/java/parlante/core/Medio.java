@@ -17,7 +17,7 @@ public final class Medio {
 
     public Estado estado() { return estado; }
     public double posicion() { return t; }
-    public double duracion() { Fuente f = fuente; if (f == null || f.vivo || f.imagen) return 0; return f.duracion > 0 ? f.duracion : flujo != null ? flujo.duracion : 0; }
+    public double duracion() { Fuente f = fuente; if (f == null || f.vivo || f.imagen) return 0; if (f.duracion <= 0 && flujo != null && flujo.duracion > 0) f.duracion = flujo.duracion; return f.duracion; }
     public String titulo() { Fuente f = fuente; return f == null ? "" : f.titulo; }
     public boolean vivo() { Fuente f = fuente; return f != null && f.vivo; }
     public boolean imagen() { Fuente f = fuente; return f != null && f.imagen; }
@@ -81,7 +81,7 @@ public final class Medio {
         if (tapa != null) { Flujo.Cuadro c = tapa.cuadro(1e9); if (c != null) return c; } if (flujo == null) return null; Flujo.Cuadro c = flujo.cuadro(!arranco || fuente != null && fuente.imagen && !fuente.animada ? inicio + .001 : fuente != null && fuente.imagen ? (System.nanoTime() - carga) / 1e9 : t); if (c != null) visto = true; return c;
     }
     public void devolver(Flujo.Cuadro c) { if (flujo != null) flujo.devolver(c.datos()); }
-    /** Lo ultimo que dijo FFmpeg (para buscar errores). */ public String registro() { return flujo != null ? flujo.errores() : registro; }
+    /** Lo ultimo que dijo FFmpeg (para buscar errores). */ public String registro() { return (flujo != null ? flujo.errores() : registro) + (tapa != null && tapa.nada() ? "\nportada: " + tapa.errores() : ""); }
     private String registro = "";
     public void cerrar() { parar(); sonido.cerrar(); }
 }

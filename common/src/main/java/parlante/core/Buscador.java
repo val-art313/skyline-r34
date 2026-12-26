@@ -110,7 +110,7 @@ public final class Buscador {
         }
         if (bc != null && (bv == bc || ba == null && bv == null || f.vivo && pc > pv - 400 || pc >= pv - 60)) f.video = f.audio = entrada(bc, j); else if (bv != null) { f.video = entrada(bv, j); f.audio = ba == null ? f.video : entrada(ba, j); } else if (ba != null) f.audio = entrada(ba, j);
         if (f.video == null && f.audio == null) throw new Falla(drm ? "drm" : "no_encontrado", "");
-        String t = Json.texto(j.get("thumbnail")); if (f.video == null && t != null && t.startsWith("http")) f.portada = new Fuente.Entrada(t, Map.of("User-Agent", UA)); return f;
+        String t = Json.texto(j.get("thumbnail")); if (t == null) for (Object o : Json.lista(j.get("thumbnails"))) { String u = Json.texto(Json.mapa(o).get("url")); if (u != null) t = u; } if (f.video == null && t != null && t.startsWith("http")) f.portada = new Fuente.Entrada(t, Map.of("User-Agent", UA)); return f;
     }
     private static Fuente.Entrada entrada(Map<String, Object> m, Map<String, Object> j) {
         Map<String, String> h = new LinkedHashMap<>(); Map<String, Object> c = Json.mapa(m.get("http_headers") != null ? m.get("http_headers") : j.get("http_headers")); for (var e : c.entrySet()) if (e.getValue() instanceof String s && !e.getKey().equalsIgnoreCase("Accept-Encoding")) h.put(e.getKey(), s); h.putIfAbsent("User-Agent", UA);
