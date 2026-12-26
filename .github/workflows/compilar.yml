@@ -48,6 +48,7 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew -p fabric capturas --stacktrace 2>&1 | tee registro-capturas.txt
+          test "$(find fabric -path '*screenshots*' -name '*.png' | wc -l)" -ge 7 || { echo 'La prueba no saco las fotos'; exit 1; }
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:

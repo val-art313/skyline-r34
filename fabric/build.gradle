@@ -27,8 +27,16 @@ dependencies {
 	productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
 
+// La prueba va en su propio .jar, aparte del mod
+def pruebaJar = tasks.register('pruebaJar', Jar) {
+	from sourceSets.gametest.output
+	archiveClassifier = 'prueba'
+	destinationDirectory = layout.buildDirectory.dir('prueba')
+}
+
 // Abre el juego real, maneja el auto y guarda capturas en build/run/clientGameTest/screenshots
 tasks.register('capturas', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	mods.from pruebaJar
 	jvmArgs.add('-Dfabric.client.gametest')
 	useXVFB = System.getenv('CI') != null
 }
