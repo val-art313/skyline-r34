@@ -1,0 +1,62 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base { archivesName = "portales-arcanos-fabric-${minecraft_version}" }
+
+// El codigo y los recursos comunes estan en ../common
+sourceSets.main {
+	java.srcDir '../common/src/main/java'
+	resources.srcDir '../common/src/main/resources'
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'portales_prueba'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+// La prueba va en su propio .jar, aparte del mod
+def pruebaJar = tasks.register('pruebaJar', Jar) {
+	from sourceSets.gametest.output
+	archiveClassifier = 'prueba'
+	destinationDirectory = layout.buildDirectory.dir('prueba')
+}
+
+// Abre el juego real, maneja el auto y guarda capturas en build/run/clientGameTest/screenshots
+tasks.register('capturas', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	mods.from pruebaJar
+	jvmArgs.add('-Dfabric.client.gametest')
+	useXVFB = System.getenv('CI') != null
+}
+
+processResources {
+	def v = project.version
+	inputs.property 'version', v
+	filesMatching('fabric.mod.json') { expand 'version': v }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+
+// Lista de firmas publicas de las clases de Minecraft que usa el mod (solo para desarrollar)
+tasks.register('rutas') { doLast { new File(projectDir, 'rutas.txt').text = sourceSets.main.compileClasspath.asPath } }
