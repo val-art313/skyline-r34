@@ -16,7 +16,7 @@ sourceSets.main {
 minecraft {
     runs {
         configureEach { workingDir = layout.projectDirectory.dir('run') }
-        register('client') { if (project.hasProperty('prueba')) args '--quickPlaySingleplayer', 'prueba' }
+        register('client') { if (project.hasProperty('prueba')) { args '--quickPlaySingleplayer', 'prueba'; systemProperty 'renderpearl.vulkan.allowcpudevice', 'true' } }
         register('server') { args '--nogui' }
     }
 }

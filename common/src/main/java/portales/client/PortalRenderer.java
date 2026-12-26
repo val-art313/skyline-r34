@@ -56,7 +56,7 @@ public class PortalRenderer extends EntityRenderer<PortalEntity, PortalState> {
     private static void send(SubmitNodeCollector out, int order, PoseStack pose, RenderType t, Lote l) { if (l.n >= 4) out.order(order).submitCustomGeometry(pose, t, l::draw); }
 
     private void scene(PortalState s, Lado l, float hole, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
-        Vec3 eye = PortalEntity.toLocal(camera.pos, s.x, s.y + PortalEntity.CENTER, s.z, s.yaw); boolean through = s.through && s.linked && eye.z * s.side < .02 && eye.x * eye.x + eye.y * eye.y < PortalEntity.RADIUS * PortalEntity.RADIUS; cut.eye(eye.x, eye.y, eye.z, hole, through, s.side); Malla m = l.mesh; double sign = cut.sign();
+        Vec3 eye = PortalEntity.toLocal(eye(camera), s.x, s.y + PortalEntity.CENTER, s.z, s.yaw); boolean through = s.through && s.linked && eye.z * s.side < .02 && eye.x * eye.x + eye.y * eye.y < PortalEntity.RADIUS * PortalEntity.RADIUS; cut.eye(eye.x, eye.y, eye.z, hole, through, s.side); Malla m = l.mesh; double sign = cut.sign();
         l.back.clear(); l.solid.clear(); l.clear.clear(); l.haze.clear();
         // cielo y neblina, con el color que tiene el aire en este momento
         Vector4f fog = camera.fogData == null || camera.fogData.color == null ? new Vector4f(.7F, .8F, 1, 1) : camera.fogData.color; int low = rgb(fog.x, fog.y, fog.z, 1), high = rgb(fog.x * .60F, fog.y * .75F, Math.min(1, fog.z * 1.02F), 1);
@@ -69,6 +69,12 @@ public class PortalRenderer extends EntityRenderer<PortalEntity, PortalState> {
         for (int j = 0; j < n; j++) { int i = (int) l.order[j], o = i * 24; for (int k = 0; k < 24; k++) q[k] = m.v[o + k]; Lote to = m.clear[i] ? l.clear : l.solid; int before = to.n; cut.quad(q, i, (x, y, z, u, v, tone, id) -> to.add(x, y, z, shade(m.color[id], tone), u, v, OverlayTexture.NO_OVERLAY, m.light[id], 0, 1, 0)); drawn += (to.n - before) / 4; }
         lastQuads = drawn; send(out, 0, pose, RenderTypes.entityCutout(WHITE), l.back); send(out, 1, pose, RenderTypes.entityCutout(TextureAtlas.LOCATION_BLOCKS), l.solid);
         beings(s, l, eye, pose, out, camera); send(out, 6, pose, RenderTypes.entityTranslucent(WHITE), l.haze); send(out, 7, pose, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), l.clear);
+    }
+    /** Donde esta el ojo de verdad: al caminar el juego balancea la camara, y con el portal pegado a la cara eso se nota. */
+    private static Vec3 eye(CameraRenderState c) {
+        if (c.entityRenderState == null || c.viewRotationMatrix == null || c.entityRenderState.bob == 0 || !net.minecraft.client.Minecraft.getInstance().options.bobView().get()) return c.pos;
+        float b = c.entityRenderState.bob, d = c.entityRenderState.backwardsInterpolatedWalkDistance * (float) Math.PI, x = -Mth.sin(d) * b * .5F, y = Math.abs(Mth.cos(d) * b); Matrix4f m = c.viewRotationMatrix;
+        return c.pos.add(m.m00() * x + m.m01() * y, m.m10() * x + m.m11() * y, m.m20() * x + m.m21() * y);
     }
     /** Los seres del otro lado, con sus modelos de verdad. */
     private void beings(PortalState s, Lado l, Vec3 eye, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {

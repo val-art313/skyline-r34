@@ -53,7 +53,7 @@ public final class Capturas implements FabricClientGameTest {
         long a = System.nanoTime(); c.waitTicks(40); System.err.println("[Portales] 40 ticks con el portal a la vista: " + (System.nanoTime() - a) / 1000000 + " ms, fps " + c.computeOnClient(m -> m.getFps()));
     }
     private void cruzar() {
-        mirar2(0.5, -60, 5.5, 0, 0); c.getInput().holdKey(o -> o.keyUp); boolean done = false; for (int i = 0; i < 40 && !done; i++) { c.waitTicks(1); if (i >= 9 && i <= 16) foto("15-cruzando-" + i); done = c.computeOnClient(m -> m.player.getX() > 1000); } foto("16-recien-cruzado-0"); c.waitTicks(2); foto("16-recien-cruzado-1"); c.waitTicks(5); c.getInput().releaseKey(o -> o.keyUp); c.waitTicks(20); foto("17-del-otro-lado");
+        mirar2(0.5, -60, 5.5, 0, 0); c.getInput().holdKey(o -> o.keyUp); boolean done = false; for (int i = 0; i < 40 && !done; i++) { c.waitTicks(1); if (i >= 8 && i <= 16) foto("15-cruzando-" + i); done = c.computeOnClient(m -> m.player.getX() > 1000); } foto("16-recien-cruzado-0"); c.waitTicks(2); foto("16-recien-cruzado-1"); c.waitTicks(5); c.getInput().releaseKey(o -> o.keyUp); c.waitTicks(20); foto("17-del-otro-lado");
         double[] p = c.computeOnClient(m -> new double[]{m.player.getX(), m.player.getY(), m.player.getZ(), m.player.getYRot(), m.player.getHealth()}); System.err.printf(Locale.ROOT, "[Portales] cruzo a %.1f %.1f %.1f yaw %.0f vida %.1f%n", p[0], p[1], p[2], p[3], p[4]); ok("cruzo 3000 bloques caminando", p[0] > 2900 && p[1] > -61 && p[4] >= 20);
         mirarHacia(); c.waitTicks(30); c.runOnClient(m -> m.gui.hud.toggle()); foto("18-mirando-para-atras"); c.runOnClient(m -> m.gui.hud.toggle());
         // una flecha y una vaca tambien cruzan
@@ -76,7 +76,7 @@ public final class Capturas implements FabricClientGameTest {
         ok("si matan al cuerpo, muere el jugador", c.computeOnClient(m -> m.player.isDeadOrDying())); foto("22-muerte"); c.runOnClient(m -> m.player.respawn()); c.waitTicks(30); c.runOnClient(m -> m.gui.setScreen(null)); ok("revive en supervivencia", w.getServer().computeOnServer(s -> { ServerPlayer p = s.getPlayerList().getPlayers().get(0); return p.isAlive() && p.gameMode() == GameType.SURVIVAL; }));
     }
     private void cerrar() {
-        cmd("/give @p portales_arcanos:anillo_arcano"); mirar2(-3, -60, 3.5, -40, 0); c.waitTicks(10); ok("los portales siguen abiertos", w.getServer().computeOnServer(s -> portal(s, false) != null)); c.getInput().holdKey(o -> o.keyShift); c.waitTicks(4); usar(); c.waitTicks(5); foto("23-cerrando"); c.waitTicks(20); c.getInput().releaseKey(o -> o.keyShift); ok("agachado cierra los portales", w.getServer().computeOnServer(s -> portal(s, false) == null && portal(s, true) == null));
+        cmd("/clear @p"); cmd("/give @p portales_arcanos:anillo_arcano"); mirar2(-3, -60, 3.5, -40, 0); c.waitTicks(10); ok("los portales siguen abiertos", w.getServer().computeOnServer(s -> portal(s, false) != null)); c.getInput().holdKey(o -> o.keyShift); c.waitTicks(4); usar(); c.waitTicks(5); foto("23-cerrando"); c.waitTicks(20); c.getInput().releaseKey(o -> o.keyShift); ok("agachado cierra los portales", w.getServer().computeOnServer(s -> portal(s, false) == null && portal(s, true) == null));
     }
     // ------------------------------------------------------------------ ayudas
     private void ok(String what, boolean v) { System.err.println("[Portales] " + (v ? "BIEN  " : "MAL   ") + what); if (!v) bad++; }
