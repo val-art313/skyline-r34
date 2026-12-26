@@ -34,14 +34,25 @@ public final class Buscador {
     }
     public static void olvidar(String url) { synchronized (VISTOS) { VISTOS.remove(url); CUANDO.remove(url); } }
 
+    /** Pide algo por internet; las redirecciones se siguen a mano para revisar que ninguna lleve a la red de la casa. */
+    private static HttpResponse<InputStream> pedir(String url, boolean red) throws IOException, InterruptedException {
+        java.net.URI en = Red.uri(url);
+        for (int i = 0; i < 6; i++) {
+            if (Red.limpiar(en.toString()) == null || !red && Red.privada(en.toString())) return null;
+            HttpResponse<InputStream> r = Programas.SECO.send(HttpRequest.newBuilder(en).timeout(Duration.ofSeconds(12)).header("User-Agent", UA).header("Accept", "*/*").build(), HttpResponse.BodyHandlers.ofInputStream()); String l = r.headers().firstValue("Location").orElse(null); if (r.statusCode() / 100 != 3 || l == null) return r;
+            r.body().close(); en = en.resolve(Red.uri(l));
+        }
+        return null;
+    }
+    /** Una imagen quieta entera. */
+    static byte[] imagen(String url, boolean red) throws IOException, InterruptedException {
+        HttpResponse<InputStream> r = pedir(url, red); if (r == null) throw new IOException("HTTP error"); try (InputStream in = r.body()) { if (r.statusCode() / 100 != 2) throw new IOException("HTTP error " + r.statusCode()); return in.readNBytes(60 << 20); }
+    }
+
     /** Pide el principio del archivo. Devuelve una Fuente si es un archivo, el HTML si es una pagina, o null. */
     private static Object mirar(String url, boolean red) throws InterruptedException {
         try {
-            HttpResponse<InputStream> r = null; java.net.URI en = Red.uri(url);
-            for (int i = 0; i < 6; i++) { // las redirecciones se siguen a mano para revisar cada una
-                r = Programas.SECO.send(HttpRequest.newBuilder(en).timeout(Duration.ofSeconds(12)).header("User-Agent", UA).header("Accept", "*/*").build(), HttpResponse.BodyHandlers.ofInputStream()); String l = r.headers().firstValue("Location").orElse(null); if (r.statusCode() / 100 != 3 || l == null) break;
-                r.body().close(); en = en.resolve(Red.uri(l)); if (Red.limpiar(en.toString()) == null || !red && Red.privada(en.toString())) return null;
-            }
+            HttpResponse<InputStream> r = pedir(url, red); if (r == null) return null;
             try (InputStream in = r.body()) {
                 if (r.statusCode() / 100 != 2) return null; String tipo = r.headers().firstValue("Content-Type").orElse("").toLowerCase(Locale.ROOT); byte[] b = new byte[64]; int n = in.readNBytes(b, 0, 64); String m = new String(b, 0, n, StandardCharsets.ISO_8859_1), ruta = Red.uri(url).getPath(), ext = ruta == null ? "" : ruta.substring(ruta.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
                 Fuente f = new Fuente(); f.titulo = nombre(ruta, r.uri().getHost()); f.video = f.audio = new Fuente.Entrada(url, Map.of("User-Agent", UA));
@@ -75,7 +86,7 @@ public final class Buscador {
     private static Map<String, Object> preguntar(Programas p, String url) throws Falla, InterruptedException {
         List<String> o = new ArrayList<>(List.of(p.ytdlp().toString(), "--ignore-config", "--no-warnings", "--no-progress", "--no-playlist", "--playlist-items", "1", "--socket-timeout", "15", "--retries", "3", "--js-runtimes", "deno:" + p.deno(), "--ffmpeg-location", p.ffmpeg().toString(), "--cache-dir", p.carpeta().resolve("cache").toString(), "-J", "--", url)); Process pr = null;
         try {
-            Process q = pr = Programas.abrir(o, p.carpeta()); String[] err = {""}; Thread e = new Thread(() -> { try { err[0] = Programas.texto(q.getErrorStream(), 20_000); } catch (IOException x) { /* cerrado */ } }, "Parlante yt-dlp errores"); e.setDaemon(true); e.start();
+            Process q = pr = Programas.abrir(o, p.carpeta(), null); String[] err = {""}; Thread e = new Thread(() -> { try { err[0] = Programas.texto(q.getErrorStream(), 20_000); } catch (IOException x) { /* cerrado */ } }, "Parlante yt-dlp errores"); e.setDaemon(true); e.start();
             Thread corte = new Thread(() -> { try { if (!q.waitFor(75, TimeUnit.SECONDS)) Programas.matar(q); } catch (InterruptedException x) { /* nada */ } }, "Parlante yt-dlp limite"); corte.setDaemon(true); corte.start();
             String s = Programas.texto(q.getInputStream(), 40 << 20); q.waitFor(); e.join(2000); int a = s.indexOf('{'); Map<String, Object> j = null;
             if (a >= 0) try { j = Json.mapa(Json.leer(s.substring(a))); } catch (IllegalArgumentException x) { /* incompleto */ }

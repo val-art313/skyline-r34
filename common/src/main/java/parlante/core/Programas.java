@@ -126,9 +126,9 @@ public final class Programas {
     }
 
     // ------------------------------------------------------------------ procesos
-    static Process abrir(List<String> orden, Path en, String... sin) throws IOException {
+    static Process abrir(List<String> orden, Path en, byte[] entrada, String... sin) throws IOException {
         ProcessBuilder b = new ProcessBuilder(orden); if (en != null) b.directory(en.toFile()); b.environment().put("PYTHONUTF8", "1"); b.environment().put("DENO_NO_UPDATE_CHECK", "1");
-        for (String x : sin) b.environment().remove(x); Process p = b.start(); VIVOS.add(p); p.onExit().thenRun(() -> VIVOS.remove(p)); p.getOutputStream().close(); return p;
+        for (String x : sin) b.environment().remove(x); Process p = b.start(); VIVOS.add(p); p.onExit().thenRun(() -> VIVOS.remove(p)); if (entrada == null) p.getOutputStream().close(); else { Thread t = new Thread(() -> { try (OutputStream o = p.getOutputStream()) { o.write(entrada); } catch (IOException e) { /* ya no lee mas */ } }, "Parlante imagen"); t.setDaemon(true); t.start(); } return p;
     }
     static void matar(Process p) { if (p == null) return; p.descendants().forEach(ProcessHandle::destroyForcibly); p.destroyForcibly(); }
     static String texto(InputStream in, int max) throws IOException { byte[] b = in.readNBytes(max); while (in.skip(1 << 16) > 0) { } return new String(b, StandardCharsets.UTF_8); }

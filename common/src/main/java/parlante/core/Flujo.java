@@ -21,7 +21,7 @@ public final class Flujo implements Avi.Destino {
     /** solo: 0 todo, 1 una imagen quieta. */
     public Flujo(Programas p, Fuente f, double desde, int altura, boolean red) {
         this.fuente = f; this.desde = f.vivo || f.imagen ? 0 : desde; List<String> o = orden(p, f, this.desde, altura, red);
-        Thread t = new Thread(() -> correr(o, p), "Parlante FFmpeg"); t.setDaemon(true); t.start();
+        Thread t = new Thread(() -> correr(o, p, red), "Parlante FFmpeg"); t.setDaemon(true); t.start();
     }
 
     private static List<String> orden(Programas p, Fuente f, double desde, int altura, boolean red) {
@@ -33,9 +33,10 @@ public final class Flujo implements Avi.Destino {
         if (desde > .05 && f.lento) o.addAll(List.of("-ss", segundos(desde))); o.addAll(List.of("-sn", "-dn", "-map_metadata", "-1", "-flush_packets", "1", "-f", "avi", "pipe:1")); return o;
     }
     private static void entrada(List<String> o, Fuente.Entrada e, Fuente f, double desde, boolean red) {
+        if (f.imagen && !f.animada) { o.addAll(List.of("-protocol_whitelist", "pipe", "-i", "pipe:0")); return; } // la imagen la baja el mod y se la pasa
         StringBuilder h = new StringBuilder(); for (Map.Entry<String, String> c : e.cabeceras().entrySet()) { String v = c.getValue().replaceAll("[\\r\\n]", " "); if (c.getKey().equalsIgnoreCase("User-Agent")) o.addAll(List.of("-user_agent", v)); else h.append(c.getKey()).append(": ").append(v).append("\r\n"); }
         if (!h.isEmpty()) o.addAll(List.of("-headers", h.toString()));
-        o.addAll(List.of("-rw_timeout", "20000000", "-reconnect", "1", "-reconnect_on_network_error", "1", "-reconnect_delay_max", "4")); if (!f.imagen) o.addAll(List.of("-reconnect_streamed", "1"));
+        o.addAll(List.of("-rw_timeout", "20000000", "-reconnect", "1", "-reconnect_on_network_error", "1", "-reconnect_delay_max", "4")); if (!f.animada) o.addAll(List.of("-reconnect_streamed", "1"));
         if (f.animada) o.addAll(List.of("-ignore_loop", "0")); if (desde > .05 && !f.lento) o.addAll(List.of("-ss", segundos(desde)));
         try { o.addAll(List.of("-http_proxy", Puente.direccion(red))); } catch (IOException x) { /* directo */ }
         // sin "file": un link nunca puede leer archivos de la computadora
@@ -44,9 +45,9 @@ public final class Flujo implements Avi.Destino {
     private static String segundos(double s) { return String.format(java.util.Locale.ROOT, "%.3f", s); }
     private static final Pattern DURA = Pattern.compile("Duration: (\\d+):(\\d\\d):(\\d\\d(?:\\.\\d+)?)");
 
-    private void correr(List<String> orden, Programas p) {
+    private void correr(List<String> orden, Programas p, boolean red) {
         try {
-            Process q = Programas.abrir(orden, p.carpeta(), "no_proxy", "NO_PROXY", "http_proxy", "HTTP_PROXY"); synchronized (llave) { proceso = q; } if (cerrado) { Programas.matar(q); return; }
+            byte[] foto = fuente.imagen && !fuente.animada ? Buscador.imagen(fuente.video.url(), red) : null; Process q = Programas.abrir(orden, p.carpeta(), foto, "no_proxy", "NO_PROXY", "http_proxy", "HTTP_PROXY"); synchronized (llave) { proceso = q; } if (cerrado) { Programas.matar(q); return; }
             Thread e = new Thread(() -> {
                 try (var r = q.errorReader(java.nio.charset.StandardCharsets.UTF_8)) {
                     for (String l; (l = r.readLine()) != null; ) { if (l.contains("Duration: N/A")) sinFinal = true; Matcher m = DURA.matcher(l); if (m.find()) duracion = Math.max(duracion, Integer.parseInt(m.group(1)) * 3600 + Integer.parseInt(m.group(2)) * 60 + Double.parseDouble(m.group(3))); synchronized (errores) { errores.append(l).append('\n'); if (errores.length() > 8000) errores.delete(0, 4000); } }
@@ -54,6 +55,7 @@ public final class Flujo implements Avi.Destino {
             }, "Parlante FFmpeg avisos"); e.setDaemon(true); e.start();
             new Avi(new java.io.BufferedInputStream(q.getInputStream(), 1 << 18), this).leer(); int fin = cerrado ? 0 : q.waitFor(); if (fin >= 128 || fin < 0) { synchronized (llave) { roto = true; } } if (fin != 0) synchronized (errores) { errores.append("FFmpeg termino con ").append(fin).append('\n'); }
         } catch (IOException e) { synchronized (errores) { errores.append(e.getMessage()).append('\n'); } } catch (InterruptedException e) { /* cerrado */ }
+        catch (RuntimeException e) { synchronized (errores) { errores.append(e).append('\n'); } }
         finally { synchronized (llave) { terminado = true; llave.notifyAll(); } Programas.matar(proceso); }
     }
 
