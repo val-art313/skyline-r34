@@ -8,7 +8,7 @@ public final class Trepador {
 
     public static final class Teclas { public double adelante, costado; public boolean salto, soltar, rapido; }
 
-    public boolean activo; public Vec vel = Vec.CERO, normal = Vec.ARRIBA; private int cara = -1, espera; /** Pidio agarrarse apenas despues de soltarse: se cumple en cuanto se puede. */ private boolean pide; private double hueco = PARED;
+    public boolean activo; public Vec vel = Vec.CERO, normal = Vec.ARRIBA; private int cara = -1, espera; /** Pidio agarrarse apenas despues de soltarse: se cumple en cuanto se puede. */ private boolean pide; /** Se agarro de lejos y los brazos lo estan acercando: hasta llegar no cuenta el piso. */ private boolean acerca; private double hueco = PARED;
     /** Hace cuantos ticks que esta agarrado. */ public int tiempo;
 
     public void soltar(int esperar) { activo = false; cara = -1; espera = esperar; tiempo = 0; }
@@ -34,14 +34,15 @@ public final class Trepador {
             boolean aire = puedeAire && !suelo && (k.salto || pide);
             if (!camina && !aire) return null;
             if (camina) { double b = 9; for (int i = 0; i < 6; i++) if (i != 2 && i != 3 && c.dir[i] != null && c.d[i] < .4 && c.dir[i].punto(frente) < b) { b = c.dir[i].punto(frente); m = i; } }
-            activo = true; pide = false; tiempo = 0; cara = m; normal = c.dir[m]; vel = ahora.tope(2); hueco = gap(normal); k.salto = false;
+            activo = true; pide = false; acerca = c.d[m] > 1.2; tiempo = 0; cara = m; normal = c.dir[m]; vel = ahora.tope(2); hueco = gap(normal); k.salto = false;
         }
         tiempo++; if (k.soltar) { soltar(4); return vel.por(.5); }
         Terreno.Contactos c = t.contactos(pies, ALCANCE + .6); int m = c.mejor(false);
         // arriba de la pared ya no queda de donde colgarse: el piso de arriba pasa a ser lo mas cercano
-        if (m < 0 || c.d[m] > 1.6 && c.dir[2] != null && c.d[2] < c.d[m]) m = 2;
+        if (acerca && (cara < 0 || cara == 2 || c.dir[cara] == null || c.d[cara] < 1.2 || tiempo > 60)) acerca = false; if (acerca) m = cara;
+        else if (m < 0 || c.d[m] > 1.6 && c.dir[2] != null && c.d[2] < c.d[m]) m = 2;
         if (c.dir[m] == null) { soltar(3); return vel; }
-        if (cara >= 0 && cara != m && c.dir[cara] != null && (cara != 2 || m == 2)) {
+        if (!acerca && cara >= 0 && cara != m && c.dir[cara] != null && (cara != 2 || m == 2)) {
             // no salta de una cara a otra por un pelo, ni deja la pared por el techo mientras sigue empujando contra ella
             Vec w = deseo(k, c.dir[m], frente, mira, yaw); if (cara != 2 && m != 2 && (c.d[m] > c.d[cara] - .1 || c.d[cara] < 1.3 && w.punto(c.dir[cara]) < -.5)) m = cara;
         }
