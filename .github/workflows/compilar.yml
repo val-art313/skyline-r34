@@ -57,3 +57,23 @@ jobs:
             fabric/build/run/clientGameTest/screenshots
             fabric/build/run/clientGameTest/logs
             fabric/build/run/clientGameTest/crash-reports
+  # Deja los .jar y las fotos en la rama "descargas", para bajarlos con un enlace directo.
+  descargas:
+    needs: [jar, capturas]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { path: todo }
+      - name: guardar en la rama descargas
+        shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir salida && cd salida
+          find ../todo -name '*.jar' -exec cp {} . \;
+          mkdir -p capturas && cp -r ../todo/capturas-del-juego/. capturas/ || true
+          git init -q -b descargas && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Mods y capturas de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" descargas
