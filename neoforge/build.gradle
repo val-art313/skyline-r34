@@ -21,7 +21,7 @@ neoForge {
     version = project.neo_version
     addModdingDependenciesTo(sourceSets.prueba)
     runs {
-        client { client(); if (System.getenv('CI') != null) programArguments.addAll('--quickPlaySingleplayer', 'prueba') }
+        client { client(); if (System.getenv('CI') != null) { programArguments.addAll('--quickPlaySingleplayer', 'prueba'); systemProperty 'renderpearl.vulkan.allowcpudevice', 'true' } }
         server { server(); programArgument '--nogui' }
     }
     mods {

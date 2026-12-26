@@ -3,5 +3,3 @@ license="All Rights Reserved"
 modId="skyline_r34_prueba"
 version="1.0.0"
 displayName="Prueba de Skyline R34"
-[[mixins]]
-config="prueba.mixins.json"

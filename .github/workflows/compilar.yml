@@ -80,7 +80,7 @@ jobs:
           printf 'onboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\npauseOnLostFocus:false\nrenderDistance:6\n' > options.txt; cd ../..
           timeout 900 ./gradlew -p neoforge runServer --stacktrace > registro-servidor.txt 2>&1; echo "servidor: $?"
           cp -r neoforge/run/world neoforge/run/saves/prueba && rm -f neoforge/run/saves/prueba/session.lock
-          export CI=1; Xvfb :7 -screen 0 1600x900x24+32 +extension GLX +extension RENDER +iglx & sleep 3; export DISPLAY=:7; (glxinfo -B; for j in $(find neoforge/build/moddev -name "*.jar" | grep -v sources); do javap -c -p -cp "$j" com.mojang.renderpearl.backend.vulkan.VulkanBackend; done 2>/dev/null | grep -B45 -A6 "Skipping CPU") > registro-equipo.txt 2>&1; export SDL_VIDEO_FORCE_EGL=1 SDL_VIDEO_X11_FORCE_EGL=1
+          export CI=1; Xvfb :7 -screen 0 1600x900x24+32 +extension GLX +extension RENDER +iglx & sleep 3; export DISPLAY=:7; (glxinfo -B) > registro-equipo.txt 2>&1; printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null
           ( for i in $(seq 1 90); do sleep 6; import -window root fotos-neo/$(printf %03d $i).jpg 2>/dev/null; done ) & F=$!
           timeout 700 ./gradlew -p neoforge runClient --stacktrace > registro-cliente.txt 2>&1; echo "juego: $?"; kill $F
           cp -r neoforge/run/crash-reports fotos-neo/ 2>/dev/null; grep -h "Skyline R34\]" registro-servidor.txt registro-cliente.txt
