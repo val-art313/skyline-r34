@@ -13,17 +13,20 @@ public final class Capturas implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext c) {
         c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
-            cmd(w, "/gamemode creative @a"); cmd(w, "/fill -4 -61 -30 4 -61 120 minecraft:gray_concrete"); cmd(w, "/fill -8 -60 60 8 -56 60 minecraft:stone_bricks"); cmd(w, "/summon skyline_r34:skyline 0 -60 0");
-            cmd(w, "/tp @a 3.4 -60 5.0 facing 0 -59.6 0"); w.getConnection().waitForChunksRender(); c.waitTicks(40); c.takeScreenshot("1-dia");
-            cmd(w, "/tp @a -5 -60 -3 facing 0 -59.4 0"); c.waitTicks(10); c.takeScreenshot("2-atras");
-            cmd(w, "/weather rain"); cmd(w, "/tp @a 2.0 -60 2.9 facing 0.4 -59.3 1.0"); c.waitTicks(260); c.takeScreenshot("3-lluvia");
-            cmd(w, "/ride @p mount @e[type=skyline_r34:skyline,limit=1,sort=nearest]"); c.waitTicks(40); c.takeScreenshot("4-adentro");
-            cmd(w, "/time set midnight"); c.waitTicks(20); c.getInput().pressKey(R34Client.lights); c.waitTicks(40); c.takeScreenshot("5-noche-adentro");
+            w.getConnection().waitForChunksRender(); cmd(w, "/gamemode creative @a"); cmd(w, "/time set noon"); cmd(w, "/fill -4 -61 -30 4 -61 60 minecraft:gray_concrete"); cmd(w, "/fill -6 -60 15 6 -57 15 minecraft:stone_bricks"); cmd(w, "/summon skyline_r34:skyline 0 -60 0");
+            c.waitTicks(40); c.runOnClient(m -> m.gui.hud.toggle());
+            foto(c, w, "/tp @a 3.4 -60 5.0 facing 0 -61.2 0", 20, "1-dia"); foto(c, w, "/tp @a -4.4 -60 -4 facing 0 -61.2 0", 20, "2-atras");
+            cmd(w, "/weather rain"); foto(c, w, "/tp @a 1.7 -60 2.7 facing 0.5 -60.9 1.0", 280, "3-lluvia");
+            cmd(w, "/ride @p mount @e[type=skyline_r34:skyline,limit=1,sort=nearest]"); c.runOnClient(m -> m.gui.hud.toggle()); c.waitTicks(40); c.takeScreenshot("4-adentro");
+            cmd(w, "/weather clear"); cmd(w, "/time set midnight"); c.waitTicks(120); c.getInput().pressKey(R34Client.lights); c.waitTicks(40); c.takeScreenshot("5-noche-adentro");
             c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_BACK)); c.waitTicks(10); c.takeScreenshot("6-noche-atras");
+            c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_FRONT)); c.waitTicks(10); c.takeScreenshot("6b-noche-frente");
+            c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_BACK)); cmd(w, "/fill -6 -60 15 6 -57 15 minecraft:air"); cmd(w, "/time set noon"); c.waitTicks(20);
             double z0 = c.computeOnClient(m -> m.player.getZ()); c.getInput().holdKeyFor(o -> o.keyUp, 60); c.takeScreenshot("7-manejando");
             double z1 = c.computeOnClient(m -> m.player.getZ()); boolean in = c.computeOnClient(m -> m.player.getVehicle() instanceof R34Entity);
             if (!in || Math.abs(z1 - z0) < 8) throw new AssertionError("El auto no avanzo: subido=" + in + " recorrido=" + (z1 - z0));
         }
     }
+    private static void foto(ClientGameTestContext c, TestSingleplayerContext w, String donde, int espera, String nombre) { cmd(w, donde); c.waitTicks(espera); c.takeScreenshot(nombre); }
     private static void cmd(TestSingleplayerContext w, String s) { try { w.getServer().runCommand(s); } catch (RuntimeException | AssertionError e) { System.err.println("[Skyline R34] comando rechazado: " + s + " -> " + e.getMessage()); } }
 }

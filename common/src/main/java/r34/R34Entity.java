@@ -103,6 +103,7 @@ public class R34Entity extends Entity {
         setDeltaMovement(physics.vx / 20, physics.vy / 20, physics.vz / 20);
     }
     private void driveLocal() {
+        if (!wasLocal) { Entity who = getPassengers().get(0); who.setYRot(getYRot()); who.setXRot(4); who.setYHeadRot(getYRot()); who.yRotO = getYRot(); who.xRotO = 4; } // al subir se mira hacia adelante
         if (!wasLocal || !ready) syncPhysics(entityData.get(SPEED));
         driver.read(this, input); simulate();
         int f = driver.flags() | DrivePayload.ENGINE; if (physics.gear > 0 ? input.brake > 0 || input.handbrake : input.throttle > 0) f |= DrivePayload.BRAKE; if (physics.gear < 0) f |= DrivePayload.REVERSE;
@@ -180,10 +181,9 @@ public class R34Entity extends Entity {
         for (double x : sides) for (double dy : new double[]{.05, .6, 1.05, -.5}) { Vec3 v = local(x, 0, -.3); v = new Vec3(v.x, getY() + dy, v.z); double w = e.getBbWidth() * .5; if (level().noCollision(e, new AABB(v.x - w, v.y, v.z - w, v.x + w, v.y + e.getBbHeight(), v.z + w))) return v; }
         return new Vec3(getX(), getY() + 1.4, getZ());
     }
-    /** La camara de atras se aleja un poco: el auto mide 4,6 m. */
-    private static void camera(Player p, boolean on) {
-        AttributeInstance a = p.getAttribute(Attributes.CAMERA_DISTANCE); if (a == null) return; if (on) { if (!a.hasModifier(R34.id("camara"))) a.addTransientModifier(new AttributeModifier(R34.id("camara"), 2.4, AttributeModifier.Operation.ADD_VALUE)); } else a.removeModifier(R34.id("camara"));
-    }
+    /** Mientras viaja: la camara de atras se aleja (el auto mide 4,6 m) y el jugador se achica un poco para entrar en la cabina. */
+    private static void camera(Player p, boolean on) { modify(p.getAttribute(Attributes.CAMERA_DISTANCE), "camara", 2.4, on); modify(p.getAttribute(Attributes.SCALE), "asiento", -.17, on); }
+    private static void modify(AttributeInstance a, String id, double v, boolean on) { if (a == null) return; if (!on) a.removeModifier(R34.id(id)); else if (!a.hasModifier(R34.id(id))) a.addTransientModifier(new AttributeModifier(R34.id(id), v, AttributeModifier.Operation.ADD_VALUE)); }
     @Override protected void removePassenger(Entity e) { super.removePassenger(e); if (!level().isClientSide() && e instanceof Player p) camera(p, false); }
 
     // ------------------------------------------------------------------------------------------------ resto
