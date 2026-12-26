@@ -42,12 +42,12 @@ public final class Trepador {
             // no salta de una cara a otra por un pelo, ni deja la pared por el techo mientras sigue empujando contra ella
             Vec w = deseo(k, c.dir[m], frente, mira, yaw); if (cara != 2 && m != 2 && (c.d[m] > c.d[cara] - .1 || c.d[cara] < 1.3 && w.punto(c.dir[cara]) < -.5)) m = cara;
         }
-        cara = m; Vec n = c.dir[m]; normal = normal.hacia(n, .35).unidad(n); Vec w = deseo(k, normal, frente, mira, yaw);
+        Vec n = c.dir[m]; if (cara != m) hueco = Math.max(.3, Math.min(hueco, c.d[m])); cara = m; normal = normal.punto(n) < -.3 ? n : normal.hacia(n, .35).unidad(n); Vec w = deseo(k, normal, frente, mira, yaw);
         if (m == 2 && n.y() > .97) { double alto = c.d[2]; if (alto < 1.4 || suelo) { Vec v = w.por(k.rapido ? .26 : .2); soltar(5); return new Vec(v.x(), Math.min(0, vel.y()), v.z()); } }
         if (suelo && w.y() <= .3 && tiempo > 6) { soltar(5); return new Vec(w.x() * .1, 0, w.z() * .1); }
         if (k.salto && tiempo > 3) { Vec v = normal.y() < -.6 ? frente.por(k.adelante * .3).mas(0, -.15, 0) : mira.por(.45).mas(normal, .32).mas(0, .26, 0); soltar(7); return v; }
         // de espaldas a la pared, avanzar estira los brazos y aleja el cuerpo: asi se cruza de una pared a la otra
-        double lejos = k.adelante > 0 ? Math.max(0, normal.punto(mira) - .35) / .65 : 0; double quiere = gap(normal) + lejos * 2.2; hueco += (quiere - hueco) * .12;
+        double lejos = k.adelante > 0 ? Math.max(0, n.punto(mira) - .35) / .65 : 0; double quiere = gap(normal) + lejos * 2.2; hueco += (quiere - hueco) * .12;
         for (int i = 0; i < 6; i++) if (i != 2 && c.dir[i] != null && w.punto(c.dir[i]) < 0) w = w.mas(c.dir[i], -w.punto(c.dir[i]) * Math.max(0, Math.min(1, (.5 - c.d[i]) / .25)));
         double e = hueco - c.d[m], tira = c.d[m] > 1.6 ? .5 : .2; Vec v = w.por(k.rapido ? RAPIDO : PASO).mas(n, Math.max(-tira, Math.min(.2, e * .3)));
         for (int i = 0; i < 6; i++) if (i != m && i != 2 && c.dir[i] != null && c.d[i] < .3) v = v.mas(c.dir[i], (.3 - c.d[i]) * .4);
