@@ -21,5 +21,6 @@
  "subtitles.skyline_r34.lluvia_cabina": "Lluvia contra el techo del auto",
  "subtitles.skyline_r34.agua_ruedas": "Las ruedas levantan agua",
  "item.skyline_r34.llave_nsx": "Llave del Acura NSX",
- "entity.skyline_r34.nsx": "Acura NSX Aimgain GT"
+ "entity.skyline_r34.nsx": "Acura NSX Aimgain GT",
+ "message.skyline_r34.sin_lugar": "Aquí no cabe el auto: busca un lugar más abierto"
 }

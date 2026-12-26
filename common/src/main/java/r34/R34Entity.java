@@ -71,6 +71,11 @@ public class R34Entity extends Entity {
 
     public R34Entity(EntityType<? extends R34Entity> type, Level level, CarSpec spec) { super(type, level); this.spec = spec; this.physics = new CarPhysics(spec); this.blocksBuilding = true; this.blocks = new LevelBlocks(level); this.ground = new BlockGround(blocks); this.scaled = new ScaledGround(ground); physics.cell = 1 / K; physics.climb = CLIMB; }
 
+    /** Entra el auto donde esta, sin quedar metido en una pared ni en otro auto. */
+    boolean hasRoom() {
+        for (int i = -3; i <= 3; i++) { Vec3 v = local(0, 0, (i < 0 ? -spec.rear : spec.front) * i / 3.0); double w = (spec.halfWidth - .1) * K * .72; if (!level().noCollision(this, new AABB(v.x - w, getY() + 1.1, v.z - w, v.x + w, getY() + 1.9, v.z + w))) return false; }
+        return level().getEntitiesOfClass(R34Entity.class, getBoundingBox(), e -> e != this).isEmpty();
+    }
     public void place(double x, double y, double z, float yaw) { setPos(x, y, z); setYRot(yaw); setXRot(0); setOldPosAndRot(); ready = false; box(); }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) {

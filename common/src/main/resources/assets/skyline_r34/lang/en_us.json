@@ -21,5 +21,6 @@
  "subtitles.skyline_r34.lluvia_cabina": "Rain drums on the car roof",
  "subtitles.skyline_r34.agua_ruedas": "Wheels splash water",
  "item.skyline_r34.llave_nsx": "Acura NSX Key",
- "entity.skyline_r34.nsx": "Acura NSX Aimgain GT"
+ "entity.skyline_r34.nsx": "Acura NSX Aimgain GT",
+ "message.skyline_r34.sin_lugar": "There is no room for the car here"
 }
