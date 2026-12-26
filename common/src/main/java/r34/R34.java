@@ -32,7 +32,7 @@ public final class R34 {
     public static SoundEvent createSound(String name) { return SoundEvent.createVariableRangeEvent(id(name)); }
 
     public static EntityType<R34Entity> createEntityType() {
-        return EntityType.Builder.<R34Entity>of(R34Entity::new, MobCategory.MISC).sized(2.0F, 1.35F).clientTrackingRange(12).updateInterval(1).build(ENTITY_KEY);
+        return EntityType.Builder.<R34Entity>of(R34Entity::new, MobCategory.MISC).sized(3.0F, 2.0F).clientTrackingRange(12).updateInterval(1).build(ENTITY_KEY);
     }
     public static Item createItem() { return new R34KeyItem(new Item.Properties().setId(ITEM_KEY).stacksTo(1)); }
 

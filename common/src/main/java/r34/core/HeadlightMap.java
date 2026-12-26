@@ -5,6 +5,7 @@ package r34.core;
  * asi se ve la textura real del bloque con la forma del haz: corte horizontal en baja, mancha concentrada en alta.
  */
 public final class HeadlightMap {
+    private static final double K = CarModel.SCALE;
     /** Un quad de bloque en coordenadas locales del bloque. */
     public static final class Face { public final float[] pos = new float[12], uv = new float[8]; public int tint = 0xFFFFFF; public float nx, ny, nz; }
     public interface FaceSink { void face(Face f); }
@@ -17,12 +18,12 @@ public final class HeadlightMap {
     /** Junta las caras que puede tocar el haz. Llamar cada pocos ticks. */
     public void update(double cx, double cy, double cz, CarFrame f, World w) {
         n = 0; ox = Math.floor(cx); oy = Math.floor(cy); oz = Math.floor(cz); float[] m = CarPainter.carMatrix(f.yaw, f.pitch, f.roll);
-        double lx = cx + m[1] * .625 + m[2] * 2.3, ly = cy + m[5] * .625 + m[6] * 2.3, lz = cz + m[9] * .625 + m[10] * 2.3, fx = m[2], fz = m[10], fl = Math.hypot(fx, fz); fx /= fl; fz /= fl;
-        int R = f.high ? 34 : 24, by = (int) Math.floor(ly); double hw = f.high ? .75 : 1.05;
+        double lx = cx + (m[1] * .625 + m[2] * 2.3) * K, ly = cy + (m[5] * .625 + m[6] * 2.3) * K, lz = cz + (m[9] * .625 + m[10] * 2.3) * K, fx = m[2], fz = m[10], fl = Math.hypot(fx, fz); fx /= fl; fz /= fl;
+        int R = f.high ? 42 : 30, by = (int) Math.floor(ly); double hw = f.high ? .75 : 1.05;
         int x0 = (int) Math.floor(Math.min(lx, lx + fx * R) - R * .5), x1 = (int) Math.ceil(Math.max(lx, lx + fx * R) + R * .5), z0 = (int) Math.floor(Math.min(lz, lz + fz * R) - R * .5), z1 = (int) Math.ceil(Math.max(lz, lz + fz * R) + R * .5);
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
-            double dx = x + .5 - lx, dz = z + .5 - lz, a = dx * fx + dz * fz, b = Math.abs(dx * fz - dz * fx); if (a < -.9 || a > R || b > 1.7 + a * hw) continue; int up = (int) Math.ceil(2 + a * .2);
-            for (int y = by - 4; y <= by + up; y++) { final int X = x, Y = y, Z = z, sub = a < 7 ? 4 : a < 15 ? 3 : 2;
+            double dx = x + .5 - lx, dz = z + .5 - lz, a = dx * fx + dz * fz, b = Math.abs(dx * fz - dz * fx); if (a < -.9 || a > R || b > 2.6 + a * hw) continue; int up = (int) Math.ceil(2 + a * .2);
+            for (int y = by - 4; y <= by + up + 1; y++) { final int X = x, Y = y, Z = z, sub = a < 7 ? 4 : a < 15 ? 3 : 2;
                 w.faces(x, y, z, q -> { double qx = 0, qy = 0, qz = 0; for (int k = 0; k < 4; k++) { qx += q.pos[k * 3] * .25; qy += q.pos[k * 3 + 1] * .25; qz += q.pos[k * 3 + 2] * .25; } qx += X; qy += Y; qz += Z;
                     double tx = lx - qx, ty = ly - qy, tz = lz - qz, d = Math.sqrt(tx * tx + ty * ty + tz * tz); if (tx * q.nx + ty * q.ny + tz * q.nz <= -.05 * d) return;
                     int st = (int) (d / .45); for (int k = 1; k < st - 1; k++) { double u = k / (double) st; if (w.solid(lx - tx * u + q.nx * .06, ly - ty * u + q.ny * .06, lz - tz * u + q.nz * .06)) return; }
@@ -48,8 +49,8 @@ public final class HeadlightMap {
         if (n == 0) return; float[] m = CarPainter.carMatrix(f.yaw, f.pitch, f.roll); float dx = (float) (ox - cx), dy = (float) (oy - cy), dz = (float) (oz - cz); float[] al = new float[4];
         for (int q = 0; q < n; q += 4 * S) { float mx = 0;
             for (int k = 0; k < 4; k++) { int o = q + k * S; float x = v[o] + dx, y = v[o + 1] + dy, z = v[o + 2] + dz; double lum = 0;
-                for (int i = -1; i <= 1; i += 2) { double px = x - (m[0] * .6 * i + m[1] * .625 + m[2] * 2.25), py = y - (m[4] * .6 * i + m[5] * .625 + m[6] * 2.25), pz = z - (m[8] * .6 * i + m[9] * .625 + m[10] * 2.25); double d2 = px * px + py * py + pz * pz, d = Math.sqrt(d2) + 1e-6;
-                    double b = beam(m[0] * px + m[4] * py + m[8] * pz, m[1] * px + m[5] * py + m[9] * pz, m[2] * px + m[6] * py + m[10] * pz, f.low, f.high); if (b < 1e-4) continue; double nl = Math.max(0, -(px * v[o + 7] + py * v[o + 8] + pz * v[o + 9]) / d); lum += b * 900 / (d2 + 34) * (nl * .92 + .05); }
+                for (int i = -1; i <= 1; i += 2) { double px = x - (m[0] * .6 * i + m[1] * .625 + m[2] * 2.25) * K, py = y - (m[4] * .6 * i + m[5] * .625 + m[6] * 2.25) * K, pz = z - (m[8] * .6 * i + m[9] * .625 + m[10] * 2.25) * K; double d2 = px * px + py * py + pz * pz, d = Math.sqrt(d2) + 1e-6;
+                    double b = beam(m[0] * px + m[4] * py + m[8] * pz, m[1] * px + m[5] * py + m[9] * pz, m[2] * px + m[6] * py + m[10] * pz, f.low, f.high); if (b < 1e-4) continue; double nl = Math.max(0, -(px * v[o + 7] + py * v[o + 8] + pz * v[o + 9]) / d); lum += b * 1700 / (d2 + 70) * (nl * .92 + .05); }
                 float a = (float) (1 - Math.exp(-lum * 1.15)) * .97f; al[k] = a; mx = Math.max(mx, a); }
             if (mx < .006f) continue;
             for (int k = 0; k < 4; k++) { int o = q + k * S, t = Float.floatToRawIntBits(v[o + 5]) & 0x7FFFFF | (v[o + 6] > .5f ? 0x800000 : 0); int r = t >> 16 & 255, g = (int) ((t >> 8 & 255) * .975f), b = (int) ((t & 255) * .89f); s.vertex(v[o] + dx, v[o + 1] + dy, v[o + 2] + dz, (int) (al[k] * 255) << 24 | r << 16 | g << 8 | b, v[o + 3], v[o + 4], CarFrame.FULL); } }

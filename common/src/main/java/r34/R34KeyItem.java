@@ -15,7 +15,7 @@ public class R34KeyItem extends Item {
         if (c.getLevel() instanceof ServerLevel level) {
             Player player = c.getPlayer(); Vec3 at = c.getClickLocation(); float yaw = player == null ? 0 : player.getYRot();
             R34Entity car = new R34Entity(R34.entity.get(), level);
-            double rad = Math.toRadians(yaw), ahead = player == null ? 0 : 1.6; // que no aparezca encima de quien la usa
+            double rad = Math.toRadians(yaw), ahead = player == null ? 0 : 3; // que no aparezca encima de quien la usa
             car.place(at.x - Math.sin(rad) * ahead, at.y + .05, at.z + Math.cos(rad) * ahead, yaw);
             level.addFreshEntity(car);
             if (player == null || !player.hasInfiniteMaterials()) c.getItemInHand().shrink(1);

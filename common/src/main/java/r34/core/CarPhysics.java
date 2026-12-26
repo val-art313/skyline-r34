@@ -41,6 +41,7 @@ public final class CarPhysics {
     }
     /** Escalon maximo que sube, en bloques. 0.62 = realista (losas y escaleras); 1.05 = modo asistido (bloque entero). */
     public double climb = .62;
+    /** Lado de un bloque en metros del auto. */ public double cell = 1;
     /** La huella y el flanco de la cubierta redondean los escalones. */
     private double patch(Ground g, double wx, double wz, double sy, double cy, double max) {
         double s = 0, w = 0; for (int k = -3; k <= 3; k++) { double d = k * .13, q = 4 - Math.abs(k), h = g.height(wx + d * sy, wz + d * cy, max); if (h > max - climb - 1.2) { s += h * q; w += q; } }
@@ -132,8 +133,8 @@ public final class CarPhysics {
 
     /** Paragolpes y costados contra bloques: frena, empuja y hace girar. Bloques de hasta ~0.6 m los sube la suspension. */
     private void collide(Ground g, double dt) {
-        double sy = Math.sin(yaw), cy = Math.cos(yaw), cz = -.18 + .18; double ox = 0, oz = 0, ow = 0, px = 0, pz = 0; int n = 0; double[] X = {.9, 0, -.9}, Z = {2.46, 1.0, 0, -1.1, -2.10};
-        for (double lx : X) for (double lz0 : Z) { if (lx == 0 && Math.abs(lz0) < 2) continue;
+        double sy = Math.sin(yaw), cy = Math.cos(yaw), cz = -.18 + .18; double ox = 0, oz = 0, ow = 0, px = 0, pz = 0; int n = 0; double[] X = {.9, .75, .6, .45, .3, .15, 0, -.15, -.3, -.45, -.6, -.75, -.9}, Z = {2.46, 1.0, 0, -1.1, -2.10};
+        for (double lx : X) for (double lz0 : Z) { if (Math.abs(lx) < .9 && Math.abs(lz0) < 2) continue; // en los paragolpes, un punto cada 15 cm: ni un poste pasa entre medio
             double lz = lz0 - .18 + cz, wx = x + lx * cy + lz * sy, wz = z - lx * sy + lz * cy, py = y + climb + .04 - lz * Math.sin(pitch) + lx * Math.sin(roll);
             if (!g.solid(wx, py, wz)) continue;
             if (Math.abs(lz) > 1.4) { // recorre el voladizo: una escalera subible no es una pared
@@ -142,8 +143,8 @@ public final class CarPhysics {
                 if (!g.solid(wx, h + climb + .04, wz)) continue; }
             double rx = wx - x, rz = wz - z, ux = vx + wYaw * rz, uz = vz - wYaw * rx;
             // normal: cara mas cercana del bloque
-            double fxp = wx - Math.floor(wx), fzp = wz - Math.floor(wz), best = 9, nx = 0, nz = 0;
-            double[][] c = {{fxp, -1, 0}, {1 - fxp, 1, 0}, {fzp, 0, -1}, {1 - fzp, 0, 1}};
+            double fxp = wx - Math.floor(wx / cell) * cell, fzp = wz - Math.floor(wz / cell) * cell, best = 9, nx = 0, nz = 0;
+            double[][] c = {{fxp, -1, 0}, {cell - fxp, 1, 0}, {fzp, 0, -1}, {cell - fzp, 0, 1}};
             for (double[] q : c) if (q[0] < best && !g.solid(wx + q[1] * (q[0] + .02), py, wz + q[2] * (q[0] + .02))) { best = q[0]; nx = q[1]; nz = q[2]; }
             if (best > 1) continue;
             double vn = ux * nx + uz * nz, rn = rz * nx - rx * nz; px += nx * best * .25; pz += nz * best * .25; n++;

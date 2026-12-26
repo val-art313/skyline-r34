@@ -51,7 +51,7 @@ jobs:
           mkdir -p fotos && find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
           find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
           ls -la fotos
-          test "$(find fabric -path '*screenshots*' -name '*.png' | wc -l)" -ge 7 || { echo 'La prueba no saco las fotos'; exit 1; }
+          test "$(find fabric -path '*screenshots*' -name '*.png' | wc -l)" -ge 10 || { echo 'La prueba no saco las fotos'; exit 1; }
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:

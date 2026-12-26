@@ -99,7 +99,7 @@ public final class CarPainter {
             for (int i = 0, o = 0; i < x.ao.length; i++, o += 6) { float nx = t[o + 3], ny = t[o + 4], nz = t[o + 5], vx = f.cx - t[o], vy = f.cy - t[o + 1], vz = f.cz - t[o + 2]; float il = 1f / (float) Math.sqrt(vx * vx + vy * vy + vz * vz + 1e-9f); vx *= il; vy *= il; vz *= il;
                 float d = nx * vx + ny * vy + nz * vz; if (d < 0) { d = -d; nx = -nx; ny = -ny; nz = -nz; }
                 float rx = 2 * d * nx - vx, ry = 2 * d * ny - vy, rz = 2 * d * nz - vz; float h = (float) Math.sqrt(rx * rx + rz * rz) + 1e-6f, th = (float) (Math.atan2(h, ry) / Math.PI) * .5f / h; tu[i * 2] = .5f + rx * th; tu[i * 2 + 1] = .5f + rz * th;
-                float k = 1 - d; k = k * k; k = k * k * (1 - d); float ao = x.ao[i], a = base + (top - base) * k; a *= glass ? 1 : Math.min(1, .12f + ao * 1.15f); if (f.inside && glass) a *= .30f; if (ry < -.93f) a *= Math.max(0, (ry + 1) / .07f);
+                float k = 1 - d; k = k * k; k = k * k * (1 - d); float ao = x.ao[i], a = base + (top - base) * k; a *= glass ? 1 : Math.min(1, .12f + ao * 1.15f); if (f.inside && glass) a *= .16f; if (ry < -.93f) a *= Math.max(0, (ry + 1) / .07f);
                 float g = glass ? 1 : .45f + .55f * ao; col[i] = rgb(g, g, g, a); }
             out(x, t, tu, f.light, s); }
     }

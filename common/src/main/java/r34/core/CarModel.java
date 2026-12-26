@@ -7,6 +7,8 @@ import java.nio.ByteOrder;
 
 /** Malla del auto (3 niveles de detalle, todo en quads) y puntos donde se forman gotas. No depende de Minecraft. */
 public final class CarModel {
+    /** Bloques por metro del modelo: el techo y el aleron (1,3234 m) quedan a 2 bloques justos. */
+    public static final double SCALE = 2 / 1.3234;
     public static final class Mesh {
         public int part, mat; public boolean inner;
         public float[] pos, nor, uv, ao; public int[] quads; // 4 indices por quad

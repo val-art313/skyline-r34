@@ -21,6 +21,7 @@ import r34.DrivePayload;
 import r34.R34;
 import r34.R34Entity;
 import r34.core.CarFrame;
+import r34.core.CarModel;
 import r34.core.CarPainter;
 import r34.core.HeadlightMap;
 
@@ -46,17 +47,17 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
 
     @Override public void submit(R34State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
         super.submit(s, pose, out, camera); if (painter == null) painter = new CarPainter(R34Client.model());
-        CarFrame f = s.frame; f.cx = (float) (camera.pos.x - s.x); f.cy = (float) (camera.pos.y - s.y); f.cz = (float) (camera.pos.z - s.z); List<CarPainter.Layer> layers = painter.layers(f); int order = 0;
-        if (s.map != null && (f.low || f.high)) { HeadlightMap map = s.map; double x = s.x, y = s.y, z = s.z; send(out, order++, pose, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), sink -> map.emit(x, y, z, f, sink)); }
-        for (CarPainter.Layer l : layers) send(out, order++, pose, l.translucent ? RenderTypes.entityTranslucent(tex(l.texture)) : RenderTypes.entityCutout(tex(l.texture)), l.emitter);
+        CarFrame f = s.frame; f.cx = (float) ((camera.pos.x - s.x) / CarModel.SCALE); f.cy = (float) ((camera.pos.y - s.y) / CarModel.SCALE); f.cz = (float) ((camera.pos.z - s.z) / CarModel.SCALE); List<CarPainter.Layer> layers = painter.layers(f); int order = 0;
+        if (s.map != null && (f.low || f.high)) { HeadlightMap map = s.map; double x = s.x, y = s.y, z = s.z; send(out, order++, pose, RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS), 1, sink -> map.emit(x, y, z, f, sink)); }
+        for (CarPainter.Layer l : layers) send(out, order++, pose, l.translucent ? RenderTypes.entityTranslucent(tex(l.texture)) : RenderTypes.entityCutout(tex(l.texture)), (float) CarModel.SCALE, l.emitter);
     }
     private static Identifier tex(String n) { return TEX.computeIfAbsent(n, k -> R34.id("textures/auto/" + k + ".png")); }
-    private static void send(SubmitNodeCollector out, int order, PoseStack pose, RenderType type, CarPainter.Emitter e) {
-        out.order(order).submitCustomGeometry(pose, type, (p, buffer) -> e.emit(sink(p, buffer)));
+    private static void send(SubmitNodeCollector out, int order, PoseStack pose, RenderType type, float k, CarPainter.Emitter e) {
+        out.order(order).submitCustomGeometry(pose, type, (p, buffer) -> e.emit(sink(p, buffer, k)));
     }
     /** La luz ya viene resuelta por vertice: la normal va siempre hacia arriba para que el sombreado del juego quede en 1. */
-    private static CarPainter.Sink sink(PoseStack.Pose p, VertexConsumer b) {
-        Matrix4fc m = p.pose(); float a = m.m00(), c = m.m01(), d = m.m02(), g = m.m10(), h = m.m11(), i = m.m12(), j = m.m20(), k = m.m21(), l = m.m22(), tx = m.m30(), ty = m.m31(), tz = m.m32(), n = 1 / (float) Math.sqrt(g * g + h * h + i * i), nx = g * n, ny = h * n, nz = i * n;
+    private static CarPainter.Sink sink(PoseStack.Pose p, VertexConsumer b, float s) {
+        Matrix4fc m = p.pose(); float a = m.m00() * s, c = m.m01() * s, d = m.m02() * s, g = m.m10() * s, h = m.m11() * s, i = m.m12() * s, j = m.m20() * s, k = m.m21() * s, l = m.m22() * s, tx = m.m30(), ty = m.m31(), tz = m.m32(), n = 1 / (float) Math.sqrt(g * g + h * h + i * i), nx = g * n, ny = h * n, nz = i * n;
         return (x, y, z, color, u, v, light) -> b.addVertex(a * x + g * y + j * z + tx, c * x + h * y + k * z + ty, d * x + i * y + l * z + tz, color, u, v, OverlayTexture.NO_OVERLAY, light, nx, ny, nz);
     }
 }
