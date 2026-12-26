@@ -70,7 +70,7 @@ public final class Central {
         Ajustes a; Ficha f;
         if (m.que() >= Mensajes.EMPEZO) {
             f = FICHAS.get(m.id()); if (f == null || f.donde == null || !f.avisados.containsKey(p.getUUID()) || f.a.version != m.version() || !Double.isFinite(m.valor())) return; a = f.a;
-            if (m.que() == Mensajes.EMPEZO) { if (a.medido) return; a.medido = true; if (m.valor() <= a.posicion(ahora) + 1) a.posicion(m.valor(), ahora); } // tardo en cargar: la cuenta arranca recien ahora
+            if (m.que() == Mensajes.EMPEZO) { if (a.medido && !(a.repetir && m.valor() < 1 && a.posicion(ahora) > 3)) return; /* con repetir, cada vuelta empieza la cuenta de nuevo */ a.medido = true; if (m.valor() <= a.posicion(ahora) + 1) a.posicion(m.valor(), ahora); } // tardo en cargar: la cuenta arranca recien ahora
             else if (a.sonando && !a.repetir) { a.sonando = false; a.posicion(0, ahora); f.sello++; a.sucio = true; a.cambio = ahora; }
             return;
         }

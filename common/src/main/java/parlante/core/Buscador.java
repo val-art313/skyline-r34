@@ -46,7 +46,7 @@ public final class Buscador {
     }
     /** Una imagen quieta entera. */
     static byte[] imagen(String url, boolean red) throws IOException, InterruptedException {
-        HttpResponse<InputStream> r = pedir(url, red); if (r == null) throw new IOException("HTTP error"); try (InputStream in = r.body()) { if (r.statusCode() / 100 != 2) throw new IOException("HTTP error " + r.statusCode()); return in.readNBytes(60 << 20); }
+        HttpResponse<InputStream> r = pedir(url, red); if (r == null) throw new IOException("HTTP error"); try (InputStream in = r.body()) { if (r.statusCode() / 100 != 2) throw new IOException("HTTP error " + r.statusCode()); return in.readNBytes(20 << 20); }
     }
 
     /** Pide el principio del archivo. Devuelve una Fuente si es un archivo, el HTML si es una pagina, o null. */
