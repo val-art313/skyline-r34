@@ -58,7 +58,7 @@ public final class Medio {
     /** Hay que llamarlo seguido (cada tick del juego y cada cuadro). */
     public void avanzar() {
         for (Runnable r; (r = avisos.poll()) != null; ) r.run(); if (flujo == null) return; Flujo f = flujo;
-        if (f.nada()) { if (f.desde > .5 && f.errores().contains("Output file is empty")) { terminar(f); return; } if (!programas.listo()) return; if (intentos++ < 1 && !fuente.imagen) { double p = t; buscar(p, true); return; } fallar("no_abre", resumen(f.errores())); return; }
+        if (f.nada() || f.vacio() && !arranco) { double d = duracion(); if (f.desde > .5 && !fuente.lento && !f.roto() && (d <= 0 || f.desde < d - 2)) { fuente.lento = true; abrir(f.desde); return; } if (f.desde > .5 && f.errores().contains("Output file is empty")) { terminar(f); return; } if (!programas.listo()) return; if (intentos++ < (f.roto() ? 3 : 1) && (!fuente.imagen || f.roto())) { double p = t; buscar(p, true); return; } fallar("no_abre", resumen(f.errores())); return; }
         while (sonido.encolado() < 1) { byte[] b = f.sonido(); if (b == null) break; sonido.agregar(b); } if (f.terminado() && f.audioListo() <= 0) sonido.fin();
         long n = System.nanoTime(); double dt = Math.min(.25, (n - antes) / 1e9); antes = n;
         if (!arranco) {
