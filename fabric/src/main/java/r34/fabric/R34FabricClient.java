@@ -26,7 +26,7 @@ public final class R34FabricClient implements ClientModInitializer {
     }
     @Override public void onInitializeClient() {
         R34Client.init(); R34.sendToServer = ClientPlayNetworking::send;
-        renderer("skyline", CarSpec.R34); renderer("nsx", CarSpec.NSX);
+        renderer("skyline", CarSpec.R34); renderer("nsx", CarSpec.NSX); renderer("tractor", CarSpec.TRACTOR);
         for (KeyMapping k : R34Client.keys(KeyMapping.Category.register(R34.id("auto")))) KeyMappingHelper.registerKeyMapping(k);
         ClientTickEvents.END_CLIENT_TICK.register(R34Client::tick);
         HudElementRegistry.addLast(R34.id("tablero"), Hud::draw);

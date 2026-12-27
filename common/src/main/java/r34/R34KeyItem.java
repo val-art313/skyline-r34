@@ -27,7 +27,7 @@ public class R34KeyItem extends Item {
         if (c.getLevel() instanceof ServerLevel level) {
             Player player = c.getPlayer(); Vec3 at = c.getClickLocation(); float yaw = player == null ? 0 : player.getYRot();
             R34Entity car = new R34Entity(R34.typeOf(spec).get(), level, spec);
-            double rad = Math.toRadians(yaw), ahead = player == null ? 0 : 3; // que no aparezca encima de quien la usa
+            double rad = Math.toRadians(yaw), ahead = player == null ? 0 : spec.ahead; // que no aparezca encima de quien la usa
             boolean fits = false; // adelante; si no entra, un poco mas aca o mas lejos
             for (double d : new double[]{ahead, ahead + 2, ahead + 4, 1, 0}) { car.place(at.x - Math.sin(rad) * d, at.y + .05, at.z + Math.cos(rad) * d, yaw); if (car.hasRoom() && clear(level, car, at)) { fits = true; break; } }
             if (!fits) { if (player instanceof ServerPlayer p) p.sendSystemMessage(Component.translatable("message.skyline_r34.sin_lugar")); return InteractionResult.FAIL; }

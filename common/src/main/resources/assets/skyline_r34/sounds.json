@@ -151,5 +151,50 @@
     "attenuation_distance": 64
    }
   ]
+ },
+ "tractor_bajo": {
+  "subtitle": "subtitles.skyline_r34.tractor_bajo",
+  "sounds": [
+   {
+    "name": "skyline_r34:tractor_bajo",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "tractor_medio": {
+  "subtitle": "subtitles.skyline_r34.tractor_medio",
+  "sounds": [
+   {
+    "name": "skyline_r34:tractor_medio",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "tractor_alto": {
+  "subtitle": "subtitles.skyline_r34.tractor_alto",
+  "sounds": [
+   {
+    "name": "skyline_r34:tractor_alto",
+    "attenuation_distance": 64
+   }
+  ]
+ },
+ "tierra": {
+  "subtitle": "subtitles.skyline_r34.tierra",
+  "sounds": [
+   {
+    "name": "skyline_r34:tierra",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "hidraulico": {
+  "subtitle": "subtitles.skyline_r34.hidraulico",
+  "sounds": [
+   {
+    "name": "skyline_r34:hidraulico",
+    "attenuation_distance": 40
+   }
+  ]
  }
 }

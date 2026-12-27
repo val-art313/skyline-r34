@@ -8,7 +8,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 public record DrivePayload(int car, double x, double y, double z, float yaw, float pitch, float roll, float steer, float rpm, float speed, float slip, float impact, int gear, int flags) implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<DrivePayload> TYPE = new CustomPacketPayload.Type<>(R34.id("manejo"));
     public static final StreamCodec<RegistryFriendlyByteBuf, DrivePayload> CODEC = StreamCodec.of(DrivePayload::write, DrivePayload::read);
-    public static final int LOW = 1, HIGH = 2, BRAKE = 4, REVERSE = 8, LEFT = 16, RIGHT = 32, HORN = 64, ENGINE = 128;
+    public static final int LOW = 1, HIGH = 2, BRAKE = 4, REVERSE = 8, LEFT = 16, RIGHT = 32, HORN = 64, ENGINE = 128, TOOL = 256;
 
     private static void write(RegistryFriendlyByteBuf b, DrivePayload p) {
         b.writeInt(p.car); b.writeDouble(p.x); b.writeDouble(p.y); b.writeDouble(p.z);

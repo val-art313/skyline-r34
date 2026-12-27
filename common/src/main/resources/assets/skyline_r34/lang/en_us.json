@@ -1,7 +1,7 @@
 {
  "item.skyline_r34.llave_r34": "Skyline R34 Key",
  "entity.skyline_r34.skyline": "Nissan Skyline GT-R R34",
- "key.category.skyline_r34.auto": "Skyline R34",
+ "key.category.skyline_r34.auto": "Skyline R34, NSX & Tractor",
  "key.skyline_r34.luces": "Lights (low / high / off)",
  "key.skyline_r34.bocina": "Horn",
  "key.skyline_r34.giro_izq": "Left signal",
@@ -22,5 +22,18 @@
  "subtitles.skyline_r34.agua_ruedas": "Wheels splash water",
  "item.skyline_r34.llave_nsx": "Acura NSX Key",
  "entity.skyline_r34.nsx": "Acura NSX Aimgain GT",
- "message.skyline_r34.sin_lugar": "There is no room for the car here"
+ "message.skyline_r34.sin_lugar": "There is no room for the car here",
+ "item.skyline_r34.llave_tractor": "Lamborghini Tractor Key",
+ "entity.skyline_r34.tractor": "Lamborghini R6.125 Tractor",
+ "key.skyline_r34.apero": "Lower / raise shovels and hoes (tractor)",
+ "subtitles.skyline_r34.tractor_bajo": "Tractor idles",
+ "subtitles.skyline_r34.tractor_medio": "Tractor accelerates",
+ "subtitles.skyline_r34.tractor_alto": "Tractor at full power",
+ "subtitles.skyline_r34.tierra": "Shovels and hoes till the soil",
+ "subtitles.skyline_r34.hidraulico": "Implement moves",
+ "hud.skyline_r34.apero_plegado": "Implement folded",
+ "hud.skyline_r34.apero_mueve": "Moving...",
+ "hud.skyline_r34.apero_trabaja": "Shovel + hoe: 10",
+ "hud.skyline_r34.apero_bajar": "[%s] lower",
+ "hud.skyline_r34.apero_subir": "[%s] raise"
 }

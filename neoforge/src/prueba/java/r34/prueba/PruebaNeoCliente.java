@@ -27,6 +27,11 @@ public final class PruebaNeoCliente {
         if (n == 330) { m.options.keyUp.setDown(false); PruebaNeo.log("anduvo " + (m.player.getZ() - z0) + " bloques, subio a " + top + (m.player.getZ() - z0 > 20 && top > -59.1 ? " OK" : " MAL")); cmd(m, "weather rain"); }
         if (n == 480) { PruebaNeo.log("lluvia callada " + R34Client.rainMuted + ", volumen de cabina " + R34Client.cabinRain); m.options.setCameraType(CameraType.FIRST_PERSON); }
         if (n == 540) PruebaNeo.log("foto 2");
-        if (n == 600) { PruebaNeo.log("terminado"); m.stop(); }
+        if (n == 560) { cmd(m, "weather clear"); cmd(m, "gamerule random_tick_speed 0"); cmd(m, "ride @p dismount"); cmd(m, "recipe give @a skyline_r34:llave_tractor"); }
+        if (n == 570) cmd(m, "tp @a 105 -60 0.5"); if (n == 640) cmd(m, "ride @p mount @e[type=skyline_r34:tractor,limit=1,sort=nearest]");
+        if (n == 670) { m.options.setCameraType(CameraType.THIRD_PERSON_BACK); net.minecraft.client.KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.b")); }
+        if (n == 740) { PruebaNeo.log("apero abajo: " + (sube && ((R34Entity) m.player.getVehicle()).working() ? "OK" : "MAL")); m.options.keyUp.setDown(true); }
+        if (n == 860) { m.options.keyUp.setDown(false); int z1 = (int) m.player.getZ() - 8, mal = 0, filas = 0; for (int z = -2; z < z1; z++) { int k = 0; for (int x = 85; x < 116; x++) if (m.level.getBlockState(new net.minecraft.core.BlockPos(x, -61, z)).is(net.minecraft.world.level.block.Blocks.FARMLAND)) k++; filas++; if (k != 10) mal++; } PruebaNeo.log("tractor labro " + filas + " filas de 10, incompletas " + mal + (filas > 15 && mal == 0 ? " OK" : " MAL")); }
+        if (n == 900) { PruebaNeo.log("terminado"); m.stop(); }
     }
 }

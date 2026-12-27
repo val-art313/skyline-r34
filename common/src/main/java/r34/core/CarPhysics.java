@@ -25,6 +25,7 @@ public final class CarPhysics {
     public final double[] wheelW = new double[4], spin = new double[4], comp = new double[4], slip = new double[4];
     public final boolean[] contact = new boolean[4];
     public double lastImpact; public boolean abs;
+    /** Apero: 0 plegado, 1 abierto (ocupa todo su ancho); y si esta trabajando la tierra. */ public double toolOpen; public boolean toolWork;
     private double shift, clutch, ax, rearShare; private final double[] fx = new double[4];
 
     double torque(double rpm) {
@@ -79,7 +80,8 @@ public final class CarPhysics {
         double launch = th > .05 ? IDLE + (4200 - IDLE) * th : IDLE, target = Math.max(wheelRpm, launch * (shift > 0 ? .8 : 1));
         rpm += (Math.min(target, REDLINE) - rpm) * Math.min(1, dt * 14);
         double tq = 0;
-        if (shift <= 0) { if (wheelRpm < REDLINE) tq = torque(rpm) * th; if (th < .05 && wheelRpm > IDLE * 1.1) tq = -28 - wheelRpm * .006; }
+        if (shift <= 0) { if (wheelRpm < REDLINE) tq = torque(rpm) * th; if (th < .05 && wheelRpm > IDLE * 1.1) tq = (-28 - wheelRpm * .006) * c.engineBrake; }
+        if (toolWork && tq > 0) tq *= clamp((5.3 - Math.abs(vf)) / .8, 0, 1); // labrando va a paso de trabajo: unos 18 km/h
         hand = in.handbrake ? 1 : Math.max(0, hand - dt * 1.6); // con freno de mano las ayudas se apagan y se puede derrapar
         if (tq > 0 && !in.handbrake) { double over = 0; for (int i = 0; i < 4; i++) over = Math.max(over, wheelW[i] * R - Math.abs(vf)); tq *= 1 - .85 * clamp((over - .5 - sp * .085) / 1.6, 0, 1) * (1 - hand); } // control de traccion
         double axle = tq * drv * EFF;
@@ -87,7 +89,7 @@ public final class CarPhysics {
         double slipR = .5 * (wheelW[2] + wheelW[3]) * R - vf, wantR = clamp(c.rearBase - Math.max(0, Math.abs(slipR) - .15) * .55 - (c.rearBase > .9 ? Math.abs(ax) * .035 : 0) + Math.max(0, .5 * (wheelW[0] + wheelW[1]) * R - vf - .15) * .4, .5, .98); // si patina adelante, manda mas atras
         rearShare += (wantR - rearShare) * Math.min(1, dt * 18);
 
-        double Fx = -.5 * RHO * CDA * vf * Math.abs(vf), Fz = -.9 * RHO * vl * Math.abs(vl), Fy = -MASS * 9.81, My = 0, Mp = 0, Mr = 0;
+        double Fx = -.5 * RHO * CDA * vf * Math.abs(vf) - (toolWork ? MASS * .7 * clamp(vf * 2, -1, 1) : 0), Fz = -.9 * RHO * vl * Math.abs(vl), Fy = -MASS * 9.81, My = 0, Mp = 0, Mr = 0;
         double[] px = {TRACK, -TRACK, TRACK, -TRACK}, pz = {LF, LF, -LR, -LR}; double[] N = new double[4], cv = new double[4];
         double cgx = x, cgz = z, tot = 0, deep = 0; abs = false;
         for (int i = 0; i < 4; i++) {
@@ -134,7 +136,7 @@ public final class CarPhysics {
         if (on < 4 && low < 1.0 && sp > 1) Fy -= MASS * 9.81 * (on == 0 ? 2.2 : .9) * (vy > -1.5 ? 1 : .2);
         // control de estabilidad: el auto gira lo que pide el volante y no se cruza
         if (on >= 2 && sp > 2 && !in.handbrake) { double mu = 0; for (int i = 0; i < 4; i++) mu += .25 * g.grip(cgx + px[i] * cy + pz[i] * sy, cgz - px[i] * sy + pz[i] * cy); mu *= in.rain ? .75 : 1;
-            double lim = 1.0 * mu * 9.81 / sp, des = clamp(1.12 * vf * Math.tan(steer) / (LF + LR), -lim, lim), k = (1 - hand) * on / 4; wYaw += (des - wYaw) * Math.min(1, dt * 7 * k);
+            double lim = c.latG * mu * 9.81 / sp, des = clamp(1.12 * vf * Math.tan(steer) / (LF + LR), -lim, lim), k = (1 - hand) * on / 4; wYaw += (des - wYaw) * Math.min(1, dt * 7 * k);
             double slide = Math.abs(vl) - sp * .05; if (slide > 0) { double q = Math.min(slide, (2 + 9 * mu) * k * dt) * Math.signum(vl); Fz -= q * MASS / dt; Fx += Math.abs(q) * MASS / dt * .5 * Math.signum(vf) * Math.min(1, Math.abs(vl) / sp); } }
         Fy -= df; Mp -= Fx * CG_H; Mr += Fz * CG_H; // transferencia: acelera = levanta la trompa, curva = rola hacia afuera
         ax += ((Fx / MASS) - ax) * Math.min(1, dt * 20);
@@ -152,10 +154,10 @@ public final class CarPhysics {
     /** Paragolpes y costados contra bloques: frena, empuja y hace girar. Los escalones de hasta climb los sube la suspension. */
     private void collide(Ground g, double dt) {
         double sy = Math.sin(yaw), cy = Math.cos(yaw), ox = 0, oz = 0, ow = 0, px = 0, pz = 0; int n = 0; double hw = c.halfWidth; int nx0 = (int) Math.ceil(hw / .15);
-        for (int ix = -nx0; ix <= nx0; ix++) for (int iz = 0; iz < 5; iz++) { if (Math.abs(ix) < nx0 && iz > 0 && iz < 4) continue; // en los paragolpes, un punto cada 15 cm: ni un poste pasa entre medio
-            double lx = hw * ix / nx0, lz = (iz == 0 ? c.front : iz == 4 ? c.rear : c.front + (c.rear - c.front) * iz / 4) - c.cgZ, wx = x + lx * cy + lz * sy, wz = z - lx * sy + lz * cy, py = y + climb + .04 - lz * Math.sin(pitch) + lx * Math.sin(roll);
+        int wing = c.tool && toolOpen > .35 ? 14 : 0; for (int ix = -nx0 - wing; ix <= nx0 + wing; ix++) for (int iz = 0; iz < 5; iz++) { boolean ala = Math.abs(ix) > nx0; if (ala ? iz < 3 : Math.abs(ix) < nx0 && iz > 0 && iz < 4) continue; // en los paragolpes, un punto cada 15 cm: ni un poste pasa entre medio
+            double lx = ala ? Math.signum(ix) * (hw + (3.31 - hw) * (Math.abs(ix) - nx0) / wing) : hw * ix / nx0, lz = (ala ? iz == 3 ? -2.95 : c.rear : iz == 0 ? c.front : iz == 4 ? c.rear : c.front + (c.rear - c.front) * iz / 4) - c.cgZ, wx = x + lx * cy + lz * sy, wz = z - lx * sy + lz * cy, py = y + climb + .04 - lz * Math.sin(pitch) + lx * Math.sin(roll);
             if (!g.solid(wx, py, wz)) continue;
-            if (iz == 0 || iz == 4) { // recorre el voladizo: una escalera subible no es una pared
+            if (iz == 0 || iz == 4 || ala) { // recorre el voladizo: una escalera subible no es una pared
                 double a0 = lz > 0 ? LF : -LR, h = y - a0 * Math.sin(pitch); h = Math.max(h - .3, top(g, x + lx * cy + a0 * sy, z - lx * sy + a0 * cy, h + climb));
                 for (int k = 1; k <= 5; k++) { double q = a0 + (lz - a0) * k / 5; h = Math.max(h, top(g, x + lx * cy + q * sy, z - lx * sy + q * cy, h + climb)); }
                 if (!g.solid(wx, h + climb + .04, wz)) continue; }

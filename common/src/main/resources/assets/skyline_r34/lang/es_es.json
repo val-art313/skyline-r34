@@ -1,7 +1,7 @@
 {
  "item.skyline_r34.llave_r34": "Llave del Skyline R34",
  "entity.skyline_r34.skyline": "Nissan Skyline GT-R R34",
- "key.category.skyline_r34.auto": "Skyline R34",
+ "key.category.skyline_r34.auto": "Autos y tractor",
  "key.skyline_r34.luces": "Luces (baja / alta / apagadas)",
  "key.skyline_r34.bocina": "Bocina",
  "key.skyline_r34.giro_izq": "Guiño izquierdo",
@@ -22,5 +22,18 @@
  "subtitles.skyline_r34.agua_ruedas": "Las ruedas levantan agua",
  "item.skyline_r34.llave_nsx": "Llave del Acura NSX",
  "entity.skyline_r34.nsx": "Acura NSX Aimgain GT",
- "message.skyline_r34.sin_lugar": "Aquí no cabe el auto: busca un lugar más abierto"
+ "message.skyline_r34.sin_lugar": "Aquí no cabe el auto: busca un lugar más abierto",
+ "item.skyline_r34.llave_tractor": "Llave del tractor Lamborghini",
+ "entity.skyline_r34.tractor": "Tractor Lamborghini R6.125",
+ "key.skyline_r34.apero": "Bajar / levantar las palas y azadas (tractor)",
+ "subtitles.skyline_r34.tractor_bajo": "Tractor regulando",
+ "subtitles.skyline_r34.tractor_medio": "Tractor acelera",
+ "subtitles.skyline_r34.tractor_alto": "Tractor a fondo",
+ "subtitles.skyline_r34.tierra": "Palas y azadas labran la tierra",
+ "subtitles.skyline_r34.hidraulico": "Se mueve el apero",
+ "hud.skyline_r34.apero_plegado": "Apero plegado",
+ "hud.skyline_r34.apero_mueve": "Moviendo apero...",
+ "hud.skyline_r34.apero_trabaja": "Pala + azada: 10",
+ "hud.skyline_r34.apero_bajar": "[%s] bajar",
+ "hud.skyline_r34.apero_subir": "[%s] levantar"
 }

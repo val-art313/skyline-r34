@@ -64,7 +64,7 @@ public class R34Entity extends Entity {
     private final LevelBlocks blocks; private final BlockGround ground; private final ScaledGround scaled; private final CarPhysics.Input input = new CarPhysics.Input();
     /** Suciedad 0..1: nieve que levantan las ruedas, nieve que cae encima, arena, y cuanto de esa arena es roja. */ private float snow, cover, sand, red;
     /** Le esta lloviendo encima. */ public boolean rainOn;
-    private boolean ready, wasLocal, hornHeld; private int still; private float hits; private int sinceHit;
+    private boolean ready, wasLocal, hornHeld; private int still; private float hits; /** Apero: 0 plegado, 1 trabajando. */ public float toolNow, toolO; private final Tiller tiller = new Tiller(this); private int sinceHit;
     // solo para dibujar
     public final float[] spin = new float[4], spinO = new float[4], susp = new float[4], suspO = new float[4];
     public float rollO, rollNow, steerO, steerNow, wipe, wipeO, wet, wetO; private double wipeClock; private int wipeSide;
@@ -73,7 +73,7 @@ public class R34Entity extends Entity {
 
     /** Entra el auto donde esta, sin quedar metido en una pared ni en otro auto. */
     boolean hasRoom() {
-        for (int i = -3; i <= 3; i++) { Vec3 v = local(0, 0, (i < 0 ? -spec.rear : spec.front) * i / 3.0); double w = (spec.halfWidth - .1) * K * .72; if (!level().noCollision(this, new AABB(v.x - w, getY() + 1.1, v.z - w, v.x + w, getY() + 1.9, v.z + w))) return false; }
+        for (int i = -3; i <= 3; i++) { Vec3 v = local(0, 0, (i < 0 ? -spec.rear : spec.front) * i / 3.0); double w = (spec.halfWidth - .1) * K * .72; if (!level().noCollision(this, new AABB(v.x - w, getY() + 1.1, v.z - w, v.x + w, getY() + spec.tall - .1, v.z + w))) return false; }
         return level().getEntitiesOfClass(R34Entity.class, getBoundingBox(), e -> e != this).isEmpty();
     }
     public void place(double x, double y, double z, float yaw) { setPos(x, y, z); setYRot(yaw); setXRot(0); setOldPosAndRot(); ready = false; box(); }
@@ -81,8 +81,8 @@ public class R34Entity extends Entity {
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) {
         b.define(ROLL, 0F); b.define(STEER, 0F); b.define(RPM, 0F); b.define(SPEED, 0F); b.define(SLIP, 0F); b.define(DARK, 0F); b.define(SNOW, 0F); b.define(COVER, 0F); b.define(SAND, 0F); b.define(RED, 0F); b.define(FLAGS, 0); b.define(GEAR, 1);
     }
-    @Override protected void readAdditionalSaveData(ValueInput in) { entityData.set(FLAGS, in.getIntOr("luces", 0) & 3); hits = 0; snow = in.getFloatOr("nieve", 0); cover = in.getFloatOr("nieve_encima", 0); sand = in.getFloatOr("arena", 0); red = in.getFloatOr("arena_roja", 0); syncDirt(true); }
-    @Override protected void addAdditionalSaveData(ValueOutput out) { out.putInt("luces", flags() & 3); out.putFloat("nieve", snow); out.putFloat("nieve_encima", cover); out.putFloat("arena", sand); out.putFloat("arena_roja", red); }
+    @Override protected void readAdditionalSaveData(ValueInput in) { entityData.set(FLAGS, in.getIntOr("luces", 0) & 3 | (in.getIntOr("apero", 0) != 0 ? DrivePayload.TOOL : 0)); toolNow = toolO = toolDown() ? 1 : 0; hits = 0; snow = in.getFloatOr("nieve", 0); cover = in.getFloatOr("nieve_encima", 0); sand = in.getFloatOr("arena", 0); red = in.getFloatOr("arena_roja", 0); syncDirt(true); }
+    @Override protected void addAdditionalSaveData(ValueOutput out) { out.putInt("luces", flags() & 3); if (spec.tool) out.putInt("apero", toolDown() ? 1 : 0); out.putFloat("nieve", snow); out.putFloat("nieve_encima", cover); out.putFloat("arena", sand); out.putFloat("arena_roja", red); }
 
     public float rpm() { return isLocalDriver() ? (float) physics.rpm : entityData.get(RPM); }
     /** m/s, negativo en marcha atras. */ public float speed() { return isLocalDriver() ? (float) physics.forward() : entityData.get(SPEED); }
@@ -91,6 +91,8 @@ public class R34Entity extends Entity {
     public int flags() { return entityData.get(FLAGS); }
     public float dark() { return entityData.get(DARK); }
     public float snow() { return entityData.get(SNOW); } public float cover() { return entityData.get(COVER); } public float sand() { return entityData.get(SAND); } public float red() { return entityData.get(RED); }
+    public boolean toolDown() { return spec.tool && (flags() & DrivePayload.TOOL) != 0; }
+    /** Palas y azadas clavadas en la tierra. */ public boolean working() { return toolNow > .97f; }
     public boolean engineOn() { return (flags() & DrivePayload.ENGINE) != 0; }
     public boolean isLocalDriver() { return level().isClientSide() && driver != null && !getPassengers().isEmpty() && driver.isLocal(getPassengers().get(0)); }
     private float slipNow() { double s = 0; for (int i = 0; i < 4; i++) if (physics.contact[i]) s = Math.max(s, physics.slip[i]); return Math.hypot(physics.vx, physics.vz) < 2 ? 0 : (float) Math.min(2, Math.max(0, s - .8)); }
@@ -99,12 +101,19 @@ public class R34Entity extends Entity {
     @Override public void tick() {
         super.tick();
         rollO = rollNow; steerO = steerNow; wipeO = wipe; wetO = wet; for (int i = 0; i < 4; i++) { spinO[i] = spin[i]; suspO[i] = susp[i]; }
+        if (spec.tool) toolTick();
         boolean local = isLocalDriver();
         if (level().isClientSide()) { if (local) driveLocal(); else followServer(); animate(); wasLocal = local; if (driver != null) driver.clientTick(this); }
         else serverTick();
         box();
     }
 
+    /** El apero tarda dos segundos y medio en abrirse y bajar. */
+    private void toolTick() {
+        boolean down = toolDown(); if (tickCount <= 2 && level().isClientSide()) toolNow = down ? 1 : 0; toolO = toolNow; float to = down ? 1 : 0; toolNow = to > toolNow ? Math.min(1, toolNow + .02f) : Math.max(0, toolNow - .02f);
+        if (level().isClientSide() && toolNow != toolO && (toolO == 0 || toolO == 1)) level().playLocalSound(getX(), getY() + 1, getZ(), R34.sound("hidraulico"), SoundSource.NEUTRAL, 1F, down ? 1F : 1.12F, false);
+        physics.toolOpen = toolNow; physics.toolWork = working();
+    }
     /** Copia posicion y velocidad de la entidad a la fisica. */
     private void syncPhysics(float speed) {
         CarPhysics p = physics; p.yaw = -Math.toRadians(getYRot()); p.pitch = Math.toRadians(getXRot()); p.setModel(getX() / K, getY() / K, getZ() / K); p.roll = Math.toRadians(entityData.get(ROLL));
@@ -127,22 +136,34 @@ public class R34Entity extends Entity {
         driver.read(this, input); simulate();
         int f = driver.flags() | DrivePayload.ENGINE; if (physics.gear > 0 ? input.brake > 0 || input.handbrake : input.throttle > 0) f |= DrivePayload.BRAKE; if (physics.gear < 0) f |= DrivePayload.REVERSE;
         rollNow = (float) Math.toDegrees(physics.roll); steerNow = (float) physics.steer; entityData.set(FLAGS, f); entityData.set(ROLL, rollNow); entityData.set(STEER, steerNow);
-        for (int i = 0; i < 4; i++) { spin[i] = (float) physics.spin[i]; susp[i] = physics.contact[i] ? (float) (physics.comp[i] - .0945) * .6f : -.05f; }
+        for (int i = 0; i < 4; i++) { spin[i] = (float) physics.spin[i] * (i < 2 ? spec.frontSpin : 1); susp[i] = physics.contact[i] ? (float) (physics.comp[i] - .0945) * .6f : -.05f; }
         R34.sendToServer.accept(new DrivePayload(getId(), getX(), getY(), getZ(), getYRot(), getXRot(), rollNow, steerNow, (float) physics.rpm, (float) physics.forward(), slipNow(), (float) physics.lastImpact, physics.gear, f));
     }
     private void followServer() {
         ready = false; rollNow += (entityData.get(ROLL) - rollNow) * .5f; steerNow += (entityData.get(STEER) - steerNow) * .5f;
-        float s = entityData.get(SPEED) / (float) spec.wheelR / 20; for (int i = 0; i < 4; i++) { spin[i] += s; susp[i] *= .7f; }
+        float s = entityData.get(SPEED) / (float) spec.wheelR / 20; for (int i = 0; i < 4; i++) { spin[i] += i < 2 ? s * spec.frontSpin : s; susp[i] *= .7f; }
     }
     private void animate() {
         boolean rain = rainOn = level().isRainingAt(BlockPos.containing(getX(), getY() + 2.3, getZ())); wet += rain ? (1 - wet) * .02f : -Math.min(wet, .005f); if (wet > .995f) wet = 1;
         boolean run = engineOn() && rain; if (run || wipe > .01f) { wipeClock += .5 / 20 * Math.PI * 2 * .9; float w = (float) (.5 - .5 * Math.cos(wipeClock)); int side = w > .5f ? 1 : 0; if (side != wipeSide) { wipeSide = side; level().playLocalSound(getX(), getY() + 1, getZ(), R34.sound("escobilla"), SoundSource.NEUTRAL, .25F, side == 1 ? 1F : .9F, false); } if (!run && w < .02f) { w = 0; wipeClock = 0; } wipe = w; }
-        dust();
+        dust(); if (spec.exhaust != null) smoke(); if (working()) soil();
         // humo de las gomas y agua que levantan
         float slip = slip(), v = Math.abs(speed()); double yaw = -Math.toRadians(getYRot()), sy = Math.sin(yaw), cy = Math.cos(yaw);
         if (slip > .35f || rain && v > 8) for (int i = 0; i < 2; i++) { double lx = (i == 0 ? spec.track : -spec.track) * K, lz = (spec.axleR - .12) * K, x = getX() + lx * cy + lz * sy, z = getZ() - lx * sy + lz * cy;
             if (rain && v > 8) level().addParticle(ParticleTypes.SPLASH, x + random.nextGaussian() * .15, getY() + .1, z + random.nextGaussian() * .15, -sy * v * .03, .1, -cy * v * .03);
             else if (random.nextFloat() < slip) level().addParticle(ParticleTypes.CLOUD, x, getY() + .15, z, random.nextGaussian() * .02, .02, random.nextGaussian() * .02); }
+    }
+    /** Humo del escape: mas cuando el motor hace fuerza. */
+    private void smoke() {
+        if (!engineOn()) return; float r = rpm(), push = Math.max(0, r - rpmO) / 90 + (working() && Math.abs(speed()) > .5f ? .35f : 0); rpmO += (r - rpmO) * .3f; if (random.nextFloat() > .10f + push) return; double[] e = spec.exhaust; Vec3 v = local(e[0], e[1], e[2]);
+        level().addParticle(push > .3f && random.nextFloat() < push ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, v.x, v.y, v.z, getDeltaMovement().x * .5, .06, getDeltaMovement().z * .5);
+    }
+    private float rpmO;
+    /** Tierra que levantan las palas y las azadas. */
+    private void soil() {
+        float v = speed(); if (v < .3f) return; int n = Math.min(14, 4 + (int) (v * 2.2f));
+        for (int i = 0; i < n; i++) { double x = (random.nextDouble() * 2 - 1) * spec.toolHalf / K; Vec3 p = local(x, 0, random.nextInt(3) == 0 ? spec.shovelZ + .1 : spec.hoeZ + .05); BlockPos g = Tiller.ground(level(), p.x, getY(), p.y, p.z); if (g == null) continue; var s = level().getBlockState(g); if (!Tiller.soft(s)) continue;
+            level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, s), p.x, g.getY() + 1.05, p.z, random.nextGaussian() * .04, .12 + random.nextFloat() * .10, random.nextGaussian() * .04); }
     }
     /** Nieve o arena que tiran las ruedas para atras. */
     private void dust() {
@@ -172,13 +193,13 @@ public class R34Entity extends Entity {
             // estacionado y quieto descansa: revisa el piso dos veces por segundo, asi muchos autos no pesan
             if (still < 40 || (tickCount + getId()) % 10 == 0) { double ox = getX(), oy = getY(), oz = getZ(); simulate(); still = distanceToSqr(ox, oy, oz) < 1e-7 ? still + 1 : 0; }
             set(ROLL, (float) Math.toDegrees(physics.roll)); set(STEER, (float) physics.steer); set(SPEED, (float) physics.forward()); set(RPM, 0F); set(SLIP, 0F); entityData.set(GEAR, 1);
-            entityData.set(FLAGS, flags() & 3);
+            entityData.set(FLAGS, flags() & (3 | DrivePayload.TOOL));
         } else { ready = false; still = 0; }
         if (tickCount % 20 == 0) set(DARK, (float) Math.clamp((13 - level.getMaxLocalRawBrightness(BlockPos.containing(getX(), getY() + 2.3, getZ()))) / 9.0, 0, 1));
         dirtTick(level);
         if (sinceHit++ > 60) hits = 0;
         for (Entity e : getPassengers()) if (e instanceof Player p) camera(p, true);
-        runOver(level);
+        runOver(level); if (spec.tool) { if (driven && working() && getPassengers().get(0) instanceof ServerPlayer p) tiller.tick(level, p, entityData.get(SPEED)); else tiller.reset(); }
         if (getY() < level.getMinY() - 64) discard();
     }
     private void set(EntityDataAccessor<Float> k, float v) { if (Math.abs(entityData.get(k) - v) > .002f) entityData.set(k, v); }
@@ -225,7 +246,7 @@ public class R34Entity extends Entity {
         return new Vec3(getX(), getY() + 2.05, getZ());
     }
     /** Mientras viaja: la camara de atras se aleja, porque el auto mide 7 bloques de largo. */
-    private static void camera(Player p, boolean on) { modify(p.getAttribute(Attributes.CAMERA_DISTANCE), "camara", 5, on); }
+    private void camera(Player p, boolean on) { modify(p.getAttribute(Attributes.CAMERA_DISTANCE), "camara", spec.camera, on); }
     private static void modify(AttributeInstance a, String id, double v, boolean on) { if (a == null) return; if (!on) a.removeModifier(R34.id(id)); else if (!a.hasModifier(R34.id(id))) a.addTransientModifier(new AttributeModifier(R34.id(id), v, AttributeModifier.Operation.ADD_VALUE)); }
     @Override protected void removePassenger(Entity e) { super.removePassenger(e); if (!level().isClientSide() && e instanceof Player p) camera(p, false); }
 
@@ -234,7 +255,7 @@ public class R34Entity extends Entity {
 
     // ------------------------------------------------------------------------------------------------ resto
     /** Caja alineada a los ejes que encierra al auto girado: sirve para apuntarle y para que no desaparezca de la vista. */
-    private void box() { double y = -Math.toRadians(getYRot()), s = Math.abs(Math.sin(y)), c = Math.abs(Math.cos(y)), w = spec.halfWidth + .02, l = Math.max(spec.front, -spec.rear) + .02, hx = (c * w + s * l) * K, hz = (s * w + c * l) * K; setBoundingBox(new AABB(getX() - hx, getY(), getZ() - hz, getX() + hx, getY() + 2, getZ() + hz)); }
+    private void box() { double y = -Math.toRadians(getYRot()), s = Math.abs(Math.sin(y)), c = Math.abs(Math.cos(y)), w = spec.halfWidth + .02, l = (spec.front - spec.rear) * .5 + .02, m = (spec.front + spec.rear) * .5 * K, hx = (c * w + s * l) * K, hz = (s * w + c * l) * K, x = getX() + Math.sin(y) * m, z = getZ() + Math.cos(y) * m; setBoundingBox(new AABB(x - hx, getY(), z - hz, x + hx, getY() + spec.tall, z + hz)); }
     @Override public boolean isPickable() { return !isRemoved(); }
     @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (isRemoved() || !(source.getEntity() instanceof Player p) || p.getVehicle() == this) return false;

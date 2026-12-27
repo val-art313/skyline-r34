@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["P A", "HHV", "LHL"],
+  "key": { "P": "minecraft:iron_shovel", "A": "minecraft:iron_hoe", "H": "minecraft:iron_ingot", "V": "minecraft:tinted_glass", "L": "minecraft:black_wool" },
+  "result": { "id": "skyline_r34:llave_tractor", "count": 1 }
+}

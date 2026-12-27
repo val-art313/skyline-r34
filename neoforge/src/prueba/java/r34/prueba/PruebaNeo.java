@@ -16,8 +16,8 @@ public final class PruebaNeo {
     private void tick(ServerTickEvent.Post e) {
         MinecraftServer s = e.getServer(); if (!s.isDedicatedServer()) return; n++;
         if (n == 20) { cmd(s, "forceload add -16 -16 16 80"); }
-        if (n == 60) { cmd(s, "fill -14 -61 -14 14 -61 78 minecraft:gray_concrete"); cmd(s, "summon skyline_r34:skyline -5 -60 0"); cmd(s, "summon skyline_r34:nsx 5 -60 0"); }
-        if (n == 160) { int k = 0; for (var x : s.overworld().getAllEntities()) if (x instanceof R34Entity c) { k++; log("servidor: " + c.spec.dir + " en y=" + c.getY()); } log("servidor: autos " + k + (k == 2 ? " OK" : " MAL")); cmd(s, "save-all flush"); }
+        if (n == 60) { cmd(s, "fill -14 -61 -14 14 -61 78 minecraft:gray_concrete"); cmd(s, "summon skyline_r34:skyline -5 -60 0"); cmd(s, "summon skyline_r34:nsx 5 -60 0"); cmd(s, "forceload add 80 -32 128 96"); cmd(s, "summon skyline_r34:tractor 100.5 -60 0.5"); }
+        if (n == 160) { int k = 0; for (var x : s.overworld().getAllEntities()) if (x instanceof R34Entity c) { k++; log("servidor: " + c.spec.dir + " en y=" + c.getY()); } log("servidor: autos " + k + (k == 3 ? " OK" : " MAL")); cmd(s, "save-all flush"); }
         if (n == 200) s.halt(false);
     }
 }

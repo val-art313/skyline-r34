@@ -16,6 +16,9 @@ public final class CarModel {
     }
     // piezas
     public static final int BODY = 0, STEERING = 1, WIPER_R = 2, WIPER_L = 3, WHEEL = 4, HUB = 8;
+    // piezas del tractor: brazos del enganche, balancines, tensores, apero (centro y alas), tercer punto y pistones
+    public static final int ARM = 12, ROCKER = 13, ROD = 14, TOOL = 15, TOOL_L = 16, TOOL_R = 17, TOP = 18, CYL_L = 19, CYL_R = 20, PISTON_L = 21, PISTON_R = 22;
+    static boolean wheel(int part) { return part >= WHEEL && part < ARM; }
     // materiales
     public static final int PAINT = 0, BASE = 1, COLOURED = 2, INTERIOR = 3, TILLING = 4, ENGINE = 5, BADGE = 6, CARBON = 7, GRILLE1 = 8, GRILLE2 = 9, GRILLE3 = 10,
             GRILLE4 = 11, LIGHT = 12, PLATE = 13, TEXTURED = 14, TIRE = 15, CAL_GLOSS = 16, CAL_M = 17, CAL_BADGE = 18, WINDOW = 19, LENS = 20, RED_GLASS = 21, AMBER_GLASS = 22;

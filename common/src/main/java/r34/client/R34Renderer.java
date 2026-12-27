@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4fc;
 import r34.DrivePayload;
 import r34.R34;
@@ -32,6 +33,8 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
     private final CarSpec spec; private CarPainter painter;
 
     public R34Renderer(EntityRendererProvider.Context c, CarSpec spec) { super(c); this.spec = spec; this.shadowRadius = 0; }
+    /** Las alas del apero salen de la caja del tractor: sin esto desaparecerian al mirar solo una punta. */
+    @Override protected AABB getBoundingBoxForCulling(R34Entity e, float pt) { return super.getBoundingBoxForCulling(e, pt).inflate(spec.tool ? 4.5 : .3); }
     @Override public R34State createRenderState() { return new R34State(); }
 
     @Override public void extractRenderState(R34Entity e, R34State s, float pt) {
@@ -39,9 +42,9 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
         f.yaw = (float) -Math.toRadians(e.yRotO + Mth.wrapDegrees(e.getYRot() - e.yRotO) * pt); f.pitch = (float) Math.toRadians(e.xRotO + (e.getXRot() - e.xRotO) * pt); f.roll = (float) Math.toRadians(e.rollO + (e.rollNow - e.rollO) * pt);
         f.steer = e.steerO + (e.steerNow - e.steerO) * pt; f.wipe = e.wipeO + (e.wipe - e.wipeO) * pt; f.wet = e.wetO + (e.wet - e.wetO) * pt; f.rain = e.wet > e.wetO || e.wet >= 1 ? 1 : 0;
         for (int i = 0; i < 4; i++) { f.spin[i] = e.spinO[i] + (e.spin[i] - e.spinO[i]) * pt; f.susp[i] = e.suspO[i] + (e.susp[i] - e.suspO[i]) * pt; }
-        f.time = (e.tickCount + pt) / 20F; f.low = (g & DrivePayload.LOW) != 0; f.high = (g & DrivePayload.HIGH) != 0; f.brake = (g & DrivePayload.BRAKE) != 0; f.reverse = (g & DrivePayload.REVERSE) != 0; f.dark = e.dark(); f.snow = e.snow(); f.cover = e.cover(); f.sand = e.sand(); f.red = e.red();
+        f.tool = e.toolO + (e.toolNow - e.toolO) * pt; f.time = (e.tickCount + pt) / 20F; f.low = (g & DrivePayload.LOW) != 0; f.high = (g & DrivePayload.HIGH) != 0; f.brake = (g & DrivePayload.BRAKE) != 0; f.reverse = (g & DrivePayload.REVERSE) != 0; f.dark = e.dark(); f.snow = e.snow(); f.cover = e.cover(); f.sand = e.sand(); f.red = e.red();
         float blink = blink(e.tickCount + pt); f.turnL = (g & DrivePayload.LEFT) != 0 ? blink : 0; f.turnR = (g & DrivePayload.RIGHT) != 0 ? blink : 0;
-        Minecraft mc = Minecraft.getInstance(); f.inside = mc.options.getCameraType().isFirstPerson() && mc.player != null && mc.player.getVehicle() == e; f.light = s.lightCoords; s.map = R34Client.INSTANCE.map(e);
+        Minecraft mc = Minecraft.getInstance(); f.inside = mc.options.getCameraType().isFirstPerson() && mc.player != null && mc.player.getVehicle() == e; f.light = s.lightCoords; s.map = R34Client.INSTANCE.map(e); s.work = R34Client.INSTANCE.work(e);
     }
     /** 1,4 destellos por segundo con encendido y apagado de lampara incandescente. */
     private static float blink(float t) { float k = t % 14; return k < 7 ? Math.min(1, k / 1.6f) : Math.max(0, 1 - (k - 7) / 1.6f); }
@@ -50,6 +53,7 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
         super.submit(s, pose, out, camera); if (painter == null) painter = new CarPainter(R34Client.model(spec), spec);
         CarFrame f = s.frame; f.cx = (float) ((camera.pos.x - s.x) / CarModel.SCALE); f.cy = (float) ((camera.pos.y - s.y) / CarModel.SCALE); f.cz = (float) ((camera.pos.z - s.z) / CarModel.SCALE); List<CarPainter.Layer> layers = painter.layers(f); int order = 0;
         if (s.map != null && (f.low || f.high)) { HeadlightMap map = s.map; double x = s.x, y = s.y, z = s.z; send(out, order++, pose, RenderTypes.entityShadow(TextureAtlas.LOCATION_BLOCKS), 1, sink -> map.emit(x, y, z, f, facing(sink, f, (float) CarModel.SCALE))); }
+        if (s.work != null && f.low) { HeadlightMap map = s.work; CarFrame r = HeadlightMap.rear(f, s.rear); double x = s.x, y = s.y, z = s.z; send(out, order++, pose, RenderTypes.entityShadow(TextureAtlas.LOCATION_BLOCKS), 1, sink -> map.emit(x, y, z, r, facing(sink, r, (float) CarModel.SCALE))); }
         for (CarPainter.Layer l : layers) if (l.soft) send(out, order++, pose, RenderTypes.entityShadow(tex(l.texture)), (float) CarModel.SCALE, s2 -> l.emitter.emit(facing(s2, f, 1))); else send(out, order++, pose, l.translucent ? RenderTypes.entityTranslucent(tex(l.texture)) : RenderTypes.entityCutout(tex(l.texture)), (float) CarModel.SCALE, l.emitter);
     }
     /** Este tipo de dibujo solo muestra la cara de adelante: cada quad se da vuelta si hace falta para mirar a la camara. */

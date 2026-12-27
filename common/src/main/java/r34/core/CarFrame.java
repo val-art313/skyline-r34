@@ -10,5 +10,6 @@ public final class CarFrame {
     /** 0..1 */ public float rain, wet; public float time;
     /** Suciedad 0..1: nieve de las ruedas, nieve caida encima, arena, cuanto es arena roja. */ public float snow, cover, sand, red;
     /** 0 = pleno dia, 1 = noche cerrada: solo afecta resplandores. */ public float dark;
+    /** Apero del tractor: 0 plegado y levantado, 1 abierto y trabajando. */ public float tool;
     public static final int FULL = 0xF000F0;
 }

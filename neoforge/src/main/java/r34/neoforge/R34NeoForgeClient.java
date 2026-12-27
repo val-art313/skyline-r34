@@ -23,7 +23,7 @@ public final class R34NeoForgeClient {
 
     public R34NeoForgeClient(IEventBus bus) {
         R34Client.init(); R34.sendToServer = p -> ClientPacketDistributor.sendToServer(p);
-        RENDERERS.register(bus); RENDERERS.registerRenderer(R34NeoForge.CAR, c -> new R34Renderer(c, CarSpec.R34)); RENDERERS.registerRenderer(R34NeoForge.NSX, c -> new R34Renderer(c, CarSpec.NSX));
+        RENDERERS.register(bus); RENDERERS.registerRenderer(R34NeoForge.CAR, c -> new R34Renderer(c, CarSpec.R34)); RENDERERS.registerRenderer(R34NeoForge.NSX, c -> new R34Renderer(c, CarSpec.NSX)); RENDERERS.registerRenderer(R34NeoForge.TRACTOR, c -> new R34Renderer(c, CarSpec.TRACTOR));
         bus.addListener(this::keys); bus.addListener(this::hud); NeoForge.EVENT_BUS.addListener(this::tick);
     }
     private void keys(RegisterKeyMappingsEvent e) { KeyMapping.Category c = new KeyMapping.Category(R34.id("auto")); e.registerCategory(c); for (KeyMapping k : R34Client.keys(c)) e.register(k); }
