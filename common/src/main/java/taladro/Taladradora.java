@@ -247,7 +247,7 @@ public class Taladradora extends Entity {
     // ------------------------------------------------------------------------------------------------ geometria y pasajero
     private Vec3 punto(double y, double z) { double c = Math.toRadians(cabeceo), g = Math.toRadians(giro), y2 = y * Math.cos(c) - z * Math.sin(c), z2 = y * Math.sin(c) + z * Math.cos(c); return new Vec3(getX() - Math.sin(g) * z2, getY() + eje + y2, getZ() + Math.cos(g) * z2); }
     /** Los ojos de quien maneja: adelante del faro, para ver bien la pared. En los pozos queda siempre del lado hacia donde mira. */
-    private Vec3 asiento() { double c = Math.toRadians(cabeceo), g = Math.toRadians(giro), h = Math.abs(Math.sin(c)) * ojos; return adelante(ASIENTO * escala).add(-Math.sin(g) * h, Math.cos(c) * ojos, Math.cos(g) * h); }
+    private Vec3 asiento() { double c = Math.toRadians(cabeceo), g = Math.toRadians(giro), k = 1 - .62 * Math.abs(Math.sin(2 * c)) /* mientras se inclina se acerca al centro, para no pasar por adentro de la esquina */, h = Math.abs(Math.sin(c)) * ojos * k; return adelante(ASIENTO * escala * k).add(-Math.sin(g) * h, Math.cos(c) * ojos * k, Math.cos(g) * h); }
     /** Quien maneja va tan bajo que tendria la maquina adelante de los ojos (tuneles de un bloque de alto). */ public boolean metido() { return ojos < 1.3 * escala + .12; }
     /** Punto sobre el eje de la broca, en bloques desde el centro. */ public Vec3 adelante(double d) { return punto(0, d); }
     @Override protected AABB makeBoundingBox(Vec3 p) {

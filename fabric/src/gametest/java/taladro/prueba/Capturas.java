@@ -108,10 +108,10 @@ public final class Capturas implements FabricClientGameTest {
     private void cueva(int x) { ir(x); cmd(String.format("/fill %d -60 10 %d -46 48 stone", x - 14, x + 14)); espera(6); }
     private void poner(double x, double z, int modo, float yaw) { poner(x, z, modo, yaw, Y); }
     private void poner(double x, double z, int modo, float yaw, double y) {
-        matar(); cmd(String.format(Locale.ROOT, "/tp @p %.1f %.1f %.1f 0 10", x - 6, y, z)); cmd("/effect give @p minecraft:instant_health 1 5"); espera(25); s(s -> { Taladradora t = new Taladradora(Taladros.entidad.get(), s.overworld()); t.poner(x, y, z, yaw, modo); s.overworld().addFreshEntity(t); return 0; }); espera(6); subir(); espera(6); if (!manejando()) ok("se sube en " + x + " " + z, false);
+        matar(); cmd(String.format(Locale.ROOT, "/tp @p %.1f %.1f %.1f 0 10", x - 6, y, z)); cmd("/effect give @p minecraft:instant_health 1 5"); cmd("/effect give @p minecraft:slow_falling 5 0 true"); espera(25); s(s -> { Taladradora t = new Taladradora(Taladros.entidad.get(), s.overworld()); t.poner(x, y, z, yaw, modo); s.overworld().addFreshEntity(t); return 0; }); espera(6); subir(); espera(6); if (!manejando()) ok("se sube en " + x + " " + z, false);
     }
     private void subir() { s(s -> { Taladradora t = en(s); return t != null && jugador(s).startRiding(t); }); espera(6); }
-    private void matar() { s(s -> { jugador(s).stopRiding(); for (var e : s.overworld().getAllEntities()) if (e instanceof Taladradora t) t.discard(); return 0; }); espera(4); }
+    private void matar() { s(s -> { jugador(s).stopRiding(); java.util.List<Taladradora> l = new java.util.ArrayList<>(); for (var e : s.overworld().getAllEntities()) if (e instanceof Taladradora t) l.add(t); l.forEach(Entity::discard); return 0; }); espera(4); }
     private static ServerPlayer jugador(MinecraftServer s) { return s.getPlayerList().getPlayers().get(0); }
     private static Taladradora en(MinecraftServer s) { for (var e : s.overworld().getAllEntities()) if (e instanceof Taladradora p && !p.isRemoved()) return p; return null; }
     private static double ty(MinecraftServer s) { return en(s).getY(); }
