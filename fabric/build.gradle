@@ -58,3 +58,5 @@ java {
 }
 
 
+
+tasks.register('rutas') { doLast { new File(projectDir, 'rutas.txt').text = sourceSets.main.compileClasspath.asPath } }

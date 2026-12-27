@@ -38,3 +38,5 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 // Con -Pprueba se agrega la prueba automatica (nunca va en el .jar que se reparte)
 if (project.hasProperty('prueba')) sourceSets.main { java.srcDir '../common/src/prueba/java' }
+
+tasks.register('rutas') { doLast { new File(projectDir, 'rutas.txt').text = sourceSets.main.compileClasspath.asPath } }

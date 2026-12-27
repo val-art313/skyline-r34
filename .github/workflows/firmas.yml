@@ -1,0 +1,24 @@
+name: taladradora-firmas
+on: { push: { branches: [taladradora-firmas] } }
+permissions: { contents: write }
+jobs:
+  firmas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          set +e; chmod +x gradlew; mkdir -p salida
+          for l in fabric neoforge forge; do ./gradlew -p $l rutas --no-configuration-cache --stacktrace > salida/registro-$l.txt 2>&1; done
+          F="$(cat fabric/rutas.txt)"; N="$(cat neoforge/rutas.txt)"; O="$(cat forge/rutas.txt)"
+          for c in $(cat clases.txt); do echo "#### $c"; javap -protected -cp "$F" "net.minecraft.$c" 2>&1; done > salida/firmas.txt
+          { for c in net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents 'net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Before' 'net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$After'; do echo "#### $c"; javap -protected -cp "$F" "$c"; done
+            echo "#### NEO"; for c in net.neoforged.neoforge.common.CommonHooks net.neoforged.neoforge.event.EventHooks net.neoforged.neoforge.event.level.BlockEvent 'net.neoforged.neoforge.event.level.BlockEvent$BreakEvent' net.neoforged.neoforge.event.level.block.BreakBlockEvent; do echo "#### $c"; javap -protected -cp "$N" "$c"; done
+            echo "#### FORGE"; for c in net.minecraftforge.common.ForgeHooks net.minecraftforge.event.ForgeEventFactory net.minecraftforge.event.level.BlockEvent 'net.minecraftforge.event.level.BlockEvent$BreakEvent'; do echo "#### $c"; javap -protected -cp "$O" "$c"; done; } > salida/cargadores.txt 2>&1
+          for m in destroyBlock; do echo "#### $m"; javap -c -p -cp "$F" net.minecraft.server.level.ServerPlayerGameMode | grep -A120 " $m(" | grep -E "invoke|$m"; done > salida/codigo.txt
+          javap -c -p -cp "$N" net.minecraft.server.level.ServerPlayerGameMode | grep -A60 " destroyBlock(" | grep -E "invoke" >> salida/codigo.txt; echo "### forge" >> salida/codigo.txt; javap -c -p -cp "$O" net.minecraft.server.level.ServerPlayerGameMode | grep -A60 " destroyBlock(" | grep -E "invoke" >> salida/codigo.txt
+          cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm firmas
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:taladradora-firmas-salida
