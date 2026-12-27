@@ -25,6 +25,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Input;
@@ -267,7 +268,7 @@ public class Taladradora extends Entity {
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity e) {
         double s = modo().escala(), mejorY = 0; List<Vec3> l = new ArrayList<>(); Vec3 o = position().add(0, eje, 0); if (!es(PRENDIDA)) for (double x : new double[]{2.2 * s + .6, -2.2 * s - .6}) for (double z : new double[]{0, -1.5 * s, 2 * s}) l.add(o.add(girar(x, z, giro))); for (double d : new double[]{0, -1, -2.5 * s - .7, -2.5 * s - 1.7, 1}) l.add(adelante(d)); Vec3 lejos = null;
         for (double alto : new double[]{1.8, .6}) for (Vec3 v : l) { double w = e.getBbWidth() * .5; BlockPos.MutableBlockPos b = new BlockPos.MutableBlockPos();
-            for (int k = Mth.floor(v.y); k > Mth.floor(v.y) - 48; k--) { b.set(Mth.floor(v.x), k, Mth.floor(v.z)); if (!level().isLoaded(b)) break; VoxelShape f = level().getBlockState(b).getCollisionShape(level(), b); if (f.isEmpty()) continue; double y = k + f.max(Direction.Axis.Y); if (!level().noCollision(e, new AABB(v.x - w, y + .001, v.z - w, v.x + w, y + alto, v.z + w)) || level().getFluidState(b.set(Mth.floor(v.x), Mth.floor(y + .1), Mth.floor(v.z))).is(net.minecraft.tags.FluidTags.LAVA)) break; if (o.y - y <= modo().eje(es(PRENDIDA)) + 3.2) return new Vec3(v.x, y, v.z); if (lejos == null || y > mejorY) { lejos = new Vec3(v.x, Math.min(o.y - .9, v.y - .9), v.z); mejorY = y; } break; } }
+            for (int k = Mth.floor(v.y); k > Mth.floor(v.y) - 48; k--) { b.set(Mth.floor(v.x), k, Mth.floor(v.z)); if (!level().isLoaded(b)) break; VoxelShape f = level().getBlockState(b).getCollisionShape(level(), b); if (f.isEmpty()) continue; double y = k + f.max(Direction.Axis.Y); if (!level().noCollision(e, new AABB(v.x - w, y + .001, v.z - w, v.x + w, y + alto, v.z + w)) || level().getFluidState(b.set(Mth.floor(v.x), Mth.floor(y + .1), Mth.floor(v.z))).is(net.minecraft.tags.FluidTags.LAVA)) break; if (o.y - y <= modo().eje(es(PRENDIDA)) + 3.2) { if (alto < 1) e.setPose(Pose.SWIMMING); /* en un tunel de un bloque sale gateando */ return new Vec3(v.x, y, v.z); } if (lejos == null || y > mejorY) { lejos = new Vec3(v.x, Math.min(o.y - .9, v.y - .9), v.z); mejorY = y; } break; } }
         if (!level().isClientSide()) e.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 60 + (int) (lejos == null ? 400 : (o.y - mejorY) * 12), 0, true, false, true)); return lejos != null ? lejos : o.add(0, -.9, 0);
     }
 
