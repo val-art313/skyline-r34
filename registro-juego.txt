@@ -1,0 +1,519 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :downloadAssets
+
+> Task :compileJava
+Note: /home/runner/work/skyline-r34/skyline-r34/common/src/main/java/parlante/ParlanteItem.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :processIncludeJars
+> Task :jar
+> Task :compileGametestJava
+> Task :processGametestResources
+> Task :gametestClasses
+> Task :pruebaJar
+
+> Task :capturas
+[23:57:26] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[23:57:26] [main/INFO]: Mappings not present!
+[23:57:26] [main/INFO]: Loading 54 mods:
+	- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	- fabric-api 0.170.0+26.4.1
+	- fabric-api-base 2.2.0+d014d2f6ed
+	- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	- fabric-biome-api-v1 20.2.11+d014d2f6ed
+	- fabric-block-api-v1 3.2.1+d014d2f6ed
+	- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	- fabric-client-gametest-api-v1 6.0.27+d014d2f6ed
+	- fabric-command-api-v2 4.0.6+d014d2f6ed
+	- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	- fabric-data-attachment-api-v1 2.2.55+d014d2f6ed
+	- fabric-data-generation-api-v1 28.0.17+a5185b5eed
+	- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	- fabric-gametest-api-v1 4.0.56+d014d2f6ed
+	- fabric-item-api-v1 15.0.7+d014d2f6ed
+	- fabric-key-mapping-api-v1 2.1.5+d014d2f6ed
+	- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	- fabric-menu-api-v1 2.0.50+d014d2f6ed
+	- fabric-message-api-v1 7.1.5+d014d2f6ed
+	- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	- fabric-model-loading-api-v1 8.1.6+d014d2f6ed
+	- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	- fabric-object-builder-api-v1 25.0.20+d014d2f6ed
+	- fabric-particles-v1 5.0.43+d014d2f6ed
+	- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	- fabric-registry-sync-v0 8.1.16+d014d2f6ed
+	- fabric-renderer-api-v1 18.0.5+d014d2f6ed
+	- fabric-renderer-indigo 10.0.5+d014d2f6ed
+	- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	- fabric-rendering-v1 30.0.4+d014d2f6ed
+	- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	- fabric-screen-api-v1 6.0.9+d014d2f6ed
+	- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	- fabric-sound-api-v1 2.0.12+d014d2f6ed
+	- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 25
+	- minecraft 26.4.1
+	- parlante_portatil 1.1.0
+	- parlante_prueba 1.0.0
+[23:57:26] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.19.1-mojang/59e5a15d6668ae720cd25c3623e7a0fd95c18388/jna-5.19.1-mojang.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.lwjgl.system.MemoryBackendUnsafeLegacy (file:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.4.3-mojang/bf4235b75bf1925989f832cd6953d001aff8dd86/lwjgl-3.4.3-mojang.jar)
+WARNING: Please consider reporting this to the maintainers of class org.lwjgl.system.MemoryBackendUnsafeLegacy
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[23:57:28] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[23:57:29] [Datafixer Bootstrap #0/INFO]: 313 Datafixer optimizations took 366 milliseconds
+[23:57:33] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[23:57:33] [Render thread/INFO]: Setting user: Player621
+[23:57:33] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:67)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:165)
+	at knot//net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:455)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:186)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:163)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:101)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:85)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:115)
+	... 5 more
+[23:57:33] [Render thread/INFO]: [Indigo] Registering Indigo renderer!
+[23:57:34] [Render thread/ERROR]: Illegal option value 0 for Anisotropic Filtering
+[23:57:34] [Render thread/INFO]: Backend library: LWJGL version 3.4.3-snapshot
+[23:57:34] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[23:57:34] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.4.1
+[23:57:34] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[23:57:34] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[23:57:37] [Render thread/INFO]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[23:57:37] [Render thread/INFO]: Optional FeatureSet [DXGI Surface] not supported
+[23:57:37] [Render thread/INFO]: Enabling optional FeatureSet [EXT MultiDraw]
+[23:57:37] [Render thread/INFO]: Enabling optional FeatureSet [Wireframe]
+[23:57:37] [Render thread/INFO]: Enabling optional FeatureSet [Calibrated Timestamps]
+[23:57:37] [Render thread/INFO]: Optional FeatureSet [AMD Buffer Marker] not supported
+[23:57:37] [Render thread/INFO]: Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
+[23:57:37] [Render thread/INFO]: Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
+[23:57:37] [Render thread/INFO]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I)
+[23:57:37] [Render thread/INFO]: Created window using SDL video driver: x11
+[23:57:38] [Download-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[23:57:38] [Download-1/ERROR]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:703)
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:674)
+	at knot//com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:222)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[23:57:38] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, parlante_portatil
+[23:57:39] [Worker-Main-1/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[23:57:39] [Worker-Main-3/INFO]: Found unifont_pua-17.0.01.hex, loading
+[23:57:39] [Worker-Main-1/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[23:57:39] [Signaling/WARN]: Signaling authentication rejected; reconnect disabled for this service
+java.util.concurrent.CompletionException: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359)
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:670)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:531)
+	at java.base/java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:635)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:865)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.exec(CompletableFuture.java:504)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+	at knot//com.mojang.authlib.services.signaling.MinecraftServicesSignalingService.lambda$fetchConfiguration$2(MinecraftServicesSignalingService.java:332)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:667)
+	... 8 more
+[23:57:40] [Render thread/INFO]: OpenAL initialized on device Wave File Writer
+[23:57:40] [Render thread/INFO]: Sound engine started
+[23:57:40] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[23:57:40] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[23:57:41] [Download-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[23:57:41] [Download-1/ERROR]: Couldn't connect to realms
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:703)
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:674)
+	at knot//com.mojang.realmsclient.client.RealmsClient.clientCompatible(RealmsClient.java:372)
+	at knot//com.mojang.realmsclient.RealmsAvailability.lambda$check$0(RealmsAvailability.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[23:57:45] [Worker-Main-2/INFO]: Loaded 1920 advancements
+[23:57:45] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
+[23:57:45] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@2592a84d
+[23:57:45] [Render thread/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 1.209 ms
+[23:57:45] [Server thread/INFO]: Starting integrated minecraft server version 26.4.1
+[23:57:45] [Server thread/INFO]: Selecting global world spawn...
+[23:57:46] [Server thread/INFO]: Loading 0 persistent chunks...
+[23:57:46] [Server thread/INFO]: Preparing spawn area: 16%
+[23:57:46] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[23:57:46] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[23:57:46] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[23:57:46] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:46] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:46] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:46] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:46] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:46] [Server thread/INFO]: Loading 48 chunks for player spawn...
+[23:57:46] [Server thread/INFO]: Preparing spawn area: 16%
+[23:57:47] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:47] [Server thread/INFO]: Preparing spawn area: 16%
+[23:57:47] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:47] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:47] [Server thread/INFO]: Preparing spawn area: 16%
+[23:57:47] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:47] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:47] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:47] [Server thread/INFO]: Time elapsed: 1960 ms
+[23:57:47] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:47] [Server thread/INFO]: Player621[local:E:a76b56dc] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[23:57:47] [Server thread/INFO]: System chat: Player621 joined the game
+[23:57:48] [Server thread/INFO]: Changing view distance to 5, from 10
+[23:57:48] [Render thread/INFO]: Loaded 2 advancements
+[23:57:48] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[23:57:48] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:48] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[23:57:48] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[23:57:48] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:48] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[23:57:48] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:48] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[23:57:48] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:48] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[23:57:48] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[23:57:49] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:49] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[23:57:49] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[23:57:49] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:49] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@37d64360
+[23:57:49] [Render thread/INFO]: World loading finished: ClientLevel screen: null
+[23:57:49] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[23:57:49] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[23:57:49] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[23:57:49] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[23:57:51] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[23:57:51] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[23:57:51] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2519ms or 50 ticks behind
+[23:57:51] [Server thread/INFO]: System chat: Game rule spawn_mobs is already set to false
+[23:57:51] [Server thread/INFO]: System chat: Set minecraft:overworld to 2500 tick(s)
+[23:57:51] [Server thread/INFO]: System chat: Set the weather to clear
+[23:57:51] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, parlante_portatil
+[23:57:51] [Server thread/INFO]: Saving and pausing game...
+[23:57:51] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[23:57:51] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[23:57:51] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[23:57:51] [Worker-Main-3/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[23:57:51] [Worker-Main-2/INFO]: Found unifont_pua-17.0.01.hex, loading
+[23:57:52] [Worker-Main-3/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[23:57:53] [Render thread/INFO]: OpenAL initialized on device Wave File Writer
+[23:57:53] [Render thread/INFO]: Sound engine started
+[23:57:53] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[23:57:53] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[23:57:54] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[23:57:55] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:57:56] [Server thread/INFO]: System chat: No se rellenaron bloques
+[23:57:56] [Server thread/INFO]: System chat: Se rellenaron 77 bloque(s)
+[23:57:56] [Server thread/INFO]: System chat: Se rellenaron 13 bloque(s)
+[23:57:56] [Server thread/INFO]: System chat: Se ha colocado «minecraft:oak» en -9, -60, 8
+[23:57:56] [Server thread/INFO]: System chat: Se ha colocado «minecraft:oak» en 9, -60, 8
+[23:57:56] [Server thread/INFO]: System chat: Se ha colocado «minecraft:cherry» en -12, -60, 14
+[23:57:56] [Server thread/INFO]: System chat: Se rellenaron 1 bloque(s)
+[23:57:56] [Server thread/INFO]: System chat: Se rellenaron 1 bloque(s)
+[23:57:56] [Server thread/INFO]: System chat: No se encontraron ítems en el inventario de Player621
+[23:57:57] [Server thread/INFO]: System chat: Se cambió el bloque en 0, -60, 2
+[23:57:59] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[23:57:59] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[23:57:59] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[23:57:59] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  la receta da el parlante
+[23:58:00] [Server thread/INFO]: System chat: Se cambió el bloque en 0, -60, 2
+[23:58:00] [Server thread/INFO]: System chat: Player621 recibió 1 de [Parlante portátil]
+[23:58:02] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic al aire abre la interfaz
+[23:58:05] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  baja los programas
+[23:58:06] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  suena en la mano
+[23:58:09] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  llega sonido a la placa
+[23:58:09] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  en la mano no hay pantalla
+[23:58:09] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  volumen en la mano 80%
+[23:58:09] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 3002ms or 60 ticks behind
+[23:58:10] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  no aparece ninguna pantalla
+[23:58:10] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:58:11] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  quedo apoyado
+[23:58:11] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  sigue sonando sin cortarse
+[23:58:11] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  aparece la pantalla
+[23:58:11] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  ya no esta en la mano
+[23:58:11] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -0.500000
+[23:58:12] [Server thread/INFO]: System chat: Player621 teletransportado a -3.500000, -60.000000, 0.800000
+[23:58:13] [Server thread/INFO]: System chat: Player621 teletransportado a 1.400000, -60.000000, 2.700000
+[23:58:14] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 9.200000
+[23:58:15] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -16.000000
+[23:58:16] [Server thread/INFO]: System chat: Se estableció minecraft:overworld al marcador de tiempo minecraft:midnight
+[23:58:17] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[23:58:18] [Server thread/INFO]: System chat: Se ha establecido minecraft:overworld a 2500 tic(s)
+[Parlante] 19.9 cuadros de video por segundo, 22 fps del juego
+[23:58:21] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  el video avanza
+[23:58:21] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:58:22] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:58:24] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  pausa
+[23:58:24] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  en pausa no avanza
+[23:58:25] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  sigue
+[23:58:26] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  adelanta 30 segundos
+[23:58:26] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  retrocede 10 segundos
+[23:58:28] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  baja el volumen
+[23:58:28] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  sube el volumen
+[23:58:30] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  agranda la pantalla
+[23:58:30] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  repetir
+[23:58:31] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  la barra lleva a donde se suelta
+[23:58:31] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2002ms or 40 ticks behind
+[23:58:32] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  la barra tambien va para atras
+[23:58:36] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  al terminar vuelve a empezar
+[23:58:36] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -3.000000
+[23:58:37] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:58:38] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:58:39] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:58:42] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  de cerca y mirandolo, queda arriba del parlante
+[23:58:42] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:58:44] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  al darse vuelta, la pantalla lo sigue
+[23:58:44] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  al darse vuelta, el volumen es el mismo
+[23:58:45] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:58:47] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  de costado, el volumen es el mismo
+[23:58:47] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -25.000000
+[23:58:49] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  lejos y de espaldas, sigue a la vista
+[23:58:50] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  la camara no cambia el volumen
+[23:58:50] [Server thread/INFO]: System chat: Se rellenaron 130 bloque(s)
+[23:58:50] [Server thread/INFO]: System chat: Se rellenaron 130 bloque(s)
+[23:58:52] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  en un lugar chico no se mete en la pared
+[23:58:53] [Server thread/INFO]: System chat: Se rellenaron 260 bloque(s)
+[23:58:53] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -10.000000
+[23:58:55] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:58:57] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  fija: no lo sigue
+[23:58:57] [Server thread/INFO]: System chat: Player621 teletransportado a -4.500000, -60.000000, 4.500000
+[23:58:59] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  gira: mira al jugador
+[23:58:59] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:00] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:59:01] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  el boton cambia el modo
+[23:59:02] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -5.500000
+[Parlante] a 10 bloques: volumen 0.559
+[23:59:03] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  volumen a 10 bloques
+[23:59:03] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -20.500000
+[Parlante] a 25 bloques: volumen 0.350
+[23:59:04] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  volumen a 25 bloques
+[23:59:04] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -35.500000
+[Parlante] a 40 bloques: volumen 0.140
+[23:59:05] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  volumen a 40 bloques
+[23:59:05] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -43.500000
+[Parlante] a 48 bloques: volumen 0.028
+[23:59:05] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  volumen a 48 bloques
+[23:59:05] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -48.500000
+[Parlante] a 53 bloques: volumen 0.000
+[23:59:06] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  volumen a 53 bloques
+[23:59:06] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -79.500000
+[23:59:06] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  de lejos se apaga
+[23:59:06] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:07] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  al volver suena otra vez
+[23:59:07] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  sigue por donde iba
+[23:59:07] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:08] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  agachado lo agarra
+[23:59:08] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  en la mano sigue sonando
+[23:59:09] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  en la mano no se ve la pantalla
+[23:59:11] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  tirado sigue sonando
+[23:59:11] [Server thread/INFO]: System chat: Parlante portátil teletransportado hacia Player621
+[23:59:14] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  al levantarlo sigue
+[23:59:14] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:59:14] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:59:15] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  se puede volver a apoyar
+[23:59:15] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:16] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  con un golpe se agarra
+[23:59:16] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:59:18] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:19] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:59:19] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  imagen: arranca
+[23:59:19] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  imagen: se ve
+[23:59:19] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[23:59:20] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:21] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:59:22] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  gif: arranca
+[23:59:24] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  gif: se mueve
+[23:59:24] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[23:59:25] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:26] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:59:26] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  musica: arranca
+[23:59:27] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  musica: se ve la portada
+[23:59:27] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[23:59:28] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:29] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:59:29] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  vertical: arranca
+[23:59:29] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  vertical: se ve
+[23:59:29] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[23:59:30] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:30] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2074ms or 41 ticks behind
+[23:59:31] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:59:32] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  directo: arranca
+[23:59:32] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  directo: lo reconoce
+[23:59:35] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  directo: sigue
+[23:59:35] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[23:59:36] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:37] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:59:39] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  link roto: avisa
+[23:59:40] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.000000
+[23:59:41] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:42] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[23:59:42] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  despues de un error: arranca
+[23:59:42] [Render thread/INFO]: OpenAL initialized on device Wave File Writer
+[23:59:42] [Render thread/INFO]: Sound engine started
+[23:59:44] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  reiniciar el sonido no lo corta
+[23:59:44] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, parlante_portatil
+[23:59:44] [Server thread/INFO]: Saving and pausing game...
+[23:59:44] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[23:59:44] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[23:59:44] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[23:59:44] [Worker-Main-3/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[23:59:44] [Worker-Main-2/INFO]: Found unifont_pua-17.0.01.hex, loading
+[23:59:45] [Worker-Main-3/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[23:59:46] [Render thread/INFO]: OpenAL initialized on device Wave File Writer
+[23:59:46] [Render thread/INFO]: Sound engine started
+[23:59:46] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[23:59:46] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[23:59:46] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[23:59:49] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  recargar texturas (F3+T) no lo corta
+[23:59:49] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[23:59:50] [Server thread/INFO]: Saving and pausing game...
+[23:59:50] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[23:59:50] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[23:59:50] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[23:59:50] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2032ms or 40 ticks behind
+[23:59:53] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  el menu de pausa lo frena
+[23:59:54] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  y despues sigue
+[23:59:54] [Server thread/INFO]: [STDERR]: [Parlante] BIEN  se guarda con el mundo
+[23:59:54] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[23:59:56] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  imagen en la mano: carga
+[23:59:58] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[23:59:58] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  imagen en la mano: se ve al apoyarlo
+[23:59:58] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[23:59:59] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:00] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:01] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  vuelve el video: arranca
+[00:00:01] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[00:00:04] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  una copia es otro parlante
+[00:00:04] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  quedan dos parlantes
+[00:00:07] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2204ms or 44 ticks behind
+[00:00:08] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  suenan los dos a la vez
+[00:00:08] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player621
+[00:00:11] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  sin el parlante se calla
+[00:00:11] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:12] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:18] [Test thread/INFO]: [STDERR]: [Parlante] REAL NO https://www.youtube.com/watch?v=aqz-KE-bpKQ  | robot aqz-KE-bpKQ: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ...
+[00:00:18] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:19] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:21] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:27] [Test thread/INFO]: [STDERR]: [Parlante] REAL SI https://soundcloud.com/forss/flickermood Flickermood |  
+[00:00:27] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:28] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:30] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:36] [Test thread/INFO]: [STDERR]: [Parlante] REAL SI https://www.twitch.tv/relaxbeats RelaxBeats (live) |  
+[00:00:36] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:37] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:38] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:44] [Test thread/INFO]: [STDERR]: [Parlante] REAL NO https://kick.com/korekore_ch  | apagado korekore_ch: The channel is not currently live
+[00:00:44] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:45] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:46] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:52] [Test thread/INFO]: [STDERR]: [Parlante] REAL NO https://kick.com/kingteka  | apagado kingteka: The channel is not currently live
+[00:00:52] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:53] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:54] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:01:09] [Test thread/INFO]: [STDERR]: [Parlante] REAL SI https://archive.org/details/BigBuckBunny_124 Big Buck Bunny |  
+[00:01:09] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2061ms or 41 ticks behind
+[00:01:09] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:01:10] [Test thread/INFO]: [STDERR]: [Parlante] TERMINO con 0 fallas
+[00:01:10] [Server thread/INFO]: Player621 lost connection: Desconectado/a
+[00:01:10] [Server thread/INFO]: System chat: Player621 se desconectó
+[00:01:10] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[00:01:10] [Server thread/INFO]: Stopping server
+[00:01:10] [Server thread/INFO]: Saving players
+[00:01:10] [Server thread/INFO]: Saving worlds
+[00:01:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[00:01:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[00:01:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[00:01:11] [Render thread/INFO]: Stopping!
+[00:01:11] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=1600, height=900, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
+
+[Incubating] Problems report is available at: file:///home/runner/work/skyline-r34/skyline-r34/fabric/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4m 28s
+9 actionable tasks: 9 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

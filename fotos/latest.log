@@ -1,0 +1,46 @@
+[00:00:00] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:01] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  vuelve el video: arranca
+[00:00:01] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 0.500000
+[00:00:04] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  una copia es otro parlante
+[00:00:04] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  quedan dos parlantes
+[00:00:07] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2204ms or 44 ticks behind
+[00:00:08] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  suenan los dos a la vez
+[00:00:08] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player621
+[00:00:11] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  sin el parlante se calla
+[00:00:11] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:12] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:18] [Test thread/INFO]: [STDERR]: [Parlante] REAL NO https://www.youtube.com/watch?v=aqz-KE-bpKQ  | robot aqz-KE-bpKQ: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ...
+[00:00:18] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:19] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:21] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:27] [Test thread/INFO]: [STDERR]: [Parlante] REAL SI https://soundcloud.com/forss/flickermood Flickermood |  
+[00:00:27] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:28] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:30] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:36] [Test thread/INFO]: [STDERR]: [Parlante] REAL SI https://www.twitch.tv/relaxbeats RelaxBeats (live) |  
+[00:00:36] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:37] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:38] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:44] [Test thread/INFO]: [STDERR]: [Parlante] REAL NO https://kick.com/korekore_ch  | apagado korekore_ch: The channel is not currently live
+[00:00:44] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:45] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:46] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:00:52] [Test thread/INFO]: [STDERR]: [Parlante] REAL NO https://kick.com/kingteka  | apagado kingteka: The channel is not currently live
+[00:00:52] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:00:53] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, 1.500000
+[00:00:54] [Test thread/INFO]: [STDERR]: [Parlante] BIEN  clic derecho abre la interfaz
+[00:01:09] [Test thread/INFO]: [STDERR]: [Parlante] REAL SI https://archive.org/details/BigBuckBunny_124 Big Buck Bunny |  
+[00:01:09] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2061ms or 41 ticks behind
+[00:01:09] [Server thread/INFO]: System chat: Player621 teletransportado a 0.500000, -60.000000, -1.500000
+[00:01:10] [Test thread/INFO]: [STDERR]: [Parlante] TERMINO con 0 fallas
+[00:01:10] [Server thread/INFO]: Player621 lost connection: Desconectado/a
+[00:01:10] [Server thread/INFO]: System chat: Player621 se desconectó
+[00:01:10] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[00:01:10] [Server thread/INFO]: Stopping server
+[00:01:10] [Server thread/INFO]: Saving players
+[00:01:10] [Server thread/INFO]: Saving worlds
+[00:01:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[00:01:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[00:01:11] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[00:01:11] [Render thread/INFO]: Stopping!
+[00:01:11] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=1600, height=900, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
