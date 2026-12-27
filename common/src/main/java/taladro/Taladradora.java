@@ -89,7 +89,7 @@ public class Taladradora extends Entity {
         if (luz != null) o.store("luz", BlockPos.CODEC, luz); if (!sobra.isEmpty()) o.store("sobra", ItemStack.CODEC.listOf(), List.copyOf(sobra));
     }
     @Override protected void readAdditionalSaveData(ValueInput i) {
-        entityData.set(MODO, Mth.clamp(i.getIntOr("modo", 0), 0, Modo.TODOS.length - 1)); entityData.set(DIR, i.getIntOr("dir", Direction.SOUTH.ordinal())); entityData.set(FRENTE, i.getIntOr("frente", Direction.SOUTH.ordinal())); entityData.set(GIRO, i.getFloatOr("giro", 0)); entityData.set(CABECEO, i.getFloatOr("cabeceo", 0)); entityData.set(ESTADO, i.getBooleanOr("prendida", false) ? PRENDIDA : LISTA); entityData.set(ROTOS, rotos = i.getIntOr("rotos", 0));
+        entityData.set(MODO, Math.clamp(i.getIntOr("modo", 0), 0, Modo.TODOS.length - 1)); entityData.set(DIR, i.getIntOr("dir", Direction.SOUTH.ordinal())); entityData.set(FRENTE, i.getIntOr("frente", Direction.SOUTH.ordinal())); entityData.set(GIRO, i.getFloatOr("giro", 0)); entityData.set(CABECEO, i.getFloatOr("cabeceo", 0)); entityData.set(ESTADO, i.getBooleanOr("prendida", false) ? PRENDIDA : LISTA); entityData.set(ROTOS, rotos = i.getIntOr("rotos", 0));
         luz = i.read("luz", BlockPos.CODEC).orElse(null); sobra.clear(); i.read("sobra", ItemStack.CODEC.listOf()).ifPresent(sobra::addAll); igualar();
     }
 
