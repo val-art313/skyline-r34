@@ -22,7 +22,7 @@ public class TaladradoraRenderer extends EntityRenderer<Taladradora, Taladradora
     public TaladradoraRenderer(EntityRendererProvider.Context c) { super(c); shadowRadius = 0; }
     @Override public TaladradoraState createRenderState() { return new TaladradoraState(); }
     /** El area marcada sale de la caja de la maquina: sin esto desapareceria al mirar solo la pared. */
-    @Override protected AABB getBoundingBoxForCulling(Taladradora e, float pt) { return super.getBoundingBoxForCulling(e, pt).inflate(e.getFirstPassenger() == Minecraft.getInstance().player ? 7 : .6); }
+    @Override protected AABB getBoundingBoxForCulling(Taladradora e, float pt) { return super.getBoundingBoxForCulling(e, pt).inflate(e.getFirstPassenger() == Minecraft.getInstance().player ? 16 : .6); }
 
     @Override public void extractRenderState(Taladradora e, TaladradoraState s, float pt) {
         super.extractRenderState(e, s, pt); s.giro = e.giroO + Mth.wrapDegrees(e.giro - e.giroO) * pt; s.cabeceo = e.cabeceoO + (e.cabeceo - e.cabeceoO) * pt; s.escala = e.escalaO + (e.escala - e.escalaO) * pt; s.eje = e.ejeO + (e.eje - e.ejeO) * pt; s.broca = e.brocaO + (e.broca - e.brocaO) * pt;

@@ -23,15 +23,20 @@ public final class Autoprueba {
             case 115 -> { if (m.hitResult instanceof net.minecraft.world.phys.BlockHitResult h) m.gameMode.useItemOn(m.player, InteractionHand.MAIN_HAND, h); }
             case 130 -> { Taladradora x = en(m); ok("quedo en el piso", x != null); if (x != null) m.gameMode.interact(m.player, x, new net.minecraft.world.phys.EntityHitResult(x), InteractionHand.MAIN_HAND); }
             case 150 -> { ok("se sube", TaladroClient.manejando() != null); System.out.println("[Taladro] FOTO"); }
-            case 190 -> net.minecraft.client.KeyMapping.click(TaladroClient.broca.getDefaultKey());
-            case 220 -> { ok("la R la prende", TaladroClient.manejando() != null && TaladroClient.manejando().es(Taladradora.PRENDIDA)); m.options.keyUp.setDown(true); }
-            case 330 -> { ok("marca el area", TaladroClient.manejando() != null && TaladroClient.marca(TaladroClient.manejando()) != null && TaladradoraRenderer.marcas > 0); System.out.println("[Taladro] FOTO2"); }
-            case 370 -> { m.options.keyUp.setDown(false); }
-            case 380 -> { Taladradora x = TaladroClient.manejando(); int z = x == null ? 0 : (int) x.getZ(), a = x == null ? 0 : (int) Math.floor(x.getX()); System.out.println("[Taladro] z " + z + " x " + a); ok("avanzo adentro de la piedra", z > 20); ok("tunel de 5x5 justo", aire(m, a - 2, -60, 14, a + 2, -56, 20) == 175 && aire(m, a - 3, -60, 15, a - 3, -56, 20) == 0 && aire(m, a + 3, -60, 15, a + 3, -56, 20) == 0 && aire(m, a - 2, -55, 15, a + 2, -55, 20) == 0); ok("guarda la piedra", m.player.getInventory().countItem(Items.COBBLESTONE) > 150); Taladros.alServidor.accept(new Boton(Boton.MODO, 2)); }
-            case 400 -> net.minecraft.client.KeyMapping.click(TaladroClient.broca.getDefaultKey());
-            case 415 -> ok("la R la apaga", TaladroClient.manejando() != null && !TaladroClient.manejando().es(Taladradora.PRENDIDA));
-            case 420 -> { ok("cambia a 3x3", TaladroClient.manejando() != null && TaladroClient.manejando().numeroModo() == 2); m.player.stopRiding(); m.options.keyShift.setDown(true); }
-            case 440 -> { m.options.keyShift.setDown(false); ok("se baja y sigue vivo", TaladroClient.manejando() == null && m.player.getHealth() > 19); System.out.println("[Taladro] TERMINO con " + mal + " fallas"); m.stop(); }
+            case 160 -> { Taladros.alServidor.accept(new Boton(Boton.MODO, Modo.PONER)); cmd(m, "item replace entity @p weapon.mainhand with diorite 2"); }
+            case 180 -> net.minecraft.client.KeyMapping.click(TaladroClient.broca.getDefaultKey());
+            case 190 -> m.options.keyDown.setDown(true);
+            case 230 -> { m.options.keyDown.setDown(false); int n = 0; for (BlockPos p : BlockPos.betweenClosed(-20, -61, -20, 20, -61, 13)) if (m.level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.DIORITE)) n++; System.out.println("[Taladro] puestos " + n); ok("pone el piso de a 10", n > 0 && n % 10 == 0); ok("gasta un solo bloque", m.player.getInventory().countItem(Items.DIORITE) == 1); System.out.println("[Taladro] FOTO"); net.minecraft.client.KeyMapping.click(TaladroClient.broca.getDefaultKey()); }
+            case 240 -> { ok("para de poner", TaladroClient.manejando() != null && !TaladroClient.manejando().es(Taladradora.PONE)); Taladros.alServidor.accept(new Boton(Boton.MODO, 0)); }
+            case 280 -> net.minecraft.client.KeyMapping.click(TaladroClient.broca.getDefaultKey());
+            case 310 -> { ok("la R la prende", TaladroClient.manejando() != null && TaladroClient.manejando().es(Taladradora.PRENDIDA)); m.options.keyUp.setDown(true); }
+            case 420 -> { ok("marca el area", TaladroClient.manejando() != null && TaladroClient.marca(TaladroClient.manejando()) != null && TaladradoraRenderer.marcas > 0); System.out.println("[Taladro] FOTO2"); }
+            case 460 -> { m.options.keyUp.setDown(false); }
+            case 470 -> { Taladradora x = TaladroClient.manejando(); int z = x == null ? 0 : (int) x.getZ(), a = x == null ? 0 : (int) Math.floor(x.getX()); System.out.println("[Taladro] z " + z + " x " + a); ok("avanzo adentro de la piedra", z > 20); ok("tunel de 5x5 justo", aire(m, a - 2, -60, 14, a + 2, -56, 20) == 175 && aire(m, a - 3, -60, 15, a - 3, -56, 20) == 0 && aire(m, a + 3, -60, 15, a + 3, -56, 20) == 0 && aire(m, a - 2, -55, 15, a + 2, -55, 20) == 0); ok("guarda la piedra", m.player.getInventory().countItem(Items.COBBLESTONE) > 150); Taladros.alServidor.accept(new Boton(Boton.MODO, 2)); }
+            case 490 -> net.minecraft.client.KeyMapping.click(TaladroClient.broca.getDefaultKey());
+            case 505 -> ok("la R la apaga", TaladroClient.manejando() != null && !TaladroClient.manejando().es(Taladradora.PRENDIDA));
+            case 510 -> { ok("cambia a 3x3", TaladroClient.manejando() != null && TaladroClient.manejando().numeroModo() == 2); m.player.stopRiding(); m.options.keyShift.setDown(true); }
+            case 530 -> { m.options.keyShift.setDown(false); ok("se baja y sigue vivo", TaladroClient.manejando() == null && m.player.getHealth() > 19); System.out.println("[Taladro] TERMINO con " + mal + " fallas"); m.stop(); }
             default -> { }
         }
     }
