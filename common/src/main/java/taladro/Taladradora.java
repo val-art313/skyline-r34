@@ -235,8 +235,8 @@ public class Taladradora extends Entity {
     private void tirar(ServerLevel n, ItemStack s) { Vec3 a = adelante(-2.2 * modo().escala()); ItemEntity i = new ItemEntity(n, a.x, a.y - Math.min(.2, modo().alto() * .2), a.z, s, 0, 0, 0); i.setPickUpDelay(40); n.addFreshEntity(i); }
     /** Junta lo que suelten los cofres y lo que quede suelto alrededor. */
     private void juntar(ServerLevel n, ServerPlayer p) { if (es(LLENO) || tickCount % 3 != 0) return; for (ItemEntity i : n.getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(1.2), ItemEntity::isAlive)) i.playerTouch(p); }
-    /** La broca lastima solo a los monstruos: ni jugadores, ni mascotas, ni aldeanos, ni animales. */
-    private void lastimar(ServerLevel n, ServerPlayer p) { double s = modo().escala(); Vec3 o = adelante(4.6 * s), v = adelante(1).subtract(adelante(0)); for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(o, 3.2 * s + .4, 3.2 * s + .4, 3.2 * s + .4))) { if (!(e instanceof Enemy) || e.isPassengerOfSameVehicle(this)) continue; e.hurtServer(n, damageSources().playerAttack(p), 8); e.push(v.x * .5, .15, v.z * .5); } }
+    /** Lastima solo a los monstruos que toca: ni jugadores, ni mascotas, ni aldeanos, ni animales. */
+    private void lastimar(ServerLevel n, ServerPlayer p) { Vec3 v = adelante(1).subtract(adelante(0)); for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(.3))) { if (!(e instanceof Enemy) || e.isPassengerOfSameVehicle(this)) continue; e.hurtServer(n, damageSources().playerAttack(p), 12); e.push(v.x * .5, .15, v.z * .5); } }
 
     /** Los faros: un bloque de luz invisible que se mueve con la maquina. Se guarda donde quedo, asi nunca queda uno suelto en el mundo. */
     private void iluminar(ServerLevel n, BlockPos b) {
