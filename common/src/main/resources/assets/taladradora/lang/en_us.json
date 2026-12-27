@@ -2,7 +2,7 @@
  "item.taladradora.taladradora": "Tunnel Drill",
  "entity.taladradora.taladradora": "Tunnel Drill",
  "key.category.taladradora.taladradora": "Tunnel Drill",
- "key.taladradora.broca": "Start the drill",
+ "key.taladradora.prender": "Toggle drill",
  "key.taladradora.modos": "Choose digging mode",
  "taladradora.ayuda1": "Use it on the ground to place it, then right-click to ride.",
  "taladradora.ayuda2": "Turn on the drill to dig tunnels of the size you want.",
@@ -38,6 +38,5 @@
  "subtitles.taladradora.taladrar": "Drill grinds",
  "subtitles.taladradora.arranque": "Drill starts",
  "subtitles.taladradora.apagado": "Drill stops",
- "subtitles.taladradora.traba": "Drill jams",
- "key.taladradora.apagar": "Stop the drill"
+ "subtitles.taladradora.traba": "Drill jams"
 }

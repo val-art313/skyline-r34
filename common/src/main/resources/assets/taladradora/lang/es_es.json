@@ -2,7 +2,7 @@
  "item.taladradora.taladradora": "Taladradora",
  "entity.taladradora.taladradora": "Taladradora",
  "key.category.taladradora.taladradora": "Taladradora",
- "key.taladradora.broca": "Encender la broca",
+ "key.taladradora.prender": "Encender o apagar la broca",
  "key.taladradora.modos": "Elegir modo de rotura",
  "taladradora.ayuda1": "Úsala en el piso para ponerla y súbete con clic derecho.",
  "taladradora.ayuda2": "Enciende la broca para abrir túneles del tamaño que quieras.",
@@ -38,6 +38,5 @@
  "subtitles.taladradora.taladrar": "La broca taladra",
  "subtitles.taladradora.arranque": "La broca arranca",
  "subtitles.taladradora.apagado": "La broca se apaga",
- "subtitles.taladradora.traba": "La broca se traba",
- "key.taladradora.apagar": "Apagar la broca"
+ "subtitles.taladradora.traba": "La broca se traba"
 }
