@@ -34,7 +34,7 @@ public final class Taladros {
     public static SoundEvent sonido(String n) { return sonidos.get(n).get(); }
     public static SoundEvent crearSonido(String n) { return SoundEvent.createVariableRangeEvent(id(n)); }
     public static Item crearItem() { return new TaladradoraItem(new Item.Properties().setId(ITEM_KEY).stacksTo(1)); }
-    public static EntityType<Taladradora> crearEntidad() { return EntityType.Builder.<Taladradora>of(Taladradora::new, MobCategory.MISC).sized(3.4F, 3.4F).clientTrackingRange(10).updateInterval(1).fireImmune().noLootTable().build(ENTIDAD_KEY); }
+    public static EntityType<Taladradora> crearEntidad() { return EntityType.Builder.<Taladradora>of(Taladradora::new, MobCategory.MISC).sized(3.4F, 3.4F).eyeHeight(.5F).clientTrackingRange(10).updateInterval(1).fireImmune().noLootTable().build(ENTIDAD_KEY); }
     /** Llega de quien maneja. */
     public static void recibir(Boton b, ServerPlayer p) { if (p != null && p.getVehicle() instanceof Taladradora t && t.conductor() == p) { if (b.que() == Boton.BROCA) t.alternar(p); else if (b.que() == Boton.MODO) t.cambiarModo(b.valor(), p); } }
 }

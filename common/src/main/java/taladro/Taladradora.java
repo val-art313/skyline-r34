@@ -50,7 +50,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Todo lo decide el servidor: el jugador solo manda que teclas aprieta. La posicion de la entidad es el piso del tunel; el eje de la broca queda modo.eje() mas arriba.
  */
 public class Taladradora extends Entity {
-    public static final int PRENDIDA = 1, GIRA = 2, TRABADA = 4, LLENO = 8, LISTA = 16, MARCHA = 32;
+    public static final int PRENDIDA = 1, GIRA = 2, TRABADA = 4, LLENO = 8, LISTA = 16, MARCHA = 32, HECHO = 64;
     private static final double RAPIDO = .45 /* bloques por tick */, ASIENTO = 2.45;
     private static final EntityDataAccessor<Integer> ESTADO = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT), MODO = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT), DIR = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT), FRENTE = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT), ROTOS = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> GIRO = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.FLOAT), CABECEO = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.FLOAT), AVANCE = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.FLOAT);
@@ -96,13 +96,14 @@ public class Taladradora extends Entity {
     // ------------------------------------------------------------------------------------------------ tick
     @Override public void tick() {
         super.tick(); giroO = giro; cabeceoO = cabeceo; escalaO = escala; ejeO = eje; brocaO = broca;
-        if (level() instanceof ServerLevel n) { servidor(n); if (isRemoved()) return; giro = entityData.get(GIRO); cabeceo = entityData.get(CABECEO); escala = (float) modo().escala(); eje = (float) modo().eje(es(PRENDIDA)); ojos = (float) modo().ojos(es(PRENDIDA)); setYRot(giro); } else cliente();
+        if (level() instanceof ServerLevel n) { servidor(n); if (isRemoved()) return; giro = entityData.get(GIRO); cabeceo = entityData.get(CABECEO); if (hayLugar()) { escala = (float) modo().escala(); eje = (float) modo().eje(es(PRENDIDA)); ojos = (float) modo().ojos(es(PRENDIDA)); } setYRot(giro); } else cliente();
         setBoundingBox(makeBoundingBox(position()));
     }
+    /** No crece (ni sube al que maneja) hasta que el lugar nuevo este hecho: si no, le quedaria la cabeza adentro del techo. */ private boolean hayLugar() { return !es(PRENDIDA) || es(LISTA) || es(HECHO); }
     private void cliente() {
         // el servidor manda la posicion una vez por tick: aca se suaviza para que no vaya a saltitos
         Vec3 p = position(); if (suave == null) { suave = meta = p; igualar(); } if (!p.equals(puesto)) meta = p; Vec3 antes = suave; suave = suave.distanceToSqr(meta) > 64 ? meta : suave.lerp(meta, .5); puesto = suave;
-        giro += Mth.wrapDegrees(entityData.get(GIRO) - giro) * .5F; cabeceo += (entityData.get(CABECEO) - cabeceo) * .5F; escala += ((float) modo().escala() - escala) * .35F; eje += ((float) modo().eje(es(PRENDIDA)) - eje) * .5F; ojos += ((float) modo().ojos(es(PRENDIDA)) - ojos) * .5F;
+        giro += Mth.wrapDegrees(entityData.get(GIRO) - giro) * .5F; cabeceo += (entityData.get(CABECEO) - cabeceo) * .5F; if (hayLugar()) { escala += ((float) modo().escala() - escala) * .35F; eje += ((float) modo().eje(es(PRENDIDA)) - eje) * .5F; ojos += ((float) modo().ojos(es(PRENDIDA)) - ojos) * .5F; }
         setPos(suave.x, suave.y, suave.z); setYRot(giro); setXRot(0); setOldPosAndRot(antes, giroO, 0); puesto = position();
         ritmo += ((es(GIRA) ? 1 : 0) - ritmo) * .12F; broca += ritmo * 38; if (broca > 36000) { broca -= 36000; brocaO -= 36000; } enCliente.accept(this);
     }
@@ -139,6 +140,7 @@ public class Taladradora extends Entity {
     }
     private void libre(ServerLevel n, Input in) {
         if (!n.isLoaded(blockPosition())) return; float g = entityData.get(GIRO); double x = getX(), y = getY(), z = getZ(); boolean trepa = false; es(TRABADA, false);
+        if (!cabe(x, y, z, g)) for (double k = .3; k <= 2.1; k += .3) if (cabe(x, y + k, z, g)) { y += Math.min(k, .3); trepa = true; caida = 0; break; } // le pusieron un bloque abajo: se levanta en vez de quedar trabada
         int lado = (in.right() ? 1 : 0) - (in.left() ? 1 : 0); if (lado != 0) { float g2 = Mth.wrapDegrees(g + lado * 4F); if (cabe(x, y, z, g2)) g = g2; else for (double k : new double[]{.25, -.25}) { Vec3 v = girar(0, k, g); if (cabe(x + v.x, y, z + v.z, g2)) { x += v.x; z += v.z; g = g2; break; } } }
         double quiere = in.forward() ? RAPIDO : in.backward() ? -.28 : 0; vel += (quiere - vel) * .16; if (Math.abs(vel) < .004) vel = 0;
         if (vel != 0) { Vec3 v = girar(0, vel, g); if (cabe(x + v.x, y, z + v.z, g)) { x += v.x; z += v.z; } else if (cabe(x + v.x, y + 1.06, z + v.z, g) && cabe(x, y + .36, z, g)) { y += .36; trepa = true; caida = 0; } else if (cabe(x + v.x, y, z, g)) x += v.x; else if (cabe(x, y, z + v.z, g)) z += v.z; else vel = 0; }
@@ -162,7 +164,7 @@ public class Taladradora extends Entity {
     private boolean pedir(Direction d, Direction f, int m, ServerPlayer p, boolean prende) {
         ServerLevel n = n(); Modo nuevo = Modo.de(m); boolean parada = !prende && direccion(entityData.get(DIR)).getAxis() == Direction.Axis.Y; Vec3 o = parada || !prende && m == numeroModo() ? eje() : position().add(0, nuevo.eje(true), 0); if (prende) o = new Vec3(o.x, Math.round(getY()) + nuevo.eje(true), o.z);
         Zona z = new Zona(o, d, f, nuevo); for (int k = z.desde; k <= z.hasta; k++) if (!z.cargada(n, k) || z.dura(n, k)) { aviso(p, "irrompible"); return false; }
-        entityData.set(DIR, d.ordinal()); entityData.set(FRENTE, f.ordinal()); entityData.set(MODO, m); es(PRENDIDA, true); es(LISTA, false); es(TRABADA, false); enEje(o); vel = 0; van = 0; capa = Integer.MIN_VALUE; avance(0);
+        entityData.set(DIR, d.ordinal()); entityData.set(FRENTE, f.ordinal()); entityData.set(MODO, m); es(PRENDIDA, true); es(HECHO, false); es(LISTA, false); es(TRABADA, false); enEje(o); vel = 0; van = 0; capa = Integer.MIN_VALUE; avance(0);
         for (int k = z.desde; k <= z.hasta; k++) paredes(n, p, z, k); tapar(n, p, z, z.desde - 1); tapar(n, p, z, z.hasta + 1); return true;
     }
     private static float yaw(Direction f) { return f.toYRot(); }
@@ -184,7 +186,7 @@ public class Taladradora extends Entity {
     /** Hace el lugar que necesita la maquina y recien despues gira, se centra o crece. */
     private void acomodar(ServerLevel n, ServerPlayer p, Zona z) {
         int medio = Mth.floor(z.t); for (int k = 0; k <= z.hasta - z.desde + 1; k++) for (int s : new int[]{1, -1}) { int c = medio + k * s; if (c < z.desde || c > z.hasta || z.libre(n, c) || vedada(z, c)) continue; avance(0); if (cavar(n, p, z, c, .5)) van = 0; else avance((float) (van / tarda)); return; }
-        avance(0); Vec3 o = eje(), q = z.centro; o = new Vec3(acercar(o.x, q.x, .15), acercar(o.y, q.y, .15), acercar(o.z, q.z, .15)); float g = entityData.get(GIRO), g2 = yaw(z.frente), c = entityData.get(CABECEO), c2 = cabeceo(z.dir), falta = Mth.wrapDegrees(g2 - g); g = Math.abs(falta) <= 9 ? g2 : Mth.wrapDegrees(g + Math.signum(falta) * 9); c = (float) acercar(c, c2, 9);
+        avance(0); if (!es(HECHO)) { es(HECHO, true); return; } Vec3 o = eje(), q = z.centro; o = new Vec3(acercar(o.x, q.x, .15), acercar(o.y, q.y, .15), acercar(o.z, q.z, .15)); float g = entityData.get(GIRO), g2 = yaw(z.frente), c = entityData.get(CABECEO), c2 = cabeceo(z.dir), falta = Mth.wrapDegrees(g2 - g); g = Math.abs(falta) <= 9 ? g2 : Mth.wrapDegrees(g + Math.signum(falta) * 9); c = (float) acercar(c, c2, 9);
         entityData.set(GIRO, g); entityData.set(CABECEO, c); enEje(o); if (o.distanceToSqr(q) < 1e-9 && g == g2 && c == c2) { es(LISTA, true); capa = Integer.MIN_VALUE; van = 0; }
     }
     private boolean vedada(Zona z, int c) { if (vedados.isEmpty()) return false; for (int i = 0; i < z.modo.ancho(); i++) for (int j = 0; j < z.modo.alto(); j++) if (vedados.contains(z.bloque(c, i, j).asLong())) return true; return false; }
