@@ -4,8 +4,8 @@ plugins {
 }
 
 version = mod_version
-group = 'parlante'
-base { archivesName = "parlante-portatil-neoforge-${minecraft_version}" }
+group = 'taladro'
+base { archivesName = "taladradora-neoforge-${minecraft_version}" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // El codigo y los recursos comunes estan en ../common

@@ -1,27 +1,13 @@
 {
  "schemaVersion": 1,
- "id": "parlante_portatil",
+ "id": "taladradora",
  "version": "${version}",
- "name": "Parlante Portatil",
- "description": "Parlante portatil: pega un link de YouTube, Kick, Twitch o lo que sea y se escucha en 100 bloques, con pantalla flotante.",
- "authors": [
-  "val_313"
- ],
+ "name": "Taladradora",
+ "description": "Taladradora manejable que abre tuneles a toda velocidad: 13 tamanos de corte (5x5, 3x3, 2x2, 2x1, 1x5...), marca los bloques que va a romper y guarda todo en el inventario.",
+ "authors": ["val_313"],
  "license": "All-Rights-Reserved",
- "icon": "assets/parlante_portatil/icon.png",
+ "icon": "assets/taladradora/icon.png",
  "environment": "*",
- "entrypoints": {
-  "main": [
-   "parlante.fabric.ParlanteFabric"
-  ],
-  "client": [
-   "parlante.fabric.ParlanteFabricClient"
-  ]
- },
- "depends": {
-  "fabricloader": ">=0.20.1",
-  "minecraft": "~26.4.1",
-  "java": ">=25",
-  "fabric-api": "*"
- }
+ "entrypoints": { "main": ["taladro.fabric.TaladroFabric"], "client": ["taladro.fabric.TaladroFabricClient"] },
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
 }

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " HR",
+  "DPH",
+  " HR"
+ ],
+ "key": {
+  "D": "minecraft:diamond",
+  "H": "minecraft:iron_block",
+  "P": "minecraft:piston",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "taladradora:taladradora",
+  "count": 1
+ }
+}

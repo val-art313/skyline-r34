@@ -3,11 +3,11 @@ license="All Rights Reserved"
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
-displayName="Parlante Portatil"
-iconFile="assets/parlante_portatil/icon.png"
+displayName="Taladradora"
+iconFile="assets/taladradora/icon.png"
 authors="val_313"
 description='''
-Parlante portatil: pega un link de YouTube, Kick, Twitch o lo que sea y se escucha en 100 bloques, con pantalla flotante.
+Taladradora manejable que abre tuneles a toda velocidad: 13 tamanos de corte (5x5, 3x3, 2x2, 2x1, 1x5...), marca los bloques que va a romper y guarda todo en el inventario.
 '''
 
 [[dependencies.${mod_id}]]

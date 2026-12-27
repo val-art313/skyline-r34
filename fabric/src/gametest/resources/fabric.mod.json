@@ -1,12 +1,1 @@
-{
- "schemaVersion": 1,
- "id": "parlante_prueba",
- "version": "1.0.0",
- "name": "Prueba del parlante",
- "environment": "*",
- "entrypoints": {
-  "fabric-client-gametest": [
-   "parlante.prueba.Capturas"
-  ]
- }
-}
+{ "schemaVersion": 1, "id": "taladradora_prueba", "version": "1.0.0", "name": "Prueba de la taladradora", "environment": "*", "entrypoints": { "fabric-client-gametest": ["taladro.prueba.Capturas"] } }

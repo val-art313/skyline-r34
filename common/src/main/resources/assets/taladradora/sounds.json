@@ -1,0 +1,47 @@
+{
+ "motor": {
+  "subtitle": "subtitles.taladradora.motor",
+  "sounds": [
+   {
+    "name": "taladradora:motor",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "taladrar": {
+  "subtitle": "subtitles.taladradora.taladrar",
+  "sounds": [
+   {
+    "name": "taladradora:taladrar",
+    "attenuation_distance": 40
+   }
+  ]
+ },
+ "arranque": {
+  "subtitle": "subtitles.taladradora.arranque",
+  "sounds": [
+   {
+    "name": "taladradora:arranque",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "apagado": {
+  "subtitle": "subtitles.taladradora.apagado",
+  "sounds": [
+   {
+    "name": "taladradora:apagado",
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "traba": {
+  "subtitle": "subtitles.taladradora.traba",
+  "sounds": [
+   {
+    "name": "taladradora:traba",
+    "attenuation_distance": 16
+   }
+  ]
+ }
+}

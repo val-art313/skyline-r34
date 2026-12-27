@@ -3,8 +3,8 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-group = 'parlante'
-base { archivesName = "parlante-portatil-forge-${minecraft_version}" }
+group = 'taladro'
+base { archivesName = "taladradora-forge-${minecraft_version}" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // El codigo y los recursos comunes estan en ../common
