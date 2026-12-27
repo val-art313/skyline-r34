@@ -18,7 +18,7 @@ import r34.core.CarSpec;
 /** Punto comun de los dos modloaders. Cada uno registra y completa los Supplier. */
 public final class R34 {
     public static final String ID = "skyline_r34";
-    public static final String[] SOUND_NAMES = {"motor_bajo", "motor_medio", "motor_alto", "turbo", "derrape", "rodadura", "bocina", "arranque", "descarga", "choque", "escobilla", "giro", "lluvia_cabina", "agua_ruedas", "nsx_bajo", "nsx_medio", "nsx_alto", "tractor_bajo", "tractor_medio", "tractor_alto", "tierra", "hidraulico"};
+    public static final String[] SOUND_NAMES = {"motor_bajo", "motor_medio", "motor_alto", "turbo", "derrape", "rodadura", "bocina", "arranque", "descarga", "choque", "escobilla", "giro", "lluvia_cabina", "agua_ruedas", "nsx_bajo", "nsx_medio", "nsx_alto", "tractor_bajo", "tractor_medio", "tractor_alto", "tierra"};
     public static final ResourceKey<EntityType<?>> ENTITY_KEY = ResourceKey.create(Registries.ENTITY_TYPE, id("skyline"));
     public static final ResourceKey<Item> ITEM_KEY = ResourceKey.create(Registries.ITEM, id("llave_r34"));
 

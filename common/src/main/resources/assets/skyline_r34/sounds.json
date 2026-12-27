@@ -187,14 +187,5 @@
     "attenuation_distance": 40
    }
   ]
- },
- "hidraulico": {
-  "subtitle": "subtitles.skyline_r34.hidraulico",
-  "sounds": [
-   {
-    "name": "skyline_r34:hidraulico",
-    "attenuation_distance": 40
-   }
-  ]
  }
 }

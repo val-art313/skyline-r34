@@ -111,7 +111,6 @@ public class R34Entity extends Entity {
     /** El apero tarda dos segundos y medio en abrirse y bajar. */
     private void toolTick() {
         boolean down = toolDown(); if (tickCount <= 2 && level().isClientSide()) toolNow = down ? 1 : 0; toolO = toolNow; float to = down ? 1 : 0; toolNow = to > toolNow ? Math.min(1, toolNow + .02f) : Math.max(0, toolNow - .02f);
-        if (level().isClientSide() && toolNow != toolO && (toolO == 0 || toolO == 1)) level().playLocalSound(getX(), getY() + 1, getZ(), R34.sound("hidraulico"), SoundSource.NEUTRAL, 1F, down ? 1F : 1.12F, false);
         physics.toolOpen = toolNow; physics.toolWork = working();
     }
     /** Copia posicion y velocidad de la entidad a la fisica. */
