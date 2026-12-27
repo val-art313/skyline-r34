@@ -24,7 +24,7 @@ public abstract class CarSpec {
     /** Alto en bloques. */ public double tall = 2; /** Cuanto se aleja la camara de atras. */ public int camera = 5; /** A cuantos bloques del jugador aparece. */ public double ahead = 3;
     /** Radio de la rueda de atras dividido el de adelante. */ public float frontSpin = 1; /** Opacidad de los vidrios: adelante y atras. */ public float glassFront = .34f, glassRear = .55f;
     /** El tablero iluminado empieza en este y, z. */ public float dashY = .5f, dashZ = .15f; /** Divide las alturas al repartir la suciedad. */ public float dirtY = 1;
-    /** Aceleracion lateral maxima (g), freno motor, y si se oye el turbo. */ public double latG = 1, engineBrake = 1; public boolean turbo = true;
+    /** Aceleracion lateral maxima (g), freno motor, y si se oye el turbo. */ public double latG = 1, engineBrake = 1, /** Frenada al soltar el acelerador (m/s2). */ coast = 0; public boolean turbo = true;
     /** Boca del escape; null si no humea. */ public double[] exhaust; /** Baliza giratoria. */ public float[] beacon;
     /** Apero de labranza: ancho en bloques, y donde muerden las palas y las azadas (z). */ public boolean tool; public double toolHalf = 5, shovelZ, hoeZ;
     /** Interior de la cabina: ahi no llueve ni se ensucia. */ public abstract boolean cabin(float x, float y, float z);
@@ -114,7 +114,7 @@ public abstract class CarSpec {
             gears = new double[]{5.0, 3.55, 2.55, 1.85, 1.36, 1.0}; reverse = 2.3; finalDrive = 55.5; cda = 4.2; cla = 0; idle = 2560; redline = 7520; rearBase = .60; shiftTime = .16;
             torqueX = new double[]{900, 2400, 3500, 4600, 5800, 6800, 7300, 7700}; torqueY = new double[]{20, 27, 31.5, 32, 29.5, 26, 21, 3};
             halfWidth = 1.24; front = 2.45; rear = -4.02; seats = new double[][]{{0, 2.50, -.50}};
-            tall = 5; camera = 11; ahead = 8.5; frontSpin = 1.389f; glassFront = .10f; glassRear = .12f; dashY = 1.95f; dashZ = -.55f; dirtY = 1.75f; latG = .42; engineBrake = .3; turbo = false; exhaust = new double[]{-.845, 3.05, .36}; beacon = new float[]{.784f, 3.23f, -.692f};
+            tall = 5; camera = 11; ahead = 8.5; frontSpin = 1.389f; glassFront = .10f; glassRear = .12f; dashY = 1.95f; dashZ = -.55f; dirtY = 1.75f; latG = .42; engineBrake = .3; coast = 2.4; turbo = false; exhaust = new double[]{-.845, 3.05, .36}; beacon = new float[]{.784f, 3.23f, -.692f};
             tool = true; shovelZ = -2.82; hoeZ = -3.68;
             textures("cuerpo+", "blanco", "cuerpo+", "interior+", "apero+", "apero+", "calcos+", "blanco", "apero+", "apero+", "blanco", "blanco", "cuerpo+", "blanco", "blanco", "rueda+", "blanco", "blanco", "blanco", "blanco", "blanco", "blanco", "blanco");
             col[PAINT] = c(1.22, 1.23, 1.25); ref[PAINT] = c(.08, .8); col[BASE] = c(.30, .32, .34); ref[BASE] = c(.75, 1); col[COLOURED] = c(1.25, 1.25, 1.27); ref[COLOURED] = c(.03, .35); col[INTERIOR] = c(1.15, 1.15, 1.17); col[TILLING] = c(1.05, 1.05, 1.05); ref[TILLING] = c(.05, .55); ref[ENGINE] = c(.10, .6);

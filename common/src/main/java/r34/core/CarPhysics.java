@@ -89,7 +89,7 @@ public final class CarPhysics {
         double slipR = .5 * (wheelW[2] + wheelW[3]) * R - vf, wantR = clamp(c.rearBase - Math.max(0, Math.abs(slipR) - .15) * .55 - (c.rearBase > .9 ? Math.abs(ax) * .035 : 0) + Math.max(0, .5 * (wheelW[0] + wheelW[1]) * R - vf - .15) * .4, .5, .98); // si patina adelante, manda mas atras
         rearShare += (wantR - rearShare) * Math.min(1, dt * 18);
 
-        double Fx = -.5 * RHO * CDA * vf * Math.abs(vf) - (toolWork ? MASS * .7 * clamp(vf * 2, -1, 1) : 0), Fz = -.9 * RHO * vl * Math.abs(vl), Fy = -MASS * 9.81, My = 0, Mp = 0, Mr = 0;
+        double Fx = -.5 * RHO * CDA * vf * Math.abs(vf) - (toolWork ? MASS * .7 * clamp(vf * 2, -1, 1) : 0) - (c.coast > 0 && in.throttle == 0 && in.brake == 0 ? MASS * c.coast * clamp(vf * 2, -1, 1) : 0), Fz = -.9 * RHO * vl * Math.abs(vl), Fy = -MASS * 9.81, My = 0, Mp = 0, Mr = 0;
         double[] px = {TRACK, -TRACK, TRACK, -TRACK}, pz = {LF, LF, -LR, -LR}; double[] N = new double[4], cv = new double[4];
         double cgx = x, cgz = z, tot = 0, deep = 0; abs = false;
         for (int i = 0; i < 4; i++) {
