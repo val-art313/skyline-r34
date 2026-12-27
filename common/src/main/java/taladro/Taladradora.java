@@ -51,7 +51,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class Taladradora extends Entity {
     public static final int PRENDIDA = 1, GIRA = 2, TRABADA = 4, LLENO = 8, LISTA = 16, MARCHA = 32;
-    private static final double RAPIDO = .45; // bloques por tick
+    private static final double RAPIDO = .45 /* bloques por tick */, ASIENTO = 2.45;
     private static final EntityDataAccessor<Integer> ESTADO = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT), MODO = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT), DIR = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT), FRENTE = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT), ROTOS = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> GIRO = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.FLOAT), CABECEO = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.FLOAT), AVANCE = SynchedEntityData.defineId(Taladradora.class, EntityDataSerializers.FLOAT);
     /** Lo completa el cliente: sonidos y area marcada. */ public static java.util.function.Consumer<Taladradora> enCliente = t -> { };
@@ -115,7 +115,7 @@ public class Taladradora extends Entity {
         }
         quieta = 0; p.resetFallDistance(); es(GIRA, es(PRENDIDA)); Input in = p.getLastClientInput(); if (es(PRENDIDA)) tunel(n, p, in); else libre(n, in);
         if ((tickCount & 1) == 0) { Zona z = zona(); int k = z.hasta; while (k > z.desde && !z.libre(n, k)) k--; iluminar(n, z.bloque(k, z.modo.ancho() / 2, Math.min(z.modo.alto() - 1, z.modo.alto() / 2 + 1))); }
-        if (es(PRENDIDA)) { if (tickCount % 20 == 0) { p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0, true, false, false)); p.setAirSupply(p.getMaxAirSupply()); } juntar(n, p); if (tickCount % 5 == 0) lastimar(n, p); }
+        if (es(PRENDIDA)) { if (tickCount % 20 == 0) { p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0, true, false, false)); p.setAirSupply(p.getMaxAirSupply()); reintentar(p); } juntar(n, p); if (tickCount % 5 == 0) lastimar(n, p); }
     }
     private void avance(float v) { if (Math.abs(entityData.get(AVANCE) - v) > .001F) entityData.set(AVANCE, v); }
     private void aviso(ServerPlayer p, String que) { if (tickCount - avisado < 20 && avisado != 0) return; avisado = tickCount; p.sendOverlayMessage(Component.translatable("taladradora." + que)); n().playSound(null, getX(), getY() + eje, getZ(), Taladros.sonido("traba"), SoundSource.NEUTRAL, .8F, 1); }
@@ -127,7 +127,7 @@ public class Taladradora extends Entity {
     private boolean cabe(double x, double y, double z, float yaw) {
         double s = modo().escala(); double[][] cajas = {{-1.3, 1.25, .5, 4.1}, {1, 1.3, .5, 4.3}, {3, 1.75, .8, 3.9}, {4.75, .7, 1.8, 3.2}};
         for (double[] c : cajas) { Vec3 v = girar(0, c[0] * s, yaw); double w = c[1] * s; if (!level().noCollision(this, new AABB(x + v.x - w, y + c[2] * s, z + v.z - w, x + v.x + w, y + c[3] * s, z + v.z + w))) return false; }
-        double ojos = y + modo().eje(false) + modo().ojos(false); return level().noCollision(this, new AABB(x - .25, y + 2.5 * s, z - .25, x + .25, ojos + .15, z + .25));
+        double ojos = y + modo().eje(false) + modo().ojos(false); Vec3 v = girar(0, ASIENTO * s, yaw); return level().noCollision(this, new AABB(x + v.x - .25, y + 2.5 * s, z + v.z - .25, x + v.x + .25, ojos + .15, z + v.z + .25));
     }
     public boolean entra() { return cabe(getX(), getY(), getZ(), entityData.get(GIRO)); }
     /** Altura del piso (o del agua) debajo de la maquina; NaN si no hay nada cerca. */
@@ -223,9 +223,11 @@ public class Taladradora extends Entity {
     // ------------------------------------------------------------------------------------------------ lo que junta
     private static void sumar(List<ItemStack> l, ItemStack s) { if (s.isEmpty()) return; for (ItemStack o : l) if (ItemStack.isSameItemSameComponents(o, s)) { int k = Math.min(s.getCount(), o.getMaxStackSize() - o.getCount()); if (k > 0) { o.grow(k); s.shrink(k); if (s.isEmpty()) return; } } l.add(s.copy()); }
     private void dar(ServerLevel n, ServerPlayer p, ItemStack s) {
-        ItemStack q = s.copy(); p.getInventory().add(q); if (q.isEmpty()) { if (es(LLENO) && tickCount % 40 == 0) es(LLENO, false); return; } if (!es(LLENO)) { es(LLENO, true); p.sendOverlayMessage(Component.translatable("taladradora.lleno")); }
+        ItemStack q = s.copy(); p.getInventory().add(q); if (q.isEmpty()) { return; } if (!es(LLENO)) { es(LLENO, true); p.sendOverlayMessage(Component.translatable("taladradora.lleno")); }
         sumar(sobra, q); for (int i = sobra.size() - 1; i >= 0; i--) if (sobra.get(i).getCount() >= sobra.get(i).getMaxStackSize() || sobra.size() > 30) tirar(n, sobra.remove(i)); // de a pilas enteras, para no llenar el piso de cositas
     }
+    /** Cuando el jugador hace lugar, lo que habia quedado esperando entra al inventario. */
+    private void reintentar(ServerPlayer p) { if (sobra.isEmpty()) return; sobra.removeIf(s -> { p.getInventory().add(s); return s.isEmpty(); }); if (sobra.isEmpty()) es(LLENO, false); }
     private void soltar(ServerLevel n) { for (ItemStack s : sobra) tirar(n, s); sobra.clear(); es(LLENO, false); }
     private void tirar(ServerLevel n, ItemStack s) { Vec3 a = adelante(-2.2 * modo().escala()); ItemEntity i = new ItemEntity(n, a.x, a.y - Math.min(.2, modo().alto() * .2), a.z, s, 0, 0, 0); i.setPickUpDelay(40); n.addFreshEntity(i); }
     /** Junta lo que suelten los cofres y lo que quede suelto alrededor. */
@@ -242,6 +244,9 @@ public class Taladradora extends Entity {
 
     // ------------------------------------------------------------------------------------------------ geometria y pasajero
     private Vec3 punto(double y, double z) { double c = Math.toRadians(cabeceo), g = Math.toRadians(giro), y2 = y * Math.cos(c) - z * Math.sin(c), z2 = y * Math.sin(c) + z * Math.cos(c); return new Vec3(getX() - Math.sin(g) * z2, getY() + eje + y2, getZ() + Math.cos(g) * z2); }
+    /** Los ojos de quien maneja: adelante del faro, para ver bien la pared. En los pozos queda siempre del lado hacia donde mira. */
+    private Vec3 asiento() { double c = Math.toRadians(cabeceo), g = Math.toRadians(giro), h = Math.abs(Math.sin(c)) * ojos; return adelante(ASIENTO * escala).add(-Math.sin(g) * h, Math.cos(c) * ojos, Math.cos(g) * h); }
+    /** Quien maneja va tan bajo que tendria la maquina adelante de los ojos (tuneles de un bloque de alto). */ public boolean metido() { return ojos < 1.3 * escala + .12; }
     /** Punto sobre el eje de la broca, en bloques desde el centro. */ public Vec3 adelante(double d) { return punto(0, d); }
     @Override protected AABB makeBoundingBox(Vec3 p) {
         if (!armada) return super.makeBoundingBox(p); double s = escala, c = Math.toRadians(cabeceo), g = Math.toRadians(giro), fx = -Math.sin(g) * Math.cos(c), fy = -Math.sin(c), fz = Math.cos(g) * Math.cos(c), l = 4 * s, w = 1.75 * s, x = p.x + fx * 1.5 * s, y = p.y + eje + fy * 1.5 * s, z = p.z + fz * 1.5 * s, hx = Math.abs(fx) * l + Math.sqrt(1 - fx * fx) * w, hy = Math.abs(fy) * l + Math.sqrt(1 - fy * fy) * w, hz = Math.abs(fz) * l + Math.sqrt(1 - fz * fz) * w; return new AABB(x - hx, y - hy, z - hz, x + hx, y + hy, z + hz);
@@ -253,7 +258,7 @@ public class Taladradora extends Entity {
     }
     @Override protected void addPassenger(Entity e) { super.addPassenger(e); if (level().isClientSide()) { e.setYRot(giro); e.setXRot(10); e.setYHeadRot(giro); e.yRotO = giro; e.xRotO = 10; } }
     @Override protected void positionRider(Entity e, MoveFunction mover) {
-        if (!hasPassenger(e)) return; Vec3 v = punto(ojos, 0); mover.accept(e, v.x, v.y - e.getEyeHeight(), v.z);
+        if (!hasPassenger(e)) return; Vec3 v = asiento(); mover.accept(e, v.x, v.y - e.getEyeHeight(), v.z);
         if (level().isClientSide()) { float g = Mth.wrapDegrees(giro - giroO); e.setYRot(e.getYRot() + g); e.setYHeadRot(e.getYHeadRot() + g); } e.setYBodyRot(giro);
     }
     /** Baja a un lugar firme y sin quedar adentro de un bloque; si no hay piso cerca, baja planeando. */
