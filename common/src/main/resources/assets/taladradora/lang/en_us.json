@@ -49,5 +49,6 @@
  "taladradora.hud.parada": "Ready to place",
  "taladradora.hud.puestos": "%s blocks placed",
  "taladradora.hud.gasta": "Uses one per block",
- "taladradora.hud.cambiar": "Hand: pick the block"
+ "taladradora.hud.cambiar": "Hand: pick the block",
+ "taladradora.hud.no_sirve": "Not a full block"
 }

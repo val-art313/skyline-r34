@@ -22,7 +22,7 @@ public final class Autoprueba {
             case 110 -> { ok("tiene la taladradora", m.player.getMainHandItem().is(Taladros.item.get())); m.player.setXRot(40); m.player.setYRot(0); }
             case 115 -> { if (m.hitResult instanceof net.minecraft.world.phys.BlockHitResult h) m.gameMode.useItemOn(m.player, InteractionHand.MAIN_HAND, h); }
             case 130 -> { Taladradora x = en(m); ok("quedo en el piso", x != null); if (x != null) m.gameMode.interact(m.player, x, new net.minecraft.world.phys.EntityHitResult(x), InteractionHand.MAIN_HAND); }
-            case 150 -> { ok("se sube", TaladroClient.manejando() != null); System.out.println("[Taladro] FOTO"); }
+            case 150 -> { ok("se sube", TaladroClient.manejando() != null); }
             case 160 -> { Taladros.alServidor.accept(new Boton(Boton.MODO, Modo.PONER)); cmd(m, "item replace entity @p weapon.mainhand with diorite 2"); }
             case 180 -> net.minecraft.client.KeyMapping.click(TaladroClient.broca.getDefaultKey());
             case 190 -> m.options.keyDown.setDown(true);

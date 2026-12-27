@@ -49,5 +49,6 @@
  "taladradora.hud.parada": "Listo para poner",
  "taladradora.hud.puestos": "%s bloques puestos",
  "taladradora.hud.gasta": "Gasta uno por bloque",
- "taladradora.hud.cambiar": "Mano: elegí el bloque"
+ "taladradora.hud.cambiar": "Mano: elegí el bloque",
+ "taladradora.hud.no_sirve": "No es un bloque entero"
 }

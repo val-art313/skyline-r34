@@ -253,16 +253,18 @@ public class Taladradora extends Entity {
 
     // ------------------------------------------------------------------------------------------------ lo que junta
     private static void sumar(List<ItemStack> l, ItemStack s) { if (s.isEmpty()) return; for (ItemStack o : l) if (ItemStack.isSameItemSameComponents(o, s)) { int k = Math.min(s.getCount(), o.getMaxStackSize() - o.getCount()); if (k > 0) { o.grow(k); s.shrink(k); if (s.isEmpty()) return; } } l.add(s.copy()); }
+    /** En el modo de poner, lo que saca del piso no cae en la mano vacia: si no, al arrancar de nuevo pondria eso en vez del bloque elegido. */
+    private void guardar(ServerPlayer p, Runnable r) { if (!modo().pone() || !p.getMainHandItem().isEmpty()) { r.run(); return; } p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BARRIER)); try { r.run(); } finally { p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); } }
     private void dar(ServerLevel n, ServerPlayer p, ItemStack s) {
-        ItemStack q = s.copy(); p.getInventory().add(q); if (q.isEmpty()) { return; } if (!es(LLENO)) { es(LLENO, true); p.sendOverlayMessage(Component.translatable("taladradora.lleno")); }
+        ItemStack q = s.copy(); guardar(p, () -> p.getInventory().add(q)); if (q.isEmpty()) { return; } if (!es(LLENO)) { es(LLENO, true); p.sendOverlayMessage(Component.translatable("taladradora.lleno")); }
         sumar(sobra, q); for (int i = sobra.size() - 1; i >= 0; i--) if (sobra.get(i).getCount() >= sobra.get(i).getMaxStackSize() || sobra.size() > 30) tirar(n, sobra.remove(i)); // de a pilas enteras, para no llenar el piso de cositas
     }
     /** Cuando el jugador hace lugar, lo que habia quedado esperando entra al inventario. */
-    private void reintentar(ServerPlayer p) { if (sobra.isEmpty()) return; sobra.removeIf(s -> { p.getInventory().add(s); return s.isEmpty(); }); if (sobra.isEmpty()) es(LLENO, false); }
+    private void reintentar(ServerPlayer p) { if (sobra.isEmpty()) return; guardar(p, () -> sobra.removeIf(s -> { p.getInventory().add(s); return s.isEmpty(); })); if (sobra.isEmpty()) es(LLENO, false); }
     private void soltar(ServerLevel n) { for (ItemStack s : sobra) tirar(n, s); sobra.clear(); es(LLENO, false); }
     private void tirar(ServerLevel n, ItemStack s) { Vec3 a = adelante(-2.2 * modo().escala()); ItemEntity i = new ItemEntity(n, a.x, a.y - Math.min(.2, modo().alto() * .2), a.z, s, 0, 0, 0); i.setPickUpDelay(40); n.addFreshEntity(i); }
     /** Junta lo que suelten los cofres y lo que quede suelto alrededor. */
-    private void juntar(ServerLevel n, ServerPlayer p) { if (es(LLENO) || tickCount % 3 != 0) return; for (ItemEntity i : n.getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(1.2), ItemEntity::isAlive)) i.playerTouch(p); }
+    private void juntar(ServerLevel n, ServerPlayer p) { if (es(LLENO) || tickCount % 3 != 0) return; for (ItemEntity i : n.getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(1.2), ItemEntity::isAlive)) guardar(p, () -> i.playerTouch(p)); }
     /** Lastima solo a los monstruos que toca: ni jugadores, ni mascotas, ni aldeanos, ni animales. */
     private void lastimar(ServerLevel n, ServerPlayer p) { Vec3 v = adelante(1).subtract(adelante(0)); for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(.3))) { if (!(e instanceof Enemy) || e.isPassengerOfSameVehicle(this)) continue; e.hurtServer(n, damageSources().playerAttack(p), 12); e.push(v.x * .5, .15, v.z * .5); } }
 

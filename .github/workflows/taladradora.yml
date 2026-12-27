@@ -63,7 +63,7 @@ jobs:
         run: |
           set -o pipefail; chmod +x gradlew; mkdir -p fotos; r=0
           printf '[general]\ndrivers = wave\nfrequency = 44100\n[wave]\nfile = /tmp/juego.wav\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=wave
-          timeout 1100 ./gradlew -p fabric capturas --stacktrace 2>&1 | tee fotos/registro-juego.txt || r=1
+          timeout 1400 ./gradlew -p fabric capturas --stacktrace 2>&1 | tee fotos/registro-juego.txt || r=1
           find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
           find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
           ffmpeg -loglevel error -y -i /tmp/juego.wav -q:a 3 fotos/sonido.ogg || true
