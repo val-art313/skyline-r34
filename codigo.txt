@@ -1,0 +1,28 @@
+#### destroyBlock
+  public boolean destroyBlock(net.minecraft.core.BlockPos);
+         5: invokevirtual #156                // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+        14: invokevirtual #305                // Method net/minecraft/server/level/ServerPlayer.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
+        28: invokevirtual #375                // Method net/minecraft/world/item/ItemStack.canDestroyBlock:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)Z
+        41: invokevirtual #381                // Method net/minecraft/server/level/ServerLevel.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+        47: invokevirtual #385                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+        62: invokevirtual #391                // Method net/minecraft/server/level/ServerPlayer.canUseGameMasterBlocks:()Z
+        78: invokevirtual #396                // Method net/minecraft/server/level/ServerLevel.sendBlockUpdated:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V
+        96: invokevirtual #299                // Method net/minecraft/server/level/ServerPlayer.blockActionRestricted:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/GameType;)Z
+       116: invokevirtual #400                // Method net/minecraft/world/level/block/Block.playerWillDestroy:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/level/block/state/BlockState;
+       127: invokevirtual #404                // Method net/minecraft/server/level/ServerLevel.removeBlock:(Lnet/minecraft/core/BlockPos;Z)Z
+       164: invokevirtual #156                // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       168: invokeinterface #410,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+       186: invokevirtual #413                // Method net/minecraft/world/level/block/Block.destroy:(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+       193: invokevirtual #417                // Method net/minecraft/server/level/ServerPlayer.preventsBlockDrops:()Z
+       205: invokevirtual #305                // Method net/minecraft/server/level/ServerPlayer.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
+       212: invokevirtual #420                // Method net/minecraft/world/item/ItemStack.copy:()Lnet/minecraft/world/item/ItemStack;
+       223: invokevirtual #423                // Method net/minecraft/server/level/ServerPlayer.hasCorrectToolForDrops:(Lnet/minecraft/world/level/block/state/BlockState;)Z
+### forge
+         5: invokevirtual #156                // Method net/minecraft/server/level/ServerLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+        22: invokestatic  #390                // Method net/minecraftforge/common/ForgeHooks.onBlockBreakEvent:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/GameType;Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/core/BlockPos;)I
+        38: invokevirtual #396                // Method net/minecraft/server/level/ServerLevel.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+        44: invokevirtual #400                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+        61: invokevirtual #406                // Method net/minecraft/server/level/ServerPlayer.canUseGameMasterBlocks:()Z
+        75: invokevirtual #409                // Method net/minecraft/server/level/ServerLevel.sendBlockUpdated:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;I)V
+        84: invokevirtual #320                // Method net/minecraft/server/level/ServerPlayer.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
+        92: invokevirtual #413                // Method net/minecraft/world/item/ItemStack.onBlockStartBreak:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)Z

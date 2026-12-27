@@ -1,0 +1,8 @@
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :rutas
+
+BUILD SUCCESSFUL in 11s
+1 actionable task: 1 executed
