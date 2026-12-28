@@ -36,15 +36,22 @@ public final class Capturas implements FabricClientGameTest {
     /** Dobla y mira cuadro por cuadro, tambien entre un tick y el siguiente: la vista, la tabla y la cabeza tienen que avanzar parejo. */
     private void parpadeo() {
         ir2(1200); mantener(o -> o.keyUp); mantener(o -> o.keySprint); mantener(o -> o.keyJump); espera(25); soltar(o -> o.keyJump); espera(140); c.runOnClient(m -> m.gui.hud.toggle());
-        mantener(o -> o.keyRight); espera(16); cuadros("derecha"); soltar(o -> o.keyRight); espera(12); mantener(o -> o.keyLeft); espera(3); cuadros("izq-empieza"); espera(12); cuadros("izquierda"); soltar(o -> o.keyLeft); soltar(o -> o.keySprint); espera(30); mantener(o -> o.keyRight); espera(14); cuadros("lento"); soltar(o -> o.keyRight); soltar(o -> o.keyUp); espera(30); mantener(o -> o.keyRight); espera(14); cuadros("quieto"); soltar(o -> o.keyRight); espera(8);
+        mantener(o -> o.keyRight); espera(16); cuadros("derecha"); soltar(o -> o.keyRight); espera(12); mantener(o -> o.keyLeft); continuo("empieza a la izquierda", 12); cuadros("izquierda"); soltar(o -> o.keyLeft); soltar(o -> o.keySprint); espera(30); mantener(o -> o.keyRight); espera(14); cuadros("lento"); soltar(o -> o.keyRight); soltar(o -> o.keyUp); espera(30); mantener(o -> o.keyRight); espera(14); cuadros("quieto"); soltar(o -> o.keyRight); continuo("termina de doblar", 10); mantener(o -> o.keyUp); mantener(o -> o.keySprint); espera(30); mantener(o -> o.keyRight); truco(); continuo("tonel doblando", 24); soltar(o -> o.keyRight); mantener(o -> o.keyLeft); espera(4); truco(); continuo("tonel al otro lado", 24); soltar(o -> o.keyLeft); mantener(o -> o.keyDown); continuo("frenando", 24); soltar(o -> o.keyDown); soltar(o -> o.keySprint); soltar(o -> o.keyUp);
         c.runOnClient(m -> m.gui.hud.toggle());
     }
+    /** Fotos salteadas, y despues la cuenta exacta: el final de un tick tiene que ser igual al principio del siguiente, en todo lo que se ve. */
     private void cuadros(String n) {
-        double[] cam = new double[24], tab = new double[24]; for (int k = 0; k < 24; k++) { int q = k; float d = (k % 4) / 4F;
-            c.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("p-" + n + "-" + (char) ('a' + k)).disableCounterPrefix().withDeltaTicks(d).withSize(960, 540));
-            c.runOnClient(m -> { Tabla t = CometaClient.manejando(); cam[q] = m.player.getViewYRot(d); tab[q] = net.minecraft.util.Mth.rotLerp(d, t.yRotO, t.getYRot()); }); if (k % 4 == 3) espera(1); }
-        double peorC = 0, peorT = 0, medio = 0; for (int k = 1; k < 24; k++) medio += dif((float) cam[k], (float) cam[k - 1]) / 23; for (int k = 1; k < 24; k++) { peorC = Math.max(peorC, Math.abs(dif((float) cam[k], (float) cam[k - 1]) - medio)); peorT = Math.max(peorT, Math.abs(dif((float) tab[k], (float) tab[k - 1]) - medio)); }
-        System.err.printf(Locale.ROOT, "[Tabla] parpadeo %s: por cuadro %.2f grados; salto de la vista %.2f, de la tabla %.2f%n", n, medio, peorC, peorT); ok("sin tirones al doblar: " + n, peorC < .6 && peorT < .6);
+        for (int k = 0; k < 12; k++) c.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("p-" + n + "-" + (char) ('a' + k)).disableCounterPrefix().withDeltaTicks((k % 4) / 4F).withSize(960, 540));
+        continuo(n, 25);
+    }
+    private void continuo(String n, int ticks) {
+        double[] peor = new double[5]; for (int k = 0; k < ticks; k++) { double[] a = c.computeOnClient(m -> ve(m, 1)); espera(1); double[] b = c.computeOnClient(m -> ve(m, 0)); peor[0] = Math.max(peor[0], Math.abs(dif((float) a[0], (float) b[0]))); peor[1] = Math.max(peor[1], Math.abs(dif((float) a[1], (float) b[1]))); peor[2] = Math.max(peor[2], Math.abs(dif((float) a[2], (float) b[2]))); peor[3] = Math.max(peor[3], Math.sqrt(Math.pow(a[3] - b[3], 2) + Math.pow(a[4] - b[4], 2) + Math.pow(a[5] - b[5], 2))); for (int q = 6; q < 24; q++) peor[4] = Math.max(peor[4], Math.abs(a[q] - b[q])); }
+        System.err.printf(Locale.ROOT, "[Tabla] parpadeo %s: salto entre ticks: vista %.3f, tabla %.3f, cabeza %.3f grados; lugar %.4f bloques; cuerpo %.3f pixeles%n", n, peor[0], peor[1], peor[2], peor[3], peor[4]); ok("sin tirones al doblar: " + n, peor[0] < .05 && peor[1] < .05 && peor[2] < .05 && peor[3] < .01 && peor[4] < .25);
+    }
+    /** Todo lo que se dibuja en un instante: vista, tabla, cabeza, lugar del jugador y las seis piezas del cuerpo. */
+    private static double[] ve(Minecraft m, float pt) {
+        Tabla t = CometaClient.manejando(); var p = m.player; float g = net.minecraft.util.Mth.rotLerp(pt, t.yRotO, t.getYRot()), h = net.minecraft.util.Mth.rotLerp(pt, p.yHeadRotO, p.yHeadRot); double[] v = new double[24]; v[0] = p.getViewYRot(pt); v[1] = g; v[2] = h; v[3] = net.minecraft.util.Mth.lerp(pt, p.xo, p.getX()); v[4] = net.minecraft.util.Mth.lerp(pt, p.yo, p.getY()); v[5] = net.minecraft.util.Mth.lerp(pt, p.zo, p.getZ());
+        cometa.core.Animo.Cuadro q = new cometa.core.Animo.Cuadro(); CometaClient.dibujo(t).animo.cuadro(pt, q); float[] o = new float[36]; q.figura(net.minecraft.util.Mth.wrapDegrees(h - g), 0, o); for (int k = 0; k < 6; k++) for (int e = 0; e < 3; e++) v[6 + k * 3 + e] = o[k * 6 + e]; return v;
     }
     private void craftear() {
         cmd("/gamemode survival @p"); cmd("/tp @p 0.5 -60 0.5 0 10"); cmd("/setblock 0 -60 2 crafting_table"); for (String s : new String[]{"oak_planks 3", "blaze_rod 3", "diamond 1"}) cmd("/give @p " + s); espera(15);
