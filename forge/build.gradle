@@ -15,8 +15,8 @@ sourceSets.main {
 
 minecraft {
     runs {
-        configureEach { workingDir = layout.projectDirectory.dir('run'); args '--mixin.config', 'tabla_cometa.mixins.json' }
-        register('client') { if (project.hasProperty('prueba')) { args '--quickPlaySingleplayer', 'prueba'; systemProperty 'renderpearl.vulkan.allowcpudevice', 'true' } }
+        configureEach { workingDir = layout.projectDirectory.dir('run'); if (!project.hasProperty('jarFinal')) args '--mixin.config', 'tabla_cometa.mixins.json' }
+        register('client') { if (project.hasProperty('prueba') || project.hasProperty('jarFinal')) { args '--quickPlaySingleplayer', 'prueba'; systemProperty 'renderpearl.vulkan.allowcpudevice', 'true' } }
         register('server') { args '--nogui' }
     }
 }
@@ -39,3 +39,5 @@ if (project.hasProperty('prueba')) sourceSets.main { java.srcDir '../common/src/
 tasks.named('jar', Jar) { manifest { attributes(['MixinConfigs': 'tabla_cometa.mixins.json']) } }
 // El Mixin de Forge todavia no conoce JAVA_25
 processResources { filesMatching('tabla_cometa.mixins.json') { filter { it.replace('JAVA_25', 'JAVA_21') } } }
+// Con -PjarFinal el juego arranca sin el codigo del proyecto: usa el .jar que este en run/mods
+if (project.hasProperty('jarFinal')) sourceSets.main { java.srcDirs = []; resources.srcDirs = [] }

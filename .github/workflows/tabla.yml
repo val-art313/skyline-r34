@@ -51,6 +51,29 @@ jobs:
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with: { name: "otros-${{ matrix.loader }}", path: salida }
+  # Forge con el .jar en la carpeta mods, igual que lo usa un jugador
+  jarfinal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libgl1-mesa-dri xvfb ffmpeg
+      - shell: bash
+        run: |
+          printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null L=forge
+          chmod +x gradlew; mkdir -p $L/run/mods $L/run/saves salida; echo eula=true > $L/run/eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\nspawn-monsters=false\ndifficulty=peaceful\n' > $L/run/server.properties
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\n' > $L/run/options.txt
+          sed -i 's/CometaClient.tick(Minecraft.getInstance());/& cometa.prueba.Autoprueba.tick(Minecraft.getInstance());/' $L/src/main/java/cometa/$L/*Client.java
+          set +e; ./gradlew -p $L -Pprueba jar --console=plain > salida/jarfinal-armado.txt 2>&1; mv $L/build/libs/*1.0.0.jar $L/run/mods/; rm -rf $L/build; ls -la $L/run/mods >> salida/jarfinal-armado.txt
+          timeout 600 ./gradlew -p $L -PjarFinal runServer --console=plain > salida/jarfinal-servidor.txt 2>&1 < /dev/null &
+          for i in $(seq 1 280); do grep -q 'Done (' salida/jarfinal-servidor.txt && break; jobs %1 | grep -q Running || break; sleep 2; done; sleep 5; pkill -TERM -f 'nogui'; sleep 8; pkill java; sleep 2; cp -r $L/run/world $L/run/saves/prueba
+          export DISPLAY=:99; Xvfb :99 -screen 0 1280x720x24 & sleep 1; timeout 600 ./gradlew -p $L -PjarFinal runClient --console=plain > salida/jarfinal-juego.txt 2>&1
+          find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null; grep -q 'TERMINO con 0 fallas' salida/jarfinal-juego.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: otros-jarfinal, path: salida }
   fotos:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -72,7 +95,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with: { name: fotos, path: fotos }
   guardar:
-    needs: [jar, fotos, otros]
+    needs: [jar, fotos, otros, jarfinal]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     permissions: { contents: write }

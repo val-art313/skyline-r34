@@ -16,7 +16,7 @@ public final class Cinta {
     private void pon(Nodo m, double x, double y, double z, double lx, double ly, double lz, double ax, double ay, double az, float f) { m.x = x; m.y = y; m.z = z; m.lx = lx; m.ly = ly; m.lz = lz; m.ax = ax; m.ay = ay; m.az = az; m.f = f; m.u = corre; }
     private static double dist(Nodo a, double x, double y, double z) { x -= a.x; y -= a.y; z -= a.z; return x * x + y * y + z * z; }
 
-    private static final int[][] FUEGO = {{255, 214, 96}, {255, 152, 12}, {255, 92, 0}, {226, 44, 4}, {140, 14, 10}};
+    private static final int[][] FUEGO = {{255, 226, 120}, {255, 178, 26}, {255, 134, 4}, {255, 96, 0}, {240, 58, 0}};
     static int color(float t, float a) { t = Math.max(0, Math.min(.9999F, t)) * 4; int k = (int) t; t -= k; int c = Math.max(0, Math.min(255, (int) (a * 255))) << 24; for (int q = 0; q < 3; q++) c |= (int) (FUEGO[k][q] + (FUEGO[k + 1][q] - FUEGO[k][q]) * t) << 16 - q * 8; return c; }
 
     /**
@@ -44,5 +44,5 @@ public final class Cinta {
         double[] w = new double[3], v = new double[3]; an.de(0, 0, w); for (int k = 0; k < t; k++) { double e0 = d[k] / total, e1 = d[k + 1] / total; an.de(k + 1, e1, v); double[] a = p[b + k], c = p[b + k + 1]; float u0 = u[b + k] * paso * .5F + corre, u1 = u[b + k + 1] * paso * .5F + corre; int c0 = tinte(e0, f[b + k], alfa, tono), c1 = tinte(e1, f[b + k + 1], alfa, tono);
             s.punto(a[0] + w[0] - ox, a[1] + w[1] - baja - oy, a[2] + w[2] - oz, u0, .02F, c0); s.punto(a[0] - w[0] - ox, a[1] - w[1] - baja - oy, a[2] - w[2] - oz, u0, .98F, c0); s.punto(c[0] - v[0] - ox, c[1] - v[1] - baja - oy, c[2] - v[2] - oz, u1, .98F, c1); s.punto(c[0] + v[0] - ox, c[1] + v[1] - baja - oy, c[2] + v[2] - oz, u1, .02F, c1); double[] q = w; w = v; v = q; }
     }
-    private static int tinte(double e, float f, float alfa, float tono) { float q = (float) e; return color(tono + q * 1.05F + (1 - f) * .12F, alfa * Math.min(1, .10F + f * 1.5F) * (float) Math.pow(1 - q, .85) * (float) Math.min(1, .45 + q * 9)); }
+    private static int tinte(double e, float f, float alfa, float tono) { float q = (float) e; return color(tono + q * .95F + (1 - f) * .08F, alfa * Math.min(1, .18F + f * 1.7F) * (float) Math.pow(1 - q, .85) * (float) Math.min(1, .45 + q * 9)); }
 }
