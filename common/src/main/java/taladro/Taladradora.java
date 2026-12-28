@@ -66,7 +66,9 @@ public class Taladradora extends Entity {
     private double vel, caida; private boolean izq, der, sube, baja; private int capa = Integer.MIN_VALUE, van, avisado, quieta; private double tarda = 1; private final List<BlockPos> luces = new ArrayList<>();
     private final LongOpenHashSet tapones = new LongOpenHashSet(), vedados = new LongOpenHashSet(); private final List<ItemStack> sobra = new ArrayList<>(); private int rotos, puestos; private boolean enderezar;
     // dibujo (en el servidor coinciden con lo real)
-    public float giro, giroO, cabeceo, cabeceoO, escala = 1, escalaO = 1, eje = 2.5F, ejeO = 2.5F, ojos = 2, broca, brocaO, ritmo; private Vec3 puesto, meta, suave;
+    public float giro, giroO, cabeceo, cabeceoO, escala = 1, escalaO = 1, eje = 2.5F, ejeO = 2.5F, ojos = 2, broca, brocaO, ritmo; private Vec3 puesto, meta, suave, suaveO;
+    /** Donde dibujarla. No usa la posicion de la entidad porque el juego la cambia apenas llega cada mensaje del servidor, a mitad de cuadro, y se veria saltar. */
+    public Vec3 visible(float pt) { return suave == null || suaveO == null ? getPosition(pt) : suaveO.lerp(suave, pt); }
 
     public Taladradora(EntityType<? extends Taladradora> tipo, Level nivel) { super(tipo, nivel); noPhysics = true; armada = true; }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { b.define(ESTADO, LISTA); b.define(MODO, 0); b.define(DIR, Direction.SOUTH.ordinal()); b.define(FRENTE, Direction.SOUTH.ordinal()); b.define(ROTOS, 0); b.define(MATERIAL, Block.getId(Blocks.GRASS_BLOCK.defaultBlockState())); b.define(PUESTOS, 0); b.define(GIRO, 0F); b.define(CABECEO, 0F); b.define(AVANCE, 0F); }
@@ -92,11 +94,11 @@ public class Taladradora extends Entity {
 
     @Override protected void addAdditionalSaveData(ValueOutput o) {
         o.putInt("modo", numeroModo()); o.putBoolean("prendida", es(PRENDIDA)); o.putInt("dir", entityData.get(DIR)); o.putInt("frente", entityData.get(FRENTE)); o.putFloat("giro", entityData.get(GIRO)); o.putFloat("cabeceo", entityData.get(CABECEO)); o.putInt("rotos", rotos); o.putInt("puestos", puestos); o.store("material", BlockState.CODEC, material());
-        if (!luces.isEmpty()) o.store("luces", BlockPos.CODEC.listOf(), List.copyOf(luces)); if (!sobra.isEmpty()) o.store("sobra", ItemStack.CODEC.listOf(), List.copyOf(sobra));
+        if (!luces.isEmpty() || !viejas.isEmpty()) { List<BlockPos> l = new ArrayList<>(luces); l.addAll(viejas); o.store("luces", BlockPos.CODEC.listOf(), l); } if (!sobra.isEmpty()) o.store("sobra", ItemStack.CODEC.listOf(), List.copyOf(sobra));
     }
     @Override protected void readAdditionalSaveData(ValueInput i) {
         entityData.set(MODO, Math.clamp(i.getIntOr("modo", 0), 0, Modo.TODOS.length - 1)); entityData.set(DIR, i.getIntOr("dir", Direction.SOUTH.ordinal())); entityData.set(FRENTE, i.getIntOr("frente", Direction.SOUTH.ordinal())); entityData.set(GIRO, i.getFloatOr("giro", 0)); entityData.set(CABECEO, i.getFloatOr("cabeceo", 0)); entityData.set(ESTADO, i.getBooleanOr("prendida", false) ? PRENDIDA : LISTA); entityData.set(ROTOS, rotos = i.getIntOr("rotos", 0));
-        luces.clear(); i.read("luz", BlockPos.CODEC).ifPresent(luces::add); /* asi se guardaba antes de la 1.2.0 */ i.read("luces", BlockPos.CODEC.listOf()).ifPresent(luces::addAll); entityData.set(PUESTOS, puestos = i.getIntOr("puestos", 0)); i.read("material", BlockState.CODEC).filter(Pista::sirve).ifPresent(m -> entityData.set(MATERIAL, Block.getId(m))); sobra.clear(); i.read("sobra", ItemStack.CODEC.listOf()).ifPresent(sobra::addAll); igualar();
+        luces.clear(); viejas.clear(); pedidas = List.of(); i.read("luz", BlockPos.CODEC).ifPresent(luces::add); /* asi se guardaba antes de la 1.2.0 */ i.read("luces", BlockPos.CODEC.listOf()).ifPresent(luces::addAll); entityData.set(PUESTOS, puestos = i.getIntOr("puestos", 0)); i.read("material", BlockState.CODEC).filter(Pista::sirve).ifPresent(m -> entityData.set(MATERIAL, Block.getId(m))); sobra.clear(); i.read("sobra", ItemStack.CODEC.listOf()).ifPresent(sobra::addAll); igualar();
     }
 
     // ------------------------------------------------------------------------------------------------ tick
@@ -108,7 +110,7 @@ public class Taladradora extends Entity {
     /** No crece (ni sube al que maneja) hasta que el lugar nuevo este hecho: si no, le quedaria la cabeza adentro del techo. */ private boolean hayLugar() { return !es(PRENDIDA) || es(LISTA) || es(HECHO); }
     private void cliente() {
         // el servidor manda la posicion una vez por tick: aca se suaviza para que no vaya a saltitos
-        Vec3 p = position(); if (suave == null) { suave = meta = p; igualar(); } if (!p.equals(puesto)) meta = p; Vec3 antes = suave; suave = suave.distanceToSqr(meta) > 64 ? meta : suave.lerp(meta, .5); puesto = suave;
+        Vec3 p = position(); if (suave == null) { suave = meta = p; igualar(); } if (!p.equals(puesto)) meta = p; Vec3 antes = suaveO = suave; suave = suave.distanceToSqr(meta) > 64 ? meta : suave.lerp(meta, .5); puesto = suave;
         giro += Mth.wrapDegrees(entityData.get(GIRO) - giro) * .5F; cabeceo += (entityData.get(CABECEO) - cabeceo) * .5F; if (hayLugar()) { escala += ((float) modo().escala() - escala) * .35F; eje += ((float) modo().eje(es(PRENDIDA)) - eje) * .5F; ojos += ((float) modo().ojos(es(PRENDIDA)) - ojos) * .5F; }
         setPos(suave.x, suave.y, suave.z); setYRot(giro); setXRot(0); setOldPosAndRot(antes, giroO, 0); puesto = position();
         ritmo += ((es(GIRA) ? 1 : 0) - ritmo) * .12F; broca += ritmo * 38; if (broca > 36000) { broca -= 36000; brocaO -= 36000; } enCliente.accept(this);
@@ -285,12 +287,16 @@ public class Taladradora extends Entity {
     /** Lastima solo a los monstruos que toca: ni jugadores, ni mascotas, ni aldeanos, ni animales. */
     private void lastimar(ServerLevel n, ServerPlayer p) { Vec3 v = adelante(1).subtract(adelante(0)); for (LivingEntity e : n.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(.3))) { if (!(e instanceof Enemy) || e.isPassengerOfSameVehicle(this)) continue; e.hurtServer(n, damageSources().playerAttack(p), 12); e.push(v.x * .5, .15, v.z * .5); } }
 
-    /** Los faros: bloques de luz invisibles que se mueven con la maquina. Se guarda donde quedaron, asi nunca queda uno suelto en el mundo. */
+    /** Los faros: bloques de luz invisibles que se mueven con la maquina. La luz nueva se pone antes de sacar la vieja, para que nunca quede un instante a oscuras. Se guarda donde quedaron, asi nunca queda una suelta en el mundo. */
     private void iluminar(ServerLevel n, List<BlockPos> donde) {
-        if (!donde.isEmpty() && luces.size() == donde.size()) { boolean cerca = true; for (int i = 0; i < luces.size(); i++) cerca &= luces.get(i).distManhattan(donde.get(i)) < 3 && n.getBlockState(luces.get(i)).is(Blocks.LIGHT); if (cerca) return; }
-        luces.removeIf(b -> { if (!n.isLoaded(b)) return false; if (n.getBlockState(b).is(Blocks.LIGHT)) n.setBlock(b, Blocks.AIR.defaultBlockState(), 2); return true; });
-        for (BlockPos b : donde) if (n.isLoaded(b) && n.getBlockState(b).isAir()) { n.setBlock(b, Blocks.LIGHT.defaultBlockState(), 2); luces.add(b.immutable()); }
+        apagar(n, donde.isEmpty()); int paso = es(PRENDIDA) ? 1 : 3; boolean cerca = !donde.isEmpty() && pedidas.size() == donde.size(); for (int i = 0; cerca && i < donde.size(); i++) cerca = pedidas.get(i).distManhattan(donde.get(i)) < paso; for (int i = 0; cerca && i < luces.size(); i++) cerca = n.getBlockState(luces.get(i)).is(Blocks.LIGHT);
+        if (cerca && (!luces.isEmpty() || tickCount % 10 != 0)) return; List<BlockPos> antes = new ArrayList<>(luces); luces.clear(); pedidas = List.copyOf(donde);
+        for (BlockPos b : donde) { if (!n.isLoaded(b) || luces.contains(b)) continue; BlockState e = n.getBlockState(b); if (e.is(Blocks.LIGHT) && (antes.contains(b) || viejas.contains(b))) { luces.add(b); viejas.remove(b); } else if (e.isAir()) { n.setBlock(b, Blocks.LIGHT.defaultBlockState(), 2); luces.add(b.immutable()); } }
+        for (BlockPos b : antes) if (!luces.contains(b) && !viejas.contains(b)) viejas.add(b); cambio = tickCount; if (donde.isEmpty()) apagar(n, true);
     }
+    /** Hay al menos una luz puesta. */ public boolean alumbra() { for (BlockPos b : luces) if (level().getBlockState(b).is(Blocks.LIGHT)) return true; return false; }
+    private List<BlockPos> pedidas = List.of(); private final List<BlockPos> viejas = new ArrayList<>(); private int cambio;
+    private void apagar(ServerLevel n, boolean ya) { if (viejas.isEmpty() || !ya && tickCount - cambio < 3 && viejas.size() < 40) return; viejas.removeIf(b -> { if (!n.isLoaded(b)) return false; if (n.getBlockState(b).is(Blocks.LIGHT)) n.setBlock(b, Blocks.AIR.defaultBlockState(), 2); return true; }); }
     @Override public void remove(RemovalReason r) { if (level() instanceof ServerLevel n && r.shouldDestroy()) { iluminar(n, List.of()); soltar(n); } super.remove(r); }
 
     // ------------------------------------------------------------------------------------------------ geometria y pasajero
