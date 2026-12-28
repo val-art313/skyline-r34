@@ -13,7 +13,9 @@ public final class Capturas implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext c) {
         c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
-            w.getConnection().waitForChunksRender(); cmd(w, "/gamemode creative @a"); cmd(w, "/time set noon"); cmd(w, "/fill -4 -61 -30 4 -61 60 minecraft:gray_concrete"); cmd(w, "/fill -6 -60 15 6 -57 15 minecraft:stone_bricks"); cmd(w, "/fill 4 -60 0 4 -59 0 minecraft:gold_block"); cmd(w, "/summon skyline_r34:skyline 0 -60 0");
+            w.getConnection().waitForChunksRender(); parpadeo(c, w, "skyline", 2000); parpadeo(c, w, "nsx", 3000); parpadeo(c, w, "tractor", 4000);
+            cmd(w, "/tp @a 0 -60 8"); c.waitTicks(60); w.getConnection().waitForChunksRender();
+            cmd(w, "/gamemode creative @a"); cmd(w, "/time set noon"); cmd(w, "/fill -4 -61 -30 4 -61 60 minecraft:gray_concrete"); cmd(w, "/fill -6 -60 15 6 -57 15 minecraft:stone_bricks"); cmd(w, "/fill 4 -60 0 4 -59 0 minecraft:gold_block"); cmd(w, "/summon skyline_r34:skyline 0 -60 0");
             c.waitTicks(40); c.runOnClient(m -> m.gui.hud.toggle());
             foto(c, w, "/tp @a 4.6 -60 7.4 facing 0.4 -60.8 0", 20, "1-dia"); foto(c, w, "/tp @a -6 -60 -6.5 facing 0 -60.8 0", 20, "2-atras"); foto(c, w, "/tp @a 1.5 -59.6 3.7 facing 0.2 -59.9 1.0", 20, "2b-vidrio"); foto(c, w, "/tp @a -9 -60 0 facing 0 -60.7 0", 20, "2c-altura");
             cmd(w, "/weather rain"); foto(c, w, "/tp @a 1.6 -59.4 4.2 facing 0.3 -60.0 1.0", 280, "3-lluvia");
@@ -52,6 +54,30 @@ public final class Capturas implements FabricClientGameTest {
         cmd(w, "/tp @a " + (tr ? x + 3 + ".6" : x + 4 + "") + " -60 " + auto + " facing " + x + ".5 -60.6 " + auto); c.waitTicks(20); c.takeScreenshot(n2 + "-auto-supervivencia"); c.getInput().pressKey(o -> o.keyUse); c.waitTicks(20); if (!c.computeOnClient(m -> m.player.getVehicle() instanceof R34Entity)) throw new AssertionError("no se pudo subir");
         boolean es = c.computeOnClient(m -> ((R34Entity) m.player.getVehicle()).spec == (tr ? r34.core.CarSpec.TRACTOR : nsx ? r34.core.CarSpec.NSX : r34.core.CarSpec.R34)); if (!es) throw new AssertionError("salio otro auto"); double z = c.computeOnClient(m -> m.player.getZ()); c.getInput().holdKeyFor(o -> o.keyUp, 60); double d = c.computeOnClient(m -> m.player.getZ()) - z; System.err.println("[Skyline R34] en supervivencia anduvo " + d + " bloques"); if (Math.abs(d) < 8) throw new AssertionError("no anduvo");
     }
+    /** Andando por mundo recien cargado: que nunca deje de dibujarse y que nada salte entre un tick y el siguiente. Saca cuadros seguidos. */
+    private static void parpadeo(ClientGameTestContext c, TestSingleplayerContext w, String cual, int x) {
+        boolean tr = cual.equals("tractor"); cmd(w, "/gamemode creative @a"); cmd(w, "/time set noon"); cmd(w, "/tp @a " + x + ".5 -60 -6 0 10"); c.waitTicks(80); w.getConnection().waitForChunksRender();
+        cmd(w, "/fill " + (x - 12) + " -55 40 " + (x + 12) + " -55 56 minecraft:oak_planks"); for (int z = 44; z < 56; z += 6) cmd(w, "/setblock " + (x + 4) + " -56 " + z + " minecraft:glowstone"); cmd(w, "/fill " + (x - 12) + " -60 66 " + (x + 12) + " -60 76 minecraft:polished_andesite");
+        cmd(w, "/summon skyline_r34:" + cual + " " + x + " -60 0"); c.waitTicks(20); cmd(w, "/ride @p mount @e[type=skyline_r34:" + cual + ",limit=1,sort=nearest]"); c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_BACK)); c.waitTicks(30);
+        if (tr) { c.getInput().pressKey(R34Client.tool); c.waitTicks(70); }
+        double[] a = null, v = null, salto = new double[9], tiron = new double[9]; int cuadros = 0, perdidos = 0, r0 = c.computeOnClient(m -> r34.client.R34Renderer.rescued); String peor = ""; c.getInput().holdKey(o -> o.keyUp); boolean izq = false;
+        for (int i = 0; i < 260; i++) {
+            if (i % 40 == 20) { c.getInput().holdKey(o -> izqTecla(o, true)); izq = true; } else if (i % 40 == 28 && izq) { c.getInput().releaseKey(o -> izqTecla(o, true)); c.getInput().holdKey(o -> izqTecla(o, false)); } else if (i % 40 == 36 && izq) { c.getInput().releaseKey(o -> izqTecla(o, false)); izq = false; }
+            if (i == 130) c.runOnClient(m -> m.options.setCameraType(CameraType.FIRST_PERSON)); if (i == 200) c.runOnClient(m -> m.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+            int d0 = c.computeOnClient(m -> r34.client.R34Renderer.drawn); c.waitTicks(1); int d1 = c.computeOnClient(m -> r34.client.R34Renderer.drawn); cuadros += d1 - d0; if (d1 == d0) perdidos++;
+            double[] k = c.computeOnClient(m -> cuadro(m, 0)), b = c.computeOnClient(m -> cuadro(m, 1));
+            if (a != null) for (int j = 0; j < 9; j++) { double s = Math.abs(j == 3 || j == 6 ? net.minecraft.util.Mth.wrapDegrees(k[j] - a[j]) : k[j] - a[j]); if (s > salto[j]) { salto[j] = s; if (s > .01) peor = "tick " + i + " dato " + j + " salto " + s; } double q = b[j] - k[j]; if (v != null) tiron[j] = Math.max(tiron[j], Math.abs(j == 3 || j == 6 ? net.minecraft.util.Mth.wrapDegrees(q - v[j]) : q - v[j])); }
+            if (v == null) v = new double[9]; for (int j = 0; j < 9; j++) v[j] = b[j] - k[j]; a = b;
+            if (i == 100 || i == 240) for (int f = 0; f < 4; f++) c.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("p-" + cual + "-" + i + "-" + f).withDeltaTicks(f * .33F));
+        }
+        c.getInput().releaseKey(o -> o.keyUp); int res = c.computeOnClient(m -> r34.client.R34Renderer.rescued) - r0; double z = c.computeOnClient(m -> m.player.getZ());
+        System.err.println("[Skyline R34] parpadeo " + cual + ": cuadros " + cuadros + ", ticks sin dibujarlo " + perdidos + ", cuadros que el juego hubiera escondido " + res + ", recorrido " + z + ", saltos (x y z giro cabeceo balanceo vista luzB luzC) " + java.util.Arrays.toString(salto) + " " + peor + ", tirones " + java.util.Arrays.toString(tiron));
+        // de noche y con los faros, cuadros seguidos en movimiento
+        cmd(w, "/time set midnight"); c.waitTicks(60); c.getInput().pressKey(R34Client.lights); c.waitTicks(30); c.getInput().holdKeyFor(o -> o.keyUp, 40); c.getInput().holdKey(o -> o.keyUp); for (int i = 0; i < 6; i++) { c.waitTicks(1); c.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("p-" + cual + "-noche-" + i).withDeltaTicks(.5F)); } c.getInput().releaseKey(o -> o.keyUp);
+        c.runOnClient(m -> m.options.setCameraType(CameraType.FIRST_PERSON)); cmd(w, "/ride @p dismount"); c.waitTicks(5); limpiar(w); if (perdidos > 0 || z < 60 || !peor.isEmpty()) throw new AssertionError("parpadea " + cual + ": " + perdidos + " " + peor + " z " + z);
+    }
+    private static net.minecraft.client.KeyMapping izqTecla(net.minecraft.client.Options o, boolean i) { return i ? o.keyLeft : o.keyRight; }
+    private static double[] cuadro(net.minecraft.client.Minecraft m, float t) { R34Entity e = mio(m); var p = e.getPosition(t); return new double[]{p.x, p.y, p.z, t == 0 ? e.yRotO : e.getYRot(), t == 0 ? e.xRotO : e.getXRot(), t == 0 ? e.rollO : e.rollNow, m.player.getViewYRot(t), t == 0 ? e.blockLightO : e.blockLight, t == 0 ? e.skyLightO : e.skyLight}; }
     private static void limpiar(TestSingleplayerContext w) { cmd(w, "/kill @e[type=skyline_r34:skyline]"); cmd(w, "/kill @e[type=skyline_r34:nsx]"); cmd(w, "/kill @e[type=skyline_r34:tractor]"); }
     /** El NSX: de dia, por dentro, con lluvia, de noche, sucio, subiendo un bloque y junto al Skyline. */
     private static void nsx(ClientGameTestContext c, TestSingleplayerContext w) {

@@ -15,6 +15,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -22,6 +24,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.ValueInput;
@@ -32,6 +35,7 @@ import r34.core.BlockGround;
 import r34.core.CarModel;
 import r34.core.CarPhysics;
 import r34.core.CarSpec;
+import r34.core.GroundShadow;
 import r34.core.ScaledGround;
 
 /**
@@ -97,6 +101,9 @@ public class R34Entity extends Entity {
     public boolean isLocalDriver() { return level().isClientSide() && driver != null && !getPassengers().isEmpty() && driver.isLocal(getPassengers().get(0)); }
     private float slipNow() { double s = 0; for (int i = 0; i < 4; i++) if (physics.contact[i]) s = Math.max(s, physics.slip[i]); return Math.hypot(physics.vx, physics.vz) < 2 ? 0 : (float) Math.min(2, Math.max(0, s - .8)); }
 
+    /** Los demas jugadores y los acompanantes reciben la posicion en mensajes sueltos: se reparte en tres ticks, como los botes. Sin esto el auto saltaba a mitad de un cuadro. */
+    @Override protected InterpolationHandler createInterpolationHandler() { return LinearInterpolationHandler.create(this, 3); }
+
     // ------------------------------------------------------------------------------------------------ tick
     @Override public void tick() {
         super.tick();
@@ -131,6 +138,7 @@ public class R34Entity extends Entity {
     }
     private void driveLocal() {
         if (!wasLocal) { Entity who = getPassengers().get(0); who.setYRot(getYRot()); who.setXRot(4); who.setYHeadRot(getYRot()); who.yRotO = getYRot(); who.xRotO = 4; } // al subir se mira hacia adelante
+        if (!wasLocal) getInterpolation().cancel();
         if (!wasLocal || !ready) syncPhysics(entityData.get(SPEED));
         driver.read(this, input); simulate();
         int f = driver.flags() | DrivePayload.ENGINE; if (physics.gear > 0 ? input.brake > 0 || input.handbrake : input.throttle > 0) f |= DrivePayload.BRAKE; if (physics.gear < 0) f |= DrivePayload.REVERSE;
@@ -142,7 +150,17 @@ public class R34Entity extends Entity {
         ready = false; rollNow += (entityData.get(ROLL) - rollNow) * .5f; steerNow += (entityData.get(STEER) - steerNow) * .5f;
         float s = entityData.get(SPEED) / (float) spec.wheelR / 20; for (int i = 0; i < 4; i++) { spin[i] += i < 2 ? s * spec.frontSpin : s; susp[i] *= .7f; }
     }
+    /** Luz del lugar (bloques y cielo, 0..15) y penumbra, suavizadas: si no, el auto entero cambia de brillo de golpe en cada bloque que avanza. */
+    public float blockLight, blockLightO, skyLight = -1, skyLightO, darkNow, darkO; public int lod = -1; public final GroundShadow shadow = new GroundShadow(); private double sx = Double.NaN, sy, sz;
+    private void surroundings() {
+        float b = 0, s = 0; int n = 0; double w = spec.halfWidth * .7; for (int i = 0; i < 5; i++) { Vec3 v = i == 4 ? local(0, 1, 0) : local(i % 2 == 0 ? w : -w, 1, i < 2 ? spec.front * .6 : spec.rear * .6); BlockPos p = BlockPos.containing(v.x, v.y, v.z); if (level().getBlockState(p).isSolidRender()) continue; b += level().getBrightness(LightLayer.BLOCK, p); s += level().getBrightness(LightLayer.SKY, p); n++; }
+        if (n > 0) { b /= n; s /= n; } else { b = blockLight; s = Math.max(0, skyLight); }
+        boolean first = skyLight < 0; if (first) { blockLight = b; skyLight = s; darkNow = dark(); } blockLightO = blockLight; skyLightO = skyLight; darkO = darkNow; blockLight += (b - blockLight) * .22f; skyLight += (s - skyLight) * .22f; darkNow += (dark() - darkNow) * .12f;
+        // el piso bajo la sombra: cuando se mueve, y cada tanto por si cambiaron los bloques
+        double dx = getX() - sx, dy = getY() - sy, dz = getZ() - sz; if (!(dx * dx + dy * dy + dz * dz < 1e-6) || (tickCount + getId()) % 10 == 0 || working()) { sx = getX(); sy = getY(); sz = getZ(); ground.begin(getY()); shadow.update(sx, sy, sz, ground::height); }
+    }
     private void animate() {
+        surroundings();
         boolean rain = rainOn = level().isRainingAt(BlockPos.containing(getX(), getY() + 2.3, getZ())); wet += rain ? (1 - wet) * .02f : -Math.min(wet, .005f); if (wet > .995f) wet = 1;
         boolean run = engineOn() && rain; if (run || wipe > .01f) { wipeClock += .5 / 20 * Math.PI * 2 * .9; float w = (float) (.5 - .5 * Math.cos(wipeClock)); int side = w > .5f ? 1 : 0; if (side != wipeSide) { wipeSide = side; level().playLocalSound(getX(), getY() + 1, getZ(), R34.sound("escobilla"), SoundSource.NEUTRAL, .25F, side == 1 ? 1F : .9F, false); } if (!run && w < .02f) { w = 0; wipeClock = 0; } wipe = w; }
         dust(); if (spec.exhaust != null) smoke(); if (working()) soil();

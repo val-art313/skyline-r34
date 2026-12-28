@@ -3,6 +3,6 @@
   "package": "r34.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": ["MoveVehicleMixin"],
-  "client": ["ClientLevelMixin", "LocalPlayerMixin"],
+  "client": ["LevelExtractorMixin", "ClientLevelMixin", "LocalPlayerMixin"],
   "injectors": { "defaultRequire": 0 }
 }

@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureProviderMipped2d;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
@@ -30,6 +31,8 @@ import r34.core.HeadlightMap;
 /** Pasa las capas de CarPainter a Minecraft usando solo tipos de render que trae el juego: anda con OpenGL y con Vulkan. */
 public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
     private static final Map<String, Identifier> TEX = new HashMap<>();
+    /** Para la prueba de parpadeo: cuadros dibujados y cuadros en los que el juego lo hubiera escondido. */
+    public static int drawn, rescued;
     private final CarSpec spec; private CarPainter painter;
 
     public R34Renderer(EntityRendererProvider.Context c, CarSpec spec) { super(c); this.spec = spec; this.shadowRadius = 0; }
@@ -38,13 +41,13 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
     @Override public R34State createRenderState() { return new R34State(); }
 
     @Override public void extractRenderState(R34Entity e, R34State s, float pt) {
-        super.extractRenderState(e, s, pt); CarFrame f = s.frame; int g = e.flags();
+        drawn++; super.extractRenderState(e, s, pt); CarFrame f = s.frame; int g = e.flags();
         f.yaw = (float) -Math.toRadians(e.yRotO + Mth.wrapDegrees(e.getYRot() - e.yRotO) * pt); f.pitch = (float) Math.toRadians(e.xRotO + (e.getXRot() - e.xRotO) * pt); f.roll = (float) Math.toRadians(e.rollO + (e.rollNow - e.rollO) * pt);
         f.steer = e.steerO + (e.steerNow - e.steerO) * pt; f.wipe = e.wipeO + (e.wipe - e.wipeO) * pt; f.wet = e.wetO + (e.wet - e.wetO) * pt; f.rain = e.wet > e.wetO || e.wet >= 1 ? 1 : 0;
         for (int i = 0; i < 4; i++) { f.spin[i] = e.spinO[i] + (e.spin[i] - e.spinO[i]) * pt; f.susp[i] = e.suspO[i] + (e.susp[i] - e.suspO[i]) * pt; }
-        f.tool = e.toolO + (e.toolNow - e.toolO) * pt; f.time = (e.tickCount + pt) / 20F; f.low = (g & DrivePayload.LOW) != 0; f.high = (g & DrivePayload.HIGH) != 0; f.brake = (g & DrivePayload.BRAKE) != 0; f.reverse = (g & DrivePayload.REVERSE) != 0; f.dark = e.dark(); f.snow = e.snow(); f.cover = e.cover(); f.sand = e.sand(); f.red = e.red();
+        f.tool = e.toolO + (e.toolNow - e.toolO) * pt; f.time = (e.tickCount + pt) / 20F; f.low = (g & DrivePayload.LOW) != 0; f.high = (g & DrivePayload.HIGH) != 0; f.brake = (g & DrivePayload.BRAKE) != 0; f.reverse = (g & DrivePayload.REVERSE) != 0; f.dark = e.darkO + (e.darkNow - e.darkO) * pt; f.snow = e.snow(); f.cover = e.cover(); f.sand = e.sand(); f.red = e.red();
         float blink = blink(e.tickCount + pt); f.turnL = (g & DrivePayload.LEFT) != 0 ? blink : 0; f.turnR = (g & DrivePayload.RIGHT) != 0 ? blink : 0;
-        Minecraft mc = Minecraft.getInstance(); f.inside = mc.options.getCameraType().isFirstPerson() && mc.player != null && mc.player.getVehicle() == e; f.light = s.lightCoords; s.map = R34Client.INSTANCE.map(e); s.work = R34Client.INSTANCE.work(e);
+        Minecraft mc = Minecraft.getInstance(); f.inside = mc.options.getCameraType().isFirstPerson() && mc.player != null && mc.player.getVehicle() == e; f.light = e.skyLight < 0 ? s.lightCoords : Math.round((e.blockLightO + (e.blockLight - e.blockLightO) * pt) * 16) | Math.round((e.skyLightO + (e.skyLight - e.skyLightO) * pt) * 16) << 16; f.ground = e.shadow; f.px = s.x; f.py = s.y; f.pz = s.z; { var cam = mc.gameRenderer.mainCamera().position(); f.lod = e.lod = CarPainter.lodFor(Math.sqrt(cam.distanceToSqr(s.x, s.y, s.z)) / CarModel.SCALE, e.lod); } s.map = R34Client.INSTANCE.map(e); s.work = R34Client.INSTANCE.work(e);
     }
     /** 1,4 destellos por segundo con encendido y apagado de lampara incandescente. */
     private static float blink(float t) { float k = t % 14; return k < 7 ? Math.min(1, k / 1.6f) : Math.max(0, 1 - (k - 7) / 1.6f); }
@@ -63,7 +66,8 @@ public class R34Renderer extends EntityRenderer<R34Entity, R34State> {
             float ax = p[10] - p[0], ay = p[11] - p[1], az = p[12] - p[2], bx = p[15] - p[5], by = p[16] - p[6], bz = p[17] - p[7]; float d = (ay * bz - az * by) * (f.cx * k - p[0]) + (az * bx - ax * bz) * (f.cy * k - p[1]) + (ax * by - ay * bx) * (f.cz * k - p[2]);
             for (int q = 0; q < 4; q++) { int j = d >= 0 ? q : 3 - q; out.vertex(p[j * 5], p[j * 5 + 1], p[j * 5 + 2], c[j], p[j * 5 + 3], p[j * 5 + 4], c[j + 4]); } };
     }
-    private static Identifier tex(String n) { return TEX.computeIfAbsent(n, k -> R34.id("textures/" + k + ".png")); }
+    /** Con niveles de detalle: una textura grande vista de lejos, sin ellos, titila cada vez que algo se mueve. */
+    private static Identifier tex(String n) { return TEX.computeIfAbsent(n, k -> { Identifier id = R34.id("textures/" + k + ".png"); Minecraft.getInstance().getTextureManager().registerProvider(id, new TextureProviderMipped2d(8)); return id; }); }
     private static void send(SubmitNodeCollector out, int order, PoseStack pose, RenderType type, float k, CarPainter.Emitter e) {
         out.order(order).submitCustomGeometry(pose, type, (p, buffer) -> e.emit(sink(p, buffer, k)));
     }

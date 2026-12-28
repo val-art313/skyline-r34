@@ -24,6 +24,7 @@ public final class CarPainter {
     private static float[] mul(float[] a, float[] b) { float[] o = new float[12]; for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) o[r * 4 + c] = a[r * 4] * b[c] + a[r * 4 + 1] * b[4 + c] + a[r * 4 + 2] * b[8 + c] + (c == 3 ? a[r * 4 + 3] : 0); return o; }
     static float[] carMatrix(double yaw, double pitch, double roll) { return mul(mul(axis(new double[]{0, 1, 0}, yaw), axis(new double[]{1, 0, 0}, pitch)), axis(new double[]{0, 0, 1}, roll)); }
     private void matrices(CarFrame f) {
+        lift = (float) Math.sqrt(f.cx * f.cx + f.cy * f.cy + f.cz * f.cz) * .0004f;
         float[] car = carMatrix(f.yaw, f.pitch, f.roll); double[] Y = {0, 1, 0}, X = {1, 0, 0};
         for (int p = 0; p < 12; p++) {
             float[] l = p == STEERING ? axis(c.steerAxis, -f.steer * 9) : p == WIPER_L || p == WIPER_R ? wiper(p - WIPER_R, f.wipe) : axis(Y, 0);
@@ -56,11 +57,12 @@ public final class CarPainter {
     public static double[] toWorld(CarFrame f, double x, double y, double z) { float[] c = carMatrix(f.yaw, f.pitch, f.roll); return new double[]{c[0] * x + c[1] * y + c[2] * z, c[4] * x + c[5] * y + c[6] * z, c[8] * x + c[9] * y + c[10] * z}; }
 
     // ---------------------------------------------------------------- capas
-    public static int lodFor(CarFrame f) { double d = Math.sqrt(f.cx * f.cx + f.cy * f.cy + f.cz * f.cz); return d < 13 ? 0 : d < 34 ? 1 : 2; }
+    /** Cambia de nivel recien al pasarse un poco del limite. */ public static int lodFor(double d, int now) { int n = d < 13 ? 0 : d < 34 ? 1 : 2; if (now < 0 || Math.abs(n - now) > 1) return n; double edge = Math.min(n, now) == 0 ? 13 : 34; return n == now || Math.abs(d - edge) > edge * .08 ? n : now; }
+    public static int lodFor(CarFrame f) { if (f.lod >= 0) return f.lod; double d = Math.sqrt(f.cx * f.cx + f.cy * f.cy + f.cz * f.cz); return d < 13 ? 0 : d < 34 ? 1 : 2; }
     public List<Layer> layers(CarFrame f) {
-        List<Layer> o = new ArrayList<>(); int lod = lodFor(f); boolean lo = lod > 0; double dist = Math.sqrt(f.cx * f.cx + f.cy * f.cy + f.cz * f.cz);
+        List<Layer> o = new ArrayList<>(); int lod = lodFor(f); double dist = Math.sqrt(f.cx * f.cx + f.cy * f.cy + f.cz * f.cz);
         o.add(new Layer("auto/sombra", true, true, s -> shadow(f, s)));
-        for (int k = 0; k < WINDOW; k++) { int mat = k; if (has(lod, mat)) o.add(new Layer(c.tex[mat] + ((lo || mat == CARBON && dist > 3.4) && c.lo[mat] ? "_lo" : ""), false, s -> solid(f, lod, mat, s))); }
+        for (int k = 0; k < WINDOW; k++) { int mat = k; if (has(lod, mat)) o.add(new Layer(c.tex[mat], false, s -> solid(f, lod, mat, s))); }
         String env = f.wet > .35f ? "auto/entorno_lluvia" : "auto/entorno";
         o.add(new Layer(env, true, s -> { for (int mat : glossy) reflect(f, lod, mat, s); }));
         if (dirty(f)) dirtLayers(f, lod, false, o);
@@ -84,8 +86,10 @@ public final class CarPainter {
         for (int i = 0, k = 0, o = 0; i < c; i++, k += 3, o += 6) { float px = p[k], py = p[k + 1], pz = p[k + 2], nx = n[k], ny = n[k + 1], nz = n[k + 2];
             t[o] = a[0] * px + a[1] * py + a[2] * pz + a[3]; t[o + 1] = a[4] * px + a[5] * py + a[6] * pz + a[7]; t[o + 2] = a[8] * px + a[9] * py + a[10] * pz + a[11];
             t[o + 3] = a[0] * nx + a[1] * ny + a[2] * nz; t[o + 4] = a[4] * nx + a[5] * ny + a[6] * nz; t[o + 5] = a[8] * nx + a[9] * ny + a[10] * nz; }
+        if (x.mat == BADGE) for (int i = 0, o = 0; i < c; i++, o += 6) { t[o] += t[o + 3] * lift; t[o + 1] += t[o + 4] * lift; t[o + 2] += t[o + 5] * lift; } // calcomanias: de lejos se confunden con la chapa y titilan
         return t;
     }
+    private float lift;
     private int[] col = new int[70000]; private float[] tu = new float[140000];
     private void out(Mesh x, float[] t, float[] uv, int light, Sink s) { for (int q : x.quads) s.vertex(t[q * 6], t[q * 6 + 1], t[q * 6 + 2], col[q], uv[q * 2], uv[q * 2 + 1], light); }
 
@@ -140,7 +144,7 @@ public final class CarPainter {
     // ---------------------------------------------------------------- piezas sueltas
     private static void quad(Sink s, float[] a, float[] b, float[] c, float[] d, int ca, int cb, int cc, int cd, int light) { s.vertex(a[0], a[1], a[2], ca, 0, 0, light); s.vertex(b[0], b[1], b[2], cb, 1, 0, light); s.vertex(c[0], c[1], c[2], cc, 1, 1, light); s.vertex(d[0], d[1], d[2], cd, 0, 1, light); }
     private float[] pt(int part, float x, float y, float z) { float[] a = m[part]; return new float[]{a[0] * x + a[1] * y + a[2] * z + a[3], a[4] * x + a[5] * y + a[6] * z + a[7], a[8] * x + a[9] * y + a[10] * z + a[11]}; }
-    private void shadow(CarFrame f, Sink s) { matrices(f); int w = -1; float y = .012f, q = c.shadowW, l = c.shadowL; quad(s, pt(0, -q, y, l), pt(0, q, y, l), pt(0, q, y, -l), pt(0, -q, y, -l), w, w, w, w, f.light); if (c.tool) { float o = sm(0, .66f, f.tool), h = 1.6f + 2.2f * o; int k = rgb(1, 1, 1, .45f + .4f * sm(.62f, 1, f.tool)); quad(s, pt(0, -h, y, -2.6f), pt(0, h, y, -2.6f), pt(0, h, y, -4.2f), pt(0, -h, y, -4.2f), k, k, k, k, f.light); } }
+    private void shadow(CarFrame f, Sink s) { if (f.ground != null && f.ground.ready) { f.ground.emit(f, f.px, f.py, f.pz, c.shadowW, c.shadowL, -c.shadowL, 1, s); if (c.tool) f.ground.emit(f, f.px, f.py, f.pz, 1.6f + 2.2f * sm(0, .66f, f.tool), -2.6f, -4.2f, .45f + .4f * sm(.62f, 1, f.tool), s); return; } matrices(f); int w = -1; float y = .012f, q = c.shadowW, l = c.shadowL; quad(s, pt(0, -q, y, l), pt(0, q, y, l), pt(0, q, y, -l), pt(0, -q, y, -l), w, w, w, w, f.light); if (c.tool) { float o = sm(0, .66f, f.tool), h = 1.6f + 2.2f * o; int k = rgb(1, 1, 1, .45f + .4f * sm(.62f, 1, f.tool)); quad(s, pt(0, -h, y, -2.6f), pt(0, h, y, -2.6f), pt(0, h, y, -4.2f), pt(0, -h, y, -4.2f), k, k, k, k, f.light); } }
 
     /** Repite la textura en espejo: un vehiculo mas grande que ella no deja costuras. */
     private static float fold(float v) { v = Math.abs(v) % 2; return v > 1 ? 2 - v : v; }

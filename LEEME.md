@@ -24,6 +24,8 @@ Receta del Acura NSX: la misma, con una lana negra mas en la casilla 1.
 
 Receta del tractor Lamborghini R6.125: la del Skyline, con una pala de hierro en la casilla 1 y una azada de hierro en la 3.
 
+Novedades de la 1.5.2: se arreglo el parpadeo al moverse. La sombra se apoya bloque por bloque (antes una punta se hundia en el piso al inclinarse), el vehiculo no deja de dibujarse al entrar en terreno recien cargado, las texturas tienen niveles de detalle, la luz cambia de a poco y el movimiento de los autos de otros jugadores es continuo.
+
 Novedades de la 1.5.0: tractor con un apero de 10 bloques. Con la tecla B se abre y baja: la fila de palas hace lo mismo que el clic derecho con la pala (pasto a camino de tierra) y la de azadas lo mismo que la azada (camino a tierra de cultivo). Corta pasto alto y flores, no toca cultivos ya sembrados ni piedra. Marcha atras no labra. Como con la azada, la tierra se seca si no hay agua a 4 bloques.
 
 Novedades de la 1.4.0: Acura NSX con kit Aimgain GT (dos asientos, volante a la izquierda, motor central, traccion en las cuatro). El servidor ya no rechaza la posicion del auto en cada tick. Sombra y luces sin bordes duros. La llave busca un lugar libre y no se gasta si no entra. NeoForge ya no muestra una advertencia al abrir.
