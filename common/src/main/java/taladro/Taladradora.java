@@ -121,7 +121,7 @@ public class Taladradora extends Entity {
             if (quieta < 40 || (tickCount + getId()) % 10 == 0) { Vec3 a = position(); libre(n, Input.EMPTY); quieta = position().distanceToSqr(a) < 1e-8 ? quieta + 1 : 0; } return;
         }
         quieta = 0; p.resetFallDistance(); es(GIRA, es(PRENDIDA)); Input in = p.getLastClientInput(); if (es(PRENDIDA)) tunel(n, p, in); else { libre(n, in); if (es(PONE)) poner(n, p); }
-        if ((tickCount & 1) == 0) { Zona z = zona(); int k = z.hasta; while (k > z.desde && !z.libre(n, k)) k--; int w = z.modo.ancho(), h = z.modo.alto(); int q = Math.max(z.desde, k - (int) (4 * z.modo.escala())); iluminar(n, z.modo.gigante() ? List.of(z.bloque(q, 1, h / 2), z.bloque(q, w - 2, h / 2), z.bloque(k, w / 4, h / 4), z.bloque(k, w - 1 - w / 4, h / 4), z.bloque(k, w / 4, h - 1 - h / 4), z.bloque(k, w - 1 - w / 4, h - 1 - h / 4)) : List.of(z.bloque(k, w / 2, Math.min(h - 1, h / 2 + 1)))); }
+        if ((tickCount & 1) == 0) { Zona z = zona(); int k = z.hasta; while (k > z.desde && !z.libre(n, k)) k--; int w = z.modo.ancho(), h = z.modo.alto(); int q = Math.max(z.desde, k - (int) (4 * z.modo.escala())); iluminar(n, z.modo.gigante() ? List.of(z.bloque(k, w / 2, h / 2), z.bloque(q, 1, h / 2), z.bloque(q, w - 2, h / 2), z.bloque(k, w / 4, h / 4), z.bloque(k, w - 1 - w / 4, h / 4), z.bloque(k, w / 4, h - 1 - h / 4), z.bloque(k, w - 1 - w / 4, h - 1 - h / 4)) : List.of(z.bloque(k, w / 2, Math.min(h - 1, h / 2 + 1)))); }
         if (es(PONE)) { juntar(n, p); if (tickCount % 20 == 0) reintentar(p); }
         if (es(PRENDIDA)) { if (tickCount % 20 == 0) { p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0, true, false, false)); p.setAirSupply(p.getMaxAirSupply()); reintentar(p); } juntar(n, p); if (tickCount % 5 == 0) lastimar(n, p); }
     }
@@ -164,7 +164,8 @@ public class Taladradora extends Entity {
     public void alternar(ServerPlayer p) {
         ServerLevel n = n(); if (modo().pone() && !es(PRENDIDA)) { alternarPoner(n, p); return; } if (!es(PRENDIDA)) { if (!p.mayBuild()) { aviso(p, "no_podes"); return; } Direction d = Direction.fromYRot(entityData.get(GIRO)); if (modo().doble() && !cargar(p)) return; if (!pedir(d, d, numeroModo(), p, true)) return; n.playSound(null, getX(), getY() + eje, getZ(), Taladros.sonido("arranque"), SoundSource.NEUTRAL, 1, 1); return; }
         Vec3 o = eje(); if (direccion(entityData.get(DIR)).getAxis() == Direction.Axis.Y || Math.abs(entityData.get(CABECEO)) > 1) { aviso(p, "nivelar"); return; } double piso = getY(); float yaw = entityData.get(GIRO);
-        es(PRENDIDA, false); double[] ys = {piso, piso + .05, o.y - modo().eje(false)}; boolean bien = false; for (double y : ys) if (cabe(o.x, y, o.z, yaw)) { setPos(o.x, y, o.z); bien = true; break; } if (!bien) { es(PRENDIDA, true); aviso(p, "apagar"); return; }
+        es(PRENDIDA, false); double[] ys = {piso, piso + .05, o.y - modo().eje(false)}; boolean bien = false; // recien taladrado la punta queda clavada en la pared: se corre un poco para atras
+        salir: for (double d = 0; d <= 1.6 * modo().escala() + .5; d += .2) { Vec3 v = girar(0, -d, yaw); for (double y : ys) if (cabe(o.x + v.x, y, o.z + v.z, yaw)) { setPos(o.x + v.x, y, o.z + v.z); bien = true; break salir; } } if (!bien) { es(PRENDIDA, true); aviso(p, "apagar"); return; }
         es(LISTA, true); es(GIRA, false); vel = caida = 0; avance(0); van = 0; soltar(n); n.playSound(null, getX(), getY() + eje, getZ(), Taladros.sonido("apagado"), SoundSource.NEUTRAL, 1, 1);
     }
     public void cambiarModo(int m, ServerPlayer p) {
