@@ -17,7 +17,7 @@ import taladro.Zona;
 /** El area marcada: los bloques que se van a romper, uno por uno, y el contorno del corte. Usa la misma Zona que el servidor. */
 public final class Marca {
     /** Una cara a la vista: bloque, lado y si es irrompible. */ private record Cara(int x, int y, int z, Direction d, boolean dura) { }
-    /** Modo de poner: en verde, los bloques del piso que se van a cambiar; apenas marcados, los que ya son iguales. */ private final boolean pone; public int iguales; /** La cara de adelante en los modos gigantes: se dibuja un bloque antes, porque el juego tarda en redibujar la pared recien rota y la taparia. */ private Direction cara;
+    /** Modo de poner: en verde, los bloques del piso que se van a cambiar; apenas marcados, los que ya son iguales. */ private final boolean pone; public int iguales;
     private final List<Cara> caras = new ArrayList<>(), suelo = new ArrayList<>(); public final List<BlockPos> bloques = new ArrayList<>(); public int duros; private final Vec3 a, b; private final float avance; private final boolean prendida; public final BlockPos origen;
 
     Marca(Taladradora t) {
@@ -26,16 +26,17 @@ public final class Marca {
             for (BlockPos p : Pista.piso(l, t.position(), t.giro, Pista.DESDE, Pista.VISTA)) { boolean igual = l.getBlockState(p).is(m.getBlock()); if (igual) iguales++; else bloques.add(p); caras.add(new Cara(p.getX() - origen.getX(), p.getY() - origen.getY(), p.getZ() - origen.getZ(), Direction.UP, igual)); } return;
         }
         Zona z = t.zona(); prendida = t.es(Taladradora.PRENDIDA); avance = t.avance(); origen = t.blockPosition(); LongOpenHashSet todos = new LongOpenHashSet(); List<Boolean> dura = new ArrayList<>(); int w = z.modo.ancho(), h = z.modo.alto(), fin = z.proxima(l);
-        for (int n = z.desde; n <= fin; n++) for (int i = 0; i < w; i++) for (int j = 0; j < h; j++) { BlockPos p = z.bloque(n, i, j); int k = Zona.tipo(l, p, l.getBlockState(p)); if (k == Zona.ROMPE || k == Zona.DURO) { todos.add(p.asLong()); bloques.add(p); dura.add(k == Zona.DURO); if (k == Zona.DURO) duros++; } }
+        int marcar = z.modo.gigante() && prendida ? fin + 1 : fin; // los gigantes rompen la capa por partes: donde ya no esta, se ve la siguiente
+        for (int n = z.desde; n <= marcar; n++) for (int i = 0; i < w; i++) for (int j = 0; j < h; j++) { BlockPos p = z.bloque(n, i, j); int k = Zona.tipo(l, p, l.getBlockState(p)); if (k == Zona.ROMPE || k == Zona.DURO) { todos.add(p.asLong()); bloques.add(p); dura.add(k == Zona.DURO); if (k == Zona.DURO) duros++; } }
         for (int i = 0; i < bloques.size(); i++) { BlockPos p = bloques.get(i); for (Direction d : Direction.values()) if (!todos.contains(p.relative(d).asLong())) caras.add(new Cara(p.getX() - origen.getX(), p.getY() - origen.getY(), p.getZ() - origen.getZ(), d, dura.get(i))); }
         if (z.modo.doble()) { var m = TaladroClient.material(t); if (Pista.sirve(m)) for (BlockPos p : z.suelo(z.desde, fin)) { var e = l.getBlockState(p); if (Pista.cambia(l, p, e) && !l.getBlockState(p.above()).isCollisionShapeFullBlock(l, p.above())) suelo.add(new Cara(p.getX() - origen.getX(), p.getY() - origen.getY(), p.getZ() - origen.getZ(), Direction.UP, e.is(m.getBlock()))); } }
-        if (z.modo.gigante() && prendida) cara = z.dir.getOpposite(); BlockPos p = z.bloque(fin, 0, 0), q = z.bloque(fin, w - 1, h - 1); Vec3 o = Vec3.atLowerCornerOf(origen); a = new Vec3(Math.min(p.getX(), q.getX()), Math.min(p.getY(), q.getY()), Math.min(p.getZ(), q.getZ())).subtract(o); b = new Vec3(Math.max(p.getX(), q.getX()) + 1, Math.max(p.getY(), q.getY()) + 1, Math.max(p.getZ(), q.getZ()) + 1).subtract(o);
+        BlockPos p = z.bloque(fin, 0, 0), q = z.bloque(fin, w - 1, h - 1); Vec3 o = Vec3.atLowerCornerOf(origen); a = new Vec3(Math.min(p.getX(), q.getX()), Math.min(p.getY(), q.getY()), Math.min(p.getZ(), q.getZ())).subtract(o); b = new Vec3(Math.max(p.getX(), q.getX()) + 1, Math.max(p.getY(), q.getY()) + 1, Math.max(p.getZ(), q.getZ()) + 1).subtract(o);
     }
     /** Caras y cuadricula, apoyadas sobre los bloques. */
     void bloques(PoseStack.Pose q, VertexConsumer v, float pulso) {
         int rgb = prendida ? mezcla(0xFFA21F, 0xFF4A1C, avance) : 0xFFC94D, fondo = (int) ((prendida ? .20F + .30F * avance : .13F) * 255 + pulso * 14) << 24, linea = (int) ((prendida ? .92F : .62F) * 255) << 24;
         if (pone) { verdes(q, v, caras, pulso); return; } verdes(q, v, suelo, pulso);
-        for (Cara c : caras) { float s = c.d == cara ? 1.02F : 0; int k = c.dura ? 0xE01818 : rgb; cuadro(q, v, c, .012F + s, 0, 0, 1, 1, k | (c.dura ? 0x70000000 : fondo)); float g = .032F; int m = k | linea; cuadro(q, v, c, .016F + s, 0, 0, 1, g, m); cuadro(q, v, c, .016F + s, 0, 1 - g, 1, 1, m); cuadro(q, v, c, .016F + s, 0, g, g, 1 - g, m); cuadro(q, v, c, .016F + s, 1 - g, g, 1, 1 - g, m); }
+        for (Cara c : caras) { int k = c.dura ? 0xE01818 : rgb; cuadro(q, v, c, .012F, 0, 0, 1, 1, k | (c.dura ? 0x70000000 : fondo)); float g = .032F; int m = k | linea; cuadro(q, v, c, .016F, 0, 0, 1, g, m); cuadro(q, v, c, .016F, 0, 1 - g, 1, 1, m); cuadro(q, v, c, .016F, 0, g, g, 1 - g, m); cuadro(q, v, c, .016F, 1 - g, g, 1, 1 - g, m); }
     }
     /** Los que se van a poner. */
     private void verdes(PoseStack.Pose q, VertexConsumer v, List<Cara> l, float pulso) {
