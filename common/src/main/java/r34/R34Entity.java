@@ -125,9 +125,18 @@ public class R34Entity extends Entity {
         CarPhysics p = physics; p.yaw = -Math.toRadians(getYRot()); p.pitch = Math.toRadians(getXRot()); p.setModel(getX() / K, getY() / K, getZ() / K); p.roll = Math.toRadians(entityData.get(ROLL));
         p.vx = Math.sin(p.yaw) * speed; p.vz = Math.cos(p.yaw) * speed; p.vy = 0; p.wYaw = p.wPitch = p.wRoll = 0; for (int i = 0; i < 4; i++) p.wheelW[i] = speed / spec.wheelR; ready = true;
     }
+    /** Ticks que estuvo esperando terreno (para la prueba). */
+    public int held;
+    /** Si esta cargado el terreno donde va a estar (con la trompa) dentro de t segundos. */
+    private boolean loaded(double t) {
+        double v = Math.hypot(physics.vx, physics.vz), d = t <= 0 || v < .01 ? 0 : v * t * K + 4; double x = getX() + (d == 0 ? 0 : physics.vx / v * d), z = getZ() + (d == 0 ? 0 : physics.vz / v * d);
+        return level().getChunkSource().hasChunk((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4);
+    }
+    private void slow(double k) { physics.vx *= k; physics.vz *= k; for (int i = 0; i < 4; i++) physics.wheelW[i] *= k; }
     private void simulate() {
-        // sin el terreno cargado no se simula: el auto caeria al vacio
-        if (!level().getChunkSource().hasChunk((int) Math.floor(physics.x * K) >> 4, (int) Math.floor(physics.z * K) >> 4)) return;
+        // Nunca se entra en terreno sin cargar: el auto caeria al vacio y el juego lo borraria de la pantalla hasta que llegue. Si falta mas adelante, afloja de a poco.
+        if (!loaded(0) || !loaded(.13)) { slow(.6); setDeltaMovement(0, 0, 0); held++; return; }
+        if (!loaded(.35) || !loaded(.7)) slow(.93);
         boolean water = !level().getFluidState(BlockPos.containing(getX(), getY() + .8, getZ())).isEmpty();
         input.rain = level().isRainingAt(BlockPos.containing(getX(), getY() + 2.2, getZ()));
         if (water) { input.throttle = 0; physics.vx *= .90; physics.vz *= .90; physics.vy = Math.max(physics.vy * .85, -2.5); }
