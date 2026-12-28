@@ -30,7 +30,7 @@ public final class Dibujo {
         if (t.truco() != truco) { truco = t.truco(); datos.truco = truco & 255; desde = 0; } if (datos.truco != 0 && ++desde > Animo.dura(datos.truco)) datos.truco = 0; datos.desdeTruco = desde; if (!datos.alguien) datos.truco = 0;
         animo.tick(datos); animo.cuadro(1, q); double[][] m = marco(q, p.x, p.y + Tabla.CENTRO, p.z, g); cinta.agregar(m[0][0], m[0][1], m[0][2], m[1][0], m[1][1], m[1][2], m[2][0], m[2][1], m[2][2], fuerza()); particulas(m, d); sonidos();
     }
-    public float fuerza() { return Math.min(1, animo.fuerza() * .85F + Math.min(.15F, animo.vel() * .4F)); }
+    public float fuerza() { return Math.min(1, animo.fuerza() * .75F + Math.min(.25F, animo.vel() * .6F)); }
     /** Cola de la tabla en el mundo, y hacia donde quedan su izquierda y su arriba. */
     static double[][] marco(Animo.Cuadro q, double x, double y, double z, float giro) {
         Giro v = Giro.y(-giro), r = v.por(q.tabla); return new double[][]{{x + v.px(q.tx, q.ty, q.tz) + r.px(0, .03F, -1.38F), y + q.ty + r.py(0, .03F, -1.38F), z + v.pz(q.tx, q.ty, q.tz) + r.pz(0, .03F, -1.38F)}, {r.a, r.d, r.g}, {r.b, r.e, r.h}};

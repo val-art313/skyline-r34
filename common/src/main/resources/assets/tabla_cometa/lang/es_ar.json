@@ -9,7 +9,6 @@
  "tabla_cometa.ayuda1": "Clic derecho: subirse y volar",
  "tabla_cometa.ayuda2": "Agachado + clic derecho: dejarla flotando",
  "tabla_cometa.ayuda3": "%s: llamarla desde lejos",
- "tabla_cometa.teclas": "W ir · %1$s rápido · A/D girar · Espacio subir · %4$s bajar · %2$s truco · %3$s sentarse · %5$s bajarse",
  "tabla_cometa.viene": "La tabla viene para acá",
  "tabla_cometa.no_hay": "No tenés ninguna tabla cerca",
  "tabla_cometa.sin_lugar": "No hay lugar para la tabla",
@@ -18,5 +17,8 @@
  "subtitles.tabla_cometa.turbo": "La tabla acelera",
  "subtitles.tabla_cometa.truco": "Truco en la tabla",
  "subtitles.tabla_cometa.subir": "La tabla se enciende",
- "subtitles.tabla_cometa.guardar": "La tabla se apaga"
+ "subtitles.tabla_cometa.guardar": "La tabla se apaga",
+ "tabla_cometa.teclas1": "W ir · W + %1$s rápido · S frenar · A/D o mouse girar",
+ "tabla_cometa.teclas2": "%1$s subir · %2$s bajar",
+ "tabla_cometa.teclas3": "%1$s truco · %2$s sentarse · %3$s bajarse"
 }

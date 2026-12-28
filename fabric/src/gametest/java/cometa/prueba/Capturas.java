@@ -27,7 +27,7 @@ public final class Capturas implements FabricClientGameTest {
     @Override public void runTest(ClientGameTestContext c) {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
-            this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/time set 1500"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(12); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
+            this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule show_advancement_messages false"); cmd("/time set 1500"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(12); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
             craftear(); mano(); subirse(); velocidades(); giros(); trucos(); terreno(); llamarla(); varios();
             System.err.println("[Tabla] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal + " controles");
         }
@@ -39,7 +39,7 @@ public final class Capturas implements FabricClientGameTest {
     }
     private void mano() {
         ok("la tabla esta en la mano", enMano()); espera(20); foto("02-primera-persona"); vista(CameraType.THIRD_PERSON_FRONT); espera(20); foto("03-parada-en-el-piso"); vista(CameraType.THIRD_PERSON_BACK); espera(4); foto("04-parada-de-atras");
-        lado(-90, "05-parada-de-costado"); vista(CameraType.THIRD_PERSON_FRONT); c.getInput().holdKey(o -> o.keyUp); espera(24); foto("06-caminando"); espera(5); foto("07-caminando-b"); c.getInput().holdKey(o -> o.keySprint); espera(16); foto("08-corriendo"); c.getInput().releaseKey(o -> o.keySprint); c.getInput().releaseKey(o -> o.keyUp); c.getInput().holdKey(o -> o.keyShift); espera(16); foto("09-agachado"); c.getInput().releaseKey(o -> o.keyShift);
+        orbita(-60, 8, "05-parada-de-costado"); vista(CameraType.THIRD_PERSON_FRONT); c.getInput().holdKey(o -> o.keyUp); espera(24); foto("06-caminando"); orbita(-70, 8, "06b-caminando-de-costado"); vista(CameraType.THIRD_PERSON_FRONT); espera(5); foto("07-caminando-b"); c.getInput().holdKey(o -> o.keySprint); espera(16); foto("08-corriendo"); c.getInput().releaseKey(o -> o.keySprint); c.getInput().releaseKey(o -> o.keyUp); c.getInput().holdKey(o -> o.keyShift); espera(16); foto("09-agachado"); c.getInput().releaseKey(o -> o.keyShift);
         cmd("/clear @p"); cmd("/item replace entity @p weapon.offhand with tabla_cometa:tabla"); espera(4); foto("10-la-agarra"); espera(26); foto("11-mano-izquierda"); cmd("/item replace entity @p weapon.offhand with air"); cmd("/give @p tabla_cometa:tabla"); cmd("/item replace entity @p armor.chest with diamond_chestplate"); cmd("/item replace entity @p armor.legs with iron_leggings"); espera(30); foto("12-con-armadura"); vista(CameraType.FIRST_PERSON);
     }
     private void subirse() {
@@ -99,12 +99,11 @@ public final class Capturas implements FabricClientGameTest {
     private void usar() { c.getInput().pressKey(o -> o.keyUse); espera(2); }
     private void vista(CameraType t) { c.runOnClient(m -> m.options.setCameraType(t)); espera(1); }
     private void mirarTabla() { Vec3 v = tabla(); c.runOnClient(m -> m.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, v.add(0, .2, 0))); espera(3); }
-    /** Gira la camara alrededor del jugador sin moverlo. */
-    private void lado(float g, String n) { float a = c.computeOnClient(m -> m.player.getYRot()); c.runOnClient(m -> { m.player.setYRot(a + g); m.player.yBodyRot = m.player.yBodyRotO = a; m.player.yHeadRot = a; }); espera(1); foto(n); c.runOnClient(m -> m.player.setYRot(a)); espera(3); }
-    /** Foto desde un punto que acompania a la tabla: izquierda, arriba y adelante. */
-    private void afuera(double lx, double y, double z, String n) {
-        Entity[] q = new Entity[1]; c.runOnClient(m -> { Tabla t = CometaClient.manejando(); if (t == null) return; double g = Math.toRadians(t.getYRot()); Vec3 v = t.getDeltaMovement(), p = t.position().add(v).add(Math.cos(g) * lx - Math.sin(g) * z, y, Math.sin(g) * lx + Math.cos(g) * z), h = t.position().add(v).add(0, 1.0, 0).subtract(p); net.minecraft.world.entity.decoration.ArmorStand e = new net.minecraft.world.entity.decoration.ArmorStand(m.level, p.x, p.y, p.z); e.setInvisible(true); e.setNoGravity(true); e.setId(-77123); float yaw = (float) Math.toDegrees(Math.atan2(-h.x, h.z)), pit = (float) -Math.toDegrees(Math.atan2(h.y, Math.sqrt(h.x * h.x + h.z * h.z))); e.snapTo(p.x, p.y - e.getEyeHeight(), p.z, yaw, pit); e.yHeadRot = e.yHeadRotO = yaw; e.yBodyRot = e.yBodyRotO = yaw; m.level.addEntity(e); q[0] = e; m.options.setCameraType(CameraType.FIRST_PERSON); m.setCameraEntity(e); m.gui.hud.toggle(); });
-        espera(1); foto(n); c.runOnClient(m -> { m.setCameraEntity(m.player); if (q[0] != null) m.gui.hud.toggle(); if (q[0] != null) q[0].discard(); m.options.setCameraType(CameraType.THIRD_PERSON_BACK); });
+    /** Foto desde un punto alrededor de la tabla (izquierda, arriba, adelante): gira solo la camara, sin que pase el tiempo. */
+    private void afuera(double lx, double y, double z, String n) { orbita((float) Math.toDegrees(Math.atan2(-lx, z)), (float) Math.toDegrees(Math.atan2(y - .3, Math.hypot(lx, z))), n); }
+    private void orbita(float desde, float alto, String n) {
+        float[] v = new float[4]; c.runOnClient(m -> { var p = m.player; v[0] = p.getYRot(); v[1] = p.getXRot(); v[2] = p.yRotO; v[3] = p.xRotO; float base = p.getVehicle() == null ? p.yBodyRot : p.getVehicle().getYRot(), g = base + desde + 180; p.setYRot(g); p.yRotO = g; p.setXRot(alto); p.xRotO = alto; m.options.setCameraType(CameraType.THIRD_PERSON_BACK); m.gui.hud.toggle(); });
+        foto(n); c.runOnClient(m -> { var p = m.player; p.setYRot(v[0]); p.setXRot(v[1]); p.yRotO = v[2]; p.xRotO = v[3]; m.gui.hud.toggle(); });
     }
     private void espera(int t) { c.waitTicks(t); }
     private boolean hasta(double seg, BooleanSupplier b) { for (int n = 0; n < seg * 20; n++) { if (b.getAsBoolean()) return true; c.waitTicks(1); } return b.getAsBoolean(); }

@@ -16,7 +16,7 @@ public final class Cinta {
     private void pon(Nodo m, double x, double y, double z, double lx, double ly, double lz, double ax, double ay, double az, float f) { m.x = x; m.y = y; m.z = z; m.lx = lx; m.ly = ly; m.lz = lz; m.ax = ax; m.ay = ay; m.az = az; m.f = f; m.u = corre; }
     private static double dist(Nodo a, double x, double y, double z) { x -= a.x; y -= a.y; z -= a.z; return x * x + y * y + z * z; }
 
-    private static final int[][] FUEGO = {{255, 224, 132}, {255, 160, 34}, {255, 88, 10}, {206, 34, 12}, {96, 10, 24}};
+    private static final int[][] FUEGO = {{255, 214, 96}, {255, 152, 12}, {255, 92, 0}, {226, 44, 4}, {140, 14, 10}};
     static int color(float t, float a) { t = Math.max(0, Math.min(.9999F, t)) * 4; int k = (int) t; t -= k; int c = Math.max(0, Math.min(255, (int) (a * 255))) << 24; for (int q = 0; q < 3; q++) c |= (int) (FUEGO[k][q] + (FUEGO[k + 1][q] - FUEGO[k][q]) * t) << 16 - q * 8; return c; }
 
     /**
@@ -34,7 +34,7 @@ public final class Cinta {
         // aleta vertical: para que de costado tambien se vea
         cinta(p, b, t, d, hecho, f, u, (k, e, o) -> { double an = (.12 + .34 * Math.min(1, e * 2.5)) * (1 - e * .55) * f[b + k]; double[] v = a[b + k]; o[0] = v[0] * an; o[1] = v[1] * an; o[2] = v[2] * an; }, .03, .30F, tex * 1.3F, .85F, .26F, ox, oy, oz, s);
         // nucleo brillante, siempre de frente al ojo
-        cinta(p, b, t, d, hecho, f, u, (k, e, o) -> { double[] q = p[b + k], q0 = p[b + Math.max(0, k - 1)], q1 = p[b + Math.min(t, k + 1)]; double x = q0[0] - q1[0], y = q0[1] - q1[1], z = q0[2] - q1[2], vx = ex - q[0], vy = ey - q[1], vz = ez - q[2], cx = y * vz - z * vy, cy = z * vx - x * vz, cz = x * vy - y * vx, r = Math.sqrt(cx * cx + cy * cy + cz * cz); double an = (.13 + .10 * f[b + k]) * (1 - e) / Math.max(1e-6, r); o[0] = cx * an; o[1] = cy * an; o[2] = cz * an; }, 0, .5F, tex * 1.6F, .95F, -.06F, ox, oy, oz, s);
+        cinta(p, b, t, d, hecho, f, u, (k, e, o) -> { double[] q = p[b + k], q0 = p[b + Math.max(0, k - 1)], q1 = p[b + Math.min(t, k + 1)]; double x = q0[0] - q1[0], y = q0[1] - q1[1], z = q0[2] - q1[2], vx = ex - q[0], vy = ey - q[1], vz = ez - q[2], cx = y * vz - z * vy, cy = z * vx - x * vz, cz = x * vy - y * vx, r = Math.sqrt(cx * cx + cy * cy + cz * cz); double an = (.17 + .15 * f[b + k]) * (1 - e * .8) / Math.max(1e-6, r); o[0] = cx * an; o[1] = cy * an; o[2] = cz * an; }, 0, .5F, tex * 1.6F, 1F, -.04F, ox, oy, oz, s);
         // dos hilos que salen de las colas y se trenzan
         if (fuerza > .12F || f[Math.min(m, 6)] > .12F) for (int lado = -1; lado <= 1; lado += 2) { int g = lado; double[][] h = new double[m + 1][]; for (int k = 0; k <= t; k++) { double e = d[k] / hecho, w = u[b + k] * .85 - reloj * .05, r = .34 * (1 - e * .75); double cs = Math.cos(w) * g * Math.min(1, d[k] * .22) + g * (1 - Math.min(1, d[k] * .22)), sn = Math.sin(w) * g * Math.min(1, d[k] * .22) * .8; double[] q = p[b + k], v = l[b + k], y = a[b + k]; h[b + k] = new double[]{q[0] + v[0] * cs * r + y[0] * sn * r, q[1] + v[1] * cs * r + y[1] * sn * r, q[2] + v[2] * cs * r + y[2] * sn * r}; }
             cinta(h, b, t, d, hecho, f, u, (k, e, o) -> { double[] q = h[b + k], q0 = h[b + Math.max(0, k - 1)], q1 = h[b + Math.min(t, k + 1)]; double x = q0[0] - q1[0], y = q0[1] - q1[1], z = q0[2] - q1[2], vx = ex - q[0], vy = ey - q[1], vz = ez - q[2], cx = y * vz - z * vy, cy = z * vx - x * vz, cz = x * vy - y * vx, r = Math.sqrt(cx * cx + cy * cy + cz * cz); double an = .075 * (1 - e * .8) / Math.max(1e-6, r); o[0] = cx * an; o[1] = cy * an; o[2] = cz * an; }, 0, .7F, tex * 2, .9F * Math.min(1, fuerza * 1.6F + .2F), .10F, ox, oy, oz, s); }
@@ -44,5 +44,5 @@ public final class Cinta {
         double[] w = new double[3], v = new double[3]; an.de(0, 0, w); for (int k = 0; k < t; k++) { double e0 = d[k] / total, e1 = d[k + 1] / total; an.de(k + 1, e1, v); double[] a = p[b + k], c = p[b + k + 1]; float u0 = u[b + k] * paso * .5F + corre, u1 = u[b + k + 1] * paso * .5F + corre; int c0 = tinte(e0, f[b + k], alfa, tono), c1 = tinte(e1, f[b + k + 1], alfa, tono);
             s.punto(a[0] + w[0] - ox, a[1] + w[1] - baja - oy, a[2] + w[2] - oz, u0, .02F, c0); s.punto(a[0] - w[0] - ox, a[1] - w[1] - baja - oy, a[2] - w[2] - oz, u0, .98F, c0); s.punto(c[0] - v[0] - ox, c[1] - v[1] - baja - oy, c[2] - v[2] - oz, u1, .98F, c1); s.punto(c[0] + v[0] - ox, c[1] + v[1] - baja - oy, c[2] + v[2] - oz, u1, .02F, c1); double[] q = w; w = v; v = q; }
     }
-    private static int tinte(double e, float f, float alfa, float tono) { float q = (float) e; return color(tono + q * 1.05F + (1 - f) * .12F, alfa * Math.min(1, f * 1.25F) * (float) Math.pow(1 - q, 1.15) * (float) Math.min(1, .35 + q * 9)); }
+    private static int tinte(double e, float f, float alfa, float tono) { float q = (float) e; return color(tono + q * 1.05F + (1 - f) * .12F, alfa * Math.min(1, .10F + f * 1.5F) * (float) Math.pow(1 - q, .85) * (float) Math.min(1, .45 + q * 9)); }
 }

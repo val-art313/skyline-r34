@@ -23,7 +23,7 @@ import net.minecraft.world.entity.player.Player;
 
 /** Lado del jugador: teclas, camara y las poses de todos. */
 public final class CometaClient {
-    public static KeyMapping truco, sentarse, llamar, bajar; private static final Map<Player, Mano> MANOS = new WeakHashMap<>(); private static Tabla mia; private static CameraType camara; private static int vuelta, mandada = -1; private static boolean sentado; private static float vista, vistaO;
+    public static KeyMapping truco, sentarse, llamar, bajar; private static final Map<Player, Mano> MANOS = new WeakHashMap<>(); private static Tabla mia; private static CameraType camara; private static int vuelta, mandada = -1; private static boolean sentado; private static float vista, vistaO; private static int ayuda = 999;
     private CometaClient() { }
     /** Crea las teclas. Cada modloader las registra a su manera. */
     public static KeyMapping[] teclas(KeyMapping.Category c) { truco = new KeyMapping("key.tabla_cometa.truco", InputConstants.KEY_G, c); sentarse = new KeyMapping("key.tabla_cometa.sentarse", InputConstants.KEY_V, c); llamar = new KeyMapping("key.tabla_cometa.llamar", InputConstants.KEY_J, c); bajar = new KeyMapping("key.tabla_cometa.bajar", InputConstants.KEY_LALT, c); return new KeyMapping[]{truco, sentarse, llamar, bajar}; }
@@ -39,9 +39,10 @@ public final class CometaClient {
     public static void tick(Minecraft m) {
         boolean kt = false, ks = false, kl = false; while (truco.consumeClick()) kt = true; while (sentarse.consumeClick()) ks = true; while (llamar.consumeClick()) kl = true; Tabla t = manejando(); LocalPlayer p = m.player;
         if (t != mia) { // se subio o se bajo: de afuera se ven las animaciones, asi que la camara pasa a tercera persona y despues vuelve
-            if (t != null && mia == null) { mandada = -1; sentado = false; vuelta = 0; if (m.options.getCameraType().isFirstPerson()) { camara = m.options.getCameraType(); m.options.setCameraType(CameraType.THIRD_PERSON_BACK); } p.sendOverlayMessage(Component.translatable("tabla_cometa.teclas", m.options.keySprint.getTranslatedKeyMessage(), truco.getTranslatedKeyMessage(), sentarse.getTranslatedKeyMessage(), bajar.getTranslatedKeyMessage(), m.options.keyShift.getTranslatedKeyMessage())); }
+            if (t != null && mia == null) { mandada = -1; sentado = false; vuelta = 0; if (m.options.getCameraType().isFirstPerson()) { camara = m.options.getCameraType(); m.options.setCameraType(CameraType.THIRD_PERSON_BACK); } ayuda = 0; }
             else if (t == null) { if (camara != null && m.options.getCameraType() == CameraType.THIRD_PERSON_BACK) m.options.setCameraType(camara); camara = null; sentado = false; } mia = t; }
         vistaO = vista; if (p == null || m.level == null) { vista = vistaO = 0; return; } if (m.isPaused()) return;
+        if (t != null && ayuda < 200) { if (ayuda == 0) p.sendOverlayMessage(Component.translatable("tabla_cometa.teclas1", m.options.keySprint.getTranslatedKeyMessage())); else if (ayuda == 65) p.sendOverlayMessage(Component.translatable("tabla_cometa.teclas2", m.options.keyJump.getTranslatedKeyMessage(), bajar.getTranslatedKeyMessage())); else if (ayuda == 130) p.sendOverlayMessage(Component.translatable("tabla_cometa.teclas3", truco.getTranslatedKeyMessage(), sentarse.getTranslatedKeyMessage(), m.options.keyShift.getTranslatedKeyMessage())); ayuda++; }
         if (t != null) { Dibujo d = dibujo(t); vista += (d.animo.fuerza() - vista) * .15F; if (ks && t.vuelo().vel < .3) sentado = !sentado;
             if (kt && d.trucoActual() == 0) { sentado = false; int q = m.options.keyLeft.isDown() ? Animo.TONEL_IZQ : m.options.keyRight.isDown() ? Animo.TONEL_DER : new int[]{Animo.VOLTERETA, Animo.REMOLINO, Animo.PINO}[vuelta++ % 3]; Cometa.alServidor.accept(new Orden(Orden.TRUCO, q)); } }
         else { vista += -vista * .25F; if (kl && !p.isPassenger()) Cometa.alServidor.accept(new Orden(Orden.LLAMAR, 0)); }

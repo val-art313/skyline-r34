@@ -43,7 +43,7 @@ public class Tabla extends Entity {
     /** Alto del centro de la tabla sobre la posicion de la entidad. */ public static final double CENTRO = .2;
     public static final int TURBO = 1, FRENO = 2, SENTADO = 4, ACELERA = 8;
     private static final EntityDataAccessor<Integer> MARCHA = SynchedEntityData.defineId(Tabla.class, EntityDataSerializers.INT), TRUCO = SynchedEntityData.defineId(Tabla.class, EntityDataSerializers.INT);
-    private static final EntityDimensions CON_GENTE = EntityDimensions.scalable(.9F, 2.1F), SOLA = EntityDimensions.scalable(1.3F, .45F);
+    private static final EntityDimensions CON_GENTE = EntityDimensions.scalable(.9F, 1.95F), SOLA = EntityDimensions.scalable(1.3F, .45F);
     /** Lo completa el cliente: lee las teclas de quien maneja. */ public interface Mando { void leer(Tabla t, Vuelo.Teclas k); } public static Mando mando = (t, k) -> { };
     /** Lo completa el cliente: animacion, estela, sonidos y particulas. */ public static java.util.function.Consumer<Tabla> enCliente = t -> { };
 
@@ -97,7 +97,7 @@ public class Tabla extends Entity {
     private void servidor(ServerLevel n) {
         if (getY() < n.getMinY() - 64) { salvar(n); return; }
         if (getFirstPassenger() instanceof ServerPlayer p) {
-            llamada = 0; duenio = p.getUUID(); p.resetFallDistance(); resetFallDistance(); Vec3 v = puesto == null ? Vec3.ZERO : position().subtract(puesto); puesto = position(); if (choque > 0) choque--; double r = v.length();
+            if (!p.isAlive()) { p.stopRiding(); return; } llamada = 0; duenio = p.getUUID(); p.resetFallDistance(); resetFallDistance(); Vec3 v = puesto == null ? Vec3.ZERO : position().subtract(puesto); puesto = position(); if (choque > 0) choque--; double r = v.length();
             if (es(TURBO) && r > .8 && r < 8 && choque == 0) embestir(n, p, v); return;
         }
         puesto = null; if (marcha() != 0) entityData.set(MARCHA, 0); if (llamada > 0) { venir(n); return; } Vec3 v = getDeltaMovement(); double piso = piso(getX(), getY(), getZ()), alto = Double.isNaN(piso) ? 99 : getY() - piso;

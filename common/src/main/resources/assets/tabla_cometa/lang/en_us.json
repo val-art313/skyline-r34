@@ -9,7 +9,6 @@
  "tabla_cometa.ayuda1": "Right click: hop on and fly",
  "tabla_cometa.ayuda2": "Sneak + right click: leave it hovering",
  "tabla_cometa.ayuda3": "%s: call it from afar",
- "tabla_cometa.teclas": "W go · %1$s fast · A/D turn · Space up · %4$s down · %2$s trick · %3$s sit · %5$s hop off",
  "tabla_cometa.viene": "The board is on its way",
  "tabla_cometa.no_hay": "You have no board nearby",
  "tabla_cometa.sin_lugar": "There is no room for the board",
@@ -18,5 +17,8 @@
  "subtitles.tabla_cometa.turbo": "Board speeds up",
  "subtitles.tabla_cometa.truco": "Board trick",
  "subtitles.tabla_cometa.subir": "Board ignites",
- "subtitles.tabla_cometa.guardar": "Board fades"
+ "subtitles.tabla_cometa.guardar": "Board fades",
+ "tabla_cometa.teclas1": "W go · W + %1$s fast · S brake · A/D or mouse turn",
+ "tabla_cometa.teclas2": "%1$s up · %2$s down",
+ "tabla_cometa.teclas3": "%1$s trick · %2$s sit · %3$s hop off"
 }
