@@ -28,7 +28,7 @@ public final class Capturas implements FabricClientGameTest {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/time set 2500"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
-            craftear(); parpadeo(); afuera(); tunel(); vueltas(); pozo(); obstaculos(); liquidos(); arena(); cofre(); lleno(); modos(); monstruos(); bajar(); guardado(); chico(); golpear(); poner(); gigante(); doble();
+            craftear(); afuera(); tunel(); vueltas(); pozo(); obstaculos(); liquidos(); arena(); cofre(); lleno(); modos(); monstruos(); bajar(); guardado(); chico(); golpear(); poner(); gigante(); doble(); parpadeo();
             System.err.println("[Taladro] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal + " controles");
         }
     }
