@@ -1,5 +1,5 @@
-name: taladradora-firmas
-on: { push: { branches: [taladradora-firmas] } }
+name: tabla-firmas
+on: { push: { branches: [tabla-firmas] } }
 permissions: { contents: write }
 jobs:
   firmas:
@@ -12,13 +12,12 @@ jobs:
         env: { TOKEN: "${{ github.token }}" }
         run: |
           set +e; chmod +x gradlew; mkdir -p salida
-          for l in fabric neoforge forge; do ./gradlew -p $l rutas --no-configuration-cache --stacktrace > salida/registro-$l.txt 2>&1; done
+          for l in fabric neoforge forge; do ./gradlew -p $l rutas --no-configuration-cache --stacktrace > salida/registro-$l.txt 2>&1; tr ':' '\n' < $l/rutas.txt | xargs -n1 basename > salida/rutas-$l.txt; done
           F="$(cat fabric/rutas.txt)"; N="$(cat neoforge/rutas.txt)"; O="$(cat forge/rutas.txt)"
           for c in $(cat clases.txt); do echo "#### $c"; javap -protected -cp "$F" "net.minecraft.$c" 2>&1; done > salida/firmas.txt
-          { for c in net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents 'net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Before' 'net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$After'; do echo "#### $c"; javap -protected -cp "$F" "$c"; done
-            echo "#### NEO"; for c in net.neoforged.neoforge.common.CommonHooks net.neoforged.neoforge.event.EventHooks net.neoforged.neoforge.event.level.BlockEvent 'net.neoforged.neoforge.event.level.BlockEvent$BreakEvent' net.neoforged.neoforge.event.level.block.BreakBlockEvent; do echo "#### $c"; javap -protected -cp "$N" "$c"; done
-            echo "#### FORGE"; for c in net.minecraftforge.common.ForgeHooks net.minecraftforge.event.ForgeEventFactory net.minecraftforge.event.level.BlockEvent 'net.minecraftforge.event.level.BlockEvent$BreakEvent'; do echo "#### $c"; javap -protected -cp "$O" "$c"; done; } > salida/cargadores.txt 2>&1
-          for m in destroyBlock; do echo "#### $m"; javap -c -p -cp "$F" net.minecraft.server.level.ServerPlayerGameMode | grep -A120 " $m(" | grep -E "invoke|$m"; done > salida/codigo.txt
-          javap -c -p -cp "$N" net.minecraft.server.level.ServerPlayerGameMode | grep -A60 " destroyBlock(" | grep -E "invoke" >> salida/codigo.txt; echo "### forge" >> salida/codigo.txt; javap -c -p -cp "$O" net.minecraft.server.level.ServerPlayerGameMode | grep -A60 " destroyBlock(" | grep -E "invoke" >> salida/codigo.txt
+          ver() { local cp="$1" c="$2" m="$3"; echo "#### $c.$m"; javap -c -p -cp "$cp" "net.minecraft.$c" | awk -v m=" $m(" '/^  [a-z].*\(/{p=index($0,m)>0} p'; }
+          { ver "$F" client.model.HumanoidModel setupAnim; ver "$F" client.model.HumanoidModel translateToHand; ver "$F" client.model.player.PlayerModel setupAnim; ver "$F" client.model.player.PlayerModel translateToHand; ver "$F" client.renderer.entity.player.AvatarRenderer setupRotations; ver "$F" client.renderer.entity.player.AvatarRenderer extractRenderState; ver "$F" client.renderer.entity.player.AvatarRenderer '<init>'; ver "$F" client.renderer.entity.LivingEntityRenderer submit; ver "$F" client.renderer.entity.LivingEntityRenderer setupRotations; ver "$F" client.renderer.entity.LivingEntityRenderer extractRenderState; ver "$F" client.player.AbstractClientPlayer getFieldOfViewModifier; ver "$F" client.renderer.entity.layers.ItemInHandLayer submit; ver "$F" client.renderer.entity.layers.ItemInHandLayer submitArmWithItem; } > salida/dibujo.txt 2>&1
+          { ver "$F" server.network.ServerGamePacketListenerImpl handleMoveVehicle; ver "$F" server.network.ServerGamePacketListenerImpl tick; ver "$F" world.entity.vehicle.boat.AbstractBoat tick; ver "$F" world.entity.Entity isLocalInstanceAuthoritative; ver "$F" world.entity.Entity isLocalClientAuthoritative; ver "$F" world.entity.Entity isClientAuthoritative; ver "$F" world.entity.Entity getControllingPassenger; ver "$F" world.entity.Entity rideTick; ver "$F" world.entity.Entity refreshDimensions; ver "$F" world.entity.Entity moveOrInterpolateTo; ver "$F" client.player.LocalPlayer rideTick; ver "$F" client.player.LocalPlayer tick; ver "$F" client.player.LocalPlayer sendPosition; ver "$F" world.entity.player.Player rideTick; ver "$F" world.entity.player.Player wantsToStopRiding; } > salida/vehiculo.txt 2>&1
+          { ver "$N" client.renderer.entity.player.AvatarRenderer '<init>'; ver "$O" client.renderer.entity.player.AvatarRenderer '<init>'; for x in "$N" "$O"; do javap -protected -cp "$x" net.minecraft.client.model.HumanoidModel net.minecraft.client.renderer.entity.player.AvatarRenderer; javap -cp "$x" org.spongepowered.asm.mixin.Mixin org.spongepowered.asm.mixin.injection.Inject; done; } > salida/otros.txt 2>&1
           cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm firmas
-          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:taladradora-firmas-salida
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:tabla-firmas-salida
