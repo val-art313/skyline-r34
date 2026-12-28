@@ -16,7 +16,7 @@ public final class Cinta {
     private void pon(Nodo m, double x, double y, double z, double lx, double ly, double lz, double ax, double ay, double az, float f) { m.x = x; m.y = y; m.z = z; m.lx = lx; m.ly = ly; m.lz = lz; m.ax = ax; m.ay = ay; m.az = az; m.f = m.fo = f; m.u = corre; }
     private static double dist(Nodo a, double x, double y, double z) { x -= a.x; y -= a.y; z -= a.z; return x * x + y * y + z * z; }
 
-    private static final int[][] FUEGO = {{255, 226, 120}, {255, 178, 26}, {255, 134, 4}, {255, 96, 0}, {240, 58, 0}};
+    private static final int[][] FUEGO = {{255, 190, 62}, {255, 146, 14}, {255, 110, 2}, {255, 78, 0}, {236, 46, 0}};
     static int color(float t, float a) { t = Math.max(0, Math.min(.9999F, t)) * 4; int k = (int) t; t -= k; int c = Math.max(0, Math.min(255, (int) (a * 255))) << 24; for (int q = 0; q < 3; q++) c |= (int) (FUEGO[k][q] + (FUEGO[k + 1][q] - FUEGO[k][q]) * t) << 16 - q * 8; return c; }
 
     /**
