@@ -43,6 +43,7 @@ public final class CometaClient {
             else if (t == null) { if (camara != null && m.options.getCameraType() == CameraType.THIRD_PERSON_BACK) m.options.setCameraType(camara); camara = null; sentado = false; } mia = t; }
         vistaO = vista; if (p == null || m.level == null) { vista = vistaO = 0; return; } if (m.isPaused()) return;
         if (t != null && ayuda < 200) { if (ayuda == 0) p.sendOverlayMessage(Component.translatable("tabla_cometa.teclas1", m.options.keySprint.getTranslatedKeyMessage())); else if (ayuda == 65) p.sendOverlayMessage(Component.translatable("tabla_cometa.teclas2", m.options.keyJump.getTranslatedKeyMessage(), bajar.getTranslatedKeyMessage())); else if (ayuda == 130) p.sendOverlayMessage(Component.translatable("tabla_cometa.teclas3", truco.getTranslatedKeyMessage(), sentarse.getTranslatedKeyMessage(), m.options.keyShift.getTranslatedKeyMessage())); ayuda++; }
+        if (t != null) { float gv = t.giraVista(); if (gv != 0) p.setYRot(p.getYRot() + gv); }
         if (t != null) { Dibujo d = dibujo(t); vista += (d.animo.fuerza() - vista) * .15F; if (ks && t.vuelo().vel < .3) sentado = !sentado;
             if (kt && d.trucoActual() == 0) { sentado = false; int q = m.options.keyLeft.isDown() ? Animo.TONEL_IZQ : m.options.keyRight.isDown() ? Animo.TONEL_DER : new int[]{Animo.VOLTERETA, Animo.REMOLINO, Animo.PINO}[vuelta++ % 3]; Cometa.alServidor.accept(new Orden(Orden.TRUCO, q)); } }
         else { vista += -vista * .25F; if (kl && !p.isPassenger()) Cometa.alServidor.accept(new Orden(Orden.LLAMAR, 0)); }

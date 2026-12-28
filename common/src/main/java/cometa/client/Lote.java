@@ -13,6 +13,8 @@ final class Lote {
         if ((n + 1) * 5 > f.length) { f = Arrays.copyOf(f, f.length * 2); i = Arrays.copyOf(i, i.length * 2); }
         int a = n * 5, b = n * 2; f[a] = (float) x; f[a + 1] = (float) y; f[a + 2] = (float) z; f[a + 3] = u; f[a + 4] = v; i[b] = color; i[b + 1] = luz; n++;
     }
+    /** Repite cada cuadrado dado vuelta. */
+    void dosCaras() { int m = n - n % 4; for (int q = 0; q < m; q += 4) for (int k = 3; k >= 0; k--) { int a = (q + k) * 5, b = (q + k) * 2; add(f[a], f[a + 1], f[a + 2], f[a + 3], f[a + 4], i[b], i[b + 1]); } }
     /** La normal siempre es "para arriba": asi el juego no agrega sombra propia, que ya viene en el reflejo. */
     void draw(PoseStack.Pose pose, VertexConsumer out) {
         Matrix4fc m = pose.pose(); int q = n - n % 4; float nx = m.m10(), ny = m.m11(), nz = m.m12();

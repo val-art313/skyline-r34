@@ -48,7 +48,8 @@ public class Tabla extends Entity {
     /** Lo completa el cliente: animacion, estela, sonidos y particulas. */ public static java.util.function.Consumer<Tabla> enCliente = t -> { };
 
     /** Lo que se dibuja (solo en el cliente). */ public Object dibujo;
-    private final Vuelo vuelo = new Vuelo(); private final Vuelo.Teclas teclas = new Vuelo.Teclas(); private UUID duenio; private int llamada, choque; private Vec3 puesto, meta, suave, antes; private float metaGiro;
+    private final Vuelo vuelo = new Vuelo(); private final Vuelo.Teclas teclas = new Vuelo.Teclas(); private UUID duenio; private int llamada, choque; private Vec3 puesto, meta, suave, antes; private float metaGiro, giraVista;
+    /** Lo que A y D giran la vista en este tick. Se aplica al final del tick: si se hace antes, el juego olvida el angulo anterior y la camara avanza a saltos. */ public float giraVista() { float g = giraVista; giraVista = 0; return g; }
 
     public Tabla(EntityType<? extends Tabla> tipo, Level nivel) { super(tipo, nivel); setNoGravity(true); }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { b.define(MARCHA, 0); b.define(TRUCO, 0); }
@@ -74,7 +75,7 @@ public class Tabla extends Entity {
     /** En el juego de quien maneja. */
     private void manejar() {
         puesto = null; teclas.limpiar(); mando.leer(this, teclas); Entity p = getFirstPassenger(); if (p == null) return;
-        entorno(vuelo); vuelo.tick(teclas, p.getYRot(), p.getXRot(), getYRot()); if (vuelo.gira != 0) { p.setYRot(p.getYRot() + vuelo.gira); }
+        entorno(vuelo); vuelo.tick(teclas, p.getYRot(), p.getXRot(), getYRot()); giraVista = vuelo.gira;
         setYRot(vuelo.giro); setXRot(0); Vec3 v = new Vec3(vuelo.vx, vuelo.vy, vuelo.vz); setDeltaMovement(v); Vec3 a = position(); move(MoverType.SELF, v); Vec3 real = position().subtract(a); vuelo.choco(real.x, real.y, real.z);
     }
     /** Mira el piso, el agua y si hay un escalon adelante. */

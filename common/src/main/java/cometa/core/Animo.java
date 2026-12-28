@@ -8,14 +8,14 @@ public final class Animo {
 
     /** Lo que pasa en este tick: velocidades en bloques por tick, giro en grados por tick (positivo = derecha). */
     public static final class Datos { public float avance, sube, giro; public boolean turbo, freno, sentado, alguien, acelera; public int truco, desdeTruco; }
-    private final float[][] pose = {Pose.QUIETO.clone(), Pose.QUIETO.clone()}; private final float[] rolido = new float[2], cabeceo = new float[2], reloj = new float[2]; private final int[] arriba = {99, 99}; private float vel, curva, sube, freno, turbo; private int truco, t, quieto; private boolean habia;
+    private final float[][] pose = {Pose.QUIETO.clone(), Pose.QUIETO.clone()}; private final float[] rolido = new float[2], cabeceo = new float[2], reloj = new float[2]; private final int[] arriba = {99, 99}; private float velO, turboO, vel, curva, sube, freno, turbo; private int truco, t, quieto; private boolean habia;
     /** Cuanto de rapido va, de 0 a 1; lo usan la estela y los sonidos. */ public float fuerza() { return Math.min(1, Math.max(0, (vel - .35F) / 1.3F)); }
-    public float vel() { return vel; } public float curva() { return curva; } public float frena() { return freno; }
+    public float vel() { return vel; } /** Lo mismo entre dos ticks, para que no cambie a saltos. */ public float vel(float p) { return velO + (vel - velO) * p; } public float fuerza(float p) { return Math.min(1, Math.max(0, (vel(p) - .35F) / 1.3F)); } public float curva() { return curva; } public float frena() { return freno; }
 
     public void tick(Datos d) {
         pose[0] = pose[1]; rolido[0] = rolido[1]; cabeceo[0] = cabeceo[1]; reloj[0] = reloj[1]; reloj[1]++; arriba[0] = arriba[1];
         if (d.alguien && !habia) arriba[0] = arriba[1] = 0; else if (arriba[1] < 99) arriba[1]++; habia = d.alguien; truco = d.truco; t = d.desdeTruco;
-        vel += (Math.abs(d.avance) - vel) * .3F; curva += (Math.max(-1, Math.min(1, d.giro / 6.5F)) - curva) * .28F; sube += (Math.max(-1, Math.min(1, d.sube / .55F)) - sube) * .25F; freno += ((d.freno && vel > .25F ? 1 : 0) - freno) * (d.freno ? .35F : .22F); turbo += ((d.turbo && vel > .9F ? 1 : 0) - turbo) * .16F;
+        velO = vel; turboO = turbo; vel += (Math.abs(d.avance) - vel) * .3F; curva += (Math.max(-1, Math.min(1, d.giro / 6.5F)) - curva) * .28F; sube += (Math.max(-1, Math.min(1, d.sube / .55F)) - sube) * .25F; freno += ((d.freno && vel > .25F ? 1 : 0) - freno) * (d.freno ? .35F : .22F); turbo += ((d.turbo && vel > .9F ? 1 : 0) - turbo) * .16F;
         boolean para = vel < .04F && Math.abs(sube) < .08F && Math.abs(curva) < .1F && truco == 0; quieto = para ? quieto + 1 : 0;
         float[] q; if (d.sentado && vel < .5F) q = Pose.SENTADO; else if (vel < .5F) q = Pose.mezcla(quieto > 140 && (quieto / 220) % 2 == 0 ? Pose.CRUZADO : Pose.QUIETO, Pose.LENTO, suave(vel / .32F)); else q = Pose.mezcla(Pose.mezcla(Pose.LENTO, Pose.RAPIDO, suave((vel - .5F) / .55F)), Pose.TURBO, turbo);
         q = q.clone(); boolean sentado = d.sentado && vel < .5F; if (freno > .02F && !sentado) q = Pose.mezcla(q, Pose.FRENO, freno);
@@ -36,10 +36,10 @@ public final class Animo {
         /** Las piezas del modelo del jugador. */ public void figura(float mirada, float altura, float[] o) { float a = pose[Pose.ALZA]; pose[Pose.ALZA] = a + alza; Pose.armar(pose, mirada, altura, cuerpo.alModelo(), cx * PX, -cy * PX, -cz * PX, o); pose[Pose.ALZA] = a; }
     }
     public void cuadro(float pt, Cuadro c) {
-        for (int k = 0; k < Pose.N; k++) c.pose[k] = pose[0][k] + (pose[1][k] - pose[0][k]) * pt; float r = entre(reloj, pt), calma = 1 - Math.min(1, vel / .8F);
-        float flota = (float) Math.sin(r * .09F) * (.022F + .03F * calma), tiembla = turbo * (float) Math.sin(r * 2.7F) * .006F, balanceo = (float) Math.sin(r * .063F) * 2.6F * calma;
+        for (int k = 0; k < Pose.N; k++) c.pose[k] = pose[0][k] + (pose[1][k] - pose[0][k]) * pt; float r = entre(reloj, pt), calma = 1 - Math.min(1, vel(pt) / .8F), brio = turboO + (turbo - turboO) * pt;
+        float flota = (float) Math.sin(r * .09F) * (.022F + .03F * calma), tiembla = brio * (float) Math.sin(r * 2.7F) * .006F, balanceo = (float) Math.sin(r * .063F) * 2.6F * calma;
         // respira y se balancea apenas
-        float s = (float) Math.sin(r * .09F + .8F), viento = (float) Math.sin(r * 1.25F) * fuerza(); if (c.pose[Pose.FIJA] < .5F) { c.pose[Pose.TORSO] += s * 1.6F * calma + viento * .7F; c.pose[Pose.BRAZO_D + 2] += s * 2.6F * calma + viento * 2.4F; c.pose[Pose.BRAZO_I + 2] -= s * 2.6F * calma + viento * 1.8F; } else if (c.pose[Pose.ALTURA] > 15) { float pat = (float) Math.sin(r * .11F) * 2.2F; c.pose[Pose.IZQ + 2] += pat; c.pose[Pose.DER + 2] -= pat; }
+        float s = (float) Math.sin(r * .09F + .8F), viento = (float) Math.sin(r * 1.25F) * fuerza(pt); if (c.pose[Pose.FIJA] < .5F) { c.pose[Pose.TORSO] += s * 1.6F * calma + viento * .7F; c.pose[Pose.BRAZO_D + 2] += s * 2.6F * calma + viento * 2.4F; c.pose[Pose.BRAZO_I + 2] -= s * 2.6F * calma + viento * 1.8F; } else if (c.pose[Pose.ALTURA] > 15) { float pat = (float) Math.sin(r * .11F) * 2.2F; c.pose[Pose.IZQ + 2] += pat; c.pose[Pose.DER + 2] -= pat; }
         Giro inclina = Giro.x(-entre(cabeceo, pt)).por(Giro.z(entre(rolido, pt) + balanceo)); float x = 0, y = flota + tiembla, z = 0; Giro g = inclina; Giro propia = Giro.NADA; c.alza = 0;
         if (truco != 0) { float f = Math.max(0, Math.min(1, (t - 1 + pt) / dura(truco))), k = suave(f), h = .8F; Giro v = null;
             if (truco == VOLTERETA) v = Giro.x(-360 * k); else if (truco == TONEL_IZQ) v = Giro.z(-360 * k); else if (truco == TONEL_DER) v = Giro.z(360 * k); else if (truco == REMOLINO) { float j = Math.max(0, Math.min(1, (f - .08F) / .8F)); propia = Giro.y(360 * suave(j)); c.alza = 15 * 4 * j * (1 - j); } else if (truco == PINO) y += .03F * (float) Math.sin(f * 40);

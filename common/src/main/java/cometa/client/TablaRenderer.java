@@ -28,15 +28,16 @@ public class TablaRenderer extends EntityRenderer<Tabla, TablaState> {
     @Override public void extractRenderState(Tabla e, TablaState s, float pt) { super.extractRenderState(e, s, pt); s.dibujo = CometaClient.dibujo(e); s.pt = pt; s.giro = Mth.rotLerp(pt, e.yRotO, e.getYRot()); s.dibujo.animo.cuadro(pt, s.cuadro); }
 
     @Override public void submit(TablaState s, PoseStack p, SubmitNodeCollector out, CameraRenderState camara) {
-        super.submit(s, p, out, camara); float f = s.dibujo.fuerza(); p.pushPose(); p.translate(0, (float) Tabla.CENTRO, 0); p.mulPose(new Matrix4f().rotationY((float) Math.toRadians(-s.giro))); p.translate(s.cuadro.tx, s.cuadro.ty, s.cuadro.tz); tabla(p, out, s.cuadro.tabla, 1, s.lightCoords, .72F + .28F * f + (float) Math.sin(s.ageInTicks * .11F) * .13F * (1 - f)); p.popPose();
+        super.submit(s, p, out, camara); float f = s.dibujo.fuerza(s.pt); p.pushPose(); p.translate(0, (float) Tabla.CENTRO, 0); p.mulPose(new Matrix4f().rotationY((float) Math.toRadians(-s.giro))); p.translate(s.cuadro.tx, s.cuadro.ty, s.cuadro.tz); tabla(p, out, s.cuadro.tabla, 1, s.lightCoords, .72F + .28F * f + (float) Math.sin(s.ageInTicks * .11F) * .13F * (1 - f)); p.popPose();
         double[][] m = Dibujo.marco(s.cuadro, s.x, s.y + Tabla.CENTRO, s.z, s.giro); Lote l = new Lote(); s.dibujo.cinta.dibujar(m[0], m[1], m[2], f, s.pt, s.ageInTicks, camara.pos.x, camara.pos.y, camara.pos.z, s.x, s.y, s.z, (x, y, z, u, v, c) -> l.add(x, y, z, u, v, c, LightCoordsUtil.FULL_BRIGHT));
-        // las dos caras: segun de donde se mire, una de las dos es la que se ve
-        caras = l.n; if (l.n >= 4) out.order(2).submitCustomGeometry(p, RenderTypes.entityTranslucentEmissive(ESTELA), l::draw);
+        // con "eyes" las capas se suman sin taparse entre ellas (antes se peleaban por cual iba adelante, y al girar titilaban); a cambio cada cara se ve de un solo lado, por eso van las dos
+        l.dosCaras();
+        caras = l.n; if (l.n >= 4) out.order(2).submitCustomGeometry(p, RenderTypes.eyes(ESTELA), l::draw);
     }
     /** La tabla sola, tambien para la mano. */
     static void tabla(PoseStack p, SubmitNodeCollector out, Giro g, float escala, int luz, float brillo) {
         Matrix4f r = new Matrix4f(g.a, g.d, g.g, 0, g.b, g.e, g.h, 0, g.c, g.f, g.i, 0, 0, 0, 0, 1).scale(escala); Malla[] m = Malla.todas(); int a = Math.max(0, Math.min(255, (int) (brillo * 255)));
-        out.submitCustomGeometry(p, RenderTypes.entityCutout(PIEL), (q, v) -> dibujar(m[Malla.CUERPO], q, r, v, luz, -1)); out.order(1).submitCustomGeometry(p, RenderTypes.entityTranslucentEmissive(BRILLO), (q, v) -> dibujar(m[Malla.BRILLO], q, r, v, LightCoordsUtil.FULL_BRIGHT, a << 24 | 0xFFFFFF));
+        out.submitCustomGeometry(p, RenderTypes.entityCutout(PIEL), (q, v) -> dibujar(m[Malla.CUERPO], q, r, v, luz, -1)); out.order(1).submitCustomGeometry(p, RenderTypes.eyes(BRILLO), (q, v) -> dibujar(m[Malla.BRILLO], q, r, v, LightCoordsUtil.FULL_BRIGHT, a << 24 | 0xFFFFFF));
     }
     private static void dibujar(Malla malla, PoseStack.Pose pose, Matrix4f propia, VertexConsumer out, int luz, int color) {
         Matrix4f m = new Matrix4f(pose.pose()).mul(propia); float[] v = malla.v; char[] i = malla.i; float k = 1 / (float) Math.sqrt(m.m00() * m.m00() + m.m01() * m.m01() + m.m02() * m.m02());

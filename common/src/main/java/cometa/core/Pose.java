@@ -36,7 +36,7 @@ public final class Pose {
         poner(o, 1, base, nx, ny - dy, nz, tx, ty, tz, base.por(torso));
         for (int l = 0; l < 2; l++) { float s = l == 0 ? -5 : 5; int b = l == 0 ? BRAZO_D : BRAZO_I; poner(o, 2 + l, base, nx + torso.px(s, 2, 0), ny + torso.py(s, 2, 0) - dy, nz + torso.pz(s, 2, 0), tx, ty, tz, base.por(torso).por(Giro.zyx(p[b], p[b + 1], p[b + 2]))); }
         // la cabeza mira adonde mira el jugador, hasta donde da el cuello
-        float cuello = Math.max(-88, Math.min(88, envolver(mirada - p[GIRO]))); poner(o, 0, base, nx, ny - dy, nz, tx, ty, tz, base.por(Giro.y(cuello)).por(Giro.zyx(Math.max(-60, Math.min(60, altura)) + p[CABEZA], p[CABEZA + 1], p[CABEZA + 2])));
+        float cuello = Math.max(-88, Math.min(88, envolver(mirada) - p[GIRO])); poner(o, 0, base, nx, ny - dy, nz, tx, ty, tz, base.por(Giro.y(cuello)).por(Giro.zyx(Math.max(-60, Math.min(60, altura)) + p[CABEZA], p[CABEZA + 1], p[CABEZA + 2])));
         for (int l = 0; l < 2; l++) { float s = l == 0 ? -1.9F : 1.9F; int b = l == 0 ? DER : IZQ; float hx = cx + s, x = p[b] - hx, y = p[b + 1] - cy, z = p[b + 2] - cz, n = (float) Math.sqrt(x * x + y * y + z * z); if (n < .01F) n = 1; x /= n; y /= n; z /= n;
             float rx = (float) Math.toDegrees(Math.asin(Math.max(-1, Math.min(1, z)))), rz = (float) Math.toDegrees(Math.atan2(-x, y)); poner(o, 4 + l, base, hx, cy - dy, cz, tx, ty, tz, base.por(Giro.z(rz)).por(Giro.x(rx))); }
     }
