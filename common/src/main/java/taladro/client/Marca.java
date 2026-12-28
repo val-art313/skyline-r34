@@ -19,12 +19,12 @@ public final class Marca {
     /** Una cara a la vista: bloque, lado y si es irrompible. */ private record Cara(int x, int y, int z, Direction d, boolean dura) { }
     /** Modo de poner: en verde, los bloques del piso que se van a cambiar; apenas marcados, los que ya son iguales. */ private final boolean pone; public int iguales;
     /** Taladrando: la cuadricula avanza pareja con la maquina en vez de saltar de capa en capa (saltando, titila). */ public boolean plano; private int[][] celdas; private Direction dir, lado, arriba;
-    private final List<Cara> caras = new ArrayList<>(), suelo = new ArrayList<>(); public final List<BlockPos> bloques = new ArrayList<>(); public int duros; private final int ancho, alto; private final Vec3 a, b;  private final boolean prendida; public final BlockPos origen;
+    private final List<Cara> caras = new ArrayList<>(), suelo = new ArrayList<>(); public final List<BlockPos> bloques = new ArrayList<>(); public int duros; public final boolean hondo; private final int ancho, alto; private final Vec3 a, b;  private final boolean prendida; public final BlockPos origen;
 
     Marca(Taladradora t) {
-        Level l = t.level(); ancho = t.modo().ancho(); alto = t.modo().alto(); pone = t.modo().pone(); if (pone) {
+        Level l = t.level(); ancho = t.modo().ancho(); alto = t.modo().alto(); pone = t.modo().pone(); hondo = t.modo().hondo(); if (pone) {
             prendida = t.es(Taladradora.PONE); origen = t.blockPosition(); a = b = Vec3.ZERO; var m = TaladroClient.material(t); if (!Pista.sirve(m)) return;
-            for (BlockPos p : Pista.piso(l, t.position(), t.giro, Pista.DESDE, Pista.VISTA)) { boolean igual = l.getBlockState(p).is(m.getBlock()); if (igual) iguales++; else bloques.add(p); caras.add(new Cara(p.getX() - origen.getX(), p.getY() - origen.getY(), p.getZ() - origen.getZ(), Direction.UP, igual)); } return;
+            for (BlockPos p : Pista.piso(l, t.position(), t.giro, Pista.DESDE, Pista.VISTA, t.modo())) { boolean igual = hondo ? Pista.hecha(l, p, m) : l.getBlockState(p).is(m.getBlock()); if (igual) iguales++; else bloques.add(p); caras.add(new Cara(p.getX() - origen.getX(), p.getY() - origen.getY(), p.getZ() - origen.getZ(), Direction.UP, igual)); } return;
         }
         Zona z = t.zona(); prendida = t.es(Taladradora.PRENDIDA); origen = t.blockPosition(); LongOpenHashSet todos = new LongOpenHashSet(); List<Boolean> dura = new ArrayList<>(); int w = z.modo.ancho(), h = z.modo.alto(), fin = z.proxima(l);
         plano = prendida && t.es(Taladradora.LISTA); int marcar = z.modo.gigante() && prendida ? fin + 1 : fin; // los gigantes rompen la capa por partes: donde ya no esta, se ve la siguiente
@@ -63,6 +63,11 @@ public final class Marca {
     /** Andando con la broca apagada: un marco del tamano del corte que acompana a la maquina. */
     void suelto(PoseStack.Pose q, VertexConsumer v, float lejos, float eje, float alfa) {
         if (pone) return; int c = 0xFFD36B | (int) (150 * alfa) << 24; float g = .03F, x = ancho / 2F, y0 = -eje + .04F, y1 = y0 + alto; caja(q, v, -x - g, y0, lejos - g, -x + g, y1, lejos + g, c); caja(q, v, x - g, y0, lejos - g, x + g, y1, lejos + g, c); caja(q, v, -x, y0 - g, lejos - g, x, y0 + g, lejos + g, c); caja(q, v, -x, y1 - g, lejos - g, x, y1 + g, lejos + g, c);
+    }
+    /** Hasta donde rellena para abajo: el contorno de la tierra que va a poner, visto a traves del piso. Va pegado a la maquina para que no titile. */
+    void profundo(PoseStack.Pose q, VertexConsumer v, float eje) {
+        int c = (prendida ? 0x5CFF6A : 0xB8F09A) | 0x90000000; float g = .03F, x = .5F, y0 = -eje - Pista.HONDO, y1 = -eje, z0 = (float) Pista.DESDE, z1 = (float) Pista.VISTA;
+        for (float a : new float[]{-x, x}) { caja(q, v, a - g, y0 - g, z0, a + g, y0 + g, z1, c); for (float z : new float[]{z0, z1}) caja(q, v, a - g, y0, z - g, a + g, y1, z + g, c); } for (float z : new float[]{z0, z1}) caja(q, v, -x, y0 - g, z - g, x, y0 + g, z + g, c);
     }
     private static void cuadro(PoseStack.Pose q, VertexConsumer v, Cara c, float e, float u0, float w0, float u1, float w1, int color) {
         float[][] p = {{u0, w0}, {u1, w0}, {u1, w1}, {u0, w1}}; Direction d = c.d; boolean mas = d.getAxisDirection() == Direction.AxisDirection.POSITIVE, vuelta = d.getAxis() == Direction.Axis.Y ? mas : !mas; float n = mas ? 1 + e : -e;

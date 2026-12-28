@@ -153,7 +153,7 @@ public class Taladradora extends Entity {
         int lado = (in.right() ? 1 : 0) - (in.left() ? 1 : 0); if (lado != 0) { float g2 = Mth.wrapDegrees(g + lado * 4F); if (cabe(x, y, z, g2)) g = g2; else for (double k : new double[]{.25, -.25}) { Vec3 v = girar(0, k, g); if (cabe(x + v.x, y, z + v.z, g2)) { x += v.x; z += v.z; g = g2; break; } } }
         if (lado != 0) enderezar = false; else if (es(PONE)) { // la franja sale derecha: se acomoda sola al norte, sur, este u oeste si esta cerca, y al borde de los bloques
             float q = Math.round(g / 90) * 90F, falta = Mth.wrapDegrees(q - g); if (Math.abs(falta) > (enderezar ? 46 : 8)) falta = 0; else if (falta != 0) { float g2 = Math.abs(falta) <= 3 ? Mth.wrapDegrees(q) : Mth.wrapDegrees(g + Math.signum(falta) * 3); if (cabe(x, y, z, g2)) g = g2; }
-            if (falta == 0 && Mth.wrapDegrees(q - g) == 0) { enderezar = false; if (Direction.fromYRot(g).getAxis() == Direction.Axis.Z) { double a = acercar(x, Math.round(x), .1); if (a != x && cabe(a, y, z, g)) x = a; } else { double a = acercar(z, Math.round(z), .1); if (a != z && cabe(x, y, a, g)) z = a; } }
+            if (falta == 0 && Mth.wrapDegrees(q - g) == 0) { enderezar = false; if (Direction.fromYRot(g).getAxis() == Direction.Axis.Z) { double a = acercar(x, medio(x), .1); if (a != x && cabe(a, y, z, g)) x = a; } else { double a = acercar(z, medio(z), .1); if (a != z && cabe(x, y, a, g)) z = a; } }
         }
         double quiere = in.forward() ? RAPIDO : in.backward() ? -.28 : 0; vel += (quiere - vel) * .16; if (Math.abs(vel) < .004) vel = 0;
         if (vel != 0) { Vec3 v = girar(0, vel, g); if (cabe(x + v.x, y, z + v.z, g)) { x += v.x; z += v.z; } else if (cabe(x + v.x, y + 1.06, z + v.z, g) && cabe(x, y + .36, z, g)) { y += .36; trepa = true; caida = 0; } else if (cabe(x + v.x, y, z, g)) x += v.x; else if (cabe(x, y, z + v.z, g)) z += v.z; else vel = 0; }
@@ -171,8 +171,8 @@ public class Taladradora extends Entity {
         es(LISTA, true); es(GIRA, false); vel = caida = 0; avance(0); van = 0; soltar(n); n.playSound(null, getX(), getY() + eje, getZ(), Taladros.sonido("apagado"), SoundSource.NEUTRAL, 1, 1);
     }
     public void cambiarModo(int m, ServerPlayer p) {
-        if (m < 0 || m >= Modo.TODOS.length || m == numeroModo()) return; if (es(PRENDIDA) && m == Modo.PONER) { alternar(p); if (es(PRENDIDA)) return; } if (es(PONE)) parar(n()); if (es(PRENDIDA)) { pedir(direccion(entityData.get(DIR)), frente(), m, p, false); return; }
-        int antes = numeroModo(); entityData.set(MODO, m); if (entra()) return; double y = getY(); for (double d : new double[]{.5, 1}) { setPos(getX(), y + d, getZ()); if (entra()) return; } setPos(getX(), y, getZ()); entityData.set(MODO, antes); aviso(p, m == Modo.PONER ? "sin_lugar_modo" : "agrandar");
+        if (m < 0 || m >= Modo.TODOS.length || m == numeroModo()) return; if (es(PRENDIDA) && Modo.de(m).pone()) { alternar(p); if (es(PRENDIDA)) return; } if (es(PONE)) parar(n()); if (es(PRENDIDA)) { pedir(direccion(entityData.get(DIR)), frente(), m, p, false); return; }
+        int antes = numeroModo(); entityData.set(MODO, m); if (m == Modo.HONDO) entityData.set(MATERIAL, Block.getId(Blocks.GRASS_BLOCK.defaultBlockState())); /* este modo arranca siempre con cesped */ if (entra()) return; double y = getY(); for (double d : new double[]{.5, 1}) { setPos(getX(), y + d, getZ()); if (entra()) return; } setPos(getX(), y, getZ()); entityData.set(MODO, antes); aviso(p, Modo.de(m).pone() ? "sin_lugar_modo" : "agrandar");
     }
     // ------------------------------------------------------------------------------------------------ poner bloques
     /** Empieza o termina de poner. El bloque sale de la mano; con la mano vacia sigue con el que ya estaba cargado (cesped, si es nueva). */
@@ -187,13 +187,15 @@ public class Taladradora extends Entity {
     private void parar(ServerLevel n) { es(PONE, false); enderezar = false; soltar(n); n.playSound(null, getX(), getY() + eje, getZ(), Taladros.sonido("apagado"), SoundSource.NEUTRAL, .8F, 1.2F); }
     /** Cambia los bloques del piso que quedaron adelante. Los comunes salen todos de un solo bloque; los valiosos se gastan del inventario. */
     private void poner(ServerLevel n, ServerPlayer p) {
-        if (!p.mayBuild()) { parar(n); return; } colocar(n, p, Pista.piso(n, position(), entityData.get(GIRO), Pista.DESDE, Pista.HASTA)); }
-    private void colocar(ServerLevel n, ServerPlayer p, List<BlockPos> donde) {
+        if (!p.mayBuild()) { parar(n); return; } List<BlockPos> f = Pista.piso(n, position(), entityData.get(GIRO), Pista.DESDE, Pista.HASTA, modo()); if (!modo().hondo()) { colocar(n, p, f); return; }
+        java.util.Set<BlockPos> tapas = new java.util.HashSet<>(f); List<BlockPos> l = new ArrayList<>(); for (BlockPos b : f) l.addAll(Pista.columna(b)); BlockState m = material(); colocar(n, p, l, b -> Pista.en(m, tapas.contains(b))); }
+    private void colocar(ServerLevel n, ServerPlayer p, List<BlockPos> donde) { BlockState m = material(); colocar(n, p, donde, b -> m); }
+    private void colocar(ServerLevel n, ServerPlayer p, List<BlockPos> donde, java.util.function.Function<BlockPos, BlockState> cual) {
         BlockState m = material(); boolean gratis = p.hasInfiniteMaterials(), gasta = !gratis && m.is(Pista.VALIOSOS), caen = !gratis && n.getGameRules().get(GameRules.BLOCK_DROPS); ItemStack pico = new ItemStack(Items.DIAMOND_PICKAXE); List<ItemStack> botin = new ArrayList<>(); int k = 0;
         for (BlockPos b : donde) {
-            BlockState e = n.getBlockState(b); if (!Pista.cambia(n, b, e) || e.is(m.getBlock()) || vedados.contains(b.asLong())) continue; if (m.getBlock() instanceof FallingBlock && FallingBlock.isFree(n.getBlockState(b.below()))) continue; // la arena se caeria a la cueva
+            BlockState e = n.getBlockState(b), va = cual.apply(b); if (!Pista.cambia(n, b, e) || e.is(va.getBlock()) || vedados.contains(b.asLong())) continue; if (va.getBlock() instanceof FallingBlock && FallingBlock.isFree(n.getBlockState(b.below()))) continue; // la arena se caeria a la cueva
             if (!puede(n, p, b, e)) { aviso(p, "protegido"); continue; } if (gasta && !sacarUno(p, m)) { aviso(p, "sin_bloques"); if (es(PONE)) parar(n); else alternar(p); break; }
-            List<ItemStack> da = caen && !e.isAir() ? Block.getDrops(e, n, b, null, p, pico) : List.of(); if (!n.setBlock(b, m, 3)) { if (gasta) dar(n, p, new ItemStack(m.getBlock())); continue; } k++; for (ItemStack s : da) sumar(botin, s);
+            List<ItemStack> da = caen && !e.isAir() ? Block.getDrops(e, n, b, null, p, pico) : List.of(); if (!n.setBlock(b, va, 3)) { if (gasta) dar(n, p, new ItemStack(m.getBlock())); continue; } k++; for (ItemStack s : da) sumar(botin, s);
         }
         if (k == 0) return; entityData.set(PUESTOS, puestos += k); for (ItemStack s : botin) dar(n, p, s); if (tickCount - sonido >= 4) { sonido = tickCount; Vec3 o = adelante(Pista.DESDE); m.getSounds(n).placeSound().ifPresent(s -> n.playSound(null, o.x, getY(), o.z, s, SoundSource.BLOCKS, .8F, .8F + random.nextFloat() * .15F)); }
     }
@@ -209,6 +211,7 @@ public class Taladradora extends Entity {
     }
     private static float yaw(Direction f) { return f.toYRot(); }
     private static float cabeceo(Direction d) { return d == Direction.UP ? -90 : d == Direction.DOWN ? 90 : 0; }
+    /** El lugar mas cercano que deja la franja justa sobre los bloques: el borde si es par, el medio si es impar. */ private double medio(double a) { return modo().ancho() % 2 == 0 ? Math.round(a) : Math.floor(a) + .5; }
     private static double acercar(double a, double b, double k) { return Math.abs(b - a) <= k ? b : a + Math.signum(b - a) * k; }
 
     private void tunel(ServerLevel n, ServerPlayer p, Input in) {
@@ -281,7 +284,7 @@ public class Taladradora extends Entity {
     private void soltar(ServerLevel n) { for (ItemStack s : sobra) tirar(n, s); sobra.clear(); es(LLENO, false); }
     /** Con el inventario lleno, el modo gigante no deja tirada la piedra comun: serian miles de cosas en el piso. */
     private static final TagKey<Item> COMUNES = TagKey.create(Registries.ITEM, Taladros.id("comunes"));
-    private void tirar(ServerLevel n, ItemStack s) { if (modo().gigante() && s.is(COMUNES)) return; Vec3 a = adelante(-2.2 * modo().escala()); ItemEntity i = new ItemEntity(n, a.x, a.y - Math.min(.2, modo().alto() * .2), a.z, s, 0, 0, 0); i.setPickUpDelay(40); n.addFreshEntity(i); }
+    private void tirar(ServerLevel n, ItemStack s) { if ((modo().gigante() || modo().hondo()) && s.is(COMUNES)) return; Vec3 a = adelante(-2.2 * modo().escala()); ItemEntity i = new ItemEntity(n, a.x, a.y - Math.min(.2, modo().alto() * .2), a.z, s, 0, 0, 0); i.setPickUpDelay(40); n.addFreshEntity(i); }
     /** Junta lo que suelten los cofres y lo que quede suelto alrededor. */
     private void juntar(ServerLevel n, ServerPlayer p) { if (es(LLENO) || tickCount % 3 != 0) return; for (ItemEntity i : n.getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(1.2), ItemEntity::isAlive)) guardar(p, () -> i.playerTouch(p)); }
     /** Lastima solo a los monstruos que toca: ni jugadores, ni mascotas, ni aldeanos, ni animales. */

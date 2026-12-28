@@ -52,5 +52,6 @@
  "taladradora.hud.cambiar": "Mano: elegí el bloque",
  "taladradora.hud.no_sirve": "No es un bloque entero",
  "taladradora.modos.poner": "Cambia el piso por el bloque de tu mano",
- "taladradora.modos.doble": "Rompe 10x10 y hace el piso con tu bloque"
+ "taladradora.modos.doble": "Rompe 10x10 y hace el piso con tu bloque",
+ "taladradora.modos.hondo": "Pone césped de a 1 y rellena 20 para abajo"
 }

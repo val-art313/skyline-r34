@@ -52,5 +52,6 @@
  "taladradora.hud.cambiar": "Hand: pick the block",
  "taladradora.hud.no_sirve": "Not a full block",
  "taladradora.modos.poner": "Swaps the ground for the block in your hand",
- "taladradora.modos.doble": "Digs 10x10 and lays the floor with your block"
+ "taladradora.modos.doble": "Digs 10x10 and lays the floor with your block",
+ "taladradora.modos.hondo": "Lays grass 1 wide and fills 20 blocks down"
 }
