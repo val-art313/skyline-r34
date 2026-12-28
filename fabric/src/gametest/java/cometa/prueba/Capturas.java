@@ -28,11 +28,24 @@ public final class Capturas implements FabricClientGameTest {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule show_advancement_messages false"); cmd("/time set 1500"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(12); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
-            craftear(); mano(); subirse(); velocidades(); giros(); trucos(); terreno(); llamarla(); varios();
+            parpadeo(); craftear(); mano(); subirse(); velocidades(); giros(); trucos(); terreno(); llamarla(); varios();
             System.err.println("[Tabla] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal + " controles");
         }
     }
     // ------------------------------------------------------------------ escenas
+    /** Dobla y mira cuadro por cuadro, tambien entre un tick y el siguiente: la vista, la tabla y la cabeza tienen que avanzar parejo. */
+    private void parpadeo() {
+        ir2(1200); mantener(o -> o.keyUp); mantener(o -> o.keySprint); mantener(o -> o.keyJump); espera(25); soltar(o -> o.keyJump); espera(140); c.runOnClient(m -> m.gui.hud.toggle());
+        mantener(o -> o.keyRight); espera(16); cuadros("derecha"); soltar(o -> o.keyRight); espera(12); mantener(o -> o.keyLeft); espera(3); cuadros("izq-empieza"); espera(12); cuadros("izquierda"); soltar(o -> o.keyLeft); soltar(o -> o.keySprint); espera(30); mantener(o -> o.keyRight); espera(14); cuadros("lento"); soltar(o -> o.keyRight); soltar(o -> o.keyUp); espera(30); mantener(o -> o.keyRight); espera(14); cuadros("quieto"); soltar(o -> o.keyRight); espera(8);
+        c.runOnClient(m -> m.gui.hud.toggle());
+    }
+    private void cuadros(String n) {
+        double[] cam = new double[24], tab = new double[24]; for (int k = 0; k < 24; k++) { int q = k; float d = (k % 4) / 4F;
+            c.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("p-" + n + "-" + (char) ('a' + k)).disableCounterPrefix().withDeltaTicks(d).withSize(960, 540));
+            c.runOnClient(m -> { Tabla t = CometaClient.manejando(); cam[q] = m.player.getViewYRot(d); tab[q] = net.minecraft.util.Mth.rotLerp(d, t.yRotO, t.getYRot()); }); if (k % 4 == 3) espera(1); }
+        double peorC = 0, peorT = 0, medio = 0; for (int k = 1; k < 24; k++) medio += dif((float) cam[k], (float) cam[k - 1]) / 23; for (int k = 1; k < 24; k++) { peorC = Math.max(peorC, Math.abs(dif((float) cam[k], (float) cam[k - 1]) - medio)); peorT = Math.max(peorT, Math.abs(dif((float) tab[k], (float) tab[k - 1]) - medio)); }
+        System.err.printf(Locale.ROOT, "[Tabla] parpadeo %s: por cuadro %.2f grados; salto de la vista %.2f, de la tabla %.2f%n", n, medio, peorC, peorT); ok("sin tirones al doblar: " + n, peorC < .6 && peorT < .6);
+    }
     private void craftear() {
         cmd("/gamemode survival @p"); cmd("/tp @p 0.5 -60 0.5 0 10"); cmd("/setblock 0 -60 2 crafting_table"); for (String s : new String[]{"oak_planks 3", "blaze_rod 3", "diamond 1"}) cmd("/give @p " + s); espera(15);
         ok("la receta existe", s(s -> s.getRecipeManager().getRecipes().stream().anyMatch(r -> r.id().identifier().equals(Cometa.id("tabla"))))); cmd("/clear @p"); cmd("/setblock 0 -60 2 air"); cmd("/give @p tabla_cometa:tabla"); espera(10); c.getInput().pressKey(o -> o.keyInventory); espera(6); foto("01-inventario"); c.getInput().pressKey(o -> o.keyInventory); espera(4);
