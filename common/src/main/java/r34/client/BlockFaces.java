@@ -25,9 +25,13 @@ final class BlockFaces implements HeadlightMap.World {
     private final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(), next = new BlockPos.MutableBlockPos(); private final RandomSource random = RandomSource.create(0); private final List<BlockStateModelPart> parts = new ArrayList<>(); private final HeadlightMap.Face face = new HeadlightMap.Face();
     BlockFaces(Level level) { this.level = level; }
 
+    /** Si ese pedazo de mundo todavia no aparecio en pantalla, la luz quedaria flotando en el aire. */
+    private final java.util.HashMap<Long, Boolean> shown = new java.util.HashMap<>();
+    private boolean shown(int x, int y, int z) { return shown.computeIfAbsent(BlockPos.asLong(x >> 4, y >> 4, z >> 4), k -> { Minecraft m = Minecraft.getInstance(); return m.levelRenderer.isSectionCompiledAndVisible(pos, (long) (m.options.chunkSectionFadeInTime().get() * 1000)); }); }
+
     @Override public boolean solid(double x, double y, double z) { next.set((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z)); return level.getBlockState(next).isSolidRender(); }
     @Override public void faces(int x, int y, int z, HeadlightMap.FaceSink out) {
-        pos.set(x, y, z); BlockState s = level.getBlockState(pos); if (s.isAir()) return; boolean any = false, solid = s.isSolidRender(); int open = 0;
+        pos.set(x, y, z); BlockState s = level.getBlockState(pos); if (s.isAir() || !shown(x, y, z)) return; boolean any = false, solid = s.isSolidRender(); int open = 0;
         for (Direction d : DIRS) { if (d == Direction.DOWN) continue; next.set(x + d.getStepX(), y + d.getStepY(), z + d.getStepZ()); if (!level.getBlockState(next).isSolidRender()) { open |= 1 << d.ordinal(); any = true; } }
         if (!any) return; if (!solid && s.getCollisionShape(level, pos).isEmpty()) return; // plantas: llevan desplazamiento propio
         parts.clear(); random.setSeed(s.getSeed(pos)); models.get(s).collectParts(random, parts); int tint = -1;

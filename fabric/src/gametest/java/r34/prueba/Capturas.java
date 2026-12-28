@@ -68,7 +68,7 @@ public final class Capturas implements FabricClientGameTest {
             double[] k = c.computeOnClient(m -> cuadro(m, 0)), b = c.computeOnClient(m -> cuadro(m, 1));
             if (a != null) for (int j = 0; j < 9; j++) { double s = Math.abs(j == 3 || j == 6 ? net.minecraft.util.Mth.wrapDegrees(k[j] - a[j]) : k[j] - a[j]); if (s > salto[j]) { salto[j] = s; if (s > .01) peor = "tick " + i + " dato " + j + " salto " + s; } double q = b[j] - k[j]; if (v != null) tiron[j] = Math.max(tiron[j], Math.abs(j == 3 || j == 6 ? net.minecraft.util.Mth.wrapDegrees(q - v[j]) : q - v[j])); }
             if (v == null) v = new double[9]; for (int j = 0; j < 9; j++) v[j] = b[j] - k[j]; a = b;
-            if (i == 100 || i == 240) for (int f = 0; f < 4; f++) c.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("p-" + cual + "-" + i + "-" + f).withDeltaTicks(f * .33F));
+            if (i == 100 || i == 240) { for (int f = 0; f < 4; f++) c.takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of("p-" + cual + "-" + i + "-" + f).withDeltaTicks(f * .33F)); a = null; v = null; }
         }
         c.getInput().releaseKey(o -> o.keyUp); int res = c.computeOnClient(m -> r34.client.R34Renderer.rescued) - r0; double z = c.computeOnClient(m -> m.player.getZ());
         System.err.println("[Skyline R34] parpadeo " + cual + ": cuadros " + cuadros + ", ticks sin dibujarlo " + perdidos + ", cuadros que el juego hubiera escondido " + res + ", recorrido " + z + ", saltos (x y z giro cabeceo balanceo vista luzB luzC) " + java.util.Arrays.toString(salto) + " " + peor + ", tirones " + java.util.Arrays.toString(tiron));
