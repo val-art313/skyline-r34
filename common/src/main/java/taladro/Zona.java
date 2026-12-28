@@ -34,9 +34,11 @@ public final class Zona {
         if (s.isAir() || s.is(Blocks.LIGHT) || s.is(Blocks.MOVING_PISTON)) return LIBRE; if (s.getBlock() instanceof LiquidBlock) return LIQUIDO;
         if (s.getDestroySpeed(l, p) < 0) return s.getCollisionShape(l, p).isEmpty() ? LIBRE : DURO; return ROMPE;
     }
+    /** Los bloques del piso del tunel, entre dos capas (solo cuando va derecho). */
+    public java.util.List<BlockPos> suelo(int a, int b) { java.util.List<BlockPos> l = new java.util.ArrayList<>(); if (horizontal()) for (int n = a; n <= b; n++) for (int i = 0; i < modo.ancho(); i++) l.add(bloque(n, i, -1)); return l; }
     public boolean libre(Level l, int n) { for (int i = 0; i < modo.ancho(); i++) for (int j = 0; j < modo.alto(); j++) { BlockPos p = bloque(n, i, j); if (tipo(l, p, l.getBlockState(p)) != LIBRE) return false; } return true; }
     /** Hay algo irrompible en esa capa. */ public boolean dura(Level l, int n) { for (int i = 0; i < modo.ancho(); i++) for (int j = 0; j < modo.alto(); j++) { BlockPos p = bloque(n, i, j); if (tipo(l, p, l.getBlockState(p)) == DURO) return true; } return false; }
     /** Se puede pasar por esa capa sin chocar. */ public boolean pasa(Level l, int n) { for (int i = 0; i < modo.ancho(); i++) for (int j = 0; j < modo.alto(); j++) { BlockPos p = bloque(n, i, j); if (!l.getBlockState(p).getCollisionShape(l, p).isEmpty()) return false; } return true; }
     public boolean cargada(Level l, int n) { return l.isLoaded(bloque(n, 0, 0)) && l.isLoaded(bloque(n, modo.ancho() - 1, modo.alto() - 1)); }
-    /** La proxima capa con algo para romper: la que toca la punta o la siguiente. */ public int proxima(Level l) { return !libre(l, hasta + 1) || libre(l, hasta + 2) ? hasta + 1 : hasta + 2; }
+    /** La proxima capa con algo para romper: la que toca la punta o la siguiente. */ public int proxima(Level l) { for (int n = hasta + 1; n <= hasta + (modo.gigante() ? 3 : 2); n++) if (!libre(l, n)) return n; return hasta + 1; }
 }

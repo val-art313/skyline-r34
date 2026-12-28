@@ -50,5 +50,7 @@
  "taladradora.hud.puestos": "%s bloques puestos",
  "taladradora.hud.gasta": "Gasta uno por bloque",
  "taladradora.hud.cambiar": "Mano: elegí el bloque",
- "taladradora.hud.no_sirve": "No es un bloque entero"
+ "taladradora.hud.no_sirve": "No es un bloque entero",
+ "taladradora.modos.poner": "Cambia el piso por el bloque de tu mano",
+ "taladradora.modos.doble": "Rompe 10x10 y hace el piso con tu bloque"
 }

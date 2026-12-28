@@ -18,7 +18,7 @@ public final class TaladroClient {
     public static Taladradora manejando() { var p = Minecraft.getInstance().player; return p != null && p.getVehicle() instanceof Taladradora t && t.getFirstPassenger() == p ? t : null; }
     public static Marca marca(Taladradora t) { return t == mia ? marca : null; }
     /** El bloque que se va a poner: el que esta cargado o, antes de empezar, el de la mano. */
-    public static net.minecraft.world.level.block.state.BlockState material(Taladradora t) { var p = Minecraft.getInstance().player; var e = t.es(Taladradora.PONE) || p == null ? null : taladro.Pista.deMano(p.getMainHandItem()); return e == null ? t.material() : e; }
+    public static net.minecraft.world.level.block.state.BlockState material(Taladradora t) { var p = Minecraft.getInstance().player; var e = t.es(Taladradora.PONE | Taladradora.PRENDIDA) || p == null ? null : taladro.Pista.deMano(p.getMainHandItem()); return e == null ? t.material() : e; }
     public static void tick(Minecraft m) {
         boolean b = false, o = false; while (broca.consumeClick()) b = !b; while (modos.consumeClick()) o = true; mia = manejando(); if (mia == null) { marca = null; if (m.gui.screen() instanceof ModosScreen) m.gui.setScreen(null); return; }
         boolean on = mia.es(Taladradora.PRENDIDA | Taladradora.PONE); if (b) Taladros.alServidor.accept(new Boton(Boton.BROCA, on ? 0 : 1)); if (o && m.gui.screen() == null) m.gui.setScreen(new ModosScreen()); marca = new Marca(mia);

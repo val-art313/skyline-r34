@@ -31,6 +31,9 @@ public final class Pista {
     public static boolean sirve(BlockState e) { return !e.isAir() && !e.hasBlockEntity() && e.getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) >= 0 && entero(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, e); }
     private static boolean entero(net.minecraft.world.level.BlockGetter l, BlockPos p, BlockState e) { return e.isCollisionShapeFullBlock(l, p) || e.is(Blocks.DIRT_PATH) || e.is(Blocks.FARMLAND) || e.is(Blocks.SOUL_SAND) || e.is(Blocks.MUD); }
 
+    /** Se puede cambiar: no es irrompible ni tiene cosas adentro. En el tunel tambien tapa los huecos del piso. */
+    public static boolean cambia(Level l, BlockPos p, BlockState e) { return !l.isOutsideBuildHeight(p) && l.isLoaded(p) && !e.hasBlockEntity() && !e.is(Blocks.MOVING_PISTON) && (e.isAir() || !e.getFluidState().isEmpty() || e.getDestroySpeed(l, p) >= 0); }
+
     /** Los bloques del piso en la franja, entre dos distancias medidas desde el centro de la maquina. */
     public static List<BlockPos> piso(Level l, Vec3 o, float yaw, double desde, double hasta) {
         double r = Math.toRadians(yaw), s = Math.sin(r), c = Math.cos(r), m = ANCHO / 2.0, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (double a : new double[]{-m, m}) for (double b : new double[]{desde, hasta}) { double x = -s * b + c * a, z = c * b + s * a; x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
