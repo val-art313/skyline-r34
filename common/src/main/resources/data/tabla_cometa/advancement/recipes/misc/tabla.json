@@ -1,0 +1,34 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_blaze": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "minecraft:blaze_rod"
+     }
+    ]
+   }
+  },
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipes": [
+     "tabla_cometa:tabla"
+    ]
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_blaze"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "tabla_cometa:tabla"
+  ]
+ }
+}

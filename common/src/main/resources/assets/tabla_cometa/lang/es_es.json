@@ -1,0 +1,22 @@
+{
+ "item.tabla_cometa.tabla": "Tabla Cometa",
+ "entity.tabla_cometa.tabla": "Tabla Cometa",
+ "key.category.tabla_cometa.tabla": "Tabla Cometa",
+ "key.tabla_cometa.truco": "Hacer un truco",
+ "key.tabla_cometa.sentarse": "Sentarse / pararse",
+ "key.tabla_cometa.llamar": "Llamar a la tabla",
+ "key.tabla_cometa.bajar": "Bajar volando",
+ "tabla_cometa.ayuda1": "Clic derecho: subirse y volar",
+ "tabla_cometa.ayuda2": "Agachado + clic derecho: dejarla flotando",
+ "tabla_cometa.ayuda3": "%s: llamarla desde lejos",
+ "tabla_cometa.teclas": "W ir · %1$s rápido · A/D girar · Espacio subir · %4$s bajar · %2$s truco · %3$s sentarse · %5$s bajarse",
+ "tabla_cometa.viene": "La tabla viene hacia aquí",
+ "tabla_cometa.no_hay": "No tienes ninguna tabla cerca",
+ "tabla_cometa.sin_lugar": "No hay lugar para la tabla",
+ "subtitles.tabla_cometa.zumbido": "La tabla zumba",
+ "subtitles.tabla_cometa.viento": "Silba el viento",
+ "subtitles.tabla_cometa.turbo": "La tabla acelera",
+ "subtitles.tabla_cometa.truco": "Truco en la tabla",
+ "subtitles.tabla_cometa.subir": "La tabla se enciende",
+ "subtitles.tabla_cometa.guardar": "La tabla se apaga"
+}

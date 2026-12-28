@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="tabla_cometa"
+version="${version}"
+displayName="Tabla Cometa"
+logoFile="assets/tabla_cometa/icon.png"
+authors="val_313"
+description='''Tabla de surf voladora: se maneja parado arriba, con animaciones, trucos y una estela de fuego. Modelo de la tabla: jose908abt (Sketchfab, CC BY 4.0).'''
+
+[[mixins]]
+config="tabla_cometa.mixins.json"
+
+[[dependencies.tabla_cometa]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.tabla_cometa]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

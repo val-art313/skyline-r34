@@ -1,0 +1,22 @@
+{
+ "item.tabla_cometa.tabla": "Comet Board",
+ "entity.tabla_cometa.tabla": "Comet Board",
+ "key.category.tabla_cometa.tabla": "Comet Board",
+ "key.tabla_cometa.truco": "Do a trick",
+ "key.tabla_cometa.sentarse": "Sit / stand",
+ "key.tabla_cometa.llamar": "Call the board",
+ "key.tabla_cometa.bajar": "Fly down",
+ "tabla_cometa.ayuda1": "Right click: hop on and fly",
+ "tabla_cometa.ayuda2": "Sneak + right click: leave it hovering",
+ "tabla_cometa.ayuda3": "%s: call it from afar",
+ "tabla_cometa.teclas": "W go · %1$s fast · A/D turn · Space up · %4$s down · %2$s trick · %3$s sit · %5$s hop off",
+ "tabla_cometa.viene": "The board is on its way",
+ "tabla_cometa.no_hay": "You have no board nearby",
+ "tabla_cometa.sin_lugar": "There is no room for the board",
+ "subtitles.tabla_cometa.zumbido": "Board hums",
+ "subtitles.tabla_cometa.viento": "Wind whistles",
+ "subtitles.tabla_cometa.turbo": "Board speeds up",
+ "subtitles.tabla_cometa.truco": "Board trick",
+ "subtitles.tabla_cometa.subir": "Board ignites",
+ "subtitles.tabla_cometa.guardar": "Board fades"
+}

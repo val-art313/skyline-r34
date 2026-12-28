@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "tabla_cometa_prueba", "version": "1.0.0", "name": "Prueba de la tabla", "environment": "*", "entrypoints": { "fabric-client-gametest": ["cometa.prueba.Capturas"] } }

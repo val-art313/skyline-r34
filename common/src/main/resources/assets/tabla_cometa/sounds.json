@@ -1,0 +1,56 @@
+{
+ "zumbido": {
+  "subtitle": "subtitles.tabla_cometa.zumbido",
+  "sounds": [
+   {
+    "name": "tabla_cometa:zumbido",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "viento": {
+  "subtitle": "subtitles.tabla_cometa.viento",
+  "sounds": [
+   {
+    "name": "tabla_cometa:viento",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "turbo": {
+  "subtitle": "subtitles.tabla_cometa.turbo",
+  "sounds": [
+   {
+    "name": "tabla_cometa:turbo",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "truco": {
+  "subtitle": "subtitles.tabla_cometa.truco",
+  "sounds": [
+   {
+    "name": "tabla_cometa:truco",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "subir": {
+  "subtitle": "subtitles.tabla_cometa.subir",
+  "sounds": [
+   {
+    "name": "tabla_cometa:subir",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "guardar": {
+  "subtitle": "subtitles.tabla_cometa.guardar",
+  "sounds": [
+   {
+    "name": "tabla_cometa:guardar",
+    "attenuation_distance": 16
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " PB",
+  "PDP",
+  "BP "
+ ],
+ "key": {
+  "P": "#minecraft:planks",
+  "B": "minecraft:blaze_rod",
+  "D": "minecraft:diamond"
+ },
+ "result": {
+  "id": "tabla_cometa:tabla",
+  "count": 1
+ }
+}

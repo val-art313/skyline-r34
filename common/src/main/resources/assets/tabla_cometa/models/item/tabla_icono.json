@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "tabla_cometa:item/tabla_icono"
+ }
+}

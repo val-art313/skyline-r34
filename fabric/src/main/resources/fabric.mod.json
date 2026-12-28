@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "id": "tabla_cometa",
+ "version": "${version}",
+ "name": "Tabla Cometa",
+ "description": "Tabla de surf voladora: se maneja parado arriba, con animaciones, trucos y una estela de fuego. Modelo de la tabla: jose908abt (Sketchfab, CC BY 4.0).",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/tabla_cometa/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["cometa.fabric.CometaFabric"], "client": ["cometa.fabric.CometaFabricClient"] },
+ "mixins": ["tabla_cometa.mixins.json"],
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

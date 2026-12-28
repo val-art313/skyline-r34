@@ -1,0 +1,4 @@
+Modelo 3D de la tabla: "Surfboard / Tabla de surf", de jose908abt
+https://sketchfab.com/3d-models/surfboard-tabla-de-surf-91185ba35ece4a3792bbda7a205c830a
+Licencia: Creative Commons Attribution 4.0 (CC BY 4.0) http://creativecommons.org/licenses/by/4.0/
+Cambios: escala, textura reducida y un brillo agregado en las lineas del centro.
