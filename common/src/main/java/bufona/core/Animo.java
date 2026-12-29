@@ -7,7 +7,7 @@ public final class Animo {
     /** Como esta sentada. */ public static final int PARADA = 0, BORDE = 1, ESTIRADA = 2, PISO = 3;
     /** Lo que dura cada brinco, en ticks, y cuantos hace antes de descansar un ratito. */ public static final float BRINCO = 12.5F; public static final int SERIE = 14, DESCANSO = 3;
     /** Ticks sentada antes del primer brinco. */ public static final int ESPERA = 14;
-    /** De la cadera a lo que toca el colchon. */ private static final float ASIENTO = 10.5F;
+    /** De la cadera a lo que toca el colchon. */ private static final float ASIENTO = 7.8F;
 
     /** Lo que se sabe de ella en este instante. */
     public static final class Datos {
@@ -43,19 +43,19 @@ public final class Animo {
         // piernas: la que avanza dobla la rodilla
         p.de(MUSLO_D, -s * zan - 3 * v, 0, -1.2F); p.de(MUSLO_I, s * zan - 3 * v, 0, 1.2F); p.de(PIERNA_D, Math.max(0, c) * (44 + 26 * corre) * v + 5 * v, 0, 0); p.de(PIERNA_I, Math.max(0, -c) * (44 + 26 * corre) * v + 5 * v, 0, 0); p.de(PIE_D, s * 12 * v, 0, 0); p.de(PIE_I, -s * 12 * v, 0, 0);
         // brazos al costado, con los codos un poco doblados
-        float b = 66 - 3 * res - 6 * corre; p.de(BRAZO_D, s * (30 + 10 * corre) * v + 2, 0, b); p.de(BRAZO_I, -s * (30 + 10 * corre) * v + 2, 0, -b); float co = 14 + 16 * v + 42 * corre; p.de(ANTEBRAZO_D, 0, co, 0); p.de(ANTEBRAZO_I, 0, -co, 0); p.de(MANO_D, 0, 0, -8); p.de(MANO_I, 0, 0, 8);
+        float b = 71 - 3 * res - 6 * corre; p.de(BRAZO_D, s * (30 + 10 * corre) * v + 2, 0, b); p.de(BRAZO_I, -s * (30 + 10 * corre) * v + 2, 0, -b); float co = 14 + 16 * v + 42 * corre; p.de(ANTEBRAZO_D, 0, co, 0); p.de(ANTEBRAZO_I, 0, -co, 0); p.de(MANO_D, 0, 0, -8); p.de(MANO_I, 0, 0, 8);
         if (a > 0) { Pose o = new Pose(); o.de(TORSO, 4, 0, 0); o.de(MUSLO_D, -34, 0, -4); o.de(PIERNA_D, 52, 0, 0); o.de(MUSLO_I, 8, 0, 4); o.de(PIERNA_I, 30, 0, 0); o.de(PIE_D, 20, 0, 0); o.de(PIE_I, 25, 0, 0); o.de(BRAZO_D, 0, 0, 14 + 5 * sen(d.edad)); o.de(BRAZO_I, 0, 0, -14 - 5 * sen(d.edad)); o.de(ANTEBRAZO_D, 0, 16, 0); o.de(ANTEBRAZO_I, 0, -16, 0); p.hacia(o, suave(a)); }
         float bal = Math.abs(c) * 7 * v; gorro(p, sen(d.edad * .06F) * 1.5F + bal, sen(d.edad * .06F + .5F) * 1.5F + bal, s * 5 * v); p.de(PELO, -3 * v - 6 * corre, 0, s * 3 * v);
     }
     /** Las puntas del gorro caen (positivo) o se levantan (negativo). */
     private static void gorro(Pose p, float a, float b, float lado) { p.de(GORRO_D, 0, 0, a + lado); p.de(GORRO_I, 0, 0, -a + lado); p.de(PUNTA_D, 0, 0, b * 1.4F + lado); p.de(PUNTA_I, 0, 0, -b * 1.4F + lado); }
 
-    /** Medidas de la pierna, de la cadera a la rodilla y de la rodilla a la suela. */ private static final float MUSLO = 20, PIERNA = 36;
+    /** Medidas de la pierna, de la cadera a la rodilla y de la rodilla a la suela. */ private static final float MUSLO = 28, PIERNA = 44;
     /** Rodillas dobladas y el cuerpo para adelante: entra en 2 bloques. Los pies siguen en el piso. */
     private static void agachada(Pose p, Datos d) {
-        float a = suave(d.agacha), v = Math.min(1, d.vel), s = sen(d.paso * .62F) * 16 * v, m = -92 * a, k = 136 * a; for (int h : new int[]{MUSLO_D, MUSLO_I, PIERNA_D, PIERNA_I, PIE_D, PIE_I, BRAZO_D, BRAZO_I}) p.g[h][0] *= 1 - a;
+        float a = suave(d.agacha), v = Math.min(1, d.vel), s = sen(d.paso * .62F) * 16 * v, m = -84 * a, k = 122 * a; for (int h : new int[]{MUSLO_D, MUSLO_I, PIERNA_D, PIERNA_I, PIE_D, PIE_I, BRAZO_D, BRAZO_I}) p.g[h][0] *= 1 - a;
         p.suma(MUSLO_D, m - s * a, 0, -4 * a); p.suma(MUSLO_I, m + s * a, 0, 4 * a); p.suma(PIERNA_D, k, 0, 0); p.suma(PIERNA_I, k, 0, 0); p.suma(PIE_D, -(m + k), 0, 0); p.suma(PIE_I, -(m + k), 0, 0);
-        p.suma(TORSO, 36 * a, 0, 0); p.suma(PECHO, 24 * a, 0, 0); p.suma(CABEZA, -8 * a, 0, 0); p.suma(BRAZO_D, -40 * a, 0, 0); p.suma(BRAZO_I, -40 * a, 0, 0); p.suma(ANTEBRAZO_D, 0, 25 * a, 0); p.suma(ANTEBRAZO_I, 0, -25 * a, 0);
+        p.suma(TORSO, 28 * a, 0, 0); p.suma(PECHO, 24 * a, 0, 0); p.suma(CABEZA, -8 * a, 0, 0); p.suma(BRAZO_D, -40 * a, 0, 0); p.suma(BRAZO_I, -40 * a, 0, 0); p.suma(ANTEBRAZO_D, 0, 25 * a, 0); p.suma(ANTEBRAZO_I, 0, -25 * a, 0);
         double x = Math.toRadians(m), y = Math.toRadians(m + k); p.y -= (float) (MUSLO * (1 - Math.cos(x)) + PIERNA * (1 - Math.cos(y))); p.z += (float) (MUSLO * Math.sin(x) + PIERNA * Math.sin(y));
     }
 
@@ -65,7 +65,7 @@ public final class Animo {
         if (d.modo == BORDE) {
             // los pies llegan justo al piso: la cama mide .5625 bloques y las piernas son mas largas
             float m = -94 - 5 * sube + 3 * hun, alto = .5625F / ESCALA + ASIENTO + h - MUSLO * (float) Math.cos(Math.toRadians(m)), q = (float) -Math.toDegrees(Math.acos(Math.max(0, Math.min(1, alto / PIERNA)))); p.z = 0;
-            for (int l = 0; l < 2; l++) { float e = l == 0 ? 1 : -1, ha = Math.max(0, sen(d.edad * .16F) * e) * 16 * quieta, k = q - 22 * sube * (1 + .3F * vaiven * e) - ha; p.de(l == 0 ? MUSLO_D : MUSLO_I, m, 0, -5 * e); p.de(l == 0 ? PIERNA_D : PIERNA_I, k - m, 0, 0); p.de(l == 0 ? PIE_D : PIE_I, -k * .9F + 12 * sube, 0, 0); }
+            for (int l = 0; l < 2; l++) { float e = l == 0 ? 1 : -1, ha = Math.max(0, sen(d.edad * .16F) * e) * 16 * quieta, k = q - 22 * sube * (1 + .3F * vaiven * e) - ha; p.de(l == 0 ? MUSLO_D : MUSLO_I, m, 0, -5 * e); p.de(l == 0 ? PIERNA_D : PIERNA_I, k - m, 0, 0); p.de(l == 0 ? PIE_D : PIE_I, -k + 10 * sube, 0, 0); }
         } else {
             float ha = sen(d.edad * .13F) * 8; p.de(MUSLO_D, -85 - 6 * sube, 0, -7); p.de(MUSLO_I, -85 - 6 * sube, 0, 7); p.de(PIERNA_D, 3 + 16 * sube, 0, 0); p.de(PIERNA_I, 3 + 16 * sube, 0, 0); p.de(PIE_D, 6, 0, ha * quieta); p.de(PIE_I, 6, 0, -ha * quieta);
         }
@@ -78,7 +78,7 @@ public final class Animo {
         float r1 = (altura(t - .4F) - altura(t - 2.2F)) * 2.1F, r2 = (altura(t - 1.6F) - altura(t - 3.4F)) * 2.6F; gorro(p, r1 + res * 1.5F, r2 + res * 1.5F, vaiven * 3); p.de(PELO, 0, 0, -vaiven * 4);
         p.de(CABEZA, -3 * sube + 5 * hun, 0, -vaiven * 5 + sen(d.edad * .05F) * 3 * quieta);
     }
-    private static final float PV_CADERA = 51.4F;
+    private static final float PV_CADERA = 67.5F;
 
     private static void golpe(Pose p, Datos d) { if (d.golpe <= 0) return; float g = d.golpe, k = sen((float) Math.sqrt(g) * (float) Math.PI), a = tramo(g, 0, .2F) * (1 - tramo(g, .55F, 1)); p.suma(TORSO, 5 * a, 16 * k, 0); p.suma(PECHO, 3 * a, 18 * k, 0); Pose o = new Pose(); o.de(BRAZO_D, -4, 78, 4); o.de(ANTEBRAZO_D, 0, 60 - 58 * k, 0); o.de(MANO_D, 0, 0, 0); for (int h = BRAZO_D; h <= MANO_D; h++) for (int e = 0; e < 3; e++) p.g[h][e] += (o.g[h][e] - p.g[h][e]) * a; p.suma(MUSLO_I, -14 * a, 0, 0); p.suma(PIERNA_I, 16 * a, 0, 0); }
     /** Mano derecha arriba, saludando, y un saltito. */

@@ -9,7 +9,4 @@ Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te 
 - Mide 3 bloques de alto; se agacha para pasar por puertas y pasillos de 2.
 - Te defiende y no puede morir. Va con vos al Nether y al End mientras lleves el cascabel prendido (brilla).
 
-Modelo del personaje: "Fredbear_FNIA", de enterprisecode041
-https://sketchfab.com/3d-models/fredbear-fnia-3f8e7084c72c418b88d6fd39b70236d8
-Licencia: CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
-Cambios hechos para el mod: se le agrego un short, se escalo a 3 bloques de alto y se usan animaciones nuevas.
+El modelo es un archivo que pasó el autor del mod; el esqueleto, las animaciones y los sonidos se hicieron para el mod. Falta anotar el autor y la licencia del modelo original.
