@@ -1,0 +1,8 @@
+net/minecraft/client/model/animal/parrot/ParrotModel.class
+net/minecraft/client/model/object/equipment/ElytraModel.class
+net/minecraft/client/model/player/PlayerCapeModel.class
+net/minecraft/client/model/player/PlayerEarsModel.class
+net/minecraft/client/renderer/entity/layers/CapeLayer.class
+net/minecraft/client/renderer/entity/layers/ParrotOnShoulderLayer.class
+net/minecraft/client/renderer/entity/layers/StuckInBodyLayer.class
+net/minecraft/client/renderer/entity/layers/WingsLayer.class
