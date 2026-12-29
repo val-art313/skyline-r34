@@ -18,13 +18,13 @@ public final class Gata {
     private static float suave(float a, float b, float x) { float t = Math.clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
     /** Numero parejo entre 0 y 1 para cada n, para que los gestos no se repitan igual. */ private static float azar(int n) { double s = Math.sin(n * 127.1 + 3.7) * 43758.5453; return (float) (s - Math.floor(s)); }
     /** 0 = ojos abiertos, 1 = entrecerrados, 2 = cerrados. */
-    static int ojos(Animo a) { if (a.contenta > .5F) return 2; int k = (int) (a.edad / 70); float f = a.edad - k * 70 - azar(k) * 50; if (f >= 0 && f < 6) return f < 1.5F || f > 4.5F ? 1 : 2; if (a.echada && azar(k / 3 + 91) < .6F) return 2; return a.piensa || a.triste > .5F ? 1 : 0; }
+    static int ojos(Animo a) { if (a.contenta > .5F) return 1; int k = (int) (a.edad / 70); float f = a.edad - k * 70 - azar(k) * 50; if (f >= 0 && f < 6) return f < 1.5F || f > 4.5F ? 1 : 2; if (a.echada && azar(k / 3 + 91) < .6F) return 2; return a.piensa || a.triste > .5F ? 1 : 0; }
 
     private Mat[] huesos(Mat base, Animo a) {
         Mat[] h = new Mat[10]; float t = a.edad, res = (float) Math.sin(t * .11F); float[] cue = acostada ? new float[]{-.05F, .45F, .25F} : new float[]{0, .78F, .09F}, H = acostada ? new float[]{-.06F, .60F, .33F} : new float[]{0, .93F, .15F};
         float pat = a.pata < 0 ? 0 : a.pata, sube = suave(0, .35F, pat) * (1 - suave(.62F, 1, pat)), toca = suave(.35F, .48F, pat) * (1 - suave(.55F, .75F, pat));
         Mat c = h[0] = new Mat(base).mover(0, 0, 0).escala(1 + .006 * res, 1 + .010 * res, 1 + .008 * res); if (!acostada) c.en(new float[]{0, .1F, -.2F}, .10 * sube + .05 * toca + .06 * a.triste, 0, .03 * sube);
-        float gi = a.giro + .05F * (float) Math.sin(t * .021F), su = a.sube + .03F * (float) Math.sin(t * .034F + 1) + (a.habla > 0 ? .07F * (float) Math.sin(t * .9F) * a.habla : 0) - .22F * a.triste + .10F * a.contenta, ld = .12F * (float) Math.sin(t * .013F) * (a.piensa ? 2.2F : .6F) + (a.contenta > 0 ? .10F * (float) Math.sin(t * .35F) * a.contenta : 0);
+        float gi = a.giro + .05F * (float) Math.sin(t * .021F), su = a.sube + .03F * (float) Math.sin(t * .034F + 1) + (a.habla > 0 ? .07F * (float) Math.sin(t * .9F) * a.habla : 0) - .22F * a.triste + .10F * a.contenta, ld = -.13F * (1 - a.contenta) + .10F * (float) Math.sin(t * .013F) * (a.piensa ? 2.2F : .6F) + (a.contenta > 0 ? .10F * (float) Math.sin(t * .35F) * a.contenta : 0);
         Mat k = h[1] = new Mat(c).en(cue, -Math.clamp(su, -.75F, .6F), Math.clamp(gi, -1.25F, 1.25F), ld); h[9] = k;
         h[2] = new Mat(c).en(acostada ? new float[]{-.1F, .15F, .2F} : new float[]{-.092F, .47F, .09F}, acostada ? -.25 * sube : -1.25 * sube + .35 * toca, -.1 * sube, 0); h[3] = new Mat(c);
         float[][] co = acostada ? new float[][]{{.66F, .13F, -.2F}, {.81F, .07F, -.02F}, {.77F, .06F, .18F}} : new float[][]{{0, .13F, -.42F}, {.27F, .07F, -.44F}, {.43F, .06F, -.08F}}; Mat q = new Mat(c); float fu = .10F + (a.piensa ? .10F : 0) + .12F * a.contenta, ve = a.contenta > 0 ? .2F : .085F;
