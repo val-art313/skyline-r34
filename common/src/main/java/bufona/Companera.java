@@ -54,7 +54,7 @@ public class Companera extends PathfinderMob {
     /** Un lugar para sentarse: donde, mirando para que lado, y de que lado de la cama se sube. */
     private record Asiento(BlockPos cama, Vec3 punto, float giro, int modo, BlockPos lado) { }
 
-    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private Vec3 marca;
+    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
     // lado del jugador: lo que usa el dibujo
     public float sienta, sientaO, aire, aireO; public int modoVisto, tiempo, saludo = -1; private int brinco = -1;
 
@@ -115,12 +115,13 @@ public class Companera extends PathfinderMob {
     }
     private void mirar(Entity e) { getLookControl().setLookAt(e, 20, 30); }
     private void seguir(ServerPlayer p, double d) {
-        if (d < 3) { getNavigation().stop(); trabada = 0; marca = null; return; }
+        Vec3 paso = p.position().subtract(antes); antes = p.position(); if (paso.lengthSqr() > 1) paso = Vec3.ZERO; anda = anda.scale(.7).add(paso.x * .3, 0, paso.z * .3); boolean corre = anda.lengthSqr() > .015;
+        if (d < 3 && !corre) { getNavigation().stop(); trabada = 0; marca = null; return; }
         // sin camino (una torre, un pozo): si en dos segundos no se acerco, aparece al lado
         if (d < 5) marca = null; else if (marca == null) { marca = position(); marcada = tickCount; } else if (tickCount - marcada > 40) { boolean quieta = marca.distanceToSqr(position()) < 2.5; marca = position(); marcada = tickCount; if (quieta && traer(p)) return; }
-        if (d < 4.2 && getNavigation().isDone() || tickCount % 8 != 0) return;
-        double g = Math.toRadians(p.getYRot()); Vec3 al = p.position().add(-Math.cos(g) * 2.2, 0, -Math.sin(g) * 2.2); Vec3 f = piso(level(), BlockPos.containing(al)); // corre al costado, asi se la ve; si ahi no hay piso, directo a el
-        boolean va = f != null && getNavigation().moveTo(f.x, f.y, f.z, d > 6 ? 1.35 : .95) || getNavigation().moveTo(p, d > 6 ? 1.35 : .95); trabada = va && !getNavigation().isStuck() ? 0 : trabada + 1; if (trabada > 4 && d > 6 || trabada > 12) { trabada = 0; traer(p); }
+        if (d < 4.2 && !corre && getNavigation().isDone() || tickCount % (corre ? 4 : 8) != 0) return;
+        double g = Math.toRadians(p.getYRot()); Vec3 al = p.position().add(-Math.cos(g) * 2.2, 0, -Math.sin(g) * 2.2).add(anda.scale(14)); Vec3 f = piso(level(), BlockPos.containing(al)); // corre al costado, asi se la ve; si ahi no hay piso, directo a el
+        double rapido = d > 6 || anda.lengthSqr() > .05 ? 1.35 : corre ? 1.1 : .95; boolean va = f != null && getNavigation().moveTo(f.x, f.y, f.z, rapido) || getNavigation().moveTo(p, rapido); trabada = va && !getNavigation().isStuck() ? 0 : trabada + 1; if (trabada > 4 && d > 6 || trabada > 12) { trabada = 0; traer(p); }
     }
     /** Aparece al lado del jugador, si hay lugar. */
     private boolean traer(ServerPlayer p) { Vec3 v = lugar(p); if (v == null) return false; getNavigation().stop(); setTarget(null); asiento = null; snapTo(v.x, v.y, v.z, hacia(v, p.position()), 0); setDeltaMovement(Vec3.ZERO); fallDistance = 0; return true; }
