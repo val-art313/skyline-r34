@@ -1,5 +1,5 @@
-name: calabaza-firmas
-on: { push: { branches: [calabaza-firmas] } }
+name: clown-rat-firmas
+on: { push: { branches: [clown-rat-firmas] } }
 permissions: { contents: write }
 jobs:
   firmas:
@@ -16,8 +16,6 @@ jobs:
           ver() { echo "#### $1.$2"; javap -c -p -cp "$F" "net.minecraft.$1" | awk -v m=" $2(" '/^  [a-z].*\(/{p=index($0,m)>0} p'; }
           for c in $(cat clases.txt); do echo "#### $c"; javap -p -cp "$F" "net.minecraft.$c"; done > salida/firmas.txt 2>&1
           # solo a que metodos llama cada uno, para saber donde enganchar
-          llama() { echo "#### $1.$2"; ver "$1" "$2" | grep -E "^  [a-z]|invoke|bipush|getfield|if_|ifeq|ifne|iflt|ifle|ifgt|ifge|goto|return"; }
-          for c in $(unzip -l $(tr ':' '\n' < fabric/rutas.txt | grep -i minecraft | head -1) | grep -oE 'net/minecraft/client/[A-Za-z/]*FirstPerson[A-Za-z$]*\.class' | sed 's/.class$//; s#/#.#g'); do echo "#### $c"; javap -p -cp "$F" "$c"; done > salida/mano.txt 2>&1
-          { ver client.player.FirstPersonHandsAndItems extractRenderState; echo "#### quien dibuja la mano"; javap -c -p -cp "$F" net.minecraft.client.renderer.GameRenderer | grep -nE "FirstPerson|SPECTATOR|getPlayerMode|isFirstPerson|^  [a-z].*\(" ; } > salida/llamadas3.txt 2>&1
+          { ver server.network.ServerGamePacketListenerImpl tick; ver server.network.ServerGamePacketListenerImpl handleSetCreativeModeSlot; ver server.network.ServerGamePacketListenerImpl handleAcceptTeleportPacket; ver client.Minecraft startUseItem; } > salida/cuerpos.txt 2>&1
           cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm firmas
-          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:calabaza-firmas-salida
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:clown-rat-firmas-salida
