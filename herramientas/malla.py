@@ -29,11 +29,11 @@ def shorts(im,T):  # pinta cada punto de la piel segun donde queda en el cuerpo
   X,Y,Z=pos[...,0],pos[...,1],pos[...,2]; ANCHO=np.abs(X)<16; top=(Y<74.5)&ANCHO; bajo=42.0
   luz=im[...,:3].mean(-1,keepdims=True)/255; luz=.62+.42*np.clip((luz-.70)/.28,0,1)
   azul=np.array([92,110,226.]); rojo=np.array([212,62,82.]); oro=np.array([226,184,98.]); tinta=np.array([38,30,48.])
-  col=np.where((X<0)[...,None],azul,rojo); esp=np.clip(1-np.abs(np.abs(X)-7)/5,0,1)*np.clip((Z-3)/5,0,1)*np.clip(1-np.abs(Y-56)/9,0,1); col=col*luz*(1+.10*esp[...,None])
+  col=np.where(((X<0)^(Z<1.0))[...,None],azul,rojo); esp=np.clip(1-np.abs(np.abs(X)-7)/5,0,1)*np.clip((Z-3)/5,0,1)*np.clip(1-np.abs(Y-56)/9,0,1); col=col*luz*(1+.10*esp[...,None])
   with np.errstate(invalid='ignore'):
     k=top&(Y>bajo); im[k,:3]=np.clip(col[k],0,255); k=top&(Y>bajo-.2)&(Y<bajo+2.2); im[k,:3]=np.clip((oro*luz)[k],0,255)
     for a in (bajo-.35,bajo+2.2): k=top&(np.abs(Y-a)<.22); im[k,:3]=tinta
-    k=top&(Y>bajo+2.2)&(np.abs(X)<.18); im[k,:3]=tinta
+    k=top&(Y>bajo+2.2)&((np.abs(X)<.18)|((np.abs(Z-1.0)<.16)&(np.abs(X)>5))); im[k,:3]=tinta
   return im
 for t in sorted(TAM,key=lambda t:-TAM[t]):
   im=j['textures'][t]['source']; b0=j['bufferViews'][j['images'][im]['bufferView']]; o=b0.get('byteOffset',0); im=Image.open(io.BytesIO(b[o:o+b0['byteLength']])).convert('RGBA'); s=TAM[t]

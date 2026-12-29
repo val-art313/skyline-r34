@@ -116,7 +116,8 @@ public class Companera extends PathfinderMob {
     private void mirar(Entity e) { getLookControl().setLookAt(e, 20, 30); }
     private void seguir(ServerPlayer p, double d) {
         if (d < 3) { getNavigation().stop(); trabada = 0; return; } if (d < 4.2 && getNavigation().isDone() || tickCount % 8 != 0) return;
-        boolean va = getNavigation().moveTo(p, d > 7 ? 1.3 : .9); trabada = va && !getNavigation().isStuck() ? 0 : trabada + 1; if (trabada > 4 && d > 6 || trabada > 12) { trabada = 0; traer(p); }
+        double g = Math.toRadians(p.getYRot()); Vec3 al = p.position().add(-Math.cos(g) * 1.5, 0, -Math.sin(g) * 1.5); Vec3 f = piso(level(), BlockPos.containing(al)); // corre al costado, asi se la ve; si ahi no hay piso, directo a el
+        boolean va = f != null && getNavigation().moveTo(f.x, f.y, f.z, d > 6 ? 1.35 : .95) || getNavigation().moveTo(p, d > 6 ? 1.35 : .95); trabada = va && !getNavigation().isStuck() ? 0 : trabada + 1; if (trabada > 4 && d > 6 || trabada > 12) { trabada = 0; traer(p); }
     }
     /** Aparece al lado del jugador, si hay lugar. */
     private boolean traer(ServerPlayer p) { Vec3 v = lugar(p); if (v == null) return false; getNavigation().stop(); setTarget(null); asiento = null; snapTo(v.x, v.y, v.z, hacia(v, p.position()), 0); setDeltaMovement(Vec3.ZERO); fallDistance = 0; return true; }

@@ -22,9 +22,9 @@ public final class Autoprueba {
             case 130 -> { ok("aparece", c(m) != null); cmd(m, "tp @p 0.5 -60 12.5 180 10"); }
             case 230 -> { ok("lo sigue", c(m) != null && c(m).distanceTo(j(m)) < 6); m.player.setXRot(20); System.out.println("[Bufona] FOTO"); cmd(m, "setblock 0 -60 8 red_bed[part=foot,facing=east]"); cmd(m, "setblock 1 -60 8 red_bed[part=head,facing=east]"); }
             case 420 -> { ok("se sienta en la cama", c(m) != null && c(m).enCama()); ok("el cliente la ve sentada", m.level.getEntitiesOfClass(Companera.class, m.player.getBoundingBox().inflate(12)).stream().anyMatch(x -> x.sienta >= 1 && x.modo() == 1)); System.out.println("[Bufona] FOTO2"); }
-            case 460 -> cmd(m, "summon husk 2.5 -60 14.5");
-            case 700 -> { ok("lo defiende", m.level.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, m.player.getBoundingBox().inflate(20)).isEmpty() && m.player.isAlive()); cmd(m, "execute in minecraft:the_nether run tp @p 0 120 0"); cmd(m, "execute in minecraft:the_nether run fill -4 119 -4 4 119 4 stone"); cmd(m, "execute in minecraft:the_nether run fill -4 120 -4 4 123 4 air"); }
-            case 860 -> { ok("va con el al Nether", c(m) != null && c(m).level() == j(m).level() && j(m).level().dimension() == net.minecraft.world.level.Level.NETHER); System.out.println("[Bufona] TERMINO con " + mal + " fallas"); m.stop(); }
+            case 460 -> { cmd(m, "execute in minecraft:the_nether run forceload add -16 -16 16 16"); cmd(m, "summon husk 2.5 -60 14.5"); }
+            case 700 -> { ok("lo defiende", m.level.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, m.player.getBoundingBox().inflate(20)).isEmpty() && m.player.isAlive()); cmd(m, "execute in minecraft:the_nether run fill -4 99 -4 4 99 4 stone"); cmd(m, "execute in minecraft:the_nether run fill -4 100 -4 4 104 4 air"); cmd(m, "execute in minecraft:the_nether run tp @p 0 100 0"); }
+            case 900 -> { ok("va con el al Nether", c(m) != null && c(m).level() == j(m).level() && j(m).level().dimension() == net.minecraft.world.level.Level.NETHER); System.out.println("[Bufona] TERMINO con " + mal + " fallas"); m.stop(); }
             default -> { }
         }
     }
