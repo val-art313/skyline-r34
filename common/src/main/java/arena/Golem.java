@@ -47,8 +47,8 @@ public class Golem extends Suelta {
     void pedir() { if (golpe == 0 && !sale() && tickCount >= tarda()) pedido = 8; }
     @Override public void tick() {
         super.tick(); if (isRemoved()) return; if (level().isClientSide()) { cliente(); return; }
-        Player p = duenio(); if (p == null || !(level() instanceof ServerLevel n)) return; p.resetFallDistance(); if (tickCount > DURA || p.getVehicle() != this) salir();
-        double x = getX(), y = getY(), z = getZ(); boolean manda = !sale() && tickCount >= tarda(); Input i = p.getLastClientInput(); Vec3 q = Vec3.ZERO;
+        Player p = duenio(); if (!(p instanceof ServerPlayer sp) || !(level() instanceof ServerLevel n)) return; p.resetFallDistance(); if (tickCount > DURA || p.getVehicle() != this) salir();
+        double x = getX(), y = getY(), z = getZ(); boolean manda = !sale() && tickCount >= tarda(); Input i = sp.getLastClientInput(); Vec3 q = Vec3.ZERO;
         if (manda) {
             setYRot(getYRot() + Math.clamp(Mth.wrapDegrees(p.getYRot() - getYRot()), -13, 13)); double f = (i.forward() ? 1 : 0) - (i.backward() ? .6 : 0), l = (i.left() ? .8 : 0) - (i.right() ? .8 : 0), g = Math.toRadians(p.getYRot()), v = (i.sprint() && f > 0 ? .62 : .36) * (golpe > 0 ? .45 : 1); q = new Vec3(-Math.sin(g) * f + Math.cos(g) * l, 0, Math.cos(g) * f + Math.sin(g) * l); if (q.lengthSqr() > 1) q = q.normalize(); q = q.scale(v);
         }

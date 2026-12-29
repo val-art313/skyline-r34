@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Lado del jugador: las teclas y la camara del ojo. */
@@ -23,7 +22,7 @@ public final class ArenaClient {
 
     public static void tick(Minecraft m) {
         boolean kc = false, kg = false, kb = false, kj = false; while (escudo.consumeClick()) kj = true; while (doble.consumeClick()) kc = true; while (ojo.consumeClick()) kg = true; while (golem.consumeClick()) kb = true; LocalPlayer p = m.player;
-        if (m.level != nivel || p == null || m.level == null) { camara = null; nivel = m.level; antes = null; if (p == null || m.level == null) return; } if (m.isPaused()) return; t++;
+        if (m.level != nivel || p == null || m.level == null) { if (camara != null) m.smartCull = true; camara = null; nivel = m.level; antes = null; if (p == null || m.level == null) return; } if (m.isPaused()) return; t++;
         Manto a = manto(m.level, p); boolean ataca = m.options.keyAttack.isDown();
         if (a == null || a.sale()) { if (kc || kg || kb || kj) p.sendOverlayMessage(Component.translatable("arenas_vivas.falta")); }
         else { if (kc) manda(Orden.DOBLE); if (kg) manda(Orden.OJO); if (kb) manda(Orden.GOLEM); if (kj) manda(Orden.ESCUDO); if (ataca && !atacaba && !mirando()) manda(Orden.GOLPE); } atacaba = ataca;
@@ -40,13 +39,16 @@ public final class ArenaClient {
         camara = new Ojo(Arena.ojo.get(), m.level); camara.mira = p; Vec3 a = Dibujo.punta(p, 1); camara.snapTo(a.x, a.y, a.z); vel = new Vec3(0, .16, 0); antes = m.options.getCameraType(); giro = p.getYRot(); mira = p.getXRot(); m.options.setCameraType(CameraType.FIRST_PERSON); m.setCameraEntity(camara);
         p.sendOverlayMessage(Component.translatable("arenas_vivas.ojo_ayuda", ojo.getTranslatedKeyMessage()));
     }
-    private static void terminar(Minecraft m, LocalPlayer p) { camara = null; m.setCameraEntity(p); if (antes != null) m.options.setCameraType(antes); antes = null; p.setYRot(giro); p.setXRot(mira); p.yRotO = giro; p.xRotO = mira; p.yHeadRot = giro; }
-    /** Vuela suave con las teclas de caminar y no atraviesa paredes. */
+    private static void terminar(Minecraft m, LocalPlayer p) { camara = null; m.smartCull = true; m.setCameraEntity(p); if (antes != null) m.options.setCameraType(antes); antes = null; p.setYRot(giro); p.setXRot(mira); p.yRotO = giro; p.xRotO = mira; p.yHeadRot = giro; }
+    /** Como un modo espectador: vuela suave y atraviesa todo. */
     private static void mover(Minecraft m, LocalPlayer p) {
-        if (m.getCameraEntity() != camara) m.setCameraEntity(camara); var o = m.options; if (!o.getCameraType().isFirstPerson()) o.setCameraType(CameraType.FIRST_PERSON); double f = (o.keyUp.isDown() ? 1 : 0) - (o.keyDown.isDown() ? 1 : 0), l = (o.keyLeft.isDown() ? 1 : 0) - (o.keyRight.isDown() ? 1 : 0), y = (o.keyJump.isDown() ? 1 : 0) - (o.keyShift.isDown() ? 1 : 0), g = Math.toRadians(p.getYRot());
-        Vec3 d = p.getLookAngle().scale(f).add(Math.cos(g) * l, y, Math.sin(g) * l); if (d.lengthSqr() > 1) d = d.normalize(); vel = vel.scale(.72).add(d.scale(o.keySprint.isDown() ? .26 : .14)); Vec3 q = camara.position(); camara.setOldPosAndRot();
-        for (int e = 0; e < 3; e++) { Vec3 s = q.add(e == 0 ? vel.x : 0, e == 1 ? vel.y : 0, e == 2 ? vel.z : 0); if (m.level.noCollision(camara, new AABB(s.x - .2, s.y, s.z - .2, s.x + .2, s.y + .45, s.z + .2)) || dentro(m, q)) q = s; }
-        Vec3 c = q.subtract(p.position()); if (c.length() > Ojo.LEJOS) q = p.position().add(c.normalize().scale(Ojo.LEJOS)); camara.setPos(q.x, q.y, q.z); Arena.alServidor.accept(new Orden(Orden.LUGAR, q.x, q.y, q.z));
+        if (m.getCameraEntity() != camara) m.setCameraEntity(camara); m.smartCull = false; var o = m.options; double f = (o.keyUp.isDown() ? 1 : 0) - (o.keyDown.isDown() ? 1 : 0), l = (o.keyLeft.isDown() ? 1 : 0) - (o.keyRight.isDown() ? 1 : 0), y = (o.keyJump.isDown() ? 1 : 0) - (o.keyShift.isDown() ? 1 : 0), g = Math.toRadians(p.getYRot());
+        Vec3 d = p.getLookAngle().scale(f).add(Math.cos(g) * l, y, Math.sin(g) * l); if (d.lengthSqr() > 1) d = d.normalize(); vel = vel.scale(.7).add(d.scale(o.keySprint.isDown() ? .42 : .2)); Vec3 q = camara.position().add(vel), c = q.subtract(p.position()); camara.setOldPosAndRot();
+        if (c.length() > Ojo.LEJOS) q = p.position().add(c.normalize().scale(Ojo.LEJOS)); camara.setPos(q.x, q.y, q.z); Arena.alServidor.accept(new Orden(Orden.LUGAR, q.x, q.y, q.z));
     }
-    private static boolean dentro(Minecraft m, Vec3 q) { return !m.level.noCollision(camara, new AABB(q.x - .2, q.y, q.z - .2, q.x + .2, q.y + .45, q.z + .2)); }
+
+    /** Cuanto esta meditando un jugador: lo mismo que tarda en cerrarse la bola o la piramide. */
+    public static float medita(net.minecraft.world.entity.player.Player p, float pt) { Manto m = ((Portador) p).arena$manto(); if (m == null || m.isRemoved() || p.isPassenger() || p.isSleeping()) return 0; return Dibujo.suave(Math.max(m.cupulaO + (m.cupula - m.cupulaO) * pt, m.vigiaO + (m.vigia - m.vigiaO) * pt) * 1.6F); }
+    /** Pixeles que baja el cuerpo al sentarse; flota un poco y respira. */
+    public static float baja(net.minecraft.world.entity.player.Player p, float pt) { return 5.6F + (float) Math.sin((p.tickCount + pt) * .06F) * .9F; }
 }

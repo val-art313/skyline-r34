@@ -22,15 +22,17 @@ public final class Malla {
     }
     public void dibujar(PoseStack pose, SubmitNodeCollector out, RenderType t, int luz) { dibujar(pose, out, t, luz, 0xFFFFFF, 1, false, null); }
     /** espejo da vuelta la pieza de izquierda a derecha. */
-    public void dibujar(PoseStack pose, SubmitNodeCollector out, RenderType t, int luz, int tinte, float escalaUv, boolean espejo, Cambio f) { caras += total / 4; out.submitCustomGeometry(pose, t, (q, v) -> puntos(q, v, luz, tinte, escalaUv, espejo, f)); }
-    private void puntos(PoseStack.Pose pose, VertexConsumer out, int luz, int tinte, float eu, boolean espejo, Cambio f) {
-        Matrix4f m = new Matrix4f(pose.pose()); Matrix4f nm = m.invert(new Matrix4f()).transpose(); int tr = tinte >> 16 & 255, tg = tinte >> 8 & 255, tb = tinte & 255; float[] v = new float[3], w = new float[12];
+    public void dibujar(PoseStack pose, SubmitNodeCollector out, RenderType t, int luz, int tinte, float escalaUv, boolean espejo, Cambio f) { dibujar(pose, out, t, luz, tinte, escalaUv, 0, 0, espejo, f); }
+    /** El byte de arriba del tinte es la opacidad (0 = entera); du y dv corren la textura. */
+    public void dibujar(PoseStack pose, SubmitNodeCollector out, RenderType t, int luz, int tinte, float escalaUv, float du, float dv, boolean espejo, Cambio f) { caras += total / 4; out.submitCustomGeometry(pose, t, (q, v) -> puntos(q, v, luz, tinte, escalaUv, du, dv, espejo, f)); }
+    private void puntos(PoseStack.Pose pose, VertexConsumer out, int luz, int tinte, float eu, float du, float dv, boolean espejo, Cambio f) {
+        Matrix4f m = new Matrix4f(pose.pose()); Matrix4f nm = m.invert(new Matrix4f()).transpose(); int tr = tinte >> 16 & 255, tg = tinte >> 8 & 255, tb = tinte & 255, al = (tinte >>> 24 == 0 ? 255 : tinte >>> 24) << 24; float[] v = new float[3], w = new float[12];
         for (int k = 0; k < total; k += 4) {
             boolean va = true; for (int e = 0; e < 4 && va; e++) { int a = (k + e) * 3; v[0] = espejo ? -p[a] : p[a]; v[1] = p[a + 1]; v[2] = p[a + 2]; if (f != null) va = f.hacer(k / 4, v); w[e * 3] = v[0]; w[e * 3 + 1] = v[1]; w[e * 3 + 2] = v[2]; } if (!va) continue;
             for (int j = 0; j < 4; j++) {
                 int e = espejo ? 3 - j : j, i = k + e, a = i * 3; float x = w[e * 3], y = w[e * 3 + 1], z = w[e * 3 + 2], nx = espejo ? -n[a] : n[a], ny = n[a + 1], nz = n[a + 2], bx = nm.m00() * nx + nm.m10() * ny + nm.m20() * nz, by = nm.m01() * nx + nm.m11() * ny + nm.m21() * nz, bz = nm.m02() * nx + nm.m12() * ny + nm.m22() * nz, l = 1 / Math.max(1e-6F, (float) Math.sqrt(bx * bx + by * by + bz * bz));
-                int o = c[i], col = 0xFF000000 | (o >> 16 & 255) * tr / 255 << 16 | (o >> 8 & 255) * tg / 255 << 8 | (o & 255) * tb / 255;
-                out.addVertex(m.m00() * x + m.m10() * y + m.m20() * z + m.m30(), m.m01() * x + m.m11() * y + m.m21() * z + m.m31(), m.m02() * x + m.m12() * y + m.m22() * z + m.m32(), col, u[i * 2] * eu, u[i * 2 + 1] * eu, OverlayTexture.NO_OVERLAY, (g[i] & 255) > 110 ? LightCoordsUtil.FULL_BRIGHT : luz, bx * l, by * l, bz * l);
+                int o = c[i], col = al | (o >> 16 & 255) * tr / 255 << 16 | (o >> 8 & 255) * tg / 255 << 8 | (o & 255) * tb / 255;
+                out.addVertex(m.m00() * x + m.m10() * y + m.m20() * z + m.m30(), m.m01() * x + m.m11() * y + m.m21() * z + m.m31(), m.m02() * x + m.m12() * y + m.m22() * z + m.m32(), col, u[i * 2] * eu + du, u[i * 2 + 1] * eu + dv, OverlayTexture.NO_OVERLAY, (g[i] & 255) > 110 ? LightCoordsUtil.FULL_BRIGHT : luz, bx * l, by * l, bz * l);
             }
         }
     }

@@ -43,7 +43,7 @@ public class Manto extends Suelta {
     @Override public void tick() {
         super.tick(); Player p = duenio(); if (p == null || isRemoved()) return; setPos(p.getX(), p.getY(), p.getZ()); ticks++;
         if (level() instanceof ServerLevel n) { if (p instanceof ServerPlayer s) servidor(n, s); return; }
-        cupulaO = cupula; vigiaO = vigia; taponO = tapon; cupula = va(cupula, tiene(CUPULA) && !tiene(VIGIA), 24); vigia = va(vigia, tiene(VIGIA), 28);
+        ((Portador) p).arena$manto(this); cupulaO = cupula; vigiaO = vigia; taponO = tapon; cupula = va(cupula, tiene(CUPULA) && !tiene(VIGIA), 24); vigia = va(vigia, tiene(VIGIA), 28);
         boolean usa = tiene(CUPULA | VIGIA | OJO) || cupula > 0 || vigia > 0; ultimoUso = usa ? 0 : ultimoUso + 1; tapon = va(tapon, ultimoUso < 6, 6);
     }
     private static float va(float a, boolean si, int t) { return Math.clamp(a + (si ? 1F : -1F) / t, 0, 1); }

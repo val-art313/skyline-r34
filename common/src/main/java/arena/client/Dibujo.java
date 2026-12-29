@@ -25,7 +25,7 @@ public final class Dibujo {
     static Matrix4f giro(float x, float y, float z) { return new Matrix4f().rotateY((float) Math.toRadians(y)).rotateX((float) Math.toRadians(x)).rotateZ((float) Math.toRadians(z)); }
     /** De los pies del jugador al centro de la calabaza en su espalda. */
     static Matrix4f espalda(Player p, float pt) {
-        float y = Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot); Matrix4f m = new Matrix4f().rotateY((float) Math.toRadians(-y)); if (p.isFallFlying() || p.isVisuallySwimming()) return m.translate(0, .3F, 0).rotateX((float) Math.toRadians(90 + p.getXRot(pt))).translate(0, .75F, -.42F).scale(.9F); boolean ag = p.getPose() == Pose.CROUCHING; if (ag) m.translate(0, -.12F, -.02F).rotateX(.42F); return m.translate(0, ag ? 1.0F : 1.08F, -.47F).rotateZ((float) Math.toRadians(-7)).rotateX((float) Math.toRadians(-6)).scale(.95F);
+        float y = Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot); Matrix4f m = new Matrix4f().rotateY((float) Math.toRadians(-y)); if (p.isFallFlying() || p.isVisuallySwimming()) return m.translate(0, .3F, 0).rotateX((float) Math.toRadians(90 + p.getXRot(pt))).translate(0, .75F, -.42F).scale(.9F); boolean ag = p.getPose() == Pose.CROUCHING; if (ag && ArenaClient.medita(p, pt) < .5F) m.translate(0, -.12F, -.02F).rotateX(.42F); float me = ArenaClient.medita(p, pt); if (me > 0) m.translate(0, -me * ArenaClient.baja(p, pt) * .0586F, 0); return m.translate(0, ag && me < .5F ? 1.0F : 1.08F, -.47F).rotateZ((float) Math.toRadians(-7)).rotateX((float) Math.toRadians(-6)).scale(.95F);
     }
     /** La punta de la calabaza, en el mundo. */
     public static Vec3 punta(Player p, float pt) { Vector3f v = espalda(p, pt).transformPosition(new Vector3f(.216F, .485F, 0)); return p.getPosition(pt).add(v.x, v.y, v.z); }

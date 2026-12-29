@@ -8,9 +8,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** Gema con anillos de arena: el jugador mira y vuela con ella mientras la cupula cuida el cuerpo. Marca a los mobs que tiene cerca. */
+/** Ojo de arena, como un modo espectador: el jugador mira y vuela con ella mientras la cupula cuida el cuerpo. Marca a los mobs que tiene cerca. */
 public class Ojo extends Suelta {
-    public static final double LEJOS = 48;
+    public static final double LEJOS = 96;
     /** Quien la maneja, cuando es la camara del cliente. */ public Player mira;
     public Ojo(EntityType<? extends Ojo> t, Level l) { super(t, l); }
     @Override public int tarda() { return 14; }
