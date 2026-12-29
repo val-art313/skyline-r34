@@ -41,9 +41,9 @@ public class Golem extends Suelta {
         if (meta == null) { double g = Math.toRadians(p.getYRot()); meta = p.position().add(Math.sin(g) * 5, 0, -Math.cos(g) * 5); corta = 2.5; }
         Vec3 d = new Vec3(meta.x - getX(), 0, meta.z - getZ()); double l = d.length();
         if (distanceToSqr(p) > 45 * 45) { snapTo(p.getX() - 4, p.getY(), p.getZ(), getYRot(), 0); apoyar(); return; }
-        if (l > .1) { float q = (float) Math.toDegrees(Math.atan2(-d.x, d.z)); setYRot(getYRot() + Mth.clamp(Mth.wrapDegrees(q - getYRot()), -14, 14)); }
+        if (l > .1) { float q = (float) Math.toDegrees(Math.atan2(-d.x, d.z)); setYRot(getYRot() + Math.clamp(Mth.wrapDegrees(q - getYRot()), -14, 14)); }
         double x = getX(), z = getZ(); if (l > corta && golpe == 0) { double v = Math.min(.42, (l - corta) * .15 + .05); x += d.x / l * v; z += d.z / l * v; }
-        double y = getY(), py = piso(x, y, z); sube = Mth.clamp((py - y) * .3, -.6, .6); setPos(x, Math.abs(py - y) < .02 ? py : y + sube, z);
+        double y = getY(), py = piso(x, y, z); sube = Math.clamp((py - y) * .3, -.6, .6); setPos(x, Math.abs(py - y) < .02 ? py : y + sube, z);
         boolean cerca = pedido > 0 ? l < 6 : rival != null && l < 6.2 && Math.abs(rival.getY() - getY()) < 9;
         if (golpe == 0 && espera == 0 && cerca) { int c = ++cuenta; entityData.set(MANO, (entityData.get(MANO) & ~3) + 4 | (c % 3 == 0 ? 2 : c % 3 - 1)); golpe = 1; Manto.suena(p, SoundEvents.IRON_GOLEM_ATTACK, 1, .5F); }
         else if (golpe > 0) { if (golpe == PEGA) pegar(n, p, pedido > 0 ? punto : rival != null ? rival.position() : null); if (++golpe > GOLPE) { golpe = 0; espera = 4; pedido = 0; } }
