@@ -34,7 +34,7 @@ public final class Escena {
             e.fichas.add(new Ficha(c, x, y, z, g, 0, vuela && i == m - 1 ? 1 - .46F * Math.clamp(k * 1.5F - .5F, 0, 1) : .54F, 0xE8E8E8));
         }
         float g = negrasAbajo ? -1 : 1; for (int i = 0; i < 8; i++) { // letras y numeros en la esquina de las casillas del borde, derechos para el jugador
-            float f = (i - 3.5F) * CASILLA; int fila = negrasAbajo ? 7 - i : i; boolean osc = (i & 1) == 0; e.marcas.add(new Marca(LETRA + 8 + fila, g * (-4 * CASILLA + .038F), g * (-f - .108F), .10F, .0100F, osc ? 0xFFD8C6A8 : 0xFF5A463A, negrasAbajo)); e.marcas.add(new Marca(LETRA + (negrasAbajo ? 7 - i : i), g * (f + .118F), g * (4 * CASILLA - .042F), .10F, .0100F, osc ? 0xFFD8C6A8 : 0xFF5A463A, negrasAbajo)); }
+            float f = (i - 3.5F) * CASILLA; int fila = negrasAbajo ? 7 - i : i; boolean osc = (i & 1) == 0; e.marcas.add(new Marca(LETRA + 8 + fila, g * (-4 * CASILLA + .038F), g * (-f - .108F), .10F, .0135F, osc ? 0xFFD8C6A8 : 0xFF5A463A, negrasAbajo)); e.marcas.add(new Marca(LETRA + (negrasAbajo ? 7 - i : i), g * (f + .118F), g * (4 * CASILLA - .042F), .10F, .0135F, osc ? 0xFFD8C6A8 : 0xFF5A463A, negrasAbajo)); }
         return e;
     }
     private void marca(int d, int s, float m, int c) { marcas.add(new Marca(d, cx(s), cz(s), m, .0065F + marcas.size() * .00012F, c, false)); }
