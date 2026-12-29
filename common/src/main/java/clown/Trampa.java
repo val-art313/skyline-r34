@@ -18,12 +18,15 @@ import net.minecraft.world.level.Level;
 /** La caja que atrapa a los mobs fuertes: se arma alrededor, le clavan espadas de luz y se rompe. */
 public class Trampa extends Suelta {
     public static final int ARMA = 20, APUNTA = 20, CLAVA = 28, MATA = 54, ROMPE = 60, FIN = 88; public static final float PASO = 1.9F;
-    private static final EntityDataAccessor<Float> ANCHO = SynchedEntityData.defineId(Trampa.class, EntityDataSerializers.FLOAT), ALTO = SynchedEntityData.defineId(Trampa.class, EntityDataSerializers.FLOAT); private static final EntityDataAccessor<Integer> ROTA = SynchedEntityData.defineId(Trampa.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> ANCHO = SynchedEntityData.defineId(Trampa.class, EntityDataSerializers.FLOAT), ALTO = SynchedEntityData.defineId(Trampa.class, EntityDataSerializers.FLOAT); private static final EntityDataAccessor<Integer> ROTA = SynchedEntityData.defineId(Trampa.class, EntityDataSerializers.INT), PRESA = SynchedEntityData.defineId(Trampa.class, EntityDataSerializers.INT);
     private Mob mob; public int edad, rota = -1;
     public Trampa(EntityType<? extends Trampa> t, Level l) { super(t, l); }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(ANCHO, 1.4F); b.define(ALTO, 2F); b.define(ROTA, 0); }
-    void presa(Mob m) { mob = m; float w = Math.max(1.35F, m.getBbWidth() * 1.42F + .15F); entityData.set(ANCHO, w); entityData.set(ALTO, Math.max(w * .85F, m.getBbHeight() * 1.12F + .15F)); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(ANCHO, 1.4F); b.define(ALTO, 2F); b.define(ROTA, 0); b.define(PRESA, -1); }
+    void presa(Mob m) { mob = m; entityData.set(PRESA, m.getId()); float w = Math.max(1.35F, m.getBbWidth() * 1.48F + .15F); entityData.set(ANCHO, w); entityData.set(ALTO, Math.max(w * .85F, m.getBbHeight() * 1.12F + .15F)); }
     public Mob presa() { return mob; } public float ancho() { return entityData.get(ANCHO); } public float alto() { return entityData.get(ALTO); } public boolean termino() { return entityData.get(ROTA) != 0; }
+    /** Cliente: mobs adentro de una caja cerrada. No se dibujan, asi no se asoman; cuando se rompe, ya no estan. */
+    private static final java.util.Map<Integer, Long> TAPADOS = new java.util.HashMap<>();
+    public static boolean tapado(net.minecraft.world.entity.Entity e) { if (TAPADOS.isEmpty() || !(e instanceof Mob)) return false; Long t = TAPADOS.get(e.getId()); if (t == null) return false; long d = t - e.level().getGameTime(); if (d < 0 || d > 5) { TAPADOS.remove(e.getId()); return false; } return true; }
     @Override public int tarda() { return FIN - ROMPE; }
     static boolean atrapado(LivingEntity e) { for (Trampa t : e.level().getEntitiesOfClass(Trampa.class, e.getBoundingBox().inflate(1.5))) if (t.mob == e && !t.termino()) return true; return false; }
 
@@ -33,7 +36,7 @@ public class Trampa extends Suelta {
     public static boolean fuerte(LivingEntity e, DamageSource s) { float g = CombatRules.getDamageAfterAbsorb(e, ESPADA, s, e.getArmorValue(), (float) e.getAttributeValue(Attributes.ARMOR_TOUGHNESS)); return e.getHealth() + e.getAbsorptionAmount() > g * 3 + .001F; }
 
     @Override public void tick() {
-        super.tick(); if (isRemoved()) return; edad++; if (level().isClientSide()) { if (termino()) rota++; return; } if (!(level() instanceof ServerLevel n)) return;
+        super.tick(); if (isRemoved()) return; edad++; if (level().isClientSide()) { if (termino()) rota++; if (edad >= ARMA - 2 && (!termino() || edad >= MATA)) TAPADOS.put(entityData.get(PRESA), level().getGameTime() + 3); return; } if (!(level() instanceof ServerLevel n)) return;
         if (termino()) { if (++rota > FIN - ROMPE) discard(); return; }
         if (edad == 1) Stand.suena(this, "arma", 1, .95F); boolean vive = mob != null && mob.isAlive() && mob.level() == level();
         if (!vive && edad < MATA || sale()) { romper(n); return; }

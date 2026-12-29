@@ -59,7 +59,7 @@ o=np.ones((n,n,3))*np.array([244,232,224.]);e=np.hypot(X,Y);o*=(1-.30*np.clip((e
 for k in range(26): # venitas
     a=rng.uniform(0,2*np.pi);c=.97;pts=[]
     for q in range(26):pts.append((c*np.cos(a),c*np.sin(a)));c-=.017;a+=rng.normal()*.035
-    v=Image.new('L',(n,n));ImageDraw.Draw(v).line([((p+1)*n/2,(q+1)*n/2) for p,q in pts],fill=110,width=2);v=np.array(v.filter(ImageFilter.GaussianBlur(1)))[...,None]/255.;o=o*(1-v)+np.array([196,92,90])*v
+    v=Image.new('L',(n,n));ImageDraw.Draw(v).line([((p+1)*n/2,(q+1)*n/2) for p,q in pts],fill=46,width=3);v=np.array(v.filter(ImageFilter.GaussianBlur(1)))[...,None]/255.;o=o*(1-v)+np.array([196,92,90])*v
 RI=.050;f=.5+.5*np.sin(an*46+3*np.sin(an*7));g=np.clip(r/RI,0,1);iris=LILA*[.95,.86,1.12]*(.72+.38*f*g[...,None].squeeze())[...,None];iris=iris*(1-(g>.55)[...,None]*.0)
 an5=(an+np.pi/2)%(2*np.pi/5);an5=np.minimum(an5,2*np.pi/5-an5);re=.034*(np.cos(np.pi/5*2)/np.cos(np.pi/5))/ (np.cos(an5)*(np.cos(np.pi/5*2)/np.cos(np.pi/5))+np.sin(an5)*(1-(np.cos(np.pi*2/5)/np.cos(np.pi/5))*np.cos(np.pi/5))/np.sin(np.pi/5)+1e-9)
 sm=lambda q,a:np.clip(q/a+.5,0,1)[...,None]
@@ -68,6 +68,6 @@ k=sm(RI-r,.0012);o=o*(1-k)+iris*k;k=sm(RI-r,.0012)*sm(r-RI+.0042,.0012);o=o*(1-k
 for cx,cy,q,a in((-.017,-.019,.0095,.95),(.018,.017,.005,.6)):k=sm(q-np.hypot(px-cx,py-cy),.0015)*a;o=o*(1-k)+255*k
 Image.fromarray(np.clip(o,0,255).astype('uint8')).resize((384,384),Image.LANCZOS).save(RES+'/stand/ojo.png')
 # espada de luz: arriba (v 0-.5) la hoja, abajo mango y guarda; y el halo aparte
-L=np.zeros((64,64,4),np.uint8);L[...,3]=255;x=np.abs(np.linspace(-1,1,64));L[:32,:,:3]=np.clip(np.array([255,250,225])*(1-.25*x[None,:,None])+0,0,255);L[:32,44:,:3]=(255,214,120);L[32:,:,:3]=(222,150,84);L[32:,44:,:3]=(248,196,120);Image.fromarray(L).save(RES+'/stand/luz.png')
-Hh=np.zeros((32,32,4),np.uint8);Hh[...,:3]=(255,205,110);Hh[...,3]=(95*np.clip(1-np.linspace(0,1,32),0,1)**.6)[None,:];Image.fromarray(Hh).save(RES+'/stand/halo.png')
-for q in('rata','caja','ojo'):open(RES+'/stand/%s.png.mcmeta'%q,'w').write('{"texture":{"blur":true,"clamp":false}}\n')
+L=np.zeros((64,64,4),np.uint8);L[...,3]=255;x=np.abs(np.linspace(-1,1,64));L[:32,:,:3]=np.clip(np.array([255,250,225])*(1-.25*x[None,:,None])+0,0,255);L[:32,44:,:3]=(255,232,170);L[32:,:,:3]=(222,150,84);L[32:,44:,:3]=(248,196,120);Image.fromarray(L).save(RES+'/stand/luz.png')
+g=np.linspace(-1,1,64);Hh=np.zeros((64,64,4),np.uint8);Hh[...,:3]=(255,214,130);Hh[...,3]=170*np.exp(-(g[None,:]/.32)**2)*np.clip(1-np.abs(g[:,None])**4,0,1);Image.fromarray(Hh).save(RES+'/stand/halo.png')
+for q in('rata','caja','ojo','halo'):open(RES+'/stand/%s.png.mcmeta'%q,'w').write('{"texture":{"blur":true,"clamp":false}}\n')

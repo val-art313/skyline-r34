@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LevelExtractor.class)
 abstract class VermeMixin {
     @Redirect(method = "extractVisibleEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;entity()Lnet/minecraft/world/entity/Entity;", ordinal = 3), require = 0) private Entity clown$verme(Camera c) { return StandClient.verme() ? Minecraft.getInstance().player : c.entity(); }
+    @Inject(method = "isEntityVisible", at = @At("HEAD"), cancellable = true, require = 0) private void clown$tapado(Entity e, Frustum f, double x, double y, double z, float pt, long l, CallbackInfoReturnable<Boolean> ci) { if (clown.Trampa.tapado(e)) ci.setReturnValue(false); }
     /** Con el sombrero adentro de un bloque no se tapa la pantalla, como en modo espectador. */
     @Inject(method = "getViewBlockingState", at = @At("HEAD"), cancellable = true, require = 0) private static void clown$ver(LocalPlayer p, Frustum f, CallbackInfoReturnable<BlockState> ci) { if (StandClient.mirando()) ci.setReturnValue(null); }
 }

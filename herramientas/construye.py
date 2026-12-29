@@ -82,7 +82,7 @@ def pon(q,t):A[q],Bb[q],W[q]=t
 q=l==5;x,y,z=V[q].T;a,b,w=cadena('cadera',[('torso',.235,.285),('cabeza',.35,.385)],y)
 for s,L in((1,'I'),(-1,'D')):
     br=((x*s>.036)&(y>.262)&(y<.362))|((x*s>.075)&(y>.255)&(y<.385));t=cadena('torso',[('brazo'+L,.026,.056),('codo'+L,.066,.125),('mano'+L,.160,.178)],x[br]*s);a[br],b[br],w[br]=t
-    pi=(x*s>.0)&(y<.215);t=cadena('cadera',[('pierna'+L,-.215,-.165),('rodilla'+L,-.135,-.09),('pie'+L,-.04,-.026)],-y[pi]);k=S(0,.02,x[pi]*s)
+    pi=(x*s>.0)&(y<.215);t=cadena('cadera',[('pierna'+L,-.215,-.165),('rodilla'+L,-.16,-.065),('pie'+L,-.04,-.026)],-y[pi]);k=S(0,.02,x[pi]*s)
     k=np.where(y[pi]<.15,1,k);t[2][:]*=np.where(t[0]==B['cadera'],k,1);a[pi],b[pi],w[pi]=t
 pon(q,(a,b,w))
 for c,h in((0,'cabeza'),(2,'cabeza'),(3,'cabeza'),(7,'cabeza'),(10,'cabeza'),(6,'orejaI'),(9,'orejaD'),(1,'torso'),(8,'torso'),(11,'torso'),(14,'gorroI2'),(15,'gorroP'),(16,'gorroD2')):q=l==c;pon(q,(B[h],B[h],0))
@@ -196,11 +196,16 @@ rombo=lambda z,a,b:[[a,0,z],[0,b,z],[-a,0,z],[0,-b,z]]
 hoja=lofter([rombo(0,.040,.013),rombo(.05,.042,.014),rombo(.8,.032,.011),rombo(1,.001,.001)]);mango=lofter([rombo(-.30,.001,.001),rombo(-.29,.022,.022),rombo(-.255,.022,.022),rombo(-.25,.011,.011),rombo(-.02,.013,.013)])
 gd=lofter([[[x,.015*f,-.016*f],[x,.015*f,.016*f],[x,-.015*f,.016*f],[x,-.015*f,-.016*f]] for x,f in((-.17,.01),(-.165,1.2),(-.13,1),(0,1.3),(.13,1),(.165,1.2),(.17,.01))]);halo=lofter([rombo(-.02,.10,.07),rombo(.1,.13,.09),rombo(.8,.11,.075),rombo(1.1,.001,.001)])
 es=Malla('luz',[('luz',-1,(0,0,0))])
-for n,(P,T),v in(('hoja',hoja,.25),('mango',mango,.75),('guarda',gd,.75),('halo',halo,.25)):
+for n,(P,T),v in(('hoja',hoja,.25),('mango',mango,.75),('guarda',gd,.75),):
     f=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]);NN=np.zeros_like(P)
     for e in range(3):np.add.at(NN,T[:,e],f)
     c=P*[1,1,0] if n!='guarda' else P*[0,1,1];NN=c/(np.linalg.norm(c,axis=1,keepdims=True)+1e-9);z=np.zeros(len(P),int)
     u=np.stack([np.where(np.abs(P[:,0])>.02,.9,.5),np.full(len(P),v)],1);u[:,0]=np.where(n=='halo',np.clip(P[:,2]*.8+.05,0,1),u[:,0]);es.grupo(n,P,NN,u,z,z,z.astype(float),T)
+# resplandor: tres laminas cruzadas que se apagan hacia los bordes
+P=[];U=[];TT=[];NN=[]
+for a in(0,np.pi/3,2*np.pi/3):
+    k=len(P);d=np.array([np.cos(a)*.17,np.sin(a)*.17,0]);P+=[-d+[0,0,-.12],d+[0,0,-.12],d+[0,0,1.14],-d+[0,0,1.14]];U+=[[0,0],[1,0],[1,1],[0,1]];NN+=[[-np.sin(a),np.cos(a),0]]*4;TT+=[[k,k+1,k+2],[k,k+2,k+3]]
+z=np.zeros(len(P),int);es.grupo('halo',np.array(P,float),np.array(NN,float),np.array(U,float),z,z,z.astype(float),np.array(TT))
 with open(RES+'/malla/modelos.bin','wb') as o:
     todos=[rata,cj,cp,es];o.write(struct.pack('>i',len(todos)))
     for t in todos:t.escribir(o)
