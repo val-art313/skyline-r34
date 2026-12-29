@@ -3,7 +3,7 @@
  "id": "amiga_bufona",
  "version": "${version}",
  "name": "Amiga Bufona",
- "description": "Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama.",
+ "description": "Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama. Modelo: Fredbear_FNIA de enterprisecode041 (Sketchfab, CC BY 4.0), con un short agregado.",
  "authors": ["val_313"],
  "license": "All-Rights-Reserved",
  "icon": "assets/amiga_bufona/icon.png",

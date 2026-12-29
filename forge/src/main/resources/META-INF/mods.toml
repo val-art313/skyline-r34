@@ -8,7 +8,7 @@ version="${version}"
 displayName="Amiga Bufona"
 logoFile="assets/amiga_bufona/icon.png"
 authors="val_313"
-description='''Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama.'''
+description='''Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama. Modelo: Fredbear_FNIA de enterprisecode041 (Sketchfab, CC BY 4.0), con un short agregado.'''
 
 [[dependencies.amiga_bufona]]
     modId="forge"
