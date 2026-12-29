@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 @SuppressWarnings("UnstableApiUsage")
 public final class Capturas implements FabricClientGameTest {
-    private ClientGameTestContext c; private TestSingleplayerContext w; private int mal; private TestWorldSave guardado;
+    private ClientGameTestContext c; private TestSingleplayerContext w; private int mal; private net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave guardado;
     @Override public void runTest(ClientGameTestContext c) {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
