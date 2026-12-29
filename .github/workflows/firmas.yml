@@ -14,9 +14,7 @@ jobs:
           set +e; chmod +x gradlew; mkdir -p salida
           l=fabric; ./gradlew -p $l rutas --no-configuration-cache > salida/registro.txt 2>&1; F="$(cat fabric/rutas.txt)"
           ver() { echo "#### $1.$2"; javap -c -p -cp "$F" "net.minecraft.$1" | awk -v m=" $2(" '/^  [a-z].*\(/{p=index($0,m)>0} p'; }
-          { ver client.player.LocalPlayer getViewYRot; ver world.entity.LivingEntity getViewYRot; ver world.entity.Entity getViewYRot; ver client.multiplayer.ClientLevel tickPassenger; ver client.multiplayer.ClientLevel tickNonPassenger; ver client.Camera alignWithEntity; ver client.Camera setup; ver world.entity.Entity turn; ver client.player.LocalPlayer rideTick; ver world.entity.LivingEntity rideTick; ver world.entity.LivingEntity tickHeadTurn; } > salida/giro.txt 2>&1
-          javap -c -p -constants -cp "$F" net.minecraft.client.renderer.RenderPipelines > salida/tuberias.txt 2>&1
-          javap -c -p -constants -cp "$F" net.minecraft.client.renderer.rendertype.RenderTypes > salida/tipos.txt 2>&1
-          for c in TestScreenshotOptions TestScreenshotCommonOptions; do javap -cp "$F" net.fabricmc.fabric.api.client.gametest.v1.screenshot.$c; done > salida/fotos.txt 2>&1
+          tr ':' '\n' < fabric/rutas.txt | while read r; do unzip -l "$r" 2>/dev/null; done | grep -oE 'net/minecraft/client/(renderer/entity/layers|model)/[A-Za-z/]*(Wing|Elytra|Cape|Parrot|Shoulder|StuckIn|Deadmau|Ears)[A-Za-z]*\.class' | sort -u > salida/clases.txt
+          for c in $(sed 's/.class$//; s#/#.#g' salida/clases.txt); do echo "#### $c"; javap -c -p -cp "$F" $c; done > salida/capas.txt 2>&1
           cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm firmas
           git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:tabla-firmas-salida
