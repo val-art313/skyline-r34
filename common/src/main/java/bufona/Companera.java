@@ -119,7 +119,7 @@ public class Companera extends PathfinderMob {
         // sin camino (una torre, un pozo): si en dos segundos no se acerco, aparece al lado
         if (d < 5) marca = null; else if (marca == null) { marca = position(); marcada = tickCount; } else if (tickCount - marcada > 40) { boolean quieta = marca.distanceToSqr(position()) < 2.5; marca = position(); marcada = tickCount; if (quieta && traer(p)) return; }
         if (d < 4.2 && getNavigation().isDone() || tickCount % 8 != 0) return;
-        double g = Math.toRadians(p.getYRot()); Vec3 al = p.position().add(-Math.cos(g) * 1.5, 0, -Math.sin(g) * 1.5); Vec3 f = piso(level(), BlockPos.containing(al)); // corre al costado, asi se la ve; si ahi no hay piso, directo a el
+        double g = Math.toRadians(p.getYRot()); Vec3 al = p.position().add(-Math.cos(g) * 2.2, 0, -Math.sin(g) * 2.2); Vec3 f = piso(level(), BlockPos.containing(al)); // corre al costado, asi se la ve; si ahi no hay piso, directo a el
         boolean va = f != null && getNavigation().moveTo(f.x, f.y, f.z, d > 6 ? 1.35 : .95) || getNavigation().moveTo(p, d > 6 ? 1.35 : .95); trabada = va && !getNavigation().isStuck() ? 0 : trabada + 1; if (trabada > 4 && d > 6 || trabada > 12) { trabada = 0; traer(p); }
     }
     /** Aparece al lado del jugador, si hay lugar. */

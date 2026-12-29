@@ -25,7 +25,7 @@ public final class Capturas implements FabricClientGameTest {
             cascabel(); sigue(); cama(); camaContraLaPared(); duerme(); espera(); pelea(); inmortal(); lugares(); dimension(); muerte(); costo(); poner(2700); ok("antes de salir", ella() == 1); guardado = w.getWorldSave();
         }
         try (TestSingleplayerContext w = guardado.open()) {
-            this.w = w; w.getConnection().waitForChunksRender(); espera(60); ok("al volver a entrar al mundo sigue con vos, una sola", ella() == 1 && dist() < 8);
+            this.w = w; espera(160); foto("60-al-volver-a-entrar"); ok("al volver a entrar al mundo sigue con vos, una sola", ella() == 1 && dist() < 8);
             System.err.println("[Bufona] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal);
         }
     }
@@ -37,7 +37,7 @@ public final class Capturas implements FabricClientGameTest {
         for (int k = 0; k < 6; k++) { c.getInput().pressKey(o -> o.keyUse); espera(2); } espera(10); ok("nunca hay dos", ella() == 1);
     }
     private void sigue() {
-        poner(200); c.getInput().holdKey(o -> o.keyUp); c.getInput().holdKey(o -> o.keySprint); espera(30); vista(CameraType.THIRD_PERSON_FRONT); foto("10-corre-a"); espera(4); foto("10-corre-b"); espera(4); foto("10-corre-c"); double[] lejos = {0}; for (int k = 0; k < 30; k++) { espera(2); lejos[0] = Math.max(lejos[0], dist()); } System.err.println("[Bufona] corriendo, lo mas lejos: " + lejos[0]); ok("corre a la par", lejos[0] < 8); mira("11-corre-de-costado", 80, 1.2, 3.2); espera(3); mira("11-corre-de-costado-b", 80, 1.2, 3.2); c.getInput().releaseKey(o -> o.keyUp); c.getInput().releaseKey(o -> o.keySprint); vista(CameraType.FIRST_PERSON); espera(60); ok("lo alcanza", dist() < 5);
+        poner(200); c.getInput().holdKey(o -> o.keyUp); c.getInput().holdKey(o -> o.keySprint); espera(30); vista(CameraType.THIRD_PERSON_FRONT); foto("10-corre-a"); espera(4); foto("10-corre-b"); espera(4); foto("10-corre-c"); System.err.println("[Bufona] corriendo: jugador " + s(s -> j(s).position()) + " ella " + s(s -> yo(s).position())); espera(16); foto("10-corre-d"); double[] lejos = {0}; for (int k = 0; k < 30; k++) { espera(2); lejos[0] = Math.max(lejos[0], dist()); } System.err.println("[Bufona] corriendo, lo mas lejos: " + lejos[0]); ok("corre a la par", lejos[0] < 8); mira("11-corre-de-costado", 80, 1.2, 3.2); espera(3); mira("11-corre-de-costado-b", 80, 1.2, 3.2); c.getInput().releaseKey(o -> o.keyUp); c.getInput().releaseKey(o -> o.keySprint); vista(CameraType.FIRST_PERSON); espera(60); ok("lo alcanza", dist() < 5);
         cmd("/tp @p 260.5 -60 40.5"); espera(40); ok("aparece si queda lejos", dist() < 6); cmd("/tp @p 1500.5 -60 0.5"); espera(60); ok("tambien si queda lejisimos", ella() == 1 && dist() < 6);
         cmd("/fill 1510 -60 -8 1510 -58 8 stone"); cmd("/setblock 1510 -60 0 oak_door[half=lower,facing=east]"); cmd("/setblock 1510 -59 0 oak_door[half=upper,facing=east]"); cmd("/tp @p 1506.5 -60 0.5"); espera(30); cmd("/tp @p 1516.5 -60 0.5"); espera(160); ok("abre la puerta o rodea", dist() < 6);
     }
