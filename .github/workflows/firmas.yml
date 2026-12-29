@@ -1,0 +1,25 @@
+name: calabaza-firmas
+on: { push: { branches: [calabaza-firmas] } }
+permissions: { contents: write }
+jobs:
+  firmas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          set +e; chmod +x gradlew; mkdir -p salida
+          l=fabric; ./gradlew -p $l rutas --no-configuration-cache > salida/registro.txt 2>&1; F="$(cat fabric/rutas.txt)"
+          ver() { echo "#### $1.$2"; javap -c -p -cp "$F" "net.minecraft.$1" | awk -v m=" $2(" '/^  [a-z].*\(/{p=index($0,m)>0} p'; }
+          for c in $(cat clases.txt); do echo "#### $c"; javap -p -cp "$F" "net.minecraft.$c"; done > salida/firmas.txt 2>&1
+          # solo a que metodos llama cada uno, para saber donde enganchar
+          llama() { echo "#### $1.$2"; ver "$1" "$2" | grep -E "^  [a-z]|invoke|bipush|getfield|if_|ifeq|ifne|iflt|ifle|ifgt|ifge|goto|return"; }
+          { llama world.inventory.InventoryMenu quickMoveStack; llama world.inventory.InventoryMenu InventoryMenu; javap -c -p -cp "$F" net.minecraft.world.inventory.InventoryMenu | sed -n '/InventoryMenu(net/,/return/p';
+            llama client.gui.screens.inventory.CreativeModeInventoryScreen selectTab; llama client.gui.screens.inventory.CreativeModeInventoryScreen slotClicked; llama client.gui.screens.inventory.CreativeModeInventoryScreen extractBackground; llama client.gui.screens.inventory.InventoryScreen extractBackground
+            llama server.network.ServerGamePacketListenerImpl handleSetCreativeModeSlot; llama server.level.ServerPlayer restoreFrom; llama server.level.ServerPlayer hurtServer; llama world.entity.player.Player hurtServer; llama world.entity.LivingEntity hurtServer; llama world.entity.player.Player dropEquipment
+            llama client.Minecraft setCameraEntity; llama client.player.LocalPlayer isControlledCamera; llama client.player.LocalPlayer tick; llama client.player.LocalPlayer sendPosition; llama client.player.LocalPlayer aiStep; llama client.player.LocalPlayer applyInput; llama client.player.LocalPlayer serverAiStep; llama client.MouseHandler turnPlayer; llama client.Camera setup; llama client.Camera update; llama client.renderer.LevelRenderer extractVisibleEntities; llama client.renderer.extract.LevelExtractor extractVisibleEntities; llama world.entity.LivingEntity die; } > salida/llamadas.txt 2>&1
+          cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm firmas
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:calabaza-firmas-salida
