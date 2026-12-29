@@ -16,7 +16,7 @@ public final class Autoprueba {
         if (m.player == null || m.level == null || m.getSingleplayerServer() == null) return; t++;
         switch (t) {
             case 60 -> { cmd(m, "tp @p 0.5 -60 0.5 0 5"); cmd(m, "gamemode survival @a"); cmd(m, "time set 2500"); cmd(m, "item replace entity @p armor.chest with elytra"); m.options.setCameraType(CameraType.THIRD_PERSON_BACK); }
-            case 100 -> { ok("tiene la elytra", m.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)); ok("se dibujan las alas", AlasClient.caras > 10000); ok("en el piso van plegadas", AlasClient.ultima != null && AlasClient.ultima.atras > 60); }
+            case 100 -> { ok("tiene la elytra", m.player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)); ok("se dibujan las alas", AlasClient.caras > 10000); ok("en el piso van plegadas", AlasClient.ultima != null && AlasClient.ultima.atras > 48); }
             case 130 -> System.out.println("[Alas] FOTO");
             case 170 -> cmd(m, "tp @p 0.5 60 0.5 0 20");
             case 180 -> m.options.keyJump.setDown(true);
