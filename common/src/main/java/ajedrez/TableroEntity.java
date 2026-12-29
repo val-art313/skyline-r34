@@ -22,7 +22,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -116,7 +115,7 @@ public class TableroEntity extends Entity {
     @Override public boolean isPickable() { return !isRemoved(); }
     @Override public boolean canBeCollidedWith(Entity otro) { return !isRemoved(); }
     @Override public boolean isPushable() { return false; } @Override public void push(double x, double y, double z) { } @Override public boolean isPushedByFluid() { return false; }
-    @Override public PushReaction getPistonPushReaction() { return PushReaction.IGNORE; }
+    @Override protected Vec3 limitPistonMovement(Vec3 v) { return Vec3.ZERO; }
     @Override protected MovementEmission getMovementEmission() { return MovementEmission.NONE; }
     @Override public boolean ignoreExplosion(net.minecraft.world.level.Explosion e) { return true; }
     @Override public boolean displayFireAnimation() { return false; }

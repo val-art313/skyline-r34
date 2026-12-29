@@ -42,7 +42,7 @@ public final class AjedrezClient {
     private static void mandar(TableroEntity t, int que, int a, int b) { Ajedrez.alServidor.accept(new Accion(t.getId(), que, a, b)); }
     /** Clic derecho. Verdadero si era para el tablero. */
     public static boolean usar(Minecraft mc) {
-        Punto p = mirar(mc); if (p == null) return false; TableroEntity t = p.tablero; Mirada m = t.mirada; mc.player.swing(InteractionHand.MAIN_HAND, mc.player.getMainHandItem().getInteractAnimation());
+        Punto p = mirar(mc); if (p == null) return false; TableroEntity t = p.tablero; Mirada m = t.mirada; mc.player.swing(InteractionHand.MAIN_HAND, mc.player.getMainHandItem().getInteractAnimation(), false);
         if (p.casilla == -2 && mc.player.isShiftKeyDown()) { mandar(t, Accion.ACARICIAR, 0, 0); return true; } if (p.casilla == -2 || !t.jugando() || mc.player.isShiftKeyDown()) { mc.gui.setScreen(new PelusaScreen(t)); return true; }
         if (!t.esDe(mc.player)) { avisa(mc, "no.ajena"); return true; } if (!m.miTurno(mc.player)) { avisa(mc, "turno_pelusa"); return true; } if (p.casilla < 0) { m.elegida = -1; return true; }
         int q = m.partida.pos.t[p.casilla]; if (m.elegida >= 0 && m.elegida != p.casilla) {
@@ -54,6 +54,6 @@ public final class AjedrezClient {
     static void pedir(TableroEntity t, int que, int a, int b) { mandar(t, que, a, b); }
     private static void avisa(Minecraft mc, String k) { mc.player.sendOverlayMessage(texto(k)); }
     /** Clic izquierdo sobre el tablero: levantarlo. */
-    public static boolean golpear(Minecraft mc) { Punto p = mirar(mc); if (p == null) return false; mc.player.swing(InteractionHand.MAIN_HAND, mc.player.getMainHandItem().getInteractAnimation()); if (p.casilla == -2) return true; if (p.tablero.jugando() && !p.tablero.mirada.partida.jugadas.isEmpty() && !mc.player.isShiftKeyDown()) avisa(mc, "no.guardar"); else mandar(p.tablero, Accion.GUARDAR, 0, 0); return true; }
+    public static boolean golpear(Minecraft mc) { Punto p = mirar(mc); if (p == null) return false; mc.player.swing(InteractionHand.MAIN_HAND, mc.player.getMainHandItem().getInteractAnimation(), false); if (p.casilla == -2) return true; if (p.tablero.jugando() && !p.tablero.mirada.partida.jugadas.isEmpty() && !mc.player.isShiftKeyDown()) avisa(mc, "no.guardar"); else mandar(p.tablero, Accion.GUARDAR, 0, 0); return true; }
     public static boolean sobre(Minecraft mc) { return mirar(mc) != null; }
 }
