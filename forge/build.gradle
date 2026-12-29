@@ -3,8 +3,8 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-group = 'arena'
-base { archivesName = "arenas-vivas-forge-${minecraft_version}" }
+group = 'bufona'
+base { archivesName = "amiga-bufona-forge-${minecraft_version}" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // El codigo y los recursos comunes estan en ../common
@@ -15,7 +15,7 @@ sourceSets.main {
 
 minecraft {
     runs {
-        configureEach { workingDir = layout.projectDirectory.dir('run'); if (!project.hasProperty('jarFinal')) args '--mixin.config', 'arenas_vivas.mixins.json' }
+        configureEach { workingDir = layout.projectDirectory.dir('run') }
         register('client') { if (project.hasProperty('prueba') || project.hasProperty('jarFinal')) { args '--quickPlaySingleplayer', 'prueba'; systemProperty 'renderpearl.vulkan.allowcpudevice', 'true' } }
         register('server') { args '--nogui' }
     }
@@ -36,8 +36,5 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 // Con -Pprueba se agrega la prueba automatica (nunca va en el .jar que se reparte)
 if (project.hasProperty('prueba')) sourceSets.main { java.srcDir '../common/src/prueba/java' }
 
-tasks.named('jar', Jar) { manifest { attributes(['MixinConfigs': 'arenas_vivas.mixins.json']) } }
-// El Mixin de Forge todavia no conoce JAVA_25
-processResources { filesMatching('arenas_vivas.mixins.json') { filter { it.replace('JAVA_25', 'JAVA_21') } } }
 // Con -PjarFinal el juego arranca sin el codigo del proyecto: usa el .jar que este en run/mods
 if (project.hasProperty('jarFinal')) sourceSets.main { java.srcDirs = []; resources.srcDirs = [] }

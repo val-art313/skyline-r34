@@ -1,14 +1,13 @@
 {
  "schemaVersion": 1,
- "id": "arenas_vivas",
+ "id": "amiga_bufona",
  "version": "${version}",
- "name": "Arenas Vivas",
- "description": "Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y samurai en 3D, con slot propio en el inventario.",
+ "name": "Amiga Bufona",
+ "description": "Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama.",
  "authors": ["val_313"],
  "license": "All-Rights-Reserved",
- "icon": "assets/arenas_vivas/icon.png",
+ "icon": "assets/amiga_bufona/icon.png",
  "environment": "*",
- "entrypoints": { "main": ["arena.fabric.ArenaFabric"], "client": ["arena.fabric.ArenaFabricClient"] },
- "mixins": ["arenas_vivas.mixins.json"],
+ "entrypoints": { "main": ["bufona.fabric.BufonaFabric"], "client": ["bufona.fabric.BufonaFabricClient"] },
  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
 }

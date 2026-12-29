@@ -1,0 +1,15 @@
+{
+ "item.amiga_bufona.cascabel": "Jester's Jingle Bell",
+ "entity.amiga_bufona.companera": "Jester",
+ "amiga_bufona.ayuda1": "While it glows, she stays with you",
+ "amiga_bufona.ayuda2": "Right click: call her · Sneaking: send her away",
+ "amiga_bufona.ayuda3": "Sneak + right click a bed: she sits there",
+ "amiga_bufona.ayuda4": "Right click her: she waits or follows you",
+ "amiga_bufona.chau": "She left. Ring the bell to bring her back",
+ "amiga_bufona.sin_lugar": "There is no room for her here",
+ "amiga_bufona.cama_ocupada": "She can't sit on that bed",
+ "amiga_bufona.te_sigue": "She follows you",
+ "amiga_bufona.te_espera": "She waits here",
+ "subtitles.amiga_bufona.cascabel": "Bell jingles",
+ "subtitles.amiga_bufona.brinco": "Bounces on the bed"
+}

@@ -3,15 +3,12 @@ license="All Rights Reserved"
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
-displayName="Arenas Vivas"
-iconFile="assets/arenas_vivas/icon.png"
+displayName="Amiga Bufona"
+iconFile="assets/amiga_bufona/icon.png"
 authors="val_313"
 description='''
-Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y samurai en 3D, con slot propio en el inventario.
+Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama.
 '''
-
-[[mixins]]
-config="arenas_vivas.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="neoforge"

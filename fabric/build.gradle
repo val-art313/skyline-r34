@@ -2,7 +2,7 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-base { archivesName = "arenas-vivas-fabric-${minecraft_version}" }
+base { archivesName = "amiga-bufona-fabric-${minecraft_version}" }
 
 // El codigo y los recursos comunes estan en ../common
 sourceSets.main {
@@ -13,7 +13,7 @@ sourceSets.main {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = 'arenas_vivas_prueba'
+		modId = 'amiga_bufona_prueba'
 		enableGameTests = false
 		enableClientGameTests = true
 		eula = true
@@ -34,7 +34,7 @@ def pruebaJar = tasks.register('pruebaJar', Jar) {
 	destinationDirectory = layout.buildDirectory.dir('prueba')
 }
 
-// Abre el juego real, maneja la calabaza y guarda capturas en build/run/clientGameTest/screenshots
+// Abre el juego real, usa el cascabel y guarda capturas en build/run/clientGameTest/screenshots
 tasks.register('capturas', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 	mods.from pruebaJar
 	jvmArgs.add('-Dfabric.client.gametest')

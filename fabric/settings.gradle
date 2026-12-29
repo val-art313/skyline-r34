@@ -5,4 +5,4 @@ pluginManagement {
 		gradlePluginPortal()
 	}
 }
-rootProject.name = 'arenas-vivas-fabric'
+rootProject.name = 'amiga-bufona-fabric'

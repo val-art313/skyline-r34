@@ -4,8 +4,8 @@ plugins {
 }
 
 version = mod_version
-group = 'arena'
-base { archivesName = "arenas-vivas-neoforge-${minecraft_version}" }
+group = 'bufona'
+base { archivesName = "amiga-bufona-neoforge-${minecraft_version}" }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // El codigo y los recursos comunes estan en ../common

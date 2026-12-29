@@ -1,0 +1,20 @@
+{
+ "cascabel": {
+  "subtitle": "subtitles.amiga_bufona.cascabel",
+  "sounds": [
+   {
+    "name": "amiga_bufona:cascabel",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "brinco": {
+  "subtitle": "subtitles.amiga_bufona.brinco",
+  "sounds": [
+   {
+    "name": "amiga_bufona:brinco",
+    "attenuation_distance": 16
+   }
+  ]
+ }
+}

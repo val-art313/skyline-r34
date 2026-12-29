@@ -1,0 +1,205 @@
+package bufona;
+
+import bufona.core.Animo;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** La amiga: acompania a su duenio, lo defiende, y cuando el se queda quieto cerca de una cama se sienta a brincar. */
+public class Companera extends PathfinderMob {
+    private static final EntityDataAccessor<Integer> MODO = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> GIRO = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.FLOAT);
+    private static final byte SALUDA = 101;
+    /** Ticks quieto para que busque una cama, cada cuanto busca, y a que distancia. */ public static final int QUIETO = 60, BUSCA = 30, RADIO = 7;
+    /** Cuanto se mete desde el borde del colchon. */ private static final double BORDE = .25;
+    private static final Map<UUID, Companera> TODAS = new HashMap<>();
+
+    /** Un lugar para sentarse: donde, mirando para que lado, y de que lado de la cama se sube. */
+    private record Asiento(BlockPos cama, Vec3 punto, float giro, int modo, BlockPos lado) { }
+
+    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto;
+    // lado del jugador: lo que usa el dibujo
+    public float sienta, sientaO, aire, aireO; public int modoVisto, tiempo, saludo = -1; private int brinco = -1;
+
+    public Companera(EntityType<? extends Companera> t, Level l) { super(t, l); getNavigation().setCanOpenDoors(true); getNavigation().setCanFloat(true); }
+    public static AttributeSupplier.Builder atributos() { return createMobAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.ATTACK_DAMAGE, 7).add(Attributes.ATTACK_KNOCKBACK, .5).add(Attributes.MOVEMENT_SPEED, .32).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.STEP_HEIGHT, 1); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MODO, Animo.PARADA); b.define(GIRO, 0F); }
+    @Override protected void registerGoals() { goalSelector.addGoal(0, new FloatGoal(this)); goalSelector.addGoal(1, new OpenDoorGoal(this, true)); goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true)); }
+
+    // ---- quien es de quien
+    /** La de este jugador, si esta en su mismo mundo. */
+    public static Companera de(ServerPlayer p) { Companera c = TODAS.get(p.getUUID()); if (c == null) return null; if (c.isRemoved() || c.level() != p.level()) { TODAS.remove(p.getUUID()); if (!c.isRemoved()) c.discard(); return null; } return c; }
+    /** La que tiene, o una nueva a su lado. Null si no hay donde ponerla. */
+    public static Companera asegurar(ServerPlayer p) {
+        if (!p.isAlive() || p.isSpectator()) return null; Companera c = de(p); if (c != null) return c;
+        ServerLevel n = p.level(); c = new Companera(Bufona.companera.get(), n); Vec3 v = c.lugar(p); if (v == null) return null;
+        c.duenio = p.getUUID(); c.ancla = p.position(); c.snapTo(v.x, v.y, v.z, hacia(v, p.position()), 0); c.setYBodyRot(c.getYRot()); c.setYHeadRot(c.getYRot()); if (!n.addFreshEntity(c)) return null;
+        TODAS.put(p.getUUID(), c); c.humo(); n.broadcastEntityEvent(c, SALUDA); return c;
+    }
+    public ServerPlayer duenio() { return duenio != null && level() instanceof ServerLevel n && n.getPlayerByUUID(duenio) instanceof ServerPlayer p ? p : null; }
+    public boolean esDe(Entity e) { return e != null && e.getUUID().equals(duenio); }
+    public int modo() { return entityData.get(MODO); } public float giro() { return entityData.get(GIRO); }
+    public boolean enCama() { return sentada; } public boolean espera() { return espera; }
+    private void humo() { if (level() instanceof ServerLevel n) n.sendParticles(ParticleTypes.POOF, getX(), getY() + .9, getZ(), 14, .25, .5, .25, .02); }
+    private static float hacia(Vec3 a, Vec3 b) { return (float) Math.toDegrees(Math.atan2(a.x - b.x, b.z - a.z)); }
+
+    // ---- lo que le pide el jugador
+    public void despedir() { humo(); discard(); }
+    /** Vuelve al lado del jugador y lo sigue. */
+    public void llamar() { ServerPlayer p = duenio(); if (p == null) return; espera = false; levantarse(false); descanso = 200; if (distanceToSqr(p) > 36) traer(p); else getNavigation().moveTo(p, 1.2); level().broadcastEntityEvent(this, SALUDA); }
+    /** Va a sentarse a esa cama. */
+    public boolean aLaCama(BlockPos b, boolean pedida) {
+        Asiento a = asientoEn(b, duenio()); if (a == null) return false; levantarse(false); espera = false; asiento = a; manual = pedida; plazo = 200; trabada = 0; setTarget(null); caminarAlAsiento(); return true;
+    }
+    @Override protected InteractionResult mobInteract(Player p, InteractionHand h) {
+        if (h != InteractionHand.MAIN_HAND) return InteractionResult.PASS; if (!(level() instanceof ServerLevel n)) return InteractionResult.SUCCESS; n.broadcastEntityEvent(this, SALUDA); if (!(p instanceof ServerPlayer j) || !esDe(p)) return InteractionResult.SUCCESS;
+        if (sentada || asiento != null) { levantarse(true); descanso = 600; j.sendOverlayMessage(Component.translatable("amiga_bufona.te_sigue")); return InteractionResult.SUCCESS; }
+        espera = !espera; getNavigation().stop(); setTarget(null); entityData.set(GIRO, hacia(position(), p.position())); entityData.set(MODO, espera ? Animo.PISO : Animo.PARADA); j.sendOverlayMessage(Component.translatable(espera ? "amiga_bufona.te_espera" : "amiga_bufona.te_sigue")); return InteractionResult.SUCCESS;
+    }
+
+    // ---- cada tick
+    @Override public void tick() {
+        super.tick(); if (isRemoved()) return; if (level().isClientSide()) { verse(); return; }
+        ServerPlayer p = duenio(); if (p == null) { discard(); return; } if (!p.isAlive() || p.isSpectator()) { despedir(); return; }
+        if (tickCount % 10 == 0) { sinCascabel = CascabelItem.lleva(p) ? 0 : sinCascabel + 1; if (sinCascabel > 6) despedir(); }
+    }
+    @Override protected void customServerAiStep(ServerLevel n) {
+        super.customServerAiStep(n); ServerPlayer p = duenio(); if (p == null) return; double d = Math.sqrt(distanceToSqr(p));
+        if (descanso > 0) descanso--; if (ancla.distanceToSqr(p.position()) > 9) { ancla = p.position(); quieto = 0; } else quieto++;
+        if (sentada) { sentadaEnCama(p, d); return; }
+        if (isInWall() && tickCount % 10 == 0) traer(p);
+        if (espera) { getNavigation().stop(); if (d > 40) { espera = false; entityData.set(MODO, Animo.PARADA); traer(p); } else if (!onGround() && !isInWater() && tickCount % 20 == 0 && getDeltaMovement().y < -.5) { espera = false; entityData.set(MODO, Animo.PARADA); } else if (d < 10) mirar(p); return; }
+        if (tickCount % 10 == 0) { LivingEntity r = enemigo(n, p); if (r != getTarget()) setTarget(r); }
+        LivingEntity r = getTarget(); if (r != null && (!r.isAlive() || r.distanceToSqr(p) > 24 * 24)) { setTarget(null); r = null; }
+        if (d > 22) { traer(p); return; } if (r != null) { asiento = null; quieto = 0; return; }
+        if (asiento != null) { irALaCama(p, d); return; }
+        seguir(p, d); if (d < 10) mirar(p);
+        if (descanso == 0 && quieto > QUIETO && tickCount % BUSCA == 0 && !p.isPassenger()) buscarCama(p);
+    }
+    private void mirar(Entity e) { getLookControl().setLookAt(e, 20, 30); }
+    private void seguir(ServerPlayer p, double d) {
+        if (d < 3) { getNavigation().stop(); trabada = 0; return; } if (d < 4.2 && getNavigation().isDone() || tickCount % 8 != 0) return;
+        boolean va = getNavigation().moveTo(p, d > 7 ? 1.3 : .9); trabada = va && !getNavigation().isStuck() ? 0 : trabada + 1; if (trabada > 4 && d > 6 || trabada > 12) { trabada = 0; traer(p); }
+    }
+    /** Aparece al lado del jugador, si hay lugar. */
+    private boolean traer(ServerPlayer p) { Vec3 v = lugar(p); if (v == null) return false; getNavigation().stop(); setTarget(null); asiento = null; snapTo(v.x, v.y, v.z, hacia(v, p.position()), 0); setDeltaMovement(Vec3.ZERO); fallDistance = 0; return true; }
+
+    /** Un lugar con piso y sin paredes cerca de el, mejor si es atras y a la vista. */
+    private Vec3 lugar(ServerPlayer p) {
+        Level l = p.level(); BlockPos o = p.blockPosition(); double g = Math.toRadians(p.getYRot()); Vec3 atras = p.position().add(Math.sin(g) * 1.8, 0, -Math.cos(g) * 1.8), ojos = p.getEyePosition(), m = null; double mejor = 1e9;
+        for (BlockPos b : BlockPos.betweenClosed(o.offset(-3, -4, -3), o.offset(3, 1, 3))) {
+            Vec3 v = piso(l, b); if (v == null || v.distanceToSqr(p.position().x, v.y, p.position().z) < .8) continue; double k = v.distanceToSqr(atras) + Math.abs(v.y - p.getY()) * 2; if (k + 1 > mejor) continue;
+            if (l.clip(new ClipContext(ojos, v.add(0, 1, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() != HitResult.Type.MISS) k += 30; if (k < mejor) { mejor = k; m = v; }
+        }
+        return m;
+    }
+    /** Si se puede parar en este bloque, los pies. */
+    private Vec3 piso(Level l, BlockPos b) {
+        BlockPos a = b.below(); BlockState s = l.getBlockState(a); VoxelShape f = s.getCollisionShape(l, a); if (f.isEmpty() || !l.getFluidState(b).isEmpty() || !l.getFluidState(a).isEmpty()) return null; double y = a.getY() + f.max(Direction.Axis.Y); if (y > b.getY() + .01) return null;
+        Vec3 v = new Vec3(b.getX() + .5, y, b.getZ() + .5); return l.noCollision(this, new AABB(v.x - .3, y + .01, v.z - .3, v.x + .3, y + 1.85, v.z + .3)) ? v : null;
+    }
+
+    // ---- pelear
+    private LivingEntity enemigo(ServerLevel n, ServerPlayer p) {
+        LivingEntity u = p.getLastHurtMob(); if (u != null && p.tickCount - p.getLastHurtMobTimestamp() < 160 && sirve(u, p)) return u; LivingEntity a = p.getLastHurtByMob(); if (a != null && p.tickCount - p.getLastHurtByMobTimestamp() < 200 && sirve(a, p)) return a;
+        Mob m = null; double d = 1e9; for (Mob o : n.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(14, 7, 14), o -> o instanceof Enemy && o.getTarget() == p && sirve(o, p))) { double k = o.distanceToSqr(this); if (k < d) { d = k; m = o; } } return m;
+    }
+    private boolean sirve(LivingEntity e, ServerPlayer p) { return e.isAlive() && e != p && e != this && !(e instanceof Player) && !(e instanceof Companera) && (e instanceof Enemy || e instanceof Mob m && m.getTarget() == p) && !(e instanceof OwnableEntity o && o.getOwner() == p) && e.distanceToSqr(p) < 20 * 20; }
+    @Override public boolean canAttack(LivingEntity e) { return !esDe(e) && super.canAttack(e); }
+
+    // ---- la cama
+    private void buscarCama(ServerPlayer p) {
+        BlockPos o = p.blockPosition(), mejor = null; double d = 1e9;
+        for (BlockPos b : BlockPos.betweenClosed(o.offset(-RADIO, -2, -RADIO), o.offset(RADIO, 2, RADIO))) { if (!level().getBlockState(b).is(BlockTags.BEDS)) continue; double k = b.distSqr(o); if (k < d && asientoEn(b, p) != null) { d = k; mejor = b.immutable(); } }
+        if (mejor != null) aLaCama(mejor, false);
+    }
+    private static boolean pie(BlockState s) { return s.is(BlockTags.BEDS) && s.hasProperty(BlockStateProperties.BED_PART) && s.hasProperty(BlockStateProperties.HORIZONTAL_FACING); }
+    private static boolean ocupada(BlockState s) { return s.hasProperty(BlockStateProperties.OCCUPIED) && s.getValue(BlockStateProperties.OCCUPIED); }
+    /** El mejor lugar de esa cama: sentada en un borde libre; si todos dan a una pared, con las piernas estiradas. */
+    private Asiento asientoEn(BlockPos b, ServerPlayer p) {
+        Level l = level(); BlockState s = l.getBlockState(b); if (!pie(s) || ocupada(s)) return null; Direction c = s.getValue(BlockStateProperties.HORIZONTAL_FACING); BlockPos pies = s.getValue(BlockStateProperties.BED_PART) == BedPart.FOOT ? b.immutable() : b.relative(c.getOpposite()), cabe = pies.relative(c);
+        if (!pie(l.getBlockState(pies)) || !pie(l.getBlockState(cabe))) return null; for (Companera o : l.getEntitiesOfClass(Companera.class, new AABB(pies).inflate(2), o -> o != this && o.asiento != null && o.asiento.cama.equals(pies))) return null;
+        Vec3 de = p == null ? position() : p.position(); Asiento m = null; double mejor = 1e9; Direction[] lados = {c.getClockWise(), c.getCounterClockWise(), c.getOpposite()};
+        for (int k = 0; k < 5; k++) {
+            BlockPos q = k < 3 ? pies : cabe; Direction z = lados[k % 3]; BlockPos v = q.relative(z); if (!libre(l, v) || !libre(l, v.above()) || !l.getFluidState(v).isEmpty()) continue; Vec3 t = arriba(l, q).add(z.getStepX() * (.5 - BORDE), 0, z.getStepZ() * (.5 - BORDE)); if (!cabe(t)) continue;
+            double w = t.distanceToSqr(de) + (k < 3 ? 0 : 1.5) + (piso(l, v) == null ? 25 : 0); if (w < mejor) { mejor = w; m = new Asiento(pies, t, z.toYRot(), Animo.BORDE, v); }
+        }
+        if (m != null) return m; Vec3 t = arriba(l, cabe).add(c.getStepX() * .12, 0, c.getStepZ() * .12); return cabe(t) ? new Asiento(pies, t, c.getOpposite().toYRot(), Animo.ESTIRADA, pies) : null;
+    }
+    private static boolean libre(Level l, BlockPos b) { return l.getBlockState(b).getCollisionShape(l, b).isEmpty(); }
+    private static Vec3 arriba(Level l, BlockPos b) { VoxelShape f = l.getBlockState(b).getCollisionShape(l, b); return new Vec3(b.getX() + .5, b.getY() + (f.isEmpty() ? .5625 : f.max(Direction.Axis.Y)), b.getZ() + .5); }
+    private boolean cabe(Vec3 v) { return level().noBlockCollision(this, new AABB(v.x - .24, v.y + .02, v.z - .24, v.x + .24, v.y + 1.4, v.z + .24)); }
+    private void caminarAlAsiento() { BlockPos v = asiento.lado; getNavigation().moveTo(v.getX() + .5, v.getY(), v.getZ() + .5, asiento.modo == Animo.ESTIRADA ? 2 : 0, 1); }
+    private void irALaCama(ServerPlayer p, double d) {
+        Asiento a = asiento; BlockState s = level().getBlockState(a.cama); if (!pie(s) || ocupada(s) || !manual && p.position().distanceToSqr(a.punto) > 12 * 12) { asiento = null; descanso = 100; return; }
+        double dx = getX() - a.punto.x, dz = getZ() - a.punto.z, h = Math.sqrt(dx * dx + dz * dz), y = Math.abs(getY() - a.punto.y); if (h < (a.modo == Animo.ESTIRADA ? 2.3 : 1.15) && y < 1.3) { sentarse(); return; }
+        if (getNavigation().isDone() && tickCount % 10 == 0) { trabada++; caminarAlAsiento(); }
+        if (--plazo <= 0 || trabada > 6) { if (manual || h < 3.5 && y < 2) sentarse(); else { asiento = null; descanso = 400; } }
+    }
+    private void sentarse() { sentada = true; getNavigation().stop(); setTarget(null); setNoGravity(true); acomodar(); entityData.set(GIRO, asiento.giro); entityData.set(MODO, asiento.modo); }
+    private void acomodar() { Vec3 v = asiento.punto; setDeltaMovement(Vec3.ZERO); fallDistance = 0; if (position().distanceToSqr(v) > 1e-6) setPos(v.x, v.y, v.z); setYRot(asiento.giro); setYBodyRot(asiento.giro); }
+    private void sentadaEnCama(ServerPlayer p, double d) {
+        getNavigation().stop(); BlockState s = level().getBlockState(asiento.cama); if (!pie(s) || ocupada(s)) { levantarse(true); descanso = 60; return; }
+        if (d > (manual ? 28 : 12)) { boolean lejos = d > 22; levantarse(true); descanso = 60; if (lejos) traer(p); return; }
+        if (tickCount % 10 == 0) { LivingEntity r = enemigo((ServerLevel) level(), p); if (r != null) { levantarse(true); descanso = 200; setTarget(r); return; } }
+        acomodar(); if (d < 9) mirar(p); else getLookControl().setLookAt(getX() - Math.sin(Math.toRadians(asiento.giro)) * 4, getEyeY(), getZ() + Math.cos(Math.toRadians(asiento.giro)) * 4);
+    }
+    /** Se baja al costado de la cama. */
+    private void levantarse(boolean bajar) {
+        Asiento a = asiento; boolean estaba = sentada; asiento = null; sentada = false; manual = false; if (!estaba) { if (modo() != Animo.PARADA) entityData.set(MODO, Animo.PARADA); return; } setNoGravity(false); entityData.set(MODO, Animo.PARADA);
+        Vec3 v = null; for (BlockPos b : new BlockPos[]{a.lado, a.lado.below(), a.lado.above()}) if (v == null) v = piso(level(), b); if (v == null) { ServerPlayer p = duenio(); if (p != null && distanceToSqr(p) < 400) v = lugar(p); } if (v != null) setPos(v.x, v.y, v.z);
+    }
+
+    // ---- nada la lastima ni la mueve
+    @Override public boolean hurtServer(ServerLevel n, DamageSource s, float a) { if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) despedir(); return false; }
+    @Override protected void onBelowWorld() { ServerPlayer p = duenio(); if (p == null || !traer(p)) discard(); }
+    @Override public boolean canBeSeenAsEnemy() { return false; } @Override public boolean canBeHitByProjectile() { return false; } @Override public boolean isPushable() { return false; } @Override protected void pushEntities() { } @Override protected void doPush(Entity e) { }
+    @Override public boolean canBeLeashed() { return false; } @Override public boolean isAffectedByPotions() { return false; } @Override public boolean canUsePortal(boolean b) { return false; } @Override public boolean removeWhenFarAway(double d) { return false; } @Override public void checkDespawn() { } @Override public boolean causeFallDamage(double d, float f, DamageSource s) { return false; }
+    @Override public void travel(Vec3 v) { if (!sentada) super.travel(v); }
+    @Override public void onRemoval(Entity.RemovalReason r) { super.onRemoval(r); if (duenio != null) TODAS.remove(duenio, this); }
+
+    // ---- lado del jugador
+    @Override public void handleEntityEvent(byte b) { if (b == SALUDA) saludo = 0; else super.handleEntityEvent(b); }
+    private void verse() {
+        int m = modo(); sientaO = sienta; aireO = aire; if (m != Animo.PARADA && m != modoVisto) { modoVisto = m; tiempo = 0; brinco = -1; } if (m == Animo.PARADA && sienta <= 0) { modoVisto = 0; tiempo = 0; brinco = -1; }
+        sienta = Mth.clamp(sienta + (m != Animo.PARADA ? .125F : -.2F), 0, 1); if (modoVisto != 0) tiempo++; aire = Mth.clamp(aire + (!onGround() && !isInWater() && m == Animo.PARADA && !onClimbable() && Math.abs(getY() - yo) > .06 ? .25F : -.25F), 0, 1); if (saludo >= 0 && ++saludo > 40) saludo = -1;
+        if (m != Animo.BORDE && m != Animo.ESTIRADA) return; int i = Animo.brinco(tiempo - Animo.ESPERA); if (i == brinco) return; brinco = i; float f = Math.max(Animo.fuerza(i - 1), 0); if (f > .1F && !isSilent()) level().playLocalSound(getX(), getY(), getZ(), Bufona.BRINCO, getSoundSource(), .22F + .2F * f, .92F + .16F * random.nextFloat(), false);
+    }
+}

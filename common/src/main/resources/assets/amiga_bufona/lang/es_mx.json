@@ -1,0 +1,15 @@
+{
+ "item.amiga_bufona.cascabel": "Cascabel de la Bufona",
+ "entity.amiga_bufona.companera": "Bufona",
+ "amiga_bufona.ayuda1": "Mientras brilla, ella te acompaña",
+ "amiga_bufona.ayuda2": "Clic derecho: llamarla · Agachado: despedirla",
+ "amiga_bufona.ayuda3": "Agachado + clic derecho en una cama: que se siente ahí",
+ "amiga_bufona.ayuda4": "Clic derecho sobre ella: te espera o te sigue",
+ "amiga_bufona.chau": "Se fue. Toca el cascabel para que vuelva",
+ "amiga_bufona.sin_lugar": "No hay lugar para ella acá",
+ "amiga_bufona.cama_ocupada": "En esa cama no se puede sentar",
+ "amiga_bufona.te_sigue": "Te sigue",
+ "amiga_bufona.te_espera": "Te espera acá",
+ "subtitles.amiga_bufona.cascabel": "Suena un cascabel",
+ "subtitles.amiga_bufona.brinco": "Brinca en la cama"
+}

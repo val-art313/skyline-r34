@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ROA",
+  "OOO"
+ ],
+ "key": {
+  "R": "minecraft:red_wool",
+  "A": "minecraft:blue_wool",
+  "O": "minecraft:gold_ingot"
+ },
+ "result": {
+  "id": "amiga_bufona:cascabel",
+  "count": 1
+ }
+}

@@ -1,1 +1,1 @@
-{ "schemaVersion": 1, "id": "arenas_vivas_prueba", "version": "1.0.0", "name": "Prueba de la calabaza", "environment": "*", "entrypoints": { "fabric-client-gametest": ["arena.prueba.Capturas"] } }
+{ "schemaVersion": 1, "id": "amiga_bufona_prueba", "version": "1.0.0", "name": "Prueba de la companera", "environment": "*", "entrypoints": { "fabric-client-gametest": ["bufona.prueba.Capturas"] } }

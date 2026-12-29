@@ -1,11 +1,11 @@
-# Arenas Vivas (Minecraft 26.4.1)
+# Amiga Bufona (Minecraft 26.4.1)
 
-Mod para Fabric, NeoForge y Forge: una calabaza llena de arena viva, con lugar propio en el inventario.
+Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te defiende y se sienta a brincar en la cama.
 
-- **5 segundos quieto y te atacan:** una bola de arena te cubre, sos inmune y te cura. Moverse la abre.
-- **Quieto en la bola:** un reloj de arena atrapa y mata a los mobs que caen con tres golpes de espada de diamante.
-- **Poca vida en la bola:** una piramide te cubre y nada te pega.
-- **J** doble con tu skin. **G** ojo espectador (F5 para verlo volar). **H** bola de arena a mano. **B** samurai gigante que se maneja desde adentro (caminar, correr, saltar, clic izquierdo pega).
-- Crafteo: 7 de arena, 1 lana roja y 1 diamante.
+- **Cascabel de la Bufona:** 1 lana roja, 1 lana azul y 4 lingotes de oro (arriba roja, oro, azul; abajo tres de oro).
+- **Clic derecho:** la llama. **Agachado + clic derecho:** la despide. **Agachado + clic derecho en una cama:** se sienta en esa.
+- **Quedate quieto 3 segundos cerca de una cama** y va sola. Si te alejás, te sigue.
+- **Clic derecho sobre ella:** te espera sentada en el piso, o te vuelve a seguir.
+- Te defiende y no puede morir. Va con vos al Nether y al End mientras lleves el cascabel prendido (brilla).
 
-El samurai, la calabaza, el ojo, la piramide y las texturas de arena son archivos que paso el autor del mod. El reloj, los chorros y el doble son originales. Falta anotar el autor y la licencia de cada archivo.
+El modelo es un archivo que pasó el autor del mod; el esqueleto, las animaciones, los shorts y los sonidos se hicieron para el mod. Falta anotar el autor y la licencia del modelo original.

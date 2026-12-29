@@ -3,24 +3,21 @@ loaderVersion="[68,)"
 license="All Rights Reserved"
 
 [[mods]]
-modId="arenas_vivas"
+modId="amiga_bufona"
 version="${version}"
-displayName="Arenas Vivas"
-logoFile="assets/arenas_vivas/icon.png"
+displayName="Amiga Bufona"
+logoFile="assets/amiga_bufona/icon.png"
 authors="val_313"
-description='''Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y samurai en 3D, con slot propio en el inventario.'''
+description='''Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama.'''
 
-[[mixins]]
-config="arenas_vivas.mixins.json"
-
-[[dependencies.arenas_vivas]]
+[[dependencies.amiga_bufona]]
     modId="forge"
     mandatory=true
     versionRange="[68,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.arenas_vivas]]
+[[dependencies.amiga_bufona]]
     modId="minecraft"
     mandatory=true
     versionRange="[26.4.1]"
