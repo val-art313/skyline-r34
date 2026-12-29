@@ -1,0 +1,117 @@
+{
+ "mover": {
+  "subtitle": "subtitles.ajedrez_pelusa.mover",
+  "sounds": [
+   {
+    "name": "ajedrez_pelusa:mover1",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "ajedrez_pelusa:mover2",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "ajedrez_pelusa:mover3",
+    "volume": 1,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "comer": {
+  "subtitle": "subtitles.ajedrez_pelusa.comer",
+  "sounds": [
+   {
+    "name": "ajedrez_pelusa:comer1",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "ajedrez_pelusa:comer2",
+    "volume": 1,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "jaque": {
+  "subtitle": "subtitles.ajedrez_pelusa.jaque",
+  "sounds": [
+   {
+    "name": "ajedrez_pelusa:jaque",
+    "volume": 0.8,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "final": {
+  "subtitle": "subtitles.ajedrez_pelusa.final",
+  "sounds": [
+   {
+    "name": "ajedrez_pelusa:final",
+    "volume": 0.8,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "maullido": {
+  "subtitle": "subtitles.ajedrez_pelusa.maullido",
+  "sounds": [
+   {
+    "name": "minecraft:mob/cat/meow1",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "minecraft:mob/cat/meow2",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "minecraft:mob/cat/meow3",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "minecraft:mob/cat/meow4",
+    "volume": 1,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "ronroneo": {
+  "subtitle": "subtitles.ajedrez_pelusa.ronroneo",
+  "sounds": [
+   {
+    "name": "minecraft:mob/cat/purr1",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "minecraft:mob/cat/purr2",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "minecraft:mob/cat/purr3",
+    "volume": 1,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "triste": {
+  "subtitle": "subtitles.ajedrez_pelusa.triste",
+  "sounds": [
+   {
+    "name": "minecraft:mob/cat/purreow1",
+    "volume": 1,
+    "attenuation_distance": 16
+   },
+   {
+    "name": "minecraft:mob/cat/purreow2",
+    "volume": 1,
+    "attenuation_distance": 16
+   }
+  ]
+ }
+}

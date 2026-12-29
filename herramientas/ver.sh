@@ -1,0 +1,1 @@
+cd /home/claude/mod; rm -rf /tmp/v; mkdir -p /tmp/v; javac -d /tmp/v common/src/main/java/ajedrez/core/*.java herramientas/Vista.java 2>&1 | grep -v Picked; java -cp /tmp/v:common/src/main/resources Vista /tmp/v 2>&1 | grep -v Picked

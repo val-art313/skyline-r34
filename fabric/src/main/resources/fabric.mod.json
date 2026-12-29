@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "id": "ajedrez_pelusa",
+ "version": "${version}",
+ "name": "Ajedrez de Pelusa",
+ "description": "Un tablero de ajedrez de 3x3 bloques para jugar contra el gato Pelusa, con todas las reglas y tres dificultades.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/ajedrez_pelusa/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["ajedrez.fabric.AjedrezFabric"], "client": ["ajedrez.fabric.AjedrezFabricClient"] },
+ "mixins": ["ajedrez_pelusa.mixins.json"],
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

@@ -1,0 +1,11 @@
+{
+ "required": true,
+ "package": "ajedrez.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "ClicMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

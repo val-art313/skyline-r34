@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="ajedrez_pelusa"
+version=1.0.0
+displayName="Ajedrez de Pelusa"
+logoFile="assets/ajedrez_pelusa/icon.png"
+authors="val_313"
+description='''Un tablero de ajedrez de 3x3 bloques para jugar contra el gato Pelusa, con todas las reglas y tres dificultades.'''
+
+[[mixins]]
+config="ajedrez_pelusa.mixins.json"
+
+[[dependencies.ajedrez_pelusa]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.ajedrez_pelusa]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

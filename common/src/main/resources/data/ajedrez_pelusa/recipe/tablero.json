@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BNB",
+  "NBN",
+  "MMM"
+ ],
+ "key": {
+  "B": "minecraft:white_wool",
+  "N": "minecraft:black_wool",
+  "M": "#minecraft:planks"
+ },
+ "result": {
+  "id": "ajedrez_pelusa:tablero",
+  "count": 1
+ }
+}

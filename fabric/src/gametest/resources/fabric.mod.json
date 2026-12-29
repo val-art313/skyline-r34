@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "ajedrez_pelusa_prueba", "version": "1.0.0", "name": "Prueba del ajedrez", "environment": "*", "entrypoints": { "fabric-client-gametest": ["ajedrez.prueba.Capturas"] } }
