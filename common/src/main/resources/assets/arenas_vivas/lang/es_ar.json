@@ -15,6 +15,6 @@
  "arenas_vivas.falta": "Primero ponete la calabaza",
  "arenas_vivas.ojo_ayuda": "Volá con las teclas de caminar · %s para volver",
  "arenas_vivas.samurai_ayuda": "%1$s pegar · %2$s saltar · %3$s salir",
- "key.arenas_vivas.mirar": "Ojo de arena",
- "key.arenas_vivas.bola": "Bola de arena"
+ "key.arenas_vivas.ojo": "Ojo de arena",
+ "key.arenas_vivas.cubrir": "Bola de arena"
 }

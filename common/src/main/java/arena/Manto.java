@@ -56,7 +56,7 @@ public class Manto extends Suelta {
         if (tiene(OJO) && !tiene(CUPULA)) cerrar(n, p); firme(p, Attributes.KNOCKBACK_RESISTANCE); firme(p, Attributes.EXPLOSION_KNOCKBACK_RESISTANCE);
         // en la piramide no se puede meter nadie
         if (tiene(VIGIA)) for (Mob o : n.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(2.6, .5, 2.6), o -> !(o instanceof Doble))) { double dx = o.getX() - p.getX(), dz = o.getZ() - p.getZ(), l = Math.max(.05, Math.hypot(dx, dz)); if (Math.max(Math.abs(dx), Math.abs(dz)) < 2.9) o.setDeltaMovement(dx / l * .35, .1, dz / l * .35); }
-        if (!tiene(CUPULA)) return; p.resetFallDistance();
+        if (!tiene(CUPULA)) return; p.resetFallDistance(); p.clearFire();
         if (tiene(VIGIA)) { if (p.getHealth() >= Math.min(SANO, p.getMaxHealth())) { pon(VIGIA, false); suena(p, SoundEvents.WARDEN_DIG, .5F, 1.5F); } }
         if (!tiene(VIGIA) && desdeGolpe < 60 && p.getHealth() <= POCA) vigilar(n, p);
         if (ticks % (tiene(VIGIA) ? 10 : 20) == 0 && p.getHealth() < p.getMaxHealth()) p.heal(1);
@@ -73,8 +73,8 @@ public class Manto extends Suelta {
     public float golpe(ServerPlayer p, DamageSource s, float a) {
         if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || sale() || !(level() instanceof ServerLevel n)) return a; if (p.getVehicle() instanceof Golem) return 0; boolean ataque = s.getEntity() != null && s.getEntity() != p || s.getDirectEntity() != null && s.getDirectEntity() != p;
         if (!tiene(CUPULA)) { if (!ataque || quieto < Arena.QUIETO) return a; desdeGolpe = 0; cerrar(n, p); if (p.getHealth() <= POCA) vigilar(n, p); return 0; }
-        if (ataque) desdeGolpe = 0; if (tiene(VIGIA)) return 0; if (!ataque) return a;
-        float queda = a * .3F; if (p.getHealth() <= POCA || p.getHealth() - queda <= POCA) { vigilar(n, p); return 0; } polvo(n, p.getX(), p.getY() + 1.2, p.getZ(), 14, 1.2); suena(p, SoundEvents.BRUSH_SAND_COMPLETED, .9F, .6F); return queda;
+        // cerrada, nada lastima: ni golpes, ni fuego, ni caidas, ni hambre, ni veneno
+        if (ataque) { desdeGolpe = 0; if (!tiene(VIGIA)) { polvo(n, p.getX(), p.getY() + 1.2, p.getZ(), 14, 1.2); suena(p, SoundEvents.BRUSH_SAND_COMPLETED, .9F, .6F); if (p.getHealth() <= POCA) vigilar(n, p); } } return 0;
     }
     private void vigilar(ServerLevel n, ServerPlayer p) { pon(VIGIA, true); suena(p, SoundEvents.WARDEN_EMERGE, 1, 1.1F); polvo(n, p.getX(), p.getY() + .3, p.getZ(), 90, 1.8); }
 

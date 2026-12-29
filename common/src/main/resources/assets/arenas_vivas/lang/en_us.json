@@ -15,6 +15,6 @@
  "arenas_vivas.falta": "Put the gourd on first",
  "arenas_vivas.ojo_ayuda": "Fly with the walking keys · %s to return",
  "arenas_vivas.samurai_ayuda": "%1$s hit · %2$s jump · %3$s leave",
- "key.arenas_vivas.mirar": "Sand eye",
- "key.arenas_vivas.bola": "Sand ball"
+ "key.arenas_vivas.ojo": "Sand eye",
+ "key.arenas_vivas.cubrir": "Sand ball"
 }

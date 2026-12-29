@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 public class Golem extends Suelta {
     public static final int DURA = 1800, GOLPE = 18, PEGA = 9; public static final float ESCALA = 1.2F, DANIO = 16; /** Altura del pecho. */ public static final double PECHO = 4.55 * ESCALA;
     private static final EntityDataAccessor<Integer> MANO = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT); private static final EntityDataAccessor<Boolean> AIRE = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.BOOLEAN);
-    private int golpe, espera, cuenta, pedido, vistoMano; private double cae; private Vec3 vel = Vec3.ZERO, puesto, meta, suave;
+    private int golpe, espera, cuenta, pedido, vistoMano; private double cae; private Vec3 vel = Vec3.ZERO, meta, suave; private boolean propio;
     /** Cliente: tick del golpe en marcha, o -1. */ public int tira = -1; public float giro, giroO, paso, pasoO, anda, andaO, salta, saltaO;
     public int golpes() { return cuenta; }
     public Golem(EntityType<? extends Golem> t, Level l) { super(t, l); }
@@ -49,7 +49,7 @@ public class Golem extends Suelta {
     @Override public void tick() {
         if (!level().isClientSide() && duenio() == null) ejectPassengers();
         super.tick(); if (isRemoved()) return; if (level().isClientSide()) { cliente(); return; }
-        Player p = duenio(); if (!(p instanceof ServerPlayer sp) || !(level() instanceof ServerLevel n)) return; p.resetFallDistance(); if (tickCount > DURA || p.getVehicle() != this) salir();
+        Player p = duenio(); if (!(p instanceof ServerPlayer sp) || !(level() instanceof ServerLevel n)) return; p.resetFallDistance(); if (tickCount > DURA || p.getVehicle() != this || tickCount > 10 && sp.getLastClientInput().shift()) salir();
         double x = getX(), y = getY(), z = getZ(); boolean manda = !sale() && tickCount >= tarda(); Input i = sp.getLastClientInput(); Vec3 q = Vec3.ZERO;
         if (manda) {
             setYRot(getYRot() + Math.clamp(Mth.wrapDegrees(p.getYRot() - getYRot()), -13, 13)); double f = (i.forward() ? 1 : 0) - (i.backward() ? .6 : 0), l = (i.left() ? .8 : 0) - (i.right() ? .8 : 0), g = Math.toRadians(p.getYRot()), v = (i.sprint() && f > 0 ? .62 : .36) * (golpe > 0 ? .45 : 1); q = new Vec3(-Math.sin(g) * f + Math.cos(g) * l, 0, Math.cos(g) * f + Math.sin(g) * l); if (q.lengthSqr() > 1) q = q.normalize(); q = q.scale(v);
@@ -67,11 +67,13 @@ public class Golem extends Suelta {
     }
     /** La posicion llega de a saltos: se suaviza, porque la camara va arriba. */
     private void cliente() {
-        Vec3 p = position(); if (suave == null) suave = meta = p; else if (!p.equals(puesto)) meta = p; Vec3 a = suave; suave = suave.distanceToSqr(meta) > 100 ? meta : suave.lerp(meta, .6); setPos(suave.x, suave.y, suave.z); setOldPosAndRot(a, yRotO, 0); puesto = position();
+        if (suave == null) { suave = position(); if (meta == null) meta = suave; } Vec3 a = suave; suave = suave.distanceToSqr(meta) > 100 ? meta : suave.lerp(meta, .6); propio = true; setPos(suave.x, suave.y, suave.z); setOldPosAndRot(a, yRotO, 0); propio = false;
         giroO = giro; giro = giroO + Mth.wrapDegrees(getYRot() - giroO) * .45F; if (tickCount < 3) giro = giroO = getYRot(); boolean aire = entityData.get(AIRE); double v = Math.hypot(suave.x - a.x, suave.z - a.z), g = Math.toRadians(giro), av = -Math.sin(g) * (suave.x - a.x) + Math.cos(g) * (suave.z - a.z);
         pasoO = paso; paso += (float) (v * .62) * (av < -.02 ? -1 : 1); andaO = anda; anda += ((aire ? 0 : (float) Math.min(1, v * 3)) - anda) * .3F; saltaO = salta; salta += ((aire ? 1 : 0) - salta) * .3F;
         int m = entityData.get(MANO); if (m != vistoMano) { vistoMano = m; if (m != 0) tira = 0; } else if (tira >= 0 && ++tira > GOLPE) tira = -1;
     }
+    /** Lo que manda el servidor queda como meta: si se aplicara enseguida, entre un cuadro y otro se veria un parpadeo. */
+    @Override public void setPos(double x, double y, double z) { if (level() != null && level().isClientSide() && suave != null && !propio) meta = new Vec3(x, y, z); else super.setPos(x, y, z); }
     private void pegar(ServerLevel n, Player p) {
         double g = Math.toRadians(getYRot()); int m = mano(); Vec3 d = new Vec3(-Math.sin(g), 0, Math.cos(g)), c = position().add(d.scale(m == 0 ? 4.6 : m == 1 ? 3.6 : 6.2)); double r = m == 0 ? 5 : m == 1 ? 2.8 : 4; Manto.polvo(n, c.x, c.y + .4, c.z, m == 2 ? 140 : 50, r);
         n.playSound(null, c.x, c.y, c.z, m == 2 ? SoundEvents.MACE_SMASH_GROUND_HEAVY : SoundEvents.MACE_SMASH_AIR, SoundSource.PLAYERS, 1.3F, m == 1 ? .7F : 1); daniar(n, p, c, r, m == 2 ? DANIO * 1.5F : DANIO, true);
