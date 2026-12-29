@@ -1,0 +1,277 @@
+#### client.Minecraft.startUseItem
+  private void startUseItem();
+         1: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+         4: invokevirtual #3657               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.isDestroying:()Z
+         7: ifeq          11
+        10: return
+        17: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+        20: invokevirtual #3578               // Method net/minecraft/client/player/LocalPlayer.isHandsBusy:()Z
+        23: ifeq          27
+        26: return
+        28: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+        31: ifnonnull     45
+        37: ldc_w         #3571               // String Null returned as \'hitResult\', this shouldn\'t happen!
+        40: invokeinterface #873,  2          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+        45: invokestatic  #3663               // Method net/minecraft/world/InteractionHand.values:()[Lnet/minecraft/world/InteractionHand;
+        56: if_icmpge     454
+        65: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+        70: invokevirtual #3490               // Method net/minecraft/client/player/LocalPlayer.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+        78: getfield      #1484               // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        81: invokevirtual #3598               // Method net/minecraft/client/multiplayer/ClientLevel.enabledFeatures:()Lnet/minecraft/world/flag/FeatureFlagSet;
+        84: invokevirtual #3602               // Method net/minecraft/world/item/ItemStack.isItemEnabled:(Lnet/minecraft/world/flag/FeatureFlagSet;)Z
+        87: ifne          91
+        90: return
+        93: invokevirtual #3668               // Method net/minecraft/world/item/ItemStack.getInteractAnimation:()Lnet/minecraft/world/item/component/SwingAnimation;
+        99: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+       102: ifnull        376
+       109: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+       112: invokevirtual #3512               // Method net/minecraft/world/phys/HitResult.getType:()Lnet/minecraft/world/phys/HitResult$Type;
+       115: invokevirtual #3622               // Method net/minecraft/world/phys/HitResult$Type.ordinal:()I
+       145: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+       155: invokevirtual #3587               // Method net/minecraft/world/phys/EntityHitResult.getEntity:()Lnet/minecraft/world/entity/Entity;
+       161: getfield      #1484               // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       164: invokevirtual #3672               // Method net/minecraft/client/multiplayer/ClientLevel.getWorldBorder:()Lnet/minecraft/world/level/border/WorldBorder;
+       169: invokevirtual #3677               // Method net/minecraft/world/entity/Entity.blockPosition:()Lnet/minecraft/core/BlockPos;
+       172: invokevirtual #3683               // Method net/minecraft/world/level/border/WorldBorder.isWithinBounds:(Lnet/minecraft/core/BlockPos;)Z
+       175: ifne          179
+       178: return
+       180: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       186: invokevirtual #3687               // Method net/minecraft/client/player/LocalPlayer.isWithinEntityInteractionRange:(Lnet/minecraft/world/entity/Entity;D)Z
+       189: ifne          195
+       192: goto          376
+       196: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       200: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       209: invokevirtual #3691               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.interact:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/EntityHitResult;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;
+       219: ifeq          254
+       231: invokevirtual #3695               // Method net/minecraft/world/InteractionResult$Success.swingSource:()Lnet/minecraft/world/InteractionResult$SwingSource;
+       237: if_acmpne     253
+       241: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       249: invokevirtual #3541               // Method net/minecraft/client/player/LocalPlayer.swing:(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z
+       253: return
+       254: goto          376
+       258: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+       268: invokevirtual #3702               // Method net/minecraft/world/item/ItemStack.getCount:()I
+       274: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       278: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       285: invokevirtual #3706               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.useItemOn:(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;
+       295: ifeq          367
+       307: invokevirtual #3695               // Method net/minecraft/world/InteractionResult$Success.swingSource:()Lnet/minecraft/world/InteractionResult$SwingSource;
+       313: if_acmpne     366
+       317: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       325: invokevirtual #3541               // Method net/minecraft/client/player/LocalPlayer.swing:(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z
+       331: invokevirtual #3707               // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       334: ifne          366
+       339: invokevirtual #3702               // Method net/minecraft/world/item/ItemStack.getCount:()I
+       344: if_icmpne     357
+       348: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       351: invokevirtual #3710               // Method net/minecraft/client/player/LocalPlayer.hasInfiniteMaterials:()Z
+       354: ifeq          366
+       358: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       363: invokevirtual #3714               // Method net/minecraft/client/player/LocalPlayer.itemUsed:(Lnet/minecraft/world/InteractionHand;)V
+       366: return
+       372: ifeq          376
+       375: return
+       378: invokevirtual #3707               // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       381: ifne          448
+       385: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       389: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       394: invokevirtual #3718               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.useItem:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;
+       404: ifeq          448
+       416: invokevirtual #3695               // Method net/minecraft/world/InteractionResult$Success.swingSource:()Lnet/minecraft/world/InteractionResult$SwingSource;
+       422: if_acmpne     438
+       426: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       434: invokevirtual #3541               // Method net/minecraft/client/player/LocalPlayer.swing:(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z
+       439: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       444: invokevirtual #3714               // Method net/minecraft/client/player/LocalPlayer.itemUsed:(Lnet/minecraft/world/InteractionHand;)V
+       447: return
+       451: goto          54
+       454: return
+#### client.Minecraft.startAttack
+  private boolean startAttack();
+         1: getfield      #3480               // Field missTime:I
+         4: ifle          9
+         8: ireturn
+        10: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+        13: ifnonnull     45
+        19: ldc_w         #3571               // String Null returned as \'hitResult\', this shouldn\'t happen!
+        22: invokeinterface #3572,  2         // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+        28: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+        31: invokevirtual #3575               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.hasMissTime:()Z
+        34: ifeq          43
+        44: ireturn
+        46: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+        49: invokevirtual #3578               // Method net/minecraft/client/player/LocalPlayer.isHandsBusy:()Z
+        52: ifeq          57
+        56: ireturn
+        58: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+        61: invokevirtual #3581               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.isSpectator:()Z
+        64: ifeq          107
+        68: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+        76: ifeq          98
+        85: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+        89: invokevirtual #3587               // Method net/minecraft/world/phys/EntityHitResult.getEntity:()Lnet/minecraft/world/entity/Entity;
+        92: invokevirtual #3591               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.spectate:(Lnet/minecraft/world/entity/Entity;)V
+        95: goto          105
+        99: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       102: invokevirtual #3594               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.spectatorNoAction:()V
+       106: ireturn
+       108: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       114: invokevirtual #3490               // Method net/minecraft/client/player/LocalPlayer.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+       120: getfield      #1484               // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       123: invokevirtual #3598               // Method net/minecraft/client/multiplayer/ClientLevel.enabledFeatures:()Lnet/minecraft/world/flag/FeatureFlagSet;
+       126: invokevirtual #3602               // Method net/minecraft/world/item/ItemStack.isItemEnabled:(Lnet/minecraft/world/flag/FeatureFlagSet;)Z
+       129: ifne          134
+       133: ireturn
+       135: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       140: invokevirtual #3606               // Method net/minecraft/client/player/LocalPlayer.cannotAttackWithItem:(Lnet/minecraft/world/item/ItemStack;I)Z
+       143: ifeq          148
+       147: ireturn
+       149: invokevirtual #3506               // Method net/minecraft/world/item/ItemStack.getAttackAnimation:()Lnet/minecraft/world/item/component/SwingAnimation;
+       159: invokevirtual #3609               // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+       169: ifnull        184
+       173: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       179: invokevirtual #3615               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.piercingAttack:(Lnet/minecraft/world/item/component/SwingAnimation;Lnet/minecraft/world/item/component/PiercingWeapon;)V
+       183: ireturn
+       188: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+       191: invokevirtual #3512               // Method net/minecraft/world/phys/HitResult.getType:()Lnet/minecraft/world/phys/HitResult$Type;
+       194: invokevirtual #3622               // Method net/minecraft/world/phys/HitResult$Type.ordinal:()I
+       228: invokevirtual #3609               // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+       238: ifnull        260
+       244: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       248: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+       251: invokevirtual #3631               // Method net/minecraft/world/phys/HitResult.getLocation:()Lnet/minecraft/world/phys/Vec3;
+       254: invokevirtual #3635               // Method net/minecraft/world/item/component/AttackRange.isInRange:(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;)Z
+       257: ifeq          373
+       261: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       265: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       269: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+       275: invokevirtual #3587               // Method net/minecraft/world/phys/EntityHitResult.getEntity:()Lnet/minecraft/world/entity/Entity;
+       278: invokevirtual #3639               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.attack:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;)V
+       281: goto          373
+       285: getfield      #3508               // Field hitResult:Lnet/minecraft/world/phys/HitResult;
+       295: invokevirtual #3521               // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+       301: getfield      #1484               // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       306: invokevirtual #3525               // Method net/minecraft/client/multiplayer/ClientLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       309: invokevirtual #2601               // Method net/minecraft/world/level/block/state/BlockState.isAir:()Z
+       312: ifne          350
+       316: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       323: invokevirtual #3529               // Method net/minecraft/world/phys/BlockHitResult.getDirection:()Lnet/minecraft/core/Direction;
+       326: invokevirtual #3642               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.startDestroyBlock:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
+       331: getfield      #1484               // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       336: invokevirtual #3525               // Method net/minecraft/client/multiplayer/ClientLevel.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       339: invokevirtual #2601               // Method net/minecraft/world/level/block/state/BlockState.isAir:()Z
+       342: ifeq          373
+       347: goto          373
+       351: getfield      #3531               // Field gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+       354: invokevirtual #3575               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.hasMissTime:()Z
+       357: ifeq          366
+       367: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       370: invokevirtual #3645               // Method net/minecraft/client/player/LocalPlayer.resetAttackStrengthTicker:()V
+       374: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       382: invokevirtual #3541               // Method net/minecraft/client/player/LocalPlayer.swing:(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z
+       387: getfield      #3467               // Field player:Lnet/minecraft/client/player/LocalPlayer;
+       390: getfield      #3543               // Field net/minecraft/client/player/LocalPlayer.connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;
+       396: invokevirtual #3551               // Method net/minecraft/client/multiplayer/ClientPacketListener.send:(Lnet/minecraft/network/protocol/Packet;)V
+       400: ireturn
+#### client.gui.Font.drawInBatch
+#### client.renderer.entity.EntityRenderer.submit
+  public void submit(S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+         1: getfield      #226                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.leashStates:Ljava/util/List;
+         4: ifnull        52
+         8: getfield      #226                // Field net/minecraft/client/renderer/entity/state/EntityRenderState.leashStates:Ljava/util/List;
+        11: invokeinterface #232,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        20: invokeinterface #237,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        25: ifeq          52
+        30: invokeinterface #241,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        44: invokeinterface #247,  3          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitLeash:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/state/EntityRenderState$LeashState;)V
+        49: goto          18
+        58: invokevirtual #250                // Method submitNameDisplay:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        61: return
+#### world.entity.Entity.interact
+  public net.minecraft.world.InteractionResult interact(net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.phys.Vec3);
+         1: invokevirtual #656                // Method level:()Lnet/minecraft/world/level/Level;
+         4: invokevirtual #965                // Method net/minecraft/world/level/Level.isClientSide:()Z
+         7: ifne          197
+        11: invokevirtual #3209               // Method net/minecraft/world/entity/player/Player.isSecondaryUseActive:()Z
+        14: ifeq          197
+        25: ifeq          197
+        37: invokeinterface #3212,  1         // InterfaceMethod net/minecraft/world/entity/Leashable.canBeLeashed:()Z
+        42: ifeq          197
+        46: invokevirtual #725                // Method isAlive:()Z
+        49: ifeq          197
+        60: ifeq          78
+        72: invokevirtual #3215               // Method net/minecraft/world/entity/LivingEntity.isBaby:()Z
+        75: ifne          197
+        80: invokedynamic #3225,  0           // InvokeDynamic #11:test:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/function/Predicate;
+        85: invokestatic  #3229               // InterfaceMethod net/minecraft/world/entity/Leashable.leashableInArea:(Lnet/minecraft/world/entity/Entity;Ljava/util/function/Predicate;)Ljava/util/List;
+        92: invokeinterface #1515,  1         // InterfaceMethod java/util/List.isEmpty:()Z
+        97: ifne          197
+       105: invokeinterface #1597,  1         // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       114: invokeinterface #1602,  1         // InterfaceMethod java/util/Iterator.hasNext:()Z
+       119: ifeq          160
+       124: invokeinterface #1605,  1         // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       137: invokeinterface #3234,  2         // InterfaceMethod net/minecraft/world/entity/Leashable.canHaveALeashAttachedTo:(Lnet/minecraft/world/entity/Entity;)Z
+       142: ifeq          157
+       149: invokeinterface #3238,  3         // InterfaceMethod net/minecraft/world/entity/Leashable.setLeashedTo:(Lnet/minecraft/world/entity/Entity;Z)V
+       157: goto          112
+       162: ifeq          197
+       166: invokevirtual #656                // Method level:()Lnet/minecraft/world/level/Level;
+       173: invokevirtual #1711               // Method blockPosition:()Lnet/minecraft/core/BlockPos;
+       177: invokestatic  #3244               // Method net/minecraft/world/level/gameevent/GameEvent$Context.of:(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/world/level/gameevent/GameEvent$Context;
+       180: invokevirtual #3247               // Method net/minecraft/world/level/Level.gameEvent:(Lnet/minecraft/core/Holder;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/gameevent/GameEvent$Context;)V
+       187: invokevirtual #3252               // Method playSound:(Lnet/minecraft/sounds/SoundEvent;)V
+       193: invokevirtual #3260               // Method net/minecraft/world/InteractionResult$Success.withoutItem:()Lnet/minecraft/world/InteractionResult$Success;
+       196: areturn
+       199: invokevirtual #3264               // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+       209: invokevirtual #3271               // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+       212: ifeq          235
+       217: invokevirtual #3275               // Method shearOffAllLeashConnections:(Lnet/minecraft/world/entity/player/Player;)Z
+       220: ifeq          235
+       228: invokevirtual #3279               // Method net/minecraft/world/item/ItemStack.hurtAndBreak:(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;)V
+       234: areturn
+       243: ifeq          296
+       258: invokevirtual #3271               // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+       261: ifeq          296
+       267: invokevirtual #3287               // Method net/minecraft/world/entity/Mob.canShearEquipment:(Lnet/minecraft/world/entity/player/Player;)Z
+       270: ifeq          296
+       274: invokevirtual #3209               // Method net/minecraft/world/entity/player/Player.isSecondaryUseActive:()Z
+       277: ifne          296
+       286: invokevirtual #3291               // Method net/minecraft/world/entity/Mob.attemptToShearEquipment:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)Z
+       289: ifeq          296
+       295: areturn
+       297: invokevirtual #725                // Method isAlive:()Z
+       300: ifeq          487
+       311: ifeq          487
+       323: invokeinterface #3294,  1         // InterfaceMethod net/minecraft/world/entity/Leashable.getLeashHolder:()Lnet/minecraft/world/entity/Entity;
+       329: if_acmpne     388
+       333: invokevirtual #656                // Method level:()Lnet/minecraft/world/level/Level;
+       336: invokevirtual #965                // Method net/minecraft/world/level/Level.isClientSide:()Z
+       339: ifne          381
+       343: invokevirtual #3297               // Method net/minecraft/world/entity/player/Player.hasInfiniteMaterials:()Z
+       346: ifeq          359
+       351: invokeinterface #3300,  1         // InterfaceMethod net/minecraft/world/entity/Leashable.removeLeash:()V
+       356: goto          366
+       361: invokeinterface #3303,  1         // InterfaceMethod net/minecraft/world/entity/Leashable.dropLeash:()V
+       371: invokevirtual #2137               // Method gameEvent:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/Entity;)V
+       378: invokevirtual #3252               // Method playSound:(Lnet/minecraft/sounds/SoundEvent;)V
+       384: invokevirtual #3260               // Method net/minecraft/world/InteractionResult$Success.withoutItem:()Lnet/minecraft/world/InteractionResult$Success;
+       387: areturn
+       390: invokevirtual #3264               // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+       400: invokevirtual #3271               // Method net/minecraft/world/item/ItemStack.is:(Ljava/lang/Object;)Z
+       403: ifeq          487
+       408: invokeinterface #3294,  1         // InterfaceMethod net/minecraft/world/entity/Leashable.getLeashHolder:()Lnet/minecraft/world/entity/Entity;
+       416: ifne          487
+       420: invokevirtual #656                // Method level:()Lnet/minecraft/world/level/Level;
+       423: invokevirtual #965                // Method net/minecraft/world/level/Level.isClientSide:()Z
+       426: ifeq          433
+       432: areturn
+       436: invokeinterface #3234,  2         // InterfaceMethod net/minecraft/world/entity/Leashable.canHaveALeashAttachedTo:(Lnet/minecraft/world/entity/Entity;)Z
+       441: ifeq          487
+       446: invokeinterface #3318,  1         // InterfaceMethod net/minecraft/world/entity/Leashable.isLeashed:()Z
+       451: ifeq          461
+       456: invokeinterface #3303,  1         // InterfaceMethod net/minecraft/world/entity/Leashable.dropLeash:()V
+       465: invokeinterface #3238,  3         // InterfaceMethod net/minecraft/world/entity/Leashable.setLeashedTo:(Lnet/minecraft/world/entity/Entity;Z)V
+       474: invokevirtual #3252               // Method playSound:(Lnet/minecraft/sounds/SoundEvent;)V
+       480: invokevirtual #3321               // Method net/minecraft/world/item/ItemStack.shrink:(I)V
+       486: areturn
+       490: areturn
