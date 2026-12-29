@@ -6,7 +6,9 @@
     "PlayerMixin",
     "ServerPlayerMixin",
     "InventoryMenuMixin",
-    "CreativoMixin"
+    "CreativoMixin",
+    "EmpujonMixin",
+    "CorrienteMixin"
   ],
   "client": [
     "InventoryScreenMixin",

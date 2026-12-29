@@ -46,6 +46,7 @@ public class Golem extends Suelta {
     // ------------------------------------------------------------------------------------------------ tick
     void pedir() { if (golpe == 0 && !sale() && tickCount >= tarda()) pedido = 8; }
     @Override public void tick() {
+        if (!level().isClientSide() && duenio() == null) ejectPassengers();
         super.tick(); if (isRemoved()) return; if (level().isClientSide()) { cliente(); return; }
         Player p = duenio(); if (!(p instanceof ServerPlayer sp) || !(level() instanceof ServerLevel n)) return; p.resetFallDistance(); if (tickCount > DURA || p.getVehicle() != this) salir();
         double x = getX(), y = getY(), z = getZ(); boolean manda = !sale() && tickCount >= tarda(); Input i = sp.getLastClientInput(); Vec3 q = Vec3.ZERO;
@@ -61,7 +62,7 @@ public class Golem extends Suelta {
         if (manda && !aire && vel.horizontalDistanceSqr() > .02 && tickCount % (i.sprint() ? 7 : 11) == 0) { n.playSound(null, x, y, z, SoundEvents.WARDEN_STEP, SoundSource.PLAYERS, .8F, .8F); Manto.polvo(n, x, y + .1, z, 10, 1.4); }
         if (espera > 0) espera--; if (pedido > 0) pedido--; if (!manda) return;
         if (golpe == 0 && espera == 0 && pedido > 0) { int c = cuenta++ % 3; entityData.set(MANO, (entityData.get(MANO) & ~3) + 4 | c); golpe = 1; pedido = 0; Manto.suena(p, SoundEvents.IRON_GOLEM_ATTACK, 1, c == 1 ? .5F : .8F); }
-        else if (golpe > 0) { if (golpe == PEGA) pegar(n, p); if (++golpe > GOLPE) { golpe = 0; espera = 1; } }
+        else if (golpe > 0) { if (golpe == PEGA) pegar(n, p); if (++golpe > GOLPE) { golpe = 0; espera = 0; } }
     }
     /** La posicion llega de a saltos: se suaviza, porque la camara va arriba. */
     private void cliente() {
@@ -85,6 +86,7 @@ public class Golem extends Suelta {
     /** Sube al pecho mientras se arma y baja al piso mientras se deshace. */
     @Override protected void positionRider(Entity e, Entity.MoveFunction f) { if (!hasPassenger(e)) return; float h = level().isClientSide() ? hay : sale() ? 1 - salida / (float) tarda() : tickCount / (float) tarda(); h = Math.clamp((h - .2F) / .7F, 0, 1); f.accept(e, getX(), getY() + .05 + (PECHO - .9) * h * h * (3 - 2 * h), getZ()); }
     @Override public Vec3 getDismountLocationForPassenger(LivingEntity e) { return new Vec3(getX(), getY() + .05, getZ()); }
+    @Override public boolean shouldBeSaved() { return false; }
     @Override public boolean dismountsUnderwater() { return false; }
 
     // ------------------------------------------------------------------------------------------------ a quien ayuda el doble

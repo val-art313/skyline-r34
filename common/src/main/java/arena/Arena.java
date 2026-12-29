@@ -32,13 +32,14 @@ public final class Arena {
     public static EntityType<Manto> crearManto() { return b(Manto::new, .5F, .5F).updateInterval(2).build(k("manto")); }
     public static EntityType<Reloj> crearReloj() { return b(Reloj::new, .5F, .5F).updateInterval(1).build(k("reloj")); }
     public static EntityType<Doble> crearDoble() { return b(Doble::new, .6F, 1.8F).eyeHeight(1.62F).updateInterval(2).build(k("doble")); }
-    public static EntityType<Golem> crearGolem() { return b(Golem::new, 3F, 8F).updateInterval(1).build(k("golem")); }
+    public static EntityType<Golem> crearGolem() { /* sin noSave: el juego no deja subirse a lo que no se guarda */ return EntityType.Builder.<Golem>of(Golem::new, MobCategory.MISC).sized(3F, 8F).clientTrackingRange(10).noSummon().fireImmune().noLootTable().updateInterval(1).build(k("golem")); }
     public static EntityType<Ojo> crearOjo() { return b(Ojo::new, .5F, .5F).eyeHeight(.25F).updateInterval(1).build(k("ojo")); }
     public static AttributeSupplier.Builder atributos() { return Doble.atributos(); }
 
     public static boolean es(ItemStack s) { return s.is(item.get()); }
     public static ItemStack puesta(Player p) { return ((Portador) p).arena$caja().getItem(0); }
     public static boolean lleva(LivingEntity e) { return e instanceof Player p && es(puesta(p)); }
+    /** Adentro de la bola o de la piramide: nada lo empuja. */ public static boolean fijo(Object e) { if (!(e instanceof Portador p)) return false; Manto m = p.arena$manto(); return m != null && !m.isRemoved() && m.tiene(Manto.CUPULA | Manto.VIGIA); }
     /** Llega de los jugadores. */
     public static void recibir(Orden o, ServerPlayer p) { if (p == null || !p.isAlive() || p.isSpectator()) return; Manto m = ((Portador) p).arena$manto(); if (m != null && lleva(p)) m.orden(o, p); }
 }
