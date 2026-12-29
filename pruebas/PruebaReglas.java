@@ -22,7 +22,7 @@ public class PruebaReglas {
         ok("sin material", new Posicion("4k3/8/8/8/8/8/8/4K1N1 w - - 0 1").sinMaterial() && new Posicion("4kb2/8/8/8/8/8/8/2B1K3 w - - 0 1").sinMaterial() && !new Posicion("4k3/8/8/8/8/8/P7/4K3 w - - 0 1").sinMaterial() && !new Posicion("2b1k3/8/8/8/8/8/8/2B1K3 w - - 0 1").sinMaterial());
         System.out.println(g("e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5c6 d7c6 e1g1 g8f6 f3e5 d8d4 d1f3 d4e5").notas);
         // el bot
-        ok("ve el mate en 1", mateEn("e2e4 e7e5 d1h5 b8c6 f1c4 g8f6", 1) && mateEn("e2e4 e7e5 d1h5 b8c6 f1c4 g8f6", 2));
+        ok("ve el mate en 1", mateEn("e2e4 e7e5 d1h5 b8c6 f1c4 g8f6", 2));
         p = g("e2e4 e7e5 g1f3 b8c6"); ok("avisa jugadas peligrosas", p.riesgosa(p.buscar(Posicion.casilla("f3"), Posicion.casilla("e5"), 0)) && !p.riesgosa(p.buscar(Posicion.casilla("f1"), Posicion.casilla("c4"), 0))); ok("deshace", p.sin(2).texto().equals("e2e4 e7e5")); ok("aconseja el mate", Partida.codigo(new Motor(1).consejo(g("e2e4 e7e5 d1h5 b8c6 f1c4 g8f6"))).equals("h5f7"));
         Motor m = new Motor(5); p = g("e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7"); long t = System.nanoTime(); j = m.pensar(p, 2); System.out.println("dificil: " + Partida.codigo(j) + " prof " + m.profundidad + " nodos " + m.nodos() + " puntos " + m.puntos + " en " + (System.nanoTime() - t) / 1000000 + " ms"); ok("come el caballo", Partida.codigo(j).equals("e8f7"));
         if (a.length == 0) { System.out.println("fallas: " + mal); System.exit(mal); }

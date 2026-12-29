@@ -36,8 +36,8 @@ public final class Motor {
         if (nivel == DIFICIL) { int j = fuerte(l); if (g.jugadas.size() < 6 && Math.abs(puntos) < 60) { p = new Posicion(g.pos); ventanas(l, v, 5, 20); int k = elegir(l, v, 12); if (k != 0) return k; } return j; }
         // Facil y normal miran todas las jugadas a poca profundidad y despues se equivocan un poco a proposito
         int prof = nivel == FACIL ? 1 : 2; ventanas(l, v, prof, INF); int mejor = -INF; for (int x : v) mejor = Math.max(mejor, x); puntos = mejor;
-        if (nivel == FACIL) { if (azar.nextInt(100) < 45) return alguna(l, v, mejor, 700); return ruido(l, v, mejor, 130); }
-        return azar.nextInt(100) < 9 && mejor < MATE - 100 ? alguna(l, v, mejor, 250) : ruido(l, v, mejor, 40);
+        if (nivel == FACIL) { if (azar.nextInt(100) < 62) return alguna(l, v, mejor, 700); return ruido(l, v, mejor, 130); }
+        return azar.nextInt(100) < 20 && mejor < MATE - 100 ? alguna(l, v, mejor, 330) : ruido(l, v, mejor, 40);
     }
     /** Cualquiera que no pierda mucho mas que la mejor. */ private int alguna(int[] l, int[] v, int mejor, int margen) { int n = 0; int[] c = new int[l.length]; for (int i = 0; i < l.length; i++) if (v[i] > Math.min(mejor, 2000) - margen) c[n++] = l[i]; return n == 0 ? ruido(l, v, mejor, 40) : c[azar.nextInt(n)]; }
     /** Una buena jugada para recomendar. */ public int consejo(Partida g) { int[] l = g.legales(); if (l.length == 0) return 0; preparar(g, 700); return fuerte(l); }
