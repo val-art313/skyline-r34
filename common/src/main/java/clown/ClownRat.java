@@ -26,7 +26,7 @@ public class ClownRat extends Suelta {
     /** El danio de una espada de diamante. */ public static final float DANIO = 7; public static final double VE = 12, LARGO = 32;
     public static final int SALIENDO = 0, LISTO = 1, ENTRANDO = 2;
     private static final EntityDataAccessor<Integer> FASE = SynchedEntityData.defineId(ClownRat.class, EntityDataSerializers.INT), GOLPES = SynchedEntityData.defineId(ClownRat.class, EntityDataSerializers.INT);
-    private int t, golpe, cuenta; private LivingEntity blanco; private Vec3 vel = Vec3.ZERO, meta, suave; private boolean propio;
+    private int t, golpe, cuenta; private LivingEntity blanco; private Vec3 vel = Vec3.ZERO, meta, suave, pAntes; private boolean propio;
     /** Cliente. */ public int fase = -1, faseT, tira = -1, cual, visto; public float giro, giroO, va, vaO, lado, ladoO, mira, miraO, arriba, arribaO;
     public ClownRat(EntityType<? extends ClownRat> e, Level l) { super(e, l); }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(FASE, SALIENDO); b.define(GOLPES, 0); }
@@ -43,7 +43,7 @@ public class ClownRat extends Suelta {
             default -> pelear(n, p);
         }
     }
-    private void romper(ServerLevel n) { Stand.suena(this, "rompe", .8F, 1.15F); n.sendParticles(ParticleTypes.POOF, getX(), getY() + .5, getZ(), 10, .4, .3, .4, .02); }
+    private void romper(ServerLevel n) { Stand.suena(this, "rompe", .8F, 1.15F); n.sendParticles(ParticleTypes.POOF, getX(), getY() + .3, getZ(), 4, .5, .1, .5, .01); }
 
     private void pelear(ServerLevel n, Player p) {
         if (distanceToSqr(p) > LARGO * LARGO) { setPos(p.getX(), p.getY() + .3, p.getZ()); vel = Vec3.ZERO; }
@@ -53,7 +53,9 @@ public class ClownRat extends Suelta {
             Vec3 b = blanco.position(), d = position().subtract(b).multiply(1, 0, 1); if (d.lengthSqr() < .01) d = p.position().subtract(b).multiply(1, 0, 1); d = d.lengthSqr() < .01 ? new Vec3(1, 0, 0) : d.normalize(); double r = blanco.getBbWidth() / 2 + 1.15; q = b.add(d.scale(r)).add(0, Math.max(0, blanco.getBbHeight() * .5 - .9) + .1, 0); g = yaw(b.subtract(position())); cerca = position().distanceTo(q) < 1.0;
         } else {
             double a = Math.toRadians(p.yBodyRot); boolean caja = Stand.adentro(p); double at = caja ? 2.3 : .95, co = caja ? 1.6 : .95; q = p.position().add(Math.sin(a) * at - Math.cos(a) * co, caja ? .1 : .42, -Math.cos(a) * at - Math.sin(a) * co); g = p.getYRot();
+            Vec3 m = pAntes == null ? Vec3.ZERO : p.position().subtract(pAntes); if (m.lengthSqr() < 4) q = q.add(m.scale(3.2)); // se adelanta a donde va el jugador
         }
+        pAntes = p.position();
         // llega rapido y frena suave
         Vec3 f = q.subtract(position()); double l = f.length(), max = blanco != null ? 1.15 : Math.max(.9, l * .35); Vec3 v = f.scale(blanco != null ? .42 : .26); if (v.length() > max) v = v.normalize().scale(max); vel = vel.lerp(v, .6); Vec3 s = position().add(vel); setPos(s.x, s.y, s.z); setYRot(getYRot() + Math.clamp(Mth.wrapDegrees(g - getYRot()), -38, 38)); setXRot(blanco == null ? p.getXRot() * .5F : 0);
         if (golpe > 0) { if (golpe == Rata.PEGA) pegar(n, p); if (++golpe > Rata.GOLPE) golpe = 0; }

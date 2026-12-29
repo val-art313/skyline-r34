@@ -21,7 +21,7 @@ public final class Capturas implements FabricClientGameTest {
         this.c = c; juntos = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("arenas_vivas"); c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule show_advancement_messages false"); cmd("/difficulty normal"); cmd("/time set 3000"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(10); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
-            slot(); if (juntos) { poner(100); tecla(StandClient.stand); espera(70); ok("con los dos mods sale el stand", s(s -> hay(s, ClownRat.class))); tecla(StandClient.caja); espera(40); ok("con los dos mods anda la caja", caja()); foto("j-caja"); } else { sale(); pelea(); entra(); caja_(); trampa(); aire(); muerte(); }
+            String q = System.getProperty("clown.parte", "abcd"); if (juntos || q.contains("a")) slot(); if (juntos) { poner(100); tecla(StandClient.stand); espera(70); ok("con los dos mods sale el stand", s(s -> hay(s, ClownRat.class))); tecla(StandClient.caja); espera(40); ok("con los dos mods anda la caja", caja()); foto("j-caja"); } else { if (q.contains("a")) { sale(); muerte(); } if (q.contains("b")) { pelea(); entra(); } if (q.contains("c")) { caja_(); aire(); } if (q.contains("d")) trampa(); }
             System.err.println("[Clown] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal);
         }
     }
@@ -41,7 +41,7 @@ public final class Capturas implements FabricClientGameTest {
     }
     private void pelea() {
         // sin armadura y con 100 de vida se ve justo cuanto saca un golpe
-        poner(200); tecla(StandClient.stand); espera(66); cmd("/summon husk 200.5 -60 8.5 {Health:100f,attributes:[{id:\"minecraft:max_health\",base:100},{id:\"minecraft:armor\",base:0}]}"); ok("ataca al mob", hasta(8, () -> vidaMob() < 100)); float v = vidaMob(); System.err.println("[Clown] primer golpe: " + (100 - v)); ok("saca 7, como la espada de diamante", Math.abs(100 - v - 7) < .01F);
+        poner(200); cmd("/effect give @p minecraft:resistance 1000 4 true"); tecla(StandClient.stand); espera(66); cmd("/summon husk 200.5 -60 8.5 {Health:100f,attributes:[{id:\"minecraft:max_health\",base:100},{id:\"minecraft:armor\",base:0}]}"); ok("ataca al mob", hasta(8, () -> vidaMob() < 100)); float v = vidaMob(); System.err.println("[Clown] primer golpe: " + (100 - v)); ok("saca 7, como la espada de diamante", Math.abs(100 - v - 7) < .01F);
         for (int k = 0; k < 14; k++) { fotoRata(String.format("20-pelea-%02d", k)); espera(3); } ok("mata al mob", hasta(16, () -> vidaMob() <= 0)); cmd("/summon creeper 206.5 -60 4.5"); cmd("/summon skeleton 195.5 -60 5.5"); espera(30); foto("21-pelea-con-varios"); ok("mata a los dos", hasta(20, () -> s(s -> !hay(s, net.minecraft.world.entity.monster.Enemy.class)))); cmd("/summon cow 202.5 -60 3.5"); cmd("/summon enderman 203.5 -60 -4.5"); espera(60); ok("deja en paz a los que no atacan", s(s -> { int n = 0; for (Entity e : s.overworld().getAllEntities()) if (e instanceof LivingEntity l && !(e instanceof ServerPlayer) && l.getHealth() >= l.getMaxHealth()) n++; return n == 2; })); cmd("/kill @e[type=cow]"); cmd("/kill @e[type=enderman]"); espera(20);
     }
     private void entra() {
@@ -66,7 +66,7 @@ public final class Capturas implements FabricClientGameTest {
     private void muerte() { poner(700); tecla(StandClient.stand); espera(20); cmd("/kill @p"); espera(10); ok("al morir el stand cae", s(s -> { for (Entity e : s.overworld().getAllEntities()) if (e instanceof net.minecraft.world.entity.item.ItemEntity i && Stand.es(i.getItem())) return true; return false; })); ok("y el Clown Rat se va", s(s -> !hay(s, ClownRat.class))); c.runOnClient(m -> m.player.respawn()); espera(20); ok("y no se duplica", !lleva()); }
 
     private void ir(int x) { cmd("/clear @p"); cmd("/effect clear @p"); cmd("/gamemode survival @p"); cmd("/effect give @p minecraft:instant_health 1 5"); cmd("/effect give @p minecraft:saturation 1 5"); cmd("/tp @p " + x + ".5 -60 0.5 0 10"); vista(CameraType.FIRST_PERSON); espera(35); }
-    private void poner(int x) { ir(x); s(s -> { ((Portador) j(s)).clown$lugar().setItem(0, new net.minecraft.world.item.ItemStack(Stand.item.get())); return 0; }); espera(12); }
+    private void poner(int x) { s(s -> { for (Entity e : s.overworld().getAllEntities()) if (e instanceof ClownRat || e instanceof Nucleo) e.discard(); return 0; }); ir(x); s(s -> { ((Portador) j(s)).clown$lugar().setItem(0, new net.minecraft.world.item.ItemStack(Stand.item.get())); return 0; }); espera(12); }
     private static ServerPlayer j(MinecraftServer s) { return s.getPlayerList().getPlayers().get(0); }
     private static boolean hay(MinecraftServer s, Class<?> k) { for (Entity e : s.overworld().getAllEntities()) if (k.isInstance(e) && e.isAlive()) return true; return false; }
     private <T> T s(Function<MinecraftServer, T> f) { return w.getServer().computeOnServer(f::apply); }

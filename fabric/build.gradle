@@ -38,7 +38,7 @@ def pruebaJar = tasks.register('pruebaJar', Jar) {
 tasks.register('capturas', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 	mods.from pruebaJar
 	if (project.hasProperty('juntos')) mods.from fileTree('otros')
-	jvmArgs.add('-Dfabric.client.gametest')
+	jvmArgs.add('-Dfabric.client.gametest'); if (project.hasProperty('parte')) jvmArgs.add('-Dclown.parte=' + project.property('parte'))
 	useXVFB = System.getenv('CI') != null
 }
 
