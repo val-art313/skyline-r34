@@ -22,7 +22,7 @@ public final class Bufona {
     public static Item crearItem() { return new CascabelItem(new Item.Properties().setId(ITEM_KEY).stacksTo(1).rarity(Rarity.RARE)); }
     /** No se guarda con el mundo: el cascabel la vuelve a traer, asi nunca queda repetida ni perdida. */
     public static EntityType<Companera> crearCompanera() {
-        return EntityType.Builder.<Companera>of(Companera::new, MobCategory.MISC).sized(.6F, 1.8F).eyeHeight(1.55F).clientTrackingRange(10).updateInterval(2)
+        return EntityType.Builder.<Companera>of(Companera::new, MobCategory.MISC).sized(.6F, 1.95F).eyeHeight(1.7F).clientTrackingRange(10).updateInterval(2)
             .noSave().noSummon().fireImmune().noLootTable().build(ResourceKey.create(Registries.ENTITY_TYPE, id("companera")));
     }
 }

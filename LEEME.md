@@ -6,6 +6,7 @@ Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te 
 - **Clic derecho:** la llama. **Agachado + clic derecho:** la despide. **Agachado + clic derecho en una cama:** se sienta en esa.
 - **Quedate quieto 3 segundos cerca de una cama** y va sola. Si te alejás, te sigue.
 - **Clic derecho sobre ella:** te espera sentada en el piso, o te vuelve a seguir.
+- Mide 3 bloques de alto; se agacha para pasar por puertas y pasillos de 2.
 - Te defiende y no puede morir. Va con vos al Nether y al End mientras lleves el cascabel prendido (brilla).
 
-El modelo es un archivo que pasó el autor del mod; el esqueleto, las animaciones, los shorts y los sonidos se hicieron para el mod. Falta anotar el autor y la licencia del modelo original.
+El modelo es un archivo que pasó el autor del mod; el esqueleto, las animaciones y los sonidos se hicieron para el mod. Falta anotar el autor y la licencia del modelo original.
