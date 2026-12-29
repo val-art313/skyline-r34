@@ -28,8 +28,9 @@ import net.minecraft.world.level.block.Blocks;
 
 /** La arena que sigue a quien lleva la calabaza: decide en el servidor cuando se cierra la cupula, cuando sale el vigia y a quien atrapa. */
 public class Manto extends Suelta {
-    public static final int CUPULA = 1, VIGIA = 2, OJO = 4; public static final float POCA = 6, SANO = 16; public static final int ESPERA_DOBLE = 200, ESPERA_GOLEM = 600;
+    public static final int CUPULA = 1, VIGIA = 2, OJO = 4; public static final float POCA = 8, SANO = 16; public static final int ESPERA_DOBLE = 200, ESPERA_GOLEM = 600;
     private static final EntityDataAccessor<Integer> PODER = SynchedEntityData.defineId(Manto.class, EntityDataSerializers.INT);
+    /** Solo la prueba automatica: no cuenta girar la vista como moverse. */ public static boolean sinGiro;
     /** En el cliente: cuanto hay de cada poder. */ public float cupula, cupulaO, vigia, vigiaO, tapon, taponO; public int ultimoUso = 999;
     private int quieto, desdeGolpe = 999, ticks; private float giro, mira; private long libreDoble, libreGolem; private Doble doble; private Golem golem; private Ojo ojo;
     public Manto(EntityType<? extends Manto> t, Level l) { super(t, l); }
@@ -47,14 +48,15 @@ public class Manto extends Suelta {
     private static float va(float a, boolean si, int t) { return Math.clamp(a + (si ? 1F : -1F) / t, 0, 1); }
 
     private void servidor(ServerLevel n, ServerPlayer p) {
-        Input i = p.getLastClientInput(); boolean toca = i.forward() || i.backward() || i.left() || i.right() || i.jump() || i.shift() || i.sprint() || p.isUsingItem() || p.getSwingAnimation(1) > 0 || Math.abs(Mth.wrapDegrees(p.getYRot() - giro)) > .5F || Math.abs(p.getXRot() - mira) > .5F; giro = p.getYRot(); mira = p.getXRot();
+        Input i = p.getLastClientInput(); boolean toca = i.forward() || i.backward() || i.left() || i.right() || i.jump() || i.shift() || i.sprint() || p.isUsingItem() || p.getSwingAnimation(1) > 0 || !sinGiro && (Math.abs(Mth.wrapDegrees(p.getYRot() - giro)) > .5F || Math.abs(p.getXRot() - mira) > .5F); giro = p.getYRot(); mira = p.getXRot();
         quieto = toca ? 0 : Math.min(quieto + 1, 100000); desdeGolpe++; if (sale()) { entityData.set(PODER, 0); if (ojo != null) ojo.salir(); return; }
         if (doble != null && doble.isRemoved()) { doble = null; libreDoble = n.getGameTime() + ESPERA_DOBLE; } if (golem != null && golem.isRemoved()) { golem = null; libreGolem = n.getGameTime() + ESPERA_GOLEM; }
         if (ojo != null && (ojo.isRemoved() || ojo.sale())) { ojo = null; pon(OJO, false); quieto = 0; }
         if (tiene(OJO) && !tiene(CUPULA)) cerrar(n, p);
         if (!tiene(CUPULA)) return; p.resetFallDistance();
         if (tiene(VIGIA)) { if (p.getHealth() >= Math.min(SANO, p.getMaxHealth())) { pon(VIGIA, false); suena(p, SoundEvents.WARDEN_DIG, .5F, 1.5F); } }
-        if (ticks % 10 == 0 && p.getHealth() < p.getMaxHealth()) p.heal(1);
+        if (!tiene(VIGIA) && desdeGolpe < 60 && p.getHealth() <= POCA) vigilar(n, p);
+        if (ticks % (tiene(VIGIA) ? 10 : 20) == 0 && p.getHealth() < p.getMaxHealth()) p.heal(1);
         boolean cuida = quieto >= QUIETO_MIN(); if (!tiene(OJO) && (!cuida || desdeGolpe > 200 && p.getHealth() >= p.getMaxHealth())) { pon(CUPULA | VIGIA, false); suena(p, SoundEvents.WARDEN_DIG, .5F, 1.6F); return; }
         if (ticks % 8 == 0) atrapar(n, p);
     }
