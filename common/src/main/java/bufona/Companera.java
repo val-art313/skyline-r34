@@ -199,7 +199,7 @@ public class Companera extends PathfinderMob {
     @Override public void handleEntityEvent(byte b) { if (b == SALUDA) saludo = 0; else super.handleEntityEvent(b); }
     private void verse() {
         int m = modo(); sientaO = sienta; aireO = aire; if (m != Animo.PARADA && m != modoVisto) { modoVisto = m; tiempo = 0; brinco = -1; } if (m == Animo.PARADA && sienta <= 0) { modoVisto = 0; tiempo = 0; brinco = -1; }
-        sienta = Mth.clamp(sienta + (m != Animo.PARADA ? .125F : -.2F), 0, 1); if (modoVisto != 0) tiempo++; aire = Mth.clamp(aire + (!onGround() && !isInWater() && m == Animo.PARADA && !onClimbable() && Math.abs(getY() - yo) > .06 ? .25F : -.25F), 0, 1); if (saludo >= 0 && ++saludo > 40) saludo = -1;
+        sienta = Math.clamp(sienta + (m != Animo.PARADA ? .125F : -.2F), 0, 1); if (modoVisto != 0) tiempo++; aire = Math.clamp(aire + (!onGround() && !isInWater() && m == Animo.PARADA && !onClimbable() && Math.abs(getY() - yo) > .06 ? .25F : -.25F), 0, 1); if (saludo >= 0 && ++saludo > 40) saludo = -1;
         if (m != Animo.BORDE && m != Animo.ESTIRADA) return; int i = Animo.brinco(tiempo - Animo.ESPERA); if (i == brinco) return; brinco = i; float f = Math.max(Animo.fuerza(i - 1), 0); if (f > .1F && !isSilent()) level().playLocalSound(getX(), getY(), getZ(), Bufona.BRINCO, getSoundSource(), .22F + .2F * f, .92F + .16F * random.nextFloat(), false);
     }
 }

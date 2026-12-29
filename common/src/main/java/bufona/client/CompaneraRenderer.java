@@ -32,10 +32,10 @@ public class CompaneraRenderer extends EntityRenderer<Companera, EstadoCompanera
     @Override protected AABB getBoundingBoxForCulling(Companera e, float pt) { return super.getBoundingBoxForCulling(e, pt).inflate(.7, .6, .7); }
     @Override public void extractRenderState(Companera e, EstadoCompanera s, float pt) {
         super.extractRenderState(e, s, pt); Animo.Datos d = s.d = new Animo.Datos(); d.edad = e.tickCount + pt; d.paso = e.walkAnimation.position(pt); d.vel = e.walkAnimation.speed(pt); d.modo = e.modoVisto; d.sentada = Mth.lerp(pt, e.sientaO, e.sienta); d.tiempo = e.tiempo + pt; d.golpe = e.getSwingAnimation(pt); d.saludo = e.saludo < 0 ? -1 : e.saludo + pt; d.aire = Mth.lerp(pt, e.aireO, e.aire);
-        float c = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot); s.cuerpo = d.modo == 0 ? c : Mth.rotLerp(Mth.clamp(d.sentada * 2, 0, 1), c, e.giro()); d.giro = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - s.cuerpo); d.mira = e.getXRot(pt);
+        float c = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot); s.cuerpo = d.modo == 0 ? c : Mth.rotLerp(Math.clamp(d.sentada * 2, 0, 1), c, e.giro()); d.giro = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - s.cuerpo); d.mira = e.getXRot(pt);
     }
     @Override public void submit(EstadoCompanera s, PoseStack p, SubmitNodeCollector out, CameraRenderState c) {
-        super.submit(s, p, out, c); Cuerpo b = cuerpo(); float[] h = Animo.pose(s.d).huesos(b); int luz = s.lightCoords; float baja = 1 - Mth.clamp(s.d.sentada, 0, 1);
+        super.submit(s, p, out, c); Cuerpo b = cuerpo(); float[] h = Animo.pose(s.d).huesos(b); int luz = s.lightCoords; float baja = 1 - Math.clamp(s.d.sentada, 0, 1);
         p.pushPose(); p.mulPose(new Matrix4f().rotateY((float) Math.toRadians(-s.cuerpo)).scale(Cuerpo.ESCALA).translate(0, -Cuerpo.SUELO * baja, 0)); out.submitCustomGeometry(p, PIEL, (q, v) -> puntos(b, h, q, v, luz)); p.popPose();
     }
     private static synchronized void puntos(Cuerpo b, float[] h, PoseStack.Pose pose, VertexConsumer out, int luz) {
