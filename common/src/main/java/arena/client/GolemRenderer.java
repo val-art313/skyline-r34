@@ -13,6 +13,7 @@ import org.joml.Matrix4f;
 
 public class GolemRenderer extends Base<Golem> {
     public GolemRenderer(EntityRendererProvider.Context c) { super(c); shadowRadius = 2.4F; }
+    /** La sombra crece con el samurai. */ @Override protected float getShadowRadius(Estado<Golem> s) { return s.e == null ? 0 : 2.4F * suave(s.e.hay(s.pt)); }
     private static final float K = 3.5F, CODO = -.29F * K, RODILLA = -.47F * K;
     private static void pieza(String n, PoseStack p, SubmitNodeCollector out, int luz, boolean dos, float hay, Malla.Cambio f) { Malla.de(n).dibujar(p, out, dos ? RenderTypes.entityCutout(SAMURAI) : RenderTypes.entityCutoutCull(SAMURAI), luz, 0xFFFFFF, 1, false, arma(n, hay, f)); }
     /** Altura de cada parte sobre el piso, en partes del modelo. */
