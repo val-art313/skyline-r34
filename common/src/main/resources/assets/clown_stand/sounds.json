@@ -1,0 +1,64 @@
+{
+ "arma": {
+  "subtitle": "subtitles.clown_stand.arma",
+  "sounds": [
+   {
+    "name": "clown_stand:arma",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "rompe": {
+  "subtitle": "subtitles.clown_stand.rompe",
+  "sounds": [
+   {
+    "name": "clown_stand:rompe",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "resorte": {
+  "subtitle": "subtitles.clown_stand.resorte",
+  "sounds": [
+   {
+    "name": "clown_stand:resorte",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "globo": {
+  "subtitle": "subtitles.clown_stand.globo",
+  "sounds": [
+   {
+    "name": "clown_stand:globo1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "clown_stand:globo2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "clown_stand:globo3",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "fuerza": {
+  "subtitle": "subtitles.clown_stand.fuerza",
+  "sounds": [
+   {
+    "name": "clown_stand:fuerza",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "luz": {
+  "subtitle": "subtitles.clown_stand.luz",
+  "sounds": [
+   {
+    "name": "clown_stand:luz",
+    "attenuation_distance": 24
+   }
+  ]
+ }
+}

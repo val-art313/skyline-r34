@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "clown_stand_prueba", "version": "1.0.0", "name": "Prueba de el stand", "environment": "*", "entrypoints": { "fabric-client-gametest": ["clown.prueba.Capturas"] } }

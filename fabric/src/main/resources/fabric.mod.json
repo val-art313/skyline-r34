@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "id": "clown_stand",
+ "version": "${version}",
+ "name": "Clown Rat Stand",
+ "description": "El Clown Rat es tu stand: pelea a tu lado con su espada de juguete y te encierra en su caja de payaso, donde nada te lastima. Con lugar propio en el inventario.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/clown_stand/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["clown.fabric.StandFabric"], "client": ["clown.fabric.StandFabricClient"] },
+ "mixins": ["clown_stand.mixins.json"],
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

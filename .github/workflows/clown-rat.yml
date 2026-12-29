@@ -1,0 +1,114 @@
+# Compila el mod del stand y lo prueba dentro del juego. Los .jar y las fotos quedan en la rama "clown-rat-descargas".
+name: clown-rat
+on: { push: { branches: [clown-rat] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: clown-rat, cancel-in-progress: true }
+jobs:
+  jar:
+    strategy: { fail-fast: false, matrix: { loader: [fabric, neoforge, forge] } }
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew; ./gradlew -p ${{ matrix.loader }} build --stacktrace 2>&1 | tee registro-${{ matrix.loader }}.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: jar-${{ matrix.loader }}
+          path: |
+            registro-${{ matrix.loader }}.txt
+            ${{ matrix.loader }}/build/libs/*.jar
+            !${{ matrix.loader }}/build/libs/*-sources.jar
+  # NeoForge y Forge: un servidor crea un mundo plano y despues el juego lo abre y usa el stand
+  otros:
+    strategy: { fail-fast: false, matrix: { loader: [neoforge, forge] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libgl1-mesa-dri xvfb ffmpeg
+      - shell: bash
+        env: { L: "${{ matrix.loader }}" }
+        run: |
+          printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null
+          chmod +x gradlew; mkdir -p $L/run salida; echo eula=true > $L/run/eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\nspawn-monsters=false\ndifficulty=peaceful\n' > $L/run/server.properties
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\n' > $L/run/options.txt
+          set +e; timeout 600 ./gradlew -p $L runServer --console=plain > salida/servidor-$L.txt 2>&1 < /dev/null &
+          for i in $(seq 1 280); do grep -q 'Done (' salida/servidor-$L.txt && break; jobs %1 | grep -q Running || break; sleep 2; done; sleep 5; pkill -TERM -f 'nogui'; sleep 8; pkill java; sleep 2
+          # solo en esta copia: la prueba se cuelga del tick del mod
+          sed -i 's/StandClient.tick(Minecraft.getInstance());/& clown.prueba.Autoprueba.tick(Minecraft.getInstance());/' $L/src/main/java/clown/$L/*Client.java
+          mkdir -p $L/run/saves; cp -r $L/run/world $L/run/saves/prueba
+          Xvfb :99 -screen 0 1280x720x24 & export DISPLAY=:99; (timeout 600 ./gradlew -p $L -Pprueba runClient --console=plain > salida/juego-$L.txt 2>&1; echo fin >> salida/juego-$L.txt) &
+          for n in FOTO FOTO2; do for i in $(seq 1 280); do grep -qE "$n\$" salida/juego-$L.txt && break; grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; [ $n = FOTO2 ] || sleep 1; ffmpeg -loglevel error -y -f x11grab -video_size 1280x720 -i :99 -frames:v 1 salida/$L-$n.png; done
+          for i in $(seq 1 40); do grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null
+          grep -q 'TERMINO con 0 fallas' salida/juego-$L.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: "otros-${{ matrix.loader }}", path: salida }
+  # Forge con el .jar en la carpeta mods, igual que lo usa un jugador
+  jarfinal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libgl1-mesa-dri xvfb ffmpeg
+      - shell: bash
+        run: |
+          printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null L=forge
+          chmod +x gradlew; mkdir -p $L/run/mods $L/run/saves salida; echo eula=true > $L/run/eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\nspawn-monsters=false\ndifficulty=peaceful\n' > $L/run/server.properties
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\n' > $L/run/options.txt
+          sed -i 's/StandClient.tick(Minecraft.getInstance());/& clown.prueba.Autoprueba.tick(Minecraft.getInstance());/' $L/src/main/java/clown/$L/*Client.java
+          set +e; ./gradlew -p $L -Pprueba jar --console=plain > salida/jarfinal-armado.txt 2>&1; mv $L/build/libs/*.jar $L/run/mods/; rm -rf $L/build; ls -la $L/run/mods >> salida/jarfinal-armado.txt
+          timeout 600 ./gradlew -p $L -PjarFinal runServer --console=plain > salida/jarfinal-servidor.txt 2>&1 < /dev/null &
+          for i in $(seq 1 280); do grep -q 'Done (' salida/jarfinal-servidor.txt && break; jobs %1 | grep -q Running || break; sleep 2; done; sleep 5; pkill -TERM -f 'nogui'; sleep 8; pkill java; sleep 2; cp -r $L/run/world $L/run/saves/prueba
+          export DISPLAY=:99; Xvfb :99 -screen 0 1280x720x24 & sleep 1; timeout 600 ./gradlew -p $L -PjarFinal runClient --console=plain > salida/jarfinal-juego.txt 2>&1
+          find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null; grep -q 'TERMINO con 0 fallas' salida/jarfinal-juego.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: otros-jarfinal, path: salida }
+  fotos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers xvfb ffmpeg
+      - shell: bash
+        run: |
+          set -o pipefail; chmod +x gradlew; mkdir -p fotos; r=0
+          printf '[general]\ndrivers = wave\nfrequency = 44100\n[wave]\nfile = /tmp/juego.wav\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=wave
+          timeout 1700 ./gradlew -p fabric capturas --stacktrace 2>&1 | tee fotos/registro-juego.txt || r=1
+          find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
+          find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
+          ffmpeg -loglevel error -y -i /tmp/juego.wav -q:a 3 fotos/sonido.ogg || true
+          # la misma prueba con Arenas Vivas puesto al lado: los dos agregan un lugar al inventario
+          git fetch -q --depth 1 origin calabaza-descargas && mkdir -p fabric/otros && for f in $(git ls-tree --name-only FETCH_HEAD | grep 'fabric.*jar$'); do git show FETCH_HEAD:$f > fabric/otros/$f; done; ls -la fabric/otros
+          export ALSOFT_DRIVERS=null; timeout 600 ./gradlew -p fabric capturas -Pjuntos > fotos/registro-juntos.txt 2>&1; grep -q 'TERMINO con 0 fallas' fotos/registro-juntos.txt || r=1
+          find fabric -path '*screenshots*' -name '*j-*.png' -exec cp {} fotos/ \;
+          exit $r
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: fotos, path: fotos }
+  guardar:
+    needs: [jar, fotos, otros, jarfinal]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { path: todo }
+      - shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir salida; find todo -name '*.jar' -exec cp {} salida/ \;; find todo -name 'registro-*.txt' -exec cp {} salida/ \;; mkdir -p salida/otros; cp todo/otros-*/* salida/otros/; [ -d todo/fotos ] && cp -r todo/fotos salida/fotos
+          cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Clown Rat Stand: jars y fotos de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:clown-rat-descargas

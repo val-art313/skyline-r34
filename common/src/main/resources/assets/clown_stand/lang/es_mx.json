@@ -1,0 +1,23 @@
+{
+ "item.clown_stand.stand": "Stand: Clown Rat",
+ "entity.clown_stand.nucleo": "Caja de payaso",
+ "entity.clown_stand.clown_rat": "Clown Rat",
+ "entity.clown_stand.trampa": "Caja trampa",
+ "entity.clown_stand.sombrero": "Sombrero del Clown Rat",
+ "key.category.clown_stand.stand": "Clown Rat Stand",
+ "key.clown_stand.stand": "Llamar o guardar al stand",
+ "key.clown_stand.caja": "Caja de payaso",
+ "clown_stand.slot": "Lugar del stand",
+ "clown_stand.ayuda1": "Clic derecho: ponerlo en su lugar del inventario",
+ "clown_stand.ayuda2": "%s: el Clown Rat sale a pelear contigo",
+ "clown_stand.ayuda3": "%s: caja de payaso, nada te hace daño y te curas",
+ "clown_stand.ayuda4": "En la caja, los mobs fuertes quedan atrapados",
+ "clown_stand.falta": "Primero pon el stand en su lugar del inventario",
+ "clown_stand.sombrero_ayuda": "Vuela con las teclas de caminar · %2$s para ver el sombrero · %1$s para salir",
+ "subtitles.clown_stand.arma": "La caja se arma",
+ "subtitles.clown_stand.rompe": "La caja se rompe",
+ "subtitles.clown_stand.resorte": "Suena un resorte",
+ "subtitles.clown_stand.globo": "Pega la espada de juguete",
+ "subtitles.clown_stand.fuerza": "El Clown Rat hace fuerza",
+ "subtitles.clown_stand.luz": "Se clava una espada de luz"
+}

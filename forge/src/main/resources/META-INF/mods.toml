@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="clown_stand"
+version="${version}"
+displayName="Clown Rat Stand"
+logoFile="assets/clown_stand/icon.png"
+authors="val_313"
+description='''El Clown Rat es tu stand: pelea a tu lado con su espada de juguete y te encierra en su caja de payaso, donde nada te lastima. Con lugar propio en el inventario.'''
+
+[[mixins]]
+config="clown_stand.mixins.json"
+
+[[dependencies.clown_stand]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.clown_stand]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

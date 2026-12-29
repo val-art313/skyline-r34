@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LOL",
+  "ODO",
+  "LOL"
+ ],
+ "key": {
+  "L": "minecraft:purple_wool",
+  "O": "minecraft:gold_ingot",
+  "D": "minecraft:diamond"
+ },
+ "result": {
+  "id": "clown_stand:stand",
+  "count": 1
+ }
+}

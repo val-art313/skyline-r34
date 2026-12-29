@@ -1,0 +1,23 @@
+{
+ "item.clown_stand.stand": "Stand: Clown Rat",
+ "entity.clown_stand.nucleo": "Clown box",
+ "entity.clown_stand.clown_rat": "Clown Rat",
+ "entity.clown_stand.trampa": "Trap box",
+ "entity.clown_stand.sombrero": "Clown Rat's hat",
+ "key.category.clown_stand.stand": "Clown Rat Stand",
+ "key.clown_stand.stand": "Call or dismiss the stand",
+ "key.clown_stand.caja": "Clown box",
+ "clown_stand.slot": "Stand slot",
+ "clown_stand.ayuda1": "Right click: put it in its inventory slot",
+ "clown_stand.ayuda2": "%s: Clown Rat comes out to fight with you",
+ "clown_stand.ayuda3": "%s: clown box, nothing hurts you and you heal",
+ "clown_stand.ayuda4": "From the box, strong mobs get trapped",
+ "clown_stand.falta": "Put the stand in its inventory slot first",
+ "clown_stand.sombrero_ayuda": "Fly with the walking keys · %2$s to see the hat · %1$s to leave",
+ "subtitles.clown_stand.arma": "Box assembles",
+ "subtitles.clown_stand.rompe": "Box breaks",
+ "subtitles.clown_stand.resorte": "Spring bounces",
+ "subtitles.clown_stand.globo": "Toy sword hits",
+ "subtitles.clown_stand.fuerza": "Clown Rat struggles",
+ "subtitles.clown_stand.luz": "Light sword stabs"
+}
