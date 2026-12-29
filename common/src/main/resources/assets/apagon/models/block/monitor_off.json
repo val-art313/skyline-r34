@@ -1,0 +1,352 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "negro": "apagon:block/negro",
+  "rejilla": "apagon:block/rejilla",
+  "pantalla": "apagon:block/pantalla_off",
+  "particle": "apagon:block/negro"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    5
+   ],
+   "to": [
+    12,
+    1,
+    12
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      4,
+      11,
+      5
+     ],
+     "texture": "#negro"
+    },
+    "south": {
+     "uv": [
+      3,
+      4,
+      11,
+      5
+     ],
+     "texture": "#negro"
+    },
+    "east": {
+     "uv": [
+      1,
+      4,
+      8,
+      5
+     ],
+     "texture": "#negro"
+    },
+    "west": {
+     "uv": [
+      1,
+      4,
+      8,
+      5
+     ],
+     "texture": "#negro"
+    },
+    "up": {
+     "uv": [
+      3,
+      4,
+      11,
+      11
+     ],
+     "texture": "#negro"
+    },
+    "down": {
+     "uv": [
+      3,
+      4,
+      11,
+      11
+     ],
+     "texture": "#negro",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    1,
+    8
+   ],
+   "to": [
+    9,
+    3,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      9,
+      5,
+      11
+     ],
+     "texture": "#negro"
+    },
+    "south": {
+     "uv": [
+      3,
+      9,
+      5,
+      11
+     ],
+     "texture": "#negro"
+    },
+    "east": {
+     "uv": [
+      3,
+      9,
+      5,
+      11
+     ],
+     "texture": "#negro"
+    },
+    "west": {
+     "uv": [
+      3,
+      9,
+      5,
+      11
+     ],
+     "texture": "#negro"
+    },
+    "up": {
+     "uv": [
+      3,
+      9,
+      5,
+      11
+     ],
+     "texture": "#negro"
+    },
+    "down": {
+     "uv": [
+      3,
+      9,
+      5,
+      11
+     ],
+     "texture": "#negro"
+    }
+   }
+  },
+  {
+   "from": [
+    1.4,
+    3,
+    5
+   ],
+   "to": [
+    14.6,
+    13.4,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.4,
+      1.8,
+      15.6,
+      12.2
+     ],
+     "texture": "#negro"
+    },
+    "south": {
+     "uv": [
+      2.4,
+      1.8,
+      15.6,
+      12.2
+     ],
+     "texture": "#negro"
+    },
+    "east": {
+     "uv": [
+      3.4,
+      1.8,
+      6.4,
+      12.2
+     ],
+     "texture": "#negro"
+    },
+    "west": {
+     "uv": [
+      3.4,
+      1.8,
+      6.4,
+      12.2
+     ],
+     "texture": "#negro"
+    },
+    "up": {
+     "uv": [
+      2.4,
+      7.4,
+      15.6,
+      10.4
+     ],
+     "texture": "#negro"
+    },
+    "down": {
+     "uv": [
+      2.4,
+      7.4,
+      15.6,
+      10.4
+     ],
+     "texture": "#negro"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    4,
+    8
+   ],
+   "to": [
+    13,
+    12.4,
+    11.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      3.4,
+      13,
+      11.8
+     ],
+     "texture": "#negro"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#rejilla"
+    },
+    "east": {
+     "uv": [
+      2.2,
+      3.4,
+      5.8,
+      11.8
+     ],
+     "texture": "#negro"
+    },
+    "west": {
+     "uv": [
+      2.2,
+      3.4,
+      5.8,
+      11.8
+     ],
+     "texture": "#negro"
+    },
+    "up": {
+     "uv": [
+      3,
+      11.0,
+      13,
+      14.6
+     ],
+     "texture": "#negro"
+    },
+    "down": {
+     "uv": [
+      3,
+      11.0,
+      13,
+      14.6
+     ],
+     "texture": "#negro"
+    }
+   }
+  },
+  {
+   "from": [
+    2.2,
+    3.8,
+    4.8
+   ],
+   "to": [
+    13.8,
+    12.6,
+    5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#pantalla"
+    },
+    "south": {
+     "uv": [
+      3.4,
+      2.6,
+      15.0,
+      11.4
+     ],
+     "texture": "#negro"
+    },
+    "east": {
+     "uv": [
+      0.8,
+      2.6,
+      1.0,
+      11.4
+     ],
+     "texture": "#negro"
+    },
+    "west": {
+     "uv": [
+      0.8,
+      2.6,
+      1.0,
+      11.4
+     ],
+     "texture": "#negro"
+    },
+    "up": {
+     "uv": [
+      3.4,
+      9.8,
+      15.0,
+      10.0
+     ],
+     "texture": "#negro"
+    },
+    "down": {
+     "uv": [
+      3.4,
+      9.8,
+      15.0,
+      10.0
+     ],
+     "texture": "#negro"
+    }
+   }
+  }
+ ]
+}

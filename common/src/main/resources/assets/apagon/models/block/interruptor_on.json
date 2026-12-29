@@ -1,0 +1,148 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "tecla": "apagon:block/interruptor_on",
+  "crema": "apagon:block/crema",
+  "blanco": "apagon:block/blanco",
+  "particle": "apagon:block/interruptor_on"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    4,
+    15
+   ],
+   "to": [
+    11,
+    12,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#tecla"
+    },
+    "south": {
+     "uv": [
+      0,
+      5,
+      6,
+      13
+     ],
+     "texture": "#crema",
+     "cullface": "south"
+    },
+    "east": {
+     "uv": [
+      5,
+      5,
+      6,
+      13
+     ],
+     "texture": "#crema"
+    },
+    "west": {
+     "uv": [
+      5,
+      5,
+      6,
+      13
+     ],
+     "texture": "#crema"
+    },
+    "up": {
+     "uv": [
+      0,
+      13,
+      6,
+      14
+     ],
+     "texture": "#crema"
+    },
+    "down": {
+     "uv": [
+      0,
+      13,
+      6,
+      14
+     ],
+     "texture": "#crema"
+    }
+   }
+  },
+  {
+   "from": [
+    6.8,
+    7,
+    14.4
+   ],
+   "to": [
+    9.2,
+    10,
+    15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      9.2,
+      7.8,
+      11.6,
+      10.8
+     ],
+     "texture": "#blanco"
+    },
+    "south": {
+     "uv": [
+      9.2,
+      7.8,
+      11.6,
+      10.8
+     ],
+     "texture": "#blanco"
+    },
+    "east": {
+     "uv": [
+      3.8,
+      7.8,
+      4.4,
+      10.8
+     ],
+     "texture": "#blanco"
+    },
+    "west": {
+     "uv": [
+      3.8,
+      7.8,
+      4.4,
+      10.8
+     ],
+     "texture": "#blanco"
+    },
+    "up": {
+     "uv": [
+      9.2,
+      5.4,
+      11.6,
+      6.0
+     ],
+     "texture": "#blanco"
+    },
+    "down": {
+     "uv": [
+      9.2,
+      5.4,
+      11.6,
+      6.0
+     ],
+     "texture": "#blanco"
+    }
+   }
+  }
+ ]
+}

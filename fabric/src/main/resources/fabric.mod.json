@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "id": "apagon",
+ "version": "${version}",
+ "name": "Apagón",
+ "description": "Electricidad de verdad y apagones de terror: generador, cables, linterna, camaras y alguien que se mueve cuando no lo miras.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/apagon/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["apagon.fabric.ApagonFabric"], "client": ["apagon.fabric.ApagonFabricClient"] },
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

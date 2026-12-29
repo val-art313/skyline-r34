@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "apagon_prueba", "version": "1.0.0", "name": "Prueba de Apagon", "environment": "*", "entrypoints": { "fabric-client-gametest": ["apagon.prueba.Capturas"] } }

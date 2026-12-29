@@ -1,0 +1,16 @@
+{
+ "values": [
+  "apagon:generador",
+  "apagon:tablero",
+  "apagon:transformador",
+  "apagon:aislador",
+  "apagon:interruptor",
+  "apagon:lampara",
+  "apagon:tubo",
+  "apagon:tele",
+  "apagon:camara",
+  "apagon:monitor",
+  "apagon:alarma",
+  "apagon:heladera"
+ ]
+}

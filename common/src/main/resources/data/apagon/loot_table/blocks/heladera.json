@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "apagon:heladera",
+     "condition": {
+      "type": "minecraft:block_state_property",
+      "block": "apagon:heladera",
+      "properties": {
+       "half": "lower"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

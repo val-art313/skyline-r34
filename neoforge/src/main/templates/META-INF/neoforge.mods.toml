@@ -1,0 +1,25 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Apagon"
+iconFile="assets/apagon/icon.png"
+authors="val_313"
+description='''
+Electricidad de verdad y apagones de terror: generador, cables, linterna, camaras y alguien que se mueve cuando no lo miras.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_minimo},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

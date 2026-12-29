@@ -1,0 +1,190 @@
+{
+ "motor": {
+  "sounds": [
+   {
+    "name": "apagon:motor",
+    "attenuation_distance": 26
+   }
+  ],
+  "subtitle": "subtitles.apagon.motor"
+ },
+ "cuerda": {
+  "sounds": [
+   {
+    "name": "apagon:cuerda",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.apagon.cuerda"
+ },
+ "arranque": {
+  "sounds": [
+   {
+    "name": "apagon:arranque",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.apagon.arranque"
+ },
+ "ahogo": {
+  "sounds": [
+   {
+    "name": "apagon:ahogo",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.apagon.ahogo"
+ },
+ "termica": {
+  "sounds": [
+   {
+    "name": "apagon:termica",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.apagon.termica"
+ },
+ "interruptor": {
+  "sounds": [
+   {
+    "name": "apagon:interruptor",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.apagon.interruptor"
+ },
+ "linterna": {
+  "sounds": [
+   {
+    "name": "apagon:linterna",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.apagon.linterna"
+ },
+ "zumbido": {
+  "sounds": [
+   {
+    "name": "apagon:zumbido",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.apagon.zumbido"
+ },
+ "chispa": {
+  "sounds": [
+   {
+    "name": "apagon:chispa",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.apagon.chispa"
+ },
+ "estatica": {
+  "sounds": [
+   {
+    "name": "apagon:estatica",
+    "attenuation_distance": 12
+   }
+  ],
+  "subtitle": "subtitles.apagon.estatica"
+ },
+ "alarma": {
+  "sounds": [
+   {
+    "name": "apagon:alarma",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.apagon.alarma"
+ },
+ "corazon": {
+  "sounds": [
+   {
+    "name": "apagon:corazon",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "respira": {
+  "sounds": [
+   {
+    "name": "apagon:respira",
+    "attenuation_distance": 10
+   }
+  ],
+  "subtitle": "subtitles.apagon.respira"
+ },
+ "jadeo": {
+  "sounds": [
+   {
+    "name": "apagon:jadeo",
+    "attenuation_distance": 18
+   }
+  ],
+  "subtitle": "subtitles.apagon.jadeo"
+ },
+ "golpe": {
+  "sounds": [
+   {
+    "name": "apagon:golpe",
+    "attenuation_distance": 30
+   }
+  ],
+  "subtitle": "subtitles.apagon.golpe"
+ },
+ "paso": {
+  "sounds": [
+   {
+    "name": "apagon:paso",
+    "attenuation_distance": 18
+   }
+  ],
+  "subtitle": "subtitles.apagon.paso"
+ },
+ "susto": {
+  "sounds": [
+   {
+    "name": "apagon:susto",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.apagon.susto"
+ },
+ "ambiente": {
+  "sounds": [
+   {
+    "name": "apagon:ambiente",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.apagon.ambiente"
+ },
+ "fusible": {
+  "sounds": [
+   {
+    "name": "apagon:fusible",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.apagon.fusible"
+ },
+ "risa": {
+  "sounds": [
+   {
+    "name": "apagon:risa",
+    "attenuation_distance": 28
+   }
+  ],
+  "subtitle": "subtitles.apagon.risa"
+ },
+ "puerta_hotel": {
+  "sounds": [
+   {
+    "name": "apagon:puerta_hotel",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.apagon.puerta_hotel"
+ }
+}

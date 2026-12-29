@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "L",
+  "R"
+ ],
+ "key": {
+  "L": "minecraft:lever",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "apagon:interruptor",
+  "count": 2
+ }
+}

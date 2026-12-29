@@ -1,0 +1,1 @@
+s#/\*PRUEBA\*/#net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> apagon.prueba.Autoprueba.tick(net.minecraft.client.Minecraft.getInstance()));#

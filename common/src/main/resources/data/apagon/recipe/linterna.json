@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "G",
+  "R",
+  "H"
+ ],
+ "key": {
+  "G": "minecraft:glass_pane",
+  "R": "minecraft:redstone",
+  "H": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "apagon:linterna",
+  "count": 1
+ }
+}

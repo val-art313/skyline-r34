@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "D",
+  "R",
+  "H"
+ ],
+ "key": {
+  "D": "minecraft:red_dye",
+  "H": "minecraft:iron_ingot",
+  "R": "minecraft:redstone"
+ },
+ "result": {
+  "id": "apagon:alarma",
+  "count": 1
+ }
+}

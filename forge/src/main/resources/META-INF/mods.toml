@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="apagon"
+version="${version}"
+displayName="Apagon"
+logoFile="assets/apagon/icon.png"
+authors="val_313"
+description='''Electricidad de verdad y apagones de terror: generador, cables, linterna, camaras y alguien que se mueve cuando no lo miras.'''
+
+[[dependencies.apagon]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.apagon]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

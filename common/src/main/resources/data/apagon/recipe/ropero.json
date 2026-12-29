@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "MM",
+  "PP",
+  "MM"
+ ],
+ "key": {
+  "M": "#minecraft:planks",
+  "P": "#minecraft:wooden_trapdoors"
+ },
+ "result": {
+  "id": "apagon:ropero",
+  "count": 1
+ }
+}

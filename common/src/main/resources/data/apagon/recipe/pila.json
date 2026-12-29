@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C",
+  "R",
+  "H"
+ ],
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "R": "minecraft:redstone",
+  "H": "minecraft:iron_nugget"
+ },
+ "result": {
+  "id": "apagon:pila",
+  "count": 2
+ }
+}

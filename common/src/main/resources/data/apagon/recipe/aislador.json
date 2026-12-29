@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C",
+  "L",
+  "L"
+ ],
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "L": "minecraft:brick"
+ },
+ "result": {
+  "id": "apagon:aislador",
+  "count": 4
+ }
+}

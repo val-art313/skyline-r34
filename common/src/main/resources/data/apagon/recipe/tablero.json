@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HHH",
+  "RCR",
+  "HHH"
+ ],
+ "key": {
+  "H": "minecraft:iron_ingot",
+  "R": "minecraft:redstone",
+  "C": "minecraft:copper_ingot"
+ },
+ "result": {
+  "id": "apagon:tablero",
+  "count": 1
+ }
+}
