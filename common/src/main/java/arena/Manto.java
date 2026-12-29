@@ -32,6 +32,7 @@ public class Manto extends Suelta {
     private static final EntityDataAccessor<Integer> PODER = SynchedEntityData.defineId(Manto.class, EntityDataSerializers.INT);
     /** Solo la prueba automatica: no cuenta girar la vista como moverse. */ public static boolean sinGiro;
     /** En el cliente: cuanto hay de cada poder. */ public float cupula, cupulaO, vigia, vigiaO, tapon, taponO; public int ultimoUso = 999;
+    /** El jugador la cerro con la tecla: queda hasta que la abra. */ private boolean aMano;
     private int quieto, desdeGolpe = 999, ticks; private float giro, mira; private long libreDoble, libreGolem; private Doble doble; private Golem golem; private Ojo ojo;
     public Manto(EntityType<? extends Manto> t, Level l) { super(t, l); }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(PODER, 0); }
@@ -50,22 +51,24 @@ public class Manto extends Suelta {
     private void servidor(ServerLevel n, ServerPlayer p) {
         Input i = p.getLastClientInput(); boolean toca = i.forward() || i.backward() || i.left() || i.right() || i.jump() || i.shift() || i.sprint() || p.isUsingItem() || p.getSwingAnimation(1) > 0 || !sinGiro && (Math.abs(Mth.wrapDegrees(p.getYRot() - giro)) > .5F || Math.abs(p.getXRot() - mira) > .5F); giro = p.getYRot(); mira = p.getXRot();
         quieto = toca ? 0 : Math.min(quieto + 1, 100000); desdeGolpe++; if (sale()) { entityData.set(PODER, 0); if (ojo != null) ojo.salir(); return; }
-        if (doble != null && doble.isRemoved()) { doble = null; libreDoble = n.getGameTime() + ESPERA_DOBLE; } if (golem != null && golem.isRemoved()) { golem = null; libreGolem = n.getGameTime() + ESPERA_GOLEM; }
+        if (doble != null && doble.isRemoved()) { doble = null; libreDoble = n.getGameTime() + ESPERA_DOBLE; } boolean maneja = p.getVehicle() instanceof Golem; if (maneja && tiene(CUPULA)) abrir(p);
+        if (golem != null && golem.isRemoved()) { golem = null; libreGolem = n.getGameTime() + ESPERA_GOLEM; }
         if (ojo != null && (ojo.isRemoved() || ojo.sale())) { ojo = null; pon(OJO, false); quieto = 0; }
         if (tiene(OJO) && !tiene(CUPULA)) cerrar(n, p);
         if (!tiene(CUPULA)) return; p.resetFallDistance();
         if (tiene(VIGIA)) { if (p.getHealth() >= Math.min(SANO, p.getMaxHealth())) { pon(VIGIA, false); suena(p, SoundEvents.WARDEN_DIG, .5F, 1.5F); } }
         if (!tiene(VIGIA) && desdeGolpe < 60 && p.getHealth() <= POCA) vigilar(n, p);
         if (ticks % (tiene(VIGIA) ? 10 : 20) == 0 && p.getHealth() < p.getMaxHealth()) p.heal(1);
-        boolean cuida = quieto >= QUIETO_MIN(); if (!tiene(OJO) && (!cuida || desdeGolpe > 200 && p.getHealth() >= p.getMaxHealth())) { pon(CUPULA | VIGIA, false); suena(p, SoundEvents.WARDEN_DIG, .5F, 1.6F); return; }
-        if (ticks % 8 == 0) atrapar(n, p);
+        boolean cuida = quieto >= QUIETO_MIN(); if (!tiene(OJO) && !aMano && (!cuida || desdeGolpe > 200 && p.getHealth() >= p.getMaxHealth())) { abrir(p); return; }
+        if (ticks % 8 == 0 && (!aMano || quieto >= Arena.QUIETO)) atrapar(n, p);
     }
     /** Con la cupula cerrada alcanza con que siga quieto: un movimiento la abre. */ private static int QUIETO_MIN() { return 1; }
+    private void abrir(ServerPlayer p) { aMano = false; pon(CUPULA | VIGIA, false); suena(p, SoundEvents.WARDEN_DIG, .5F, 1.6F); }
     private void cerrar(ServerLevel n, ServerPlayer p) { pon(CUPULA, true); suena(p, SoundEvents.WARDEN_EMERGE, .6F, 1.7F); polvo(n, p.getX(), p.getY() + .2, p.getZ(), 40, 1); }
 
     /** Cuanto danio pasa de verdad; 0 es nada. */
     public float golpe(ServerPlayer p, DamageSource s, float a) {
-        if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || sale() || !(level() instanceof ServerLevel n)) return a; boolean ataque = s.getEntity() != null && s.getEntity() != p || s.getDirectEntity() != null && s.getDirectEntity() != p;
+        if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || sale() || !(level() instanceof ServerLevel n)) return a; if (p.getVehicle() instanceof Golem) return 0; boolean ataque = s.getEntity() != null && s.getEntity() != p || s.getDirectEntity() != null && s.getDirectEntity() != p;
         if (!tiene(CUPULA)) { if (!ataque || quieto < Arena.QUIETO) return a; desdeGolpe = 0; cerrar(n, p); if (p.getHealth() <= POCA) vigilar(n, p); return 0; }
         if (ataque) desdeGolpe = 0; if (tiene(VIGIA)) return 0; if (!ataque) return a;
         float queda = a * .3F; if (p.getHealth() <= POCA || p.getHealth() - queda <= POCA) { vigilar(n, p); return 0; } polvo(n, p.getX(), p.getY() + 1.2, p.getZ(), 14, 1.2); suena(p, SoundEvents.BRUSH_SAND_COMPLETED, .9F, .6F); return queda;
@@ -82,11 +85,13 @@ public class Manto extends Suelta {
 
     void orden(Orden o, ServerPlayer p) {
         if (!(level() instanceof ServerLevel n) || sale() || !o.sano()) return; long t = n.getGameTime(); boolean gratis = p.hasInfiniteMaterials();
+        if (p.getVehicle() instanceof Golem && o.que() != Orden.GOLEM && o.que() != Orden.GOLPE) return;
         switch (o.que()) {
+            case Orden.ESCUDO -> { if (tiene(OJO)) return; if (tiene(CUPULA)) abrir(p); else { aMano = true; desdeGolpe = 999; cerrar(n, p); } }
             case Orden.DOBLE -> { if (doble != null) { doble.salir(); return; } if (falta(p, libreDoble - t, gratis)) return; Doble d = new Doble(Arena.doble.get(), n); double g = Math.toRadians(p.getYRot()); var q = p.position().add(-Math.sin(g) * 1.6, 0, Math.cos(g) * 1.6); d.snapTo(q.x, q.y, q.z, p.getYRot(), 0); if (!n.noCollision(d)) d.snapTo(p.getX(), p.getY(), p.getZ(), p.getYRot(), 0); d.yBodyRot = d.yHeadRot = p.getYRot(); d.duenio(p); n.addFreshEntity(d); doble = d; suena(p, SoundEvents.WARDEN_EMERGE, .5F, 1.8F); }
-            case Orden.GOLEM -> { if (golem != null) { golem.salir(); return; } if (falta(p, libreGolem - t, gratis)) return; Golem d = new Golem(Arena.golem.get(), n); d.duenio(p); double g = Math.toRadians(p.getYRot()); d.snapTo(p.getX() + Math.sin(g) * 4.5, p.getY(), p.getZ() - Math.cos(g) * 4.5, p.getYRot(), 0); d.apoyar(); n.addFreshEntity(d); golem = d; suena(p, SoundEvents.WARDEN_ROAR, 1, .7F); }
+            case Orden.GOLEM -> { if (golem != null) { golem.salir(); return; } if (falta(p, libreGolem - t, gratis)) return; if (p.isPassenger() || ojo != null) return; Golem d = new Golem(Arena.golem.get(), n); d.duenio(p); d.snapTo(p.getX(), p.getY(), p.getZ(), p.getYRot(), 0); if (tiene(CUPULA)) abrir(p); n.addFreshEntity(d); if (!p.startRiding(d, true, true)) { d.discard(); return; } golem = d; suena(p, SoundEvents.WARDEN_ROAR, 1, .7F); }
             case Orden.OJO -> { if (ojo != null) { ojo.salir(); return; } if (tiene(OJO)) return; Ojo d = new Ojo(Arena.ojo.get(), n); d.duenio(p); var e = p.getEyePosition(); d.snapTo(e.x, e.y + .6, e.z); n.addFreshEntity(d); ojo = d; pon(OJO, true); suena(p, SoundEvents.AMETHYST_BLOCK_CHIME, 1, .7F); }
-            case Orden.GOLPE -> { if (golem != null) golem.pedir(p); }
+            case Orden.GOLPE -> { if (golem != null) golem.pedir(); }
             case Orden.LUGAR -> { if (ojo != null) ojo.lugar(o, p); }
             default -> { }
         }

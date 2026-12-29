@@ -7,7 +7,7 @@ displayName="Arenas Vivas"
 iconFile="assets/arenas_vivas/icon.png"
 authors="val_313"
 description='''
-Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y bestia en 3D, con slot propio en el inventario.
+Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y samurai en 3D, con slot propio en el inventario.
 '''
 
 [[mixins]]

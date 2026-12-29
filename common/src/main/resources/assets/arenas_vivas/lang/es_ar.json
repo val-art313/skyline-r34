@@ -3,17 +3,19 @@
  "entity.arenas_vivas.manto": "Arena viva",
  "entity.arenas_vivas.reloj": "Reloj de arena",
  "entity.arenas_vivas.doble": "Doble de arena",
- "entity.arenas_vivas.golem": "Bestia de arena",
+ "entity.arenas_vivas.golem": "Samurái de arena",
  "entity.arenas_vivas.ojo": "Ojo de arena",
  "key.category.arenas_vivas.calabaza": "Arenas Vivas",
  "key.arenas_vivas.doble": "Doble de arena",
  "key.arenas_vivas.ojo": "Ojo de arena",
- "key.arenas_vivas.golem": "Bestia de arena",
+ "key.arenas_vivas.golem": "Samurái de arena",
  "arenas_vivas.slot": "Lugar de la calabaza",
  "arenas_vivas.ayuda1": "Clic derecho: ponérsela en la espalda",
- "arenas_vivas.ayuda2": "%s doble · %s ojo · %s bestia",
+ "arenas_vivas.ayuda2": "%1$s doble · %2$s ojo · %3$s samurái · %4$s bola",
  "arenas_vivas.ayuda3": "Si te atacan y llevás 5 segundos quieto, la arena te cubre y te cura",
  "arenas_vivas.espera": "La arena se está juntando: %s s",
  "arenas_vivas.falta": "Primero ponete la calabaza",
- "arenas_vivas.ojo_ayuda": "Volá con las teclas de caminar · %s para volver"
+ "arenas_vivas.ojo_ayuda": "Volá con las teclas de caminar · %s para volver",
+ "key.arenas_vivas.escudo": "Bola de arena",
+ "arenas_vivas.samurai_ayuda": "%1$s pegar · %2$s saltar · %3$s salir"
 }

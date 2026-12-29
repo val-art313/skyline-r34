@@ -13,21 +13,27 @@ import net.minecraft.world.phys.Vec3;
 
 /** Lado del jugador: las teclas y la camara del ojo. */
 public final class ArenaClient {
-    public static KeyMapping doble, ojo, golem; private static Ojo camara; private static ClientLevel nivel; private static CameraType antes; private static float giro, mira; private static boolean atacaba; private static Vec3 vel = Vec3.ZERO; private static int t;
+    public static KeyMapping doble, ojo, golem, escudo; private static Ojo camara; private static ClientLevel nivel; private static CameraType antes; private static float giro, mira; private static boolean atacaba; private static Vec3 vel = Vec3.ZERO; private static int t;
     private ArenaClient() { }
     public static void init() { }
-    public static KeyMapping[] teclas(KeyMapping.Category c) { doble = new KeyMapping("key.arenas_vivas.doble", InputConstants.KEY_C, c); ojo = new KeyMapping("key.arenas_vivas.ojo", InputConstants.KEY_G, c); golem = new KeyMapping("key.arenas_vivas.golem", InputConstants.KEY_B, c); return new KeyMapping[]{doble, ojo, golem}; }
+    public static KeyMapping[] teclas(KeyMapping.Category c) { doble = new KeyMapping("key.arenas_vivas.doble", InputConstants.KEY_C, c); ojo = new KeyMapping("key.arenas_vivas.ojo", InputConstants.KEY_G, c); golem = new KeyMapping("key.arenas_vivas.golem", InputConstants.KEY_B, c); escudo = new KeyMapping("key.arenas_vivas.escudo", InputConstants.KEY_J, c); return new KeyMapping[]{doble, ojo, golem, escudo}; }
     public static boolean mirando() { return camara != null; } public static Ojo camara() { return camara; }
     /** La arena de un jugador, si lleva la calabaza. */
     public static Manto manto(ClientLevel l, net.minecraft.world.entity.player.Player p) { for (var e : l.entitiesForRendering()) if (e instanceof Manto m && m.duenio() == p) return m; return null; }
 
     public static void tick(Minecraft m) {
-        boolean kc = false, kg = false, kb = false; while (doble.consumeClick()) kc = true; while (ojo.consumeClick()) kg = true; while (golem.consumeClick()) kb = true; LocalPlayer p = m.player;
+        boolean kc = false, kg = false, kb = false, kj = false; while (escudo.consumeClick()) kj = true; while (doble.consumeClick()) kc = true; while (ojo.consumeClick()) kg = true; while (golem.consumeClick()) kb = true; LocalPlayer p = m.player;
         if (m.level != nivel || p == null || m.level == null) { camara = null; nivel = m.level; antes = null; if (p == null || m.level == null) return; } if (m.isPaused()) return; t++;
         Manto a = manto(m.level, p); boolean ataca = m.options.keyAttack.isDown();
-        if (a == null || a.sale()) { if (kc || kg || kb) p.sendOverlayMessage(Component.translatable("arenas_vivas.falta")); }
-        else { if (kc) manda(Orden.DOBLE); if (kg) manda(Orden.OJO); if (kb) manda(Orden.GOLEM); if (ataca && !atacaba && !mirando()) manda(Orden.GOLPE); } atacaba = ataca;
-        boolean si = a != null && a.tiene(Manto.OJO) && p.isAlive(); if (si && camara == null) empezar(m, p); else if (!si && camara != null) terminar(m, p); if (camara != null) mover(m, p);
+        if (a == null || a.sale()) { if (kc || kg || kb || kj) p.sendOverlayMessage(Component.translatable("arenas_vivas.falta")); }
+        else { if (kc) manda(Orden.DOBLE); if (kg) manda(Orden.OJO); if (kb) manda(Orden.GOLEM); if (kj) manda(Orden.ESCUDO); if (ataca && !atacaba && !mirando()) manda(Orden.GOLPE); } atacaba = ataca;
+        montado(m, p); boolean si = a != null && a.tiene(Manto.OJO) && p.isAlive(); if (si && camara == null) empezar(m, p); else if (!si && camara != null) terminar(m, p); if (camara != null) mover(m, p);
+    }
+    private static final net.minecraft.resources.Identifier LEJOS = Arena.id("camara"); private static CameraType vistaAntes; private static boolean arriba;
+    /** Manejando el samurai la camara pasa a tercera persona y se aleja; al bajar vuelve como estaba. */
+    private static void montado(Minecraft m, LocalPlayer p) {
+        boolean si = p.getVehicle() instanceof Golem; var d = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE); if (d != null) { if (si && !d.hasModifier(LEJOS)) d.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(LEJOS, 9, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE)); else if (!si && d.hasModifier(LEJOS)) d.removeModifier(LEJOS); }
+        if (si == arriba) return; arriba = si; if (si) { vistaAntes = m.options.getCameraType(); m.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.sendOverlayMessage(Component.translatable("arenas_vivas.samurai_ayuda", m.options.keyAttack.getTranslatedKeyMessage(), m.options.keyJump.getTranslatedKeyMessage(), golem.getTranslatedKeyMessage())); } else if (vistaAntes != null) { m.options.setCameraType(vistaAntes); vistaAntes = null; }
     }
     private static void manda(int q) { Arena.alServidor.accept(new Orden(q)); }
     private static void empezar(Minecraft m, LocalPlayer p) {

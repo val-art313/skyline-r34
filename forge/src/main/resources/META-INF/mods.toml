@@ -8,7 +8,7 @@ version="${version}"
 displayName="Arenas Vivas"
 logoFile="assets/arenas_vivas/icon.png"
 authors="val_313"
-description='''Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y bestia en 3D, con slot propio en el inventario.'''
+description='''Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y samurai en 3D, con slot propio en el inventario.'''
 
 [[mixins]]
 config="arenas_vivas.mixins.json"

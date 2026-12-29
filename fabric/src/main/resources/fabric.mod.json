@@ -3,7 +3,7 @@
  "id": "arenas_vivas",
  "version": "${version}",
  "name": "Arenas Vivas",
- "description": "Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y bestia en 3D, con slot propio en el inventario.",
+ "description": "Una calabaza llena de arena viva: bola, piramide, trampa, doble, ojo y samurai en 3D, con slot propio en el inventario.",
  "authors": ["val_313"],
  "license": "All-Rights-Reserved",
  "icon": "assets/arenas_vivas/icon.png",
