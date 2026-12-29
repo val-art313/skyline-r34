@@ -15,7 +15,7 @@ public final class ArenaClient {
     public static KeyMapping doble, ojo, golem, escudo; private static Ojo camara; private static ClientLevel nivel; private static CameraType antes; private static float giro, mira; private static Vec3 vel = Vec3.ZERO; private static int t;
     private ArenaClient() { }
     public static void init() { }
-    public static KeyMapping[] teclas(KeyMapping.Category c) { doble = new KeyMapping("key.arenas_vivas.doble", InputConstants.KEY_J, c); ojo = new KeyMapping("key.arenas_vivas.ojo", InputConstants.KEY_G, c); golem = new KeyMapping("key.arenas_vivas.golem", InputConstants.KEY_B, c); escudo = new KeyMapping("key.arenas_vivas.escudo", InputConstants.KEY_C, c); return new KeyMapping[]{doble, ojo, golem, escudo}; }
+    public static KeyMapping[] teclas(KeyMapping.Category c) { doble = new KeyMapping("key.arenas_vivas.doble", InputConstants.KEY_J, c); ojo = new KeyMapping("key.arenas_vivas.mirar", InputConstants.KEY_C, c); golem = new KeyMapping("key.arenas_vivas.golem", InputConstants.KEY_B, c); escudo = new KeyMapping("key.arenas_vivas.bola", InputConstants.KEY_G, c); return new KeyMapping[]{doble, ojo, golem, escudo}; }
     public static boolean mirando() { return camara != null; } public static Ojo camara() { return camara; }
     /** La arena de un jugador, si lleva la calabaza. */
     public static Manto manto(ClientLevel l, net.minecraft.world.entity.player.Player p) { for (var e : l.entitiesForRendering()) if (e instanceof Manto m && m.duenio() == p) return m; return null; }

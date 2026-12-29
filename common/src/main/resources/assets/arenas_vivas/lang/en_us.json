@@ -7,7 +7,6 @@
  "entity.arenas_vivas.ojo": "Sand eye",
  "key.category.arenas_vivas.calabaza": "Living Sands",
  "key.arenas_vivas.doble": "Sand double",
- "key.arenas_vivas.ojo": "Sand eye",
  "key.arenas_vivas.golem": "Sand samurai",
  "arenas_vivas.slot": "Gourd slot",
  "arenas_vivas.ayuda1": "Right click: wear it on your back",
@@ -15,6 +14,7 @@
  "arenas_vivas.ayuda3": "If you are attacked after 5 seconds of standing still, the sand covers and heals you",
  "arenas_vivas.falta": "Put the gourd on first",
  "arenas_vivas.ojo_ayuda": "Fly with the walking keys · %s to return",
- "key.arenas_vivas.escudo": "Sand ball",
- "arenas_vivas.samurai_ayuda": "%1$s hit · %2$s jump · %3$s leave"
+ "arenas_vivas.samurai_ayuda": "%1$s hit · %2$s jump · %3$s leave",
+ "key.arenas_vivas.mirar": "Sand eye",
+ "key.arenas_vivas.bola": "Sand ball"
 }

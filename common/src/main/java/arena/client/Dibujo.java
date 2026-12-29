@@ -17,7 +17,7 @@ import org.joml.Vector3f;
 
 /** Lo que comparten todos los poderes: texturas, la punta de la calabaza y los chorros de arena que salen de ahi. */
 public final class Dibujo {
-    static final Identifier ARENA = Arena.id("textures/arena/arena.png"), FINA = Arena.id("textures/arena/fina.png"), CHORRO = Arena.id("textures/arena/chorro.png"), CALABAZA = Arena.id("textures/arena/calabaza.png"), OJO = Arena.id("textures/arena/ojo.png"), PIRAMIDE = Arena.id("textures/arena/piramide.png");
+    static final Identifier ARENA = Arena.id("textures/arena/arena.png"), FINA = Arena.id("textures/arena/fina.png"), CHORRO = Arena.id("textures/arena/chorro.png"), CALABAZA = Arena.id("textures/arena/calabaza.png"), SAMURAI = Arena.id("textures/arena/samurai.png"), OJO = Arena.id("textures/arena/ojo.png"), PIRAMIDE = Arena.id("textures/arena/piramide.png");
     private Dibujo() { }
     static RenderType arena() { return RenderTypes.entityCutoutCull(ARENA); }
     static float suave(float t) { t = Math.clamp(t, 0, 1); return t * t * (3 - 2 * t); }

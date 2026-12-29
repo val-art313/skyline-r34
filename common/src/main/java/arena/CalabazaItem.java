@@ -23,6 +23,6 @@ public class CalabazaItem extends Item {
         ItemStack s = p.getItemInHand(h); c.setItem(0, s.copyWithCount(1)); s.shrink(1); l.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BRUSH_SAND_COMPLETED, SoundSource.PLAYERS, 1, .8F); return InteractionResult.SUCCESS;
     }
     @Override public void appendHoverText(ItemStack s, Item.TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
-        out.accept(Component.translatable("arenas_vivas.ayuda1").withStyle(ChatFormatting.GOLD)); out.accept(Component.translatable("arenas_vivas.ayuda2", Component.keybind("key.arenas_vivas.doble"), Component.keybind("key.arenas_vivas.ojo"), Component.keybind("key.arenas_vivas.golem"), Component.keybind("key.arenas_vivas.escudo")).withStyle(ChatFormatting.GRAY)); out.accept(Component.translatable("arenas_vivas.ayuda3").withStyle(ChatFormatting.GRAY));
+        out.accept(Component.translatable("arenas_vivas.ayuda1").withStyle(ChatFormatting.GOLD)); out.accept(Component.translatable("arenas_vivas.ayuda2", Component.keybind("key.arenas_vivas.doble"), Component.keybind("key.arenas_vivas.mirar"), Component.keybind("key.arenas_vivas.golem"), Component.keybind("key.arenas_vivas.bola")).withStyle(ChatFormatting.GRAY)); out.accept(Component.translatable("arenas_vivas.ayuda3").withStyle(ChatFormatting.GRAY));
     }
 }
