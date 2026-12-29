@@ -69,7 +69,7 @@ public final class Capturas implements FabricClientGameTest {
         poner(2200); s(s -> { var n = s.overworld(); var d = n.damageSources(); for (var x : java.util.List.of(d.generic(), d.magic(), d.onFire(), d.lava(), d.fall(), d.drown(), d.wither(), d.playerAttack(j(s)))) yo(s).hurtServer(n, x, 1000); return 0; }); cmd("/gamemode creative @p"); cmd("/summon tnt 2201 -60 1 {fuse:0}"); espera(20); ok("no puede morir", ella() == 1 && s(s -> yo(s).getHealth() == 40)); cmd("/kill @e[type=amiga_bufona:companera]"); espera(25); ok("ni con /kill", ella() == 1);
     }
     private void lugares() {
-        poner(2300); cmd("/fill 2310 -61 -6 2330 -61 6 water"); cmd("/fill 2310 -62 -6 2330 -62 6 water"); cmd("/tp @p 2336.5 -60 0.5"); espera(120); ok("cruza o rodea el agua", dist() < 7); cmd("/summon pig 2340.5 -60 0.5"); cmd("/fill 2336 -60 6 2346 -50 16 stone"); cmd("/tp @p 2341.5 -49 11.5"); espera(60); ok("sube con vos arriba de una torre", dist() < 6); cmd("/kill @e[type=pig]"); cmd("/tp @p 2360.5 -20 0.5"); espera(5);
+        poner(2300); cmd("/fill 2310 -61 -6 2330 -61 6 water"); cmd("/fill 2310 -62 -6 2330 -62 6 water"); cmd("/tp @p 2336.5 -60 0.5"); espera(120); ok("cruza o rodea el agua", dist() < 7); cmd("/summon pig 2340.5 -60 0.5"); cmd("/fill 2336 -60 6 2346 -50 16 stone"); cmd("/tp @p 2341.5 -49 11.5"); espera(110); ok("sube con vos arriba de una torre", dist() < 6); mira("45-torre", 20, 1.4, 3.2); cmd("/kill @e[type=pig]"); cmd("/tp @p 2360.5 -20 0.5"); espera(5);
         cmd("/gamemode creative @p"); espera(30); cmd("/tp @p 2400.5 -60 0.5"); espera(60); ok("te encuentra despues de volar", dist() < 7);
     }
     private void dimension() {

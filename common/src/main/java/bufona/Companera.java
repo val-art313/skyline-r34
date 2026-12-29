@@ -54,7 +54,7 @@ public class Companera extends PathfinderMob {
     /** Un lugar para sentarse: donde, mirando para que lado, y de que lado de la cama se sube. */
     private record Asiento(BlockPos cama, Vec3 punto, float giro, int modo, BlockPos lado) { }
 
-    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto;
+    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private Vec3 marca;
     // lado del jugador: lo que usa el dibujo
     public float sienta, sientaO, aire, aireO; public int modoVisto, tiempo, saludo = -1; private int brinco = -1;
 
@@ -115,7 +115,10 @@ public class Companera extends PathfinderMob {
     }
     private void mirar(Entity e) { getLookControl().setLookAt(e, 20, 30); }
     private void seguir(ServerPlayer p, double d) {
-        if (d < 3) { getNavigation().stop(); trabada = 0; return; } if (d < 4.2 && getNavigation().isDone() || tickCount % 8 != 0) return;
+        if (d < 3) { getNavigation().stop(); trabada = 0; marca = null; return; }
+        // sin camino (una torre, un pozo): si en dos segundos no se acerco, aparece al lado
+        if (d < 5) marca = null; else if (marca == null) { marca = position(); marcada = tickCount; } else if (tickCount - marcada > 40) { boolean quieta = marca.distanceToSqr(position()) < 2.5; marca = position(); marcada = tickCount; if (quieta && traer(p)) return; }
+        if (d < 4.2 && getNavigation().isDone() || tickCount % 8 != 0) return;
         double g = Math.toRadians(p.getYRot()); Vec3 al = p.position().add(-Math.cos(g) * 1.5, 0, -Math.sin(g) * 1.5); Vec3 f = piso(level(), BlockPos.containing(al)); // corre al costado, asi se la ve; si ahi no hay piso, directo a el
         boolean va = f != null && getNavigation().moveTo(f.x, f.y, f.z, d > 6 ? 1.35 : .95) || getNavigation().moveTo(p, d > 6 ? 1.35 : .95); trabada = va && !getNavigation().isStuck() ? 0 : trabada + 1; if (trabada > 4 && d > 6 || trabada > 12) { trabada = 0; traer(p); }
     }
