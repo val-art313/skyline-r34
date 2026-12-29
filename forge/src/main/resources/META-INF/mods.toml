@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="arenas_vivas"
+version="${version}"
+displayName="Arenas Vivas"
+logoFile="assets/arenas_vivas/icon.png"
+authors="val_313"
+description='''Una calabaza llena de arena viva: cupula, vigia, trampa, doble, ojo y golem en 3D, con slot propio en el inventario.'''
+
+[[mixins]]
+config="arenas_vivas.mixins.json"
+
+[[dependencies.arenas_vivas]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.arenas_vivas]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

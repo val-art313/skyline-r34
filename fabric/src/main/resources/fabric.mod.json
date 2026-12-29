@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "id": "arenas_vivas",
+ "version": "${version}",
+ "name": "Arenas Vivas",
+ "description": "Una calabaza llena de arena viva: cupula, vigia, trampa, doble, ojo y golem en 3D, con slot propio en el inventario.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/arenas_vivas/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["arena.fabric.ArenaFabric"], "client": ["arena.fabric.ArenaFabricClient"] },
+ "mixins": ["arenas_vivas.mixins.json"],
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

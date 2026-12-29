@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ADA",
+  "ALA",
+  "AAA"
+ ],
+ "key": {
+  "A": "minecraft:sand",
+  "D": "minecraft:diamond",
+  "L": "minecraft:red_wool"
+ },
+ "result": {
+  "id": "arenas_vivas:calabaza",
+  "count": 1
+ }
+}
