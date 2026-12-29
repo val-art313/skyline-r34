@@ -58,7 +58,7 @@ public final class CometaClient {
     public static void extraer(Avatar a, AvatarRenderState s, float pt) {
         EstadoCometa e = (EstadoCometa) s; e.cometa$extra(null); if (!(a instanceof Player p)) return;
         if (p.getVehicle() instanceof Tabla t) {
-            Dibujo d = dibujo(t); Animo.Cuadro q = new Animo.Cuadro(); d.animo.cuadro(pt, q); float g = Mth.rotLerp(pt, t.yRotO, t.getYRot()), mira = Mth.wrapDegrees(s.bodyRot + s.yRot - g); Extra x = new Extra(); x.piezas = new float[36]; q.figura(mira, s.xRot, x.piezas); s.bodyRot = g; s.isPassenger = false; e.cometa$extra(x); return;
+            Dibujo d = dibujo(t); Animo.Cuadro q = new Animo.Cuadro(); d.animo.cuadro(pt, q); float g = Mth.rotLerp(pt, t.yRotO, t.getYRot()), mira = Mth.wrapDegrees(s.bodyRot + s.yRot - g); Extra x = new Extra(); x.piezas = new float[36]; q.figura(mira, s.xRot, x.piezas); s.bodyRot = g; s.isPassenger = false; s.isCrouching = false; float f = d.animo.fuerza(pt); s.elytraRotX = Animo.alas(q, x.piezas, f * .035F * (1 + (float) Math.sin(s.ageInTicks * .9F))); s.elytraRotY = 0; s.elytraRotZ = -.10F; e.cometa$extra(x); return;
         }
         Mano m = MANOS.get(p); HumanoidArm b = m == null ? null : lleva(p); if (b == null) return; Extra x = new Extra(); float ciclo = s.walkAnimationPos * .6662F; x.izquierda = b == HumanoidArm.LEFT; m.brazo(pt, ciclo, x.brazo = new float[3]); x.giro = m.lugar(pt, ciclo, x.lugar = new float[3]); e.cometa$extra(x);
     }

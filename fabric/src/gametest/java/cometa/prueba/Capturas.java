@@ -28,11 +28,18 @@ public final class Capturas implements FabricClientGameTest {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule show_advancement_messages false"); cmd("/time set 1500"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(12); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
-            parpadeo(); craftear(); mano(); subirse(); velocidades(); giros(); trucos(); terreno(); llamarla(); varios();
+            elytra(); parpadeo(); craftear(); mano(); subirse(); velocidades(); giros(); trucos(); terreno(); llamarla(); varios();
             System.err.println("[Tabla] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal + " controles");
         }
     }
     // ------------------------------------------------------------------ escenas
+    /** Con la elytra puesta, en cada pose: tiene que ir pegada a la espalda. */
+    private void elytra() {
+        ir2(1400); cmd("/item replace entity @p armor.chest with elytra"); espera(20); espalda("quieto"); sentarse(); espera(30); espalda("sentado"); sentarse(); espera(20);
+        mantener(o -> o.keyJump); espera(16); soltar(o -> o.keyJump); mantener(o -> o.keyUp); espera(25); espalda("lento"); mantener(o -> o.keySprint); espera(45); espalda("rapido"); mantener(o -> o.keyRight); espera(16); espalda("derecha"); soltar(o -> o.keyRight); espera(12); mantener(o -> o.keyLeft); espera(16); espalda("izquierda"); soltar(o -> o.keyLeft); espera(20);
+        truco(); espera(4); espalda("voltereta"); espera(30); truco(); espera(4); espalda("remolino"); espera(30); truco(); espera(20); espalda("pino"); espera(60); soltar(o -> o.keySprint); soltar(o -> o.keyUp); mantener(o -> o.keyDown); espera(7); espalda("frenando"); soltar(o -> o.keyDown); espera(30); bajarse(); hasta(20, () -> s(s -> jugador(s).onGround())); espera(20); espalda("a-pie"); cmd("/item replace entity @p armor.chest with air");
+    }
+    private void espalda(String n) { orbita(140, 14, "e-" + n + "-atras"); orbita(75, 8, "e-" + n + "-costado"); }
     /** Dobla y mira cuadro por cuadro, tambien entre un tick y el siguiente: la vista, la tabla y la cabeza tienen que avanzar parejo. */
     private void parpadeo() {
         ir2(1200); mantener(o -> o.keyUp); mantener(o -> o.keySprint); mantener(o -> o.keyJump); espera(25); soltar(o -> o.keyJump); espera(140); c.runOnClient(m -> m.gui.hud.toggle());

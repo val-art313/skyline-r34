@@ -35,6 +35,12 @@ public final class Animo {
         public Giro tabla = Giro.NADA, cuerpo = Giro.NADA; /** Corrimiento de la tabla y de los pies, en bloques. */ public float tx, ty, tz, cx, cy, cz; public final float[] pose = new float[Pose.N]; private float alza;
         /** Las piezas del modelo del jugador. */ public void figura(float mirada, float altura, float[] o) { float a = pose[Pose.ALZA]; pose[Pose.ALZA] = a + alza; Pose.armar(pose, mirada, altura, cuerpo.alModelo(), cx * PX, -cy * PX, -cz * PX, o); pose[Pose.ALZA] = a; }
     }
+    /** Cuanto se separan de la espalda las alas de la elytra (radianes): casi nada, salvo que la punta choque con la tabla (sentado, por ejemplo), y ahi se apoyan. */
+    public static float alas(Cuadro c, float[] o, float viento) {
+        Giro cuerpo = Giro.zyx((float) Math.toDegrees(o[9]), (float) Math.toDegrees(o[10]), (float) Math.toDegrees(o[11])), piso = c.cuerpo.alModelo(); float nx = piso.px(0, -1, 0), ny = piso.py(0, -1, 0), nz = piso.pz(0, -1, 0), a = .09F + viento;
+        for (; a < 1.45F; a += .01F) { boolean libre = true; for (int s = -1; s <= 1 && libre; s += 2) { float y = 20.5F * (float) Math.cos(a), z = 2 + 20.5F * (float) Math.sin(a), x = s * 5; float px = o[6] + cuerpo.px(x, y, z) - c.cx * PX, py = o[7] + cuerpo.py(x, y, z) - 24 + c.cy * PX, pz = o[8] + cuerpo.pz(x, y, z) + c.cz * PX; if (px * nx + py * ny + pz * nz < .7F) libre = false; } if (libre) break; }
+        return a;
+    }
     public void cuadro(float pt, Cuadro c) {
         for (int k = 0; k < Pose.N; k++) c.pose[k] = pose[0][k] + (pose[1][k] - pose[0][k]) * pt; float r = entre(reloj, pt), calma = 1 - Math.min(1, vel(pt) / .8F), brio = turboO + (turbo - turboO) * pt;
         float flota = (float) Math.sin(r * .09F) * (.022F + .03F * calma), tiembla = brio * (float) Math.sin(r * 2.7F) * .006F, balanceo = (float) Math.sin(r * .063F) * 2.6F * calma;

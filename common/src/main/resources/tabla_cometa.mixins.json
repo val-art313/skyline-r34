@@ -2,6 +2,6 @@
   "required": true,
   "package": "cometa.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["AvatarRenderStateMixin", "AvatarRendererMixin", "HumanoidModelMixin", "VistaMixin"],
+  "client": ["AvatarRenderStateMixin", "AvatarRendererMixin", "HumanoidModelMixin", "VistaMixin", "ElytraMixin", "LoroMixin"],
   "injectors": { "defaultRequire": 1 }
 }

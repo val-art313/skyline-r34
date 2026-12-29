@@ -54,7 +54,7 @@ jobs:
   # Forge con el .jar en la carpeta mods, igual que lo usa un jugador
   jarfinal:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
