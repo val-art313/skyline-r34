@@ -23,7 +23,7 @@ public final class Capturas implements FabricClientGameTest {
         this.c = c; c.getInput().resizeWindow(1600, 900); String antes;
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule show_advancement_messages false"); cmd("/time set 3000"); cmd("/weather clear 1000000"); cmd("/gamemode survival @a"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(8); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
-            poner(); empezar(); jugada(); reglas(); finales(); negras(); entera(); dificil(); levantar(); lugares(); costo();
+            poner(); empezar(); jugada(); principiante(); reglas(); finales(); negras(); entera(); dificil(); levantar(); lugares(); costo();
             // para la vuelta: una partida a la mitad
             colocar(); menu("nivel.1", 0); cargar("e2e4 e7e5 g1f3 b8c6"); espera(12); antes = s(s -> t(s).texto()); guardado = w.getWorldSave();
         }
@@ -43,6 +43,13 @@ public final class Capturas implements FabricClientGameTest {
         ok("no se mueve una pieza trabada", !mover("e1", "e2") && jugadas() == 0); ok("un peon no salta tres casillas", !mover("e2", "e5") && jugadas() == 0); ok("no se tocan las piezas de Pelusa", !mover("e7", "e5") && jugadas() == 0);
         elegir("g1"); espera(3); foto("13-ayudas"); elegir("e2"); espera(2); foto("14-peon-elegido"); casilla("e4"); usar(); espera(5); foto("15-en-el-aire"); espera(8); ok("e4", s(s -> t(s).texto()).startsWith("e2e4")); boolean r = hasta(8, () -> s(s -> t(s).partida().jugadas.size()) == 2); for (int k = 0; k < 6; k++) { espera(3); foto("16-pelusa-juega-" + k); } ok("Pelusa contesta", r);
         double lejos = 0; String peor = ""; int mal0 = 0; for (int k = 0; k < 64; k++) if (!casilla(Posicion.nombre(k))) { mal0++; peor += Posicion.nombre(k) + " "; } ok("se puede apuntar a casi todas las casillas sin moverse; faltan " + mal0 + " " + peor, mal0 <= 3);
+    }
+    private void principiante() {
+        menu("nivel.0", 0); carga("e2e4 e7e5 g1f3 b8c6"); elegir("f3"); espera(3); foto("17-peligro"); ok("marca las casillas peligrosas", c.computeOnClient(m -> (t(m).mirada.riesgo() >> Posicion.casilla("e5") & 1) != 0)); elegir("f3");
+        menuPartida(); foto("18-menu-con-ayudas"); boton("consejo"); ok("Pelusa aconseja", hasta(4, () -> !s(s -> t(s).consejo()).isEmpty())); espera(8); sentarse(); casilla("d4"); espera(3); foto("19-consejo"); ok("el consejo se puede jugar", c.computeOnClient(m -> t(m).mirada.consejo() != 0));
+        menuPartida(); boton("deshacer"); espera(5); ok("deshace la ultima", jugadas() == 2 && s(s -> t(s).consejo()).isEmpty()); espera(4); foto("19b-deshecho");
+        cerrar(); menuPartida(); boton("guia"); espera(3); ok("abre la guia", pantalla("GuiaScreen")); for (int k = 0; k < 12; k++) { c.getInput().setCursorPos(5, 5); espera(2); foto(String.format("g%02d-guia", k)); if (k < 11) boton("siguiente"); } boton("volver"); espera(2); ok("vuelve al menu", pantalla("PelusaScreen")); cerrar(); s(s -> { t(s).cargar("abandonan"); return 0; }); espera(4); menu("nivel.0", 0);
+        menu("nivel.2", 0); carga("e2e4 e7e5 g1f3 b8c6"); menuPartida(); ok("en dificil no se deshace", c.computeOnClient(m -> m.gui.screen().children().stream().anyMatch(k -> k instanceof AbstractWidget b && b.getMessage().getString().equals(AjedrezClient.texto("deshacer").getString()) && !b.active))); cerrar(); s(s -> { t(s).cargar("abandonan"); return 0; }); espera(4); menu("nivel.0", 0);
     }
     private void reglas() {
         carga("e2e4 e7e5 g1f3 g8f6 f1c4 f8c5"); ok("enroca", mover("e1", "g1") && s(s -> t(s).partida().pos.t[5]) == Posicion.TORRE); foto("20-enroque"); carga("e2e4 a7a6 e4e5 d7d5"); elegir("e5"); espera(2); foto("21-al-paso"); casilla("d6"); usar(); espera(5); foto("22-al-paso-b"); espera(12); ok("come al paso", s(s -> t(s).partida().pos.t[Posicion.casilla("d5")]) == 0 && s(s -> t(s).partida().comidas.contains(Posicion.PEON | 8)));

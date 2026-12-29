@@ -27,7 +27,7 @@ public class TableroRenderer extends EntityRenderer<TableroEntity, EstadoTablero
     /** Entran las piezas, Pelusa y el globo. */ @Override protected AABB getBoundingBoxForCulling(TableroEntity e, float pt) { return e.getBoundingBox().inflate(1.4, 0, 1.4).expandTowards(0, 2.4, 0); }
 
     @Override public void extractRenderState(TableroEntity e, EstadoTablero s, float pt) {
-        super.extractRenderState(e, s, pt); Mirada m = e.mirada; s.giro = e.lado() * (float) Math.PI / 2; s.negras = e.negras(); s.lejos = s.distanceToCameraSq > 11 * 11; s.escena = Escena.armar(m.partida, m.vuelo(pt), m.elegida, m.mirada, s.negras, AjedrezClient.ayudas); s.animo = m.animo(pt); s.aplasta = m.aplasta(pt); s.frase = List.of(); s.globo = 0;
+        super.extractRenderState(e, s, pt); Mirada m = e.mirada; s.giro = e.lado() * (float) Math.PI / 2; s.negras = e.negras(); s.lejos = s.distanceToCameraSq > 11 * 11; s.escena = Escena.armar(m.partida, m.vuelo(pt), m.elegida, m.mirada, s.negras, AjedrezClient.ayudas, AjedrezClient.ayudas ? m.riesgo() : 0, m.consejo()); s.animo = m.animo(pt); s.aplasta = m.aplasta(pt); s.frase = List.of(); s.globo = 0;
         if (m.habla()) { float t = e.tickCount + pt - m.fraseDesde; s.globo = Math.min(1, Math.min(t / 5, (130 - t) / 8)); s.frase = getFont().split(AjedrezClient.texto("frase." + m.frase), 128); s.anchoFrase = 0; for (var l : s.frase) s.anchoFrase = Math.max(s.anchoFrase, getFont().width(l)); }
     }
     private static Mat mat(PoseStack.Pose q) { Matrix4fc m = q.pose(); Mat r = new Mat(); r.a = m.m00(); r.b = m.m10(); r.c = m.m20(); r.x = m.m30(); r.d = m.m01(); r.e = m.m11(); r.f = m.m21(); r.y = m.m31(); r.g = m.m02(); r.h = m.m12(); r.i = m.m22(); r.z = m.m32(); return r; }

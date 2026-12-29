@@ -50,5 +50,12 @@ public final class Partida {
             default -> { if (k.length() < 4) return p; int j = 0, c = k.length() > 4 ? "?pnbrqk".indexOf(k.charAt(4)) : 0; for (int l : p.legales()) if (Posicion.desde(l) == Posicion.casilla(k) && Posicion.hasta(l) == Posicion.casilla(k.substring(2)) && Posicion.corona(l) == c) j = l; if (j == 0 || !p.jugar(j)) return p; } } }
         return p;
     }
+    /** Vuelve atras n jugadas. */ public Partida sin(int n) { Partida p = new Partida(); for (int i = 0; i < jugadas.size() - n; i++) p.jugar(jugadas.get(i)); return p; }
+    private static final int[] VALE = {0, 1, 3, 3, 5, 9, 99};
+    /** Una jugada en la que te pueden comer la pieza y perdes en el cambio. */
+    public boolean riesgosa(int j) {
+        Posicion q = new Posicion(pos); int gana = VALE[q.comida(j) & 7]; q.jugar(j); int b = Posicion.hasta(j), v = VALE[q.t[b] & 7]; if (gana >= v) return false;
+        for (int c : q.legales()) { if (Posicion.hasta(c) != b) continue; int a = VALE[q.t[Posicion.desde(c)] & 7]; Posicion s = new Posicion(q); s.jugar(c); boolean vuelve = false; for (int k : s.legales()) if (Posicion.hasta(k) == b) { vuelve = true; break; } if (!vuelve || gana + a < v) return true; } return false;
+    }
     /** Las posiciones anteriores, para que el bot sepa que repite. */ long[] claves() { long[] r = new long[veces.size()]; int n = 0; for (long k : veces.keySet()) r[n++] = k; return r; }
 }

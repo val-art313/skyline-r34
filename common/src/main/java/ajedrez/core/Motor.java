@@ -35,10 +35,12 @@ public final class Motor {
         int[] l = g.legales(); if (l.length == 0) return 0; preparar(g, ms); int[] v = new int[l.length];
         if (nivel == DIFICIL) { int j = fuerte(l); if (g.jugadas.size() < 6 && Math.abs(puntos) < 60) { p = new Posicion(g.pos); ventanas(l, v, 5, 20); int k = elegir(l, v, 12); if (k != 0) return k; } return j; }
         // Facil y normal miran todas las jugadas a poca profundidad y despues se equivocan un poco a proposito
-        int prof = nivel == FACIL ? 1 : 3; ventanas(l, v, prof, INF); int mejor = -INF; for (int x : v) mejor = Math.max(mejor, x); puntos = mejor;
-        if (nivel == FACIL) { if (mejor < MATE - 100 && azar.nextInt(100) < 28) { int n = 0; int[] c = new int[l.length]; for (int i = 0; i < l.length; i++) if (v[i] > mejor - 330) c[n++] = l[i]; return c[azar.nextInt(n)]; } return ruido(l, v, mejor, 85); }
-        return ruido(l, v, mejor, 22);
+        int prof = nivel == FACIL ? 1 : 2; ventanas(l, v, prof, INF); int mejor = -INF; for (int x : v) mejor = Math.max(mejor, x); puntos = mejor;
+        if (nivel == FACIL) { if (azar.nextInt(100) < 45) return alguna(l, v, mejor, 700); return ruido(l, v, mejor, 130); }
+        return azar.nextInt(100) < 9 && mejor < MATE - 100 ? alguna(l, v, mejor, 250) : ruido(l, v, mejor, 40);
     }
+    /** Cualquiera que no pierda mucho mas que la mejor. */ private int alguna(int[] l, int[] v, int mejor, int margen) { int n = 0; int[] c = new int[l.length]; for (int i = 0; i < l.length; i++) if (v[i] > Math.min(mejor, 2000) - margen) c[n++] = l[i]; return n == 0 ? ruido(l, v, mejor, 40) : c[azar.nextInt(n)]; }
+    /** Una buena jugada para recomendar. */ public int consejo(Partida g) { int[] l = g.legales(); if (l.length == 0) return 0; preparar(g, 700); return fuerte(l); }
     private int ruido(int[] l, int[] v, int mejor, int cuanto) { if (mejor > MATE - 100) { for (int i = 0; i < l.length; i++) if (v[i] == mejor) return l[i]; } int e = 0; double t = -1e9; for (int i = 0; i < l.length; i++) { double x = v[i] + azar.nextGaussian() * cuanto; if (v[i] < -MATE + 100) x = v[i]; if (x > t) { t = x; e = l[i]; } } return e; }
     /** En la apertura, varia entre las jugadas casi igual de buenas. */
     private int elegir(int[] l, int[] v, int margen) { int m = -INF; for (int x : v) m = Math.max(m, x); int n = 0; int[] c = new int[l.length]; for (int i = 0; i < l.length; i++) if (v[i] >= m - margen) c[n++] = l[i]; return n == 0 ? 0 : c[azar.nextInt(n)]; }

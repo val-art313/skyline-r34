@@ -10,6 +10,10 @@ public final class Mirada {
     private final TableroEntity t; private String leida; public Partida partida = new Partida(); /** Tick de la ultima jugada. */ public float cuando = -200; public int elegida = -1, mirada = -1; private boolean primera = true, dePelusa;
     public String frase = ""; public float fraseDesde = -999; private String ultima = "";
     public float giro, giroO, sube, subeO, contenta, contentaO, triste, tristeO, pata = -1; public boolean echada = true; public float cambio = 99, desde; private int animo;
+    private int riesgoDe = -1, riesgoEn = -1; private long riesgo;
+    /** Casillas donde te comerian la pieza elegida; se calcula una vez por pieza. */
+    public long riesgo() { if (elegida < 0) { riesgoDe = -1; return 0; } if (riesgoDe != elegida || riesgoEn != partida.jugadas.size()) { riesgoDe = elegida; riesgoEn = partida.jugadas.size(); riesgo = 0; for (int j : partida.legales()) if (Posicion.desde(j) == elegida && partida.riesgosa(j)) riesgo |= 1L << Posicion.hasta(j); } return riesgo; }
+    public int consejo() { String s = t.consejo(); return s.length() < 4 ? 0 : partida.buscar(Posicion.casilla(s), Posicion.casilla(s.substring(2)), 0); }
     Mirada(TableroEntity t) { this.t = t; }
     /** Ticks desde que la pieza salio: las de Pelusa esperan a que estire la pata. */ public float vuelo(float pt) { return t.tickCount + pt - cuando - (dePelusa ? 5 : 0); }
     public boolean miTurno(Player p) { return t.jugando() && !partida.termino() && t.esDe(p) && partida.pos.turnoNegro == t.negras(); }

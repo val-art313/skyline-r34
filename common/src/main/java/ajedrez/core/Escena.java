@@ -15,11 +15,14 @@ public final class Escena {
     /** Casilla que hay en un lugar del tablero, o -1. */ public static int casilla(double x, double z) { int a = (int) Math.floor(x / CASILLA + 4), b = (int) Math.floor(4 - z / CASILLA); return a < 0 || a > 7 || b < 0 || b > 7 ? -1 : b * 8 + a; }
 
     /** t: ticks desde la ultima jugada. elegida y mirada: casillas, o -1. negrasAbajo: el jugador lleva las negras. */
-    public static Escena armar(Partida p, float t, int elegida, int mirada, boolean negrasAbajo, boolean ayudas) {
+    public static Escena armar(Partida p, float t, int elegida, int mirada, boolean negrasAbajo, boolean ayudas) { return armar(p, t, elegida, mirada, negrasAbajo, ayudas, 0, 0); }
+    /** riesgo: casillas (un bit cada una) donde te comerian la pieza elegida. consejo: la jugada recomendada, o 0. */
+    public static Escena armar(Partida p, float t, int elegida, int mirada, boolean negrasAbajo, boolean ayudas, long riesgo, int consejo) {
         Escena e = new Escena(); Posicion q = p.pos; int ult = p.jugadas.isEmpty() ? 0 : p.jugadas.get(p.jugadas.size() - 1), n = p.jugadas.size(); float k = n == 0 ? 1 : Math.clamp(t / VUELO, 0, 1); boolean vuela = k < 1; int a = Posicion.desde(ult), b = Posicion.hasta(ult), ti = -1, td = -1;
         if (n > 0) { e.marca(LISA, a, .5F, 0x66E8C33A); e.marca(LISA, b, .5F, 0x88E8C33A); if (Posicion.marca(ult) == Posicion.ENROQUE) { td = b > a ? b + 1 : b - 2; ti = b > a ? b - 1 : b + 1; } }
         if (!vuela && q.jaque()) e.marca(FUEGO, q.rey[q.turnoNegro ? 1 : 0], .5F, 0xE6E02020);
-        if (elegida >= 0) { e.marca(LISA, elegida, .5F, 0xB05BC46A); if (ayudas) for (int j : p.legales()) if (Posicion.desde(j) == elegida && (Posicion.corona(j) == 0 || Posicion.corona(j) == Posicion.DAMA)) { boolean come = q.comida(j) != 0; e.marca(come ? ARO : PUNTO, Posicion.hasta(j), .5F, come ? 0xE0E0503A : 0xD04FBF63); } }
+        if (consejo != 0) { e.marca(LISA, Posicion.desde(consejo), .5F, 0xB03F8CFF); e.marca(LISA, Posicion.hasta(consejo), .5F, 0xD03F8CFF); }
+        if (elegida >= 0) { e.marca(LISA, elegida, .5F, 0xB05BC46A); if (ayudas) for (int j : p.legales()) if (Posicion.desde(j) == elegida && (Posicion.corona(j) == 0 || Posicion.corona(j) == Posicion.DAMA)) { boolean come = q.comida(j) != 0; boolean mal = (riesgo >> Posicion.hasta(j) & 1) != 0; e.marca(come ? ARO : PUNTO, Posicion.hasta(j), .5F, mal ? 0xF0FF9A1F : come ? 0xE0E0503A : 0xD04FBF63); } }
         if (mirada >= 0) e.marca(MARCO, mirada, .5F, 0xD0FFFFFF);
         for (int s = 0; s < 64; s++) {
             int c = q.t[s]; if (c == 0) continue; float x = cx(s), z = cz(s), y = 0, ladeo = 0;

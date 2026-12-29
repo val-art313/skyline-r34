@@ -19,7 +19,7 @@ public final class AjedrezClient {
 
     public static void tick(Minecraft mc) {
         if (mc.level == null || mc.player == null) return; Punto p = mc.gui.screen() == null ? mirar(mc) : null;
-        for (TableroEntity t : mc.level.getEntitiesOfClass(TableroEntity.class, mc.player.getBoundingBox().inflate(16))) { Mirada m = t.mirada; boolean mio = m.miTurno(mc.player); if (!mio) m.elegida = -1; m.mirada = p != null && p.tablero == t && p.casilla >= 0 && mio ? p.casilla : -1; }
+        for (TableroEntity t : mc.level.getEntitiesOfClass(TableroEntity.class, mc.player.getBoundingBox().inflate(16))) { Mirada m = t.mirada; boolean mio = m.miTurno(mc.player); if (!mio) m.elegida = -1; m.mirada = p != null && p.tablero == t && p.casilla >= 0 && mio ? p.casilla : -1; if (mio && ayudas && m.elegida < 0 && m.partida.pos.jaque() && t.esDe(mc.player) && t.tickCount % 50 == 0 && mc.player.distanceToSqr(t) < 64) avisa(mc, "jaque_ayuda"); }
     }
     /** Busca el tablero, la pieza o a Pelusa donde apunta la mira. Nulo si no hay o si un bloque lo tapa. */
     public static Punto mirar(Minecraft mc) {
@@ -47,7 +47,7 @@ public final class AjedrezClient {
         if (!t.esDe(mc.player)) { avisa(mc, "no.ajena"); return true; } if (!m.miTurno(mc.player)) { avisa(mc, "turno_pelusa"); return true; } if (p.casilla < 0) { m.elegida = -1; return true; }
         int q = m.partida.pos.t[p.casilla]; if (m.elegida >= 0 && m.elegida != p.casilla) {
             int j = m.partida.buscar(m.elegida, p.casilla, 0); if (j != 0) { if (m.partida.corona(m.elegida, p.casilla)) mc.gui.setScreen(new CoronaScreen(t, m.elegida, p.casilla)); else { mandar(t, Accion.MOVER, j, 0); m.elegida = -1; } return true; } }
-        if (q != 0 && q >= 8 == t.negras()) { if (m.elegida == p.casilla) m.elegida = -1; else { m.elegida = p.casilla; boolean hay = false; for (int j : m.partida.legales()) hay |= Posicion.desde(j) == p.casilla; if (!hay) avisa(mc, m.partida.pos.jaque() ? "no.jaque" : "no.quieta"); } }
+        if (q != 0 && q >= 8 == t.negras()) { if (m.elegida == p.casilla) m.elegida = -1; else { m.elegida = p.casilla; boolean hay = false; for (int j : m.partida.legales()) hay |= Posicion.desde(j) == p.casilla; if (!hay) avisa(mc, m.partida.pos.jaque() ? "no.jaque" : "no.quieta"); else if (ayudas) avisa(mc, m.riesgo() != 0 ? "mueve_ojo." + (q & 7) : "mueve." + (q & 7)); } }
         else { if (m.elegida >= 0) avisa(mc, m.partida.pos.jaque() ? "no.jaque" : "no.jugada"); m.elegida = -1; } return true;
     }
     static void corona(TableroEntity t, int a, int b, int pieza) { int j = t.mirada.partida.buscar(a, b, pieza); if (j != 0) mandar(t, Accion.MOVER, j, 0); t.mirada.elegida = -1; }
