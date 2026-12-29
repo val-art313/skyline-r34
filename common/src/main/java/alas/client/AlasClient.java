@@ -63,7 +63,7 @@ public final class AlasClient {
         for (int q = 0; q < c.length; q += 4) {
             // cada cara se manda mirando a la camara (que esta en el origen): el juego oscurece las que ve de atras
             int i0 = c[q] * 6, i1 = c[q + 1] * 6, i2 = c[q + 2] * 6; float ax = w[i1] - w[i0], ay = w[i1 + 1] - w[i0 + 1], az = w[i1 + 2] - w[i0 + 2], bx = w[i2] - w[i0], by = w[i2 + 1] - w[i0 + 1], bz = w[i2 + 2] - w[i0 + 2], gz = ax * by - ay * bx;
-            boolean frente = menu ? gz > 0 : (ay * bz - az * by) * w[i0] + (az * bx - ax * bz) * w[i0 + 1] + gz * w[i0 + 2] < 0;
+            boolean frente = menu ? gz < 0 : (ay * bz - az * by) * w[i0] + (az * bx - ax * bz) * w[i0 + 1] + gz * w[i0 + 2] < 0;
             for (int k = 0; k < 4; k++) { int i = c[q + (frente ? k : 3 - k)], a = i * Malla.V, b = i * 6, g = Math.min(255, (int) (v[a + 9] * 255)); out.addVertex(w[b], w[b + 1], w[b + 2], 0xFF000000 | g << 16 | g << 8 | g, v[a + 3], v[a + 4], OverlayTexture.NO_OVERLAY, luz, w[b + 3], w[b + 4], w[b + 5]); }
         }
     }
