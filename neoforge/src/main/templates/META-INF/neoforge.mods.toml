@@ -1,0 +1,28 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Alas de Angel"
+iconFile="assets/alas_de_angel/icon.png"
+authors="val_313"
+description='''
+Cambia el modelo de la elytra por unas alas de angel con 870 plumas, que se pliegan, se abren y aletean al volar.
+'''
+
+[[mixins]]
+config="alas_de_angel.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_minimo},)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="CLIENT"

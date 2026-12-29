@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "id": "alas_de_angel",
+ "version": "${version}",
+ "name": "Alas de Angel",
+ "description": "Cambia el modelo de la elytra por unas alas de angel con 870 plumas, que se pliegan, se abren y aletean al volar.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/alas_de_angel/icon.png",
+ "environment": "client",
+ "mixins": ["alas_de_angel.mixins.json"],
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

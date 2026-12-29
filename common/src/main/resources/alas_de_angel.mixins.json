@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "alas.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["AvatarRenderStateMixin", "AvatarRendererMixin", "WingsLayerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
