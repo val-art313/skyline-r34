@@ -7,7 +7,6 @@ import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(AvatarRenderState.class)
 abstract class AvatarRenderStateMixin implements EstadoArena {
-    @Unique private float arena$t, arena$b;
-    @Override public float arena$medita() { return arena$t; } @Override public float arena$baja() { return arena$b; }
-    @Override public void arena$medita(float t, float b) { arena$t = t; arena$b = b; }
+    @Unique private float arena$t;
+    @Override public float arena$cruza() { return arena$t; } @Override public void arena$cruza(float t) { arena$t = t; }
 }

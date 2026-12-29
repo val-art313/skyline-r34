@@ -47,8 +47,8 @@ public final class ArenaClient {
         if (c.length() > Ojo.LEJOS) q = p.position().add(c.normalize().scale(Ojo.LEJOS)); camara.setPos(q.x, q.y, q.z); Arena.alServidor.accept(new Orden(Orden.LUGAR, q.x, q.y, q.z));
     }
 
-    /** Cuanto esta meditando un jugador: lo mismo que tarda en cerrarse la bola o la piramide. */
-    public static float medita(net.minecraft.world.entity.player.Player p, float pt) { Manto m = ((Portador) p).arena$manto(); if (m == null || m.isRemoved() || p.isPassenger() || p.isSleeping()) return 0; return Dibujo.suave(Math.max(m.cupulaO + (m.cupula - m.cupulaO) * pt, m.vigiaO + (m.vigia - m.vigiaO) * pt) * 1.6F); }
-    /** Pixeles que baja el cuerpo al sentarse; flota un poco y respira. */
-    public static float baja(net.minecraft.world.entity.player.Player p, float pt) { return 5.6F + (float) Math.sin((p.tickCount + pt) * .06F) * .9F; }
+    /** Cuanto tiene los brazos cruzados: lo mismo que tarda en cerrarse la bola o la piramide. */
+    public static float cruza(net.minecraft.world.entity.player.Player p, float pt) { Manto m = ((Portador) p).arena$manto(); if (m == null || m.isRemoved() || p.isPassenger() || p.isSleeping()) return 0; return Dibujo.suave(Math.max(m.cupulaO + (m.cupula - m.cupulaO) * pt, m.vigiaO + (m.vigia - m.vigiaO) * pt) * 1.6F); }
+    /** Solo la prueba automatica. */ public static boolean siempreVerme;
+    /** Con la camara en el ojo, el juego no dibuja el cuerpo propio: aca si, para verlo al entrar al escudo. */ public static boolean verme() { return camara != null || siempreVerme; }
 }

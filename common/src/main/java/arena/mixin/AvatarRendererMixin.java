@@ -14,5 +14,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AvatarRenderer.class)
 abstract class AvatarRendererMixin {
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
-    private void arena$pose(Avatar a, AvatarRenderState s, float pt, CallbackInfo ci) { float t = a instanceof Player p ? ArenaClient.medita(p, pt) : 0; ((EstadoArena) s).arena$medita(t, t > 0 ? ArenaClient.baja((Player) a, pt) : 0); if (t > .5F) s.isCrouching = false; }
+    private void arena$pose(Avatar a, AvatarRenderState s, float pt, CallbackInfo ci) { ((EstadoArena) s).arena$cruza(a instanceof Player p ? ArenaClient.cruza(p, pt) : 0); }
 }
