@@ -17,7 +17,8 @@
     "AvatarRendererMixin",
     "HumanoidModelMixin",
     "ManosMixin",
-    "VermeMixin"
+    "VermeMixin",
+    "AtaqueMixin"
   ],
   "injectors": {
     "defaultRequire": 1

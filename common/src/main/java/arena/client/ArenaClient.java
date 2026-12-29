@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Lado del jugador: las teclas y la camara del ojo. */
 public final class ArenaClient {
-    public static KeyMapping doble, ojo, golem, escudo; private static Ojo camara; private static ClientLevel nivel; private static CameraType antes; private static float giro, mira; private static boolean atacaba; private static Vec3 vel = Vec3.ZERO; private static int t;
+    public static KeyMapping doble, ojo, golem, escudo; private static Ojo camara; private static ClientLevel nivel; private static CameraType antes; private static float giro, mira; private static Vec3 vel = Vec3.ZERO; private static int t;
     private ArenaClient() { }
     public static void init() { }
     public static KeyMapping[] teclas(KeyMapping.Category c) { doble = new KeyMapping("key.arenas_vivas.doble", InputConstants.KEY_J, c); ojo = new KeyMapping("key.arenas_vivas.ojo", InputConstants.KEY_G, c); golem = new KeyMapping("key.arenas_vivas.golem", InputConstants.KEY_B, c); escudo = new KeyMapping("key.arenas_vivas.escudo", InputConstants.KEY_C, c); return new KeyMapping[]{doble, ojo, golem, escudo}; }
@@ -25,7 +25,7 @@ public final class ArenaClient {
         if (m.level != nivel || p == null || m.level == null) { if (camara != null) m.smartCull = true; camara = null; nivel = m.level; antes = null; if (p == null || m.level == null) return; } if (m.isPaused()) return; t++;
         Manto a = manto(m.level, p); boolean ataca = m.options.keyAttack.isDown();
         if (a == null || a.sale()) { if (kc || kg || kb || kj) p.sendOverlayMessage(Component.translatable("arenas_vivas.falta")); }
-        else { if (kc) manda(Orden.DOBLE); if (kg) manda(Orden.OJO); if (kb) manda(Orden.GOLEM); if (kj) manda(Orden.ESCUDO); if (ataca && !atacaba && !mirando()) manda(Orden.GOLPE); } atacaba = ataca;
+        else { if (kc) manda(Orden.DOBLE); if (kg) manda(Orden.OJO); if (kb) manda(Orden.GOLEM); if (kj) manda(Orden.ESCUDO); if (ataca && t % 5 == 0 && p.getVehicle() instanceof Golem) manda(Orden.GOLPE); }
         montado(m, p); boolean si = a != null && a.tiene(Manto.OJO) && p.isAlive(); if (si && camara == null) empezar(m, p); else if (!si && camara != null) terminar(m, p); if (camara != null) mover(m, p);
     }
     private static final net.minecraft.resources.Identifier LEJOS = Arena.id("camara"); private static CameraType vistaAntes; private static boolean arriba;
@@ -36,7 +36,7 @@ public final class ArenaClient {
     }
     private static void manda(int q) { Arena.alServidor.accept(new Orden(q)); }
     private static void empezar(Minecraft m, LocalPlayer p) {
-        camara = new Ojo(Arena.ojo.get(), m.level); camara.mira = p; Vec3 a = Dibujo.punta(p, 1); camara.snapTo(a.x, a.y, a.z); vel = new Vec3(0, .16, 0); antes = m.options.getCameraType(); giro = p.getYRot(); mira = p.getXRot(); m.options.setCameraType(CameraType.FIRST_PERSON); m.setCameraEntity(camara);
+        camara = new Ojo(Arena.ojo.get(), m.level); camara.mira = p; Vec3 a = Dibujo.punta(p, 1); camara.snapTo(a.x, a.y, a.z); vel = new Vec3(0, .3, 0); antes = m.options.getCameraType(); giro = p.getYRot(); mira = p.getXRot(); m.options.setCameraType(CameraType.FIRST_PERSON); m.setCameraEntity(camara);
         p.sendOverlayMessage(Component.translatable("arenas_vivas.ojo_ayuda", ojo.getTranslatedKeyMessage()));
     }
     private static void terminar(Minecraft m, LocalPlayer p) { camara = null; m.smartCull = true; m.setCameraEntity(p); if (antes != null) m.options.setCameraType(antes); antes = null; p.setYRot(giro); p.setXRot(mira); p.yRotO = giro; p.xRotO = mira; p.yHeadRot = giro; }
@@ -49,6 +49,9 @@ public final class ArenaClient {
 
     /** Cuanto tiene los brazos cruzados: lo mismo que tarda en cerrarse la bola o la piramide. */
     public static float cruza(net.minecraft.world.entity.player.Player p, float pt) { Manto m = ((Portador) p).arena$manto(); if (m == null || m.isRemoved() || p.isPassenger() || p.isSleeping()) return 0; return Dibujo.suave(Math.max(m.cupulaO + (m.cupula - m.cupulaO) * pt, m.vigiaO + (m.vigia - m.vigiaO) * pt) * 1.6F); }
+    public static boolean ocupado() { var p = Minecraft.getInstance().player; return camara != null || p != null && p.getVehicle() instanceof Golem; }
+    /** Un clic de ataque: si maneja el samurai, pega con el. Devuelve si el juego no tiene que hacer nada. */ public static boolean pega() { if (!ocupado()) return false; if (camara == null) manda(Orden.GOLPE); return true; }
+    /** Adentro del samurai ya armado: el cuerpo no se dibuja, asi no se asoma. */ public static boolean tapado(net.minecraft.world.entity.Entity e) { return e instanceof net.minecraft.world.entity.player.Player && e.getVehicle() instanceof Golem g && g.hay > .72F; }
     /** Solo la prueba automatica. */ public static boolean siempreVerme;
     /** Con la camara en el ojo, el juego no dibuja el cuerpo propio: aca si, para verlo al entrar al escudo. */ public static boolean verme() { return camara != null || siempreVerme; }
 }

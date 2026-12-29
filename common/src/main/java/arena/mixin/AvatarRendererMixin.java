@@ -14,5 +14,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AvatarRenderer.class)
 abstract class AvatarRendererMixin {
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
-    private void arena$pose(Avatar a, AvatarRenderState s, float pt, CallbackInfo ci) { ((EstadoArena) s).arena$cruza(a instanceof Player p ? ArenaClient.cruza(p, pt) : 0); }
+    private void arena$pose(Avatar a, AvatarRenderState s, float pt, CallbackInfo ci) { ((EstadoArena) s).arena$cruza(a instanceof Player p ? ArenaClient.cruza(p, pt) : 0); if (((EstadoArena) s).arena$cruza() > .3F) { s.nameTag = null; s.scoreText = null; } }
 }

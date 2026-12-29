@@ -18,7 +18,7 @@ public class MantoRenderer extends Base<Manto> {
         Player j = m.duenio(); if (j == null || j.isSpectator()) return; Vec3 pie = j.getPosition(pt), tip = punta(j, pt); float hay = suave(m.hay(pt)); if (hay <= .01F) return; boolean yo = propia(j);
         float cup = Mth.lerp(pt, m.cupulaO, m.cupula), vig = Mth.lerp(pt, m.vigiaO, m.vigia), tap = suave(Mth.lerp(pt, m.taponO, m.tapon));
         p.pushPose(); p.translate(pie.x - cero.x, pie.y - cero.y, pie.z - cero.z);
-        if (!yo && !j.isInvisible()) { p.pushPose(); p.mulPose(espalda(j, pt).scale(hay)); var t = RenderTypes.entityCutoutCull(CALABAZA); Malla.de("calabaza").dibujar(p, out, t, luz); Malla.de("faja").dibujar(p, out, t, luz); if (tap > 0) { p.translate(.1F * tap - .28F * tap, .2F * tap, 0); p.mulPose(giro(0, 0, 25 * tap)); } Malla.de("tapon").dibujar(p, out, t, luz); p.popPose(); }
+        if (!yo && !j.isInvisible() && !ArenaClient.tapado(j)) { p.pushPose(); p.mulPose(espalda(j, pt).scale(hay)); var t = RenderTypes.entityCutoutCull(CALABAZA); Malla.de("calabaza").dibujar(p, out, t, luz); Malla.de("faja").dibujar(p, out, t, luz); if (tap > 0) { p.translate(.1F * tap - .28F * tap, .2F * tap, 0); p.mulPose(giro(0, 0, 25 * tap)); } Malla.de("tapon").dibujar(p, out, t, luz); p.popPose(); }
         Vec3 a = tip.subtract(pie); Vec3 cam = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera().position().subtract(pie); double alto = Math.max(Math.abs(cam.x), Math.abs(cam.z)); boolean dentro = !yo && (vig > .5F ? cam.y > -.5 && alto < 2.78 * (1 - cam.y / 3.42) : cam.subtract(0, CENTRO, 0).length() < RADIO);
         if (cup > .001F) bola(cup, a, edad, luz, p, out, yo, dentro); if (vig > .001F) piramide(vig, a, j, pt, edad, luz, p, out, yo, dentro); p.popPose();
     }

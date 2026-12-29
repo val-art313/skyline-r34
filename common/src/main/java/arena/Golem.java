@@ -27,6 +27,7 @@ public class Golem extends Suelta {
     private static final EntityDataAccessor<Integer> MANO = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.INT); private static final EntityDataAccessor<Boolean> AIRE = SynchedEntityData.defineId(Golem.class, EntityDataSerializers.BOOLEAN);
     private int golpe, espera, cuenta, pedido, vistoMano; private double cae; private Vec3 vel = Vec3.ZERO, puesto, meta, suave;
     /** Cliente: tick del golpe en marcha, o -1. */ public int tira = -1; public float giro, giroO, paso, pasoO, anda, andaO, salta, saltaO;
+    public int golpes() { return cuenta; }
     public Golem(EntityType<? extends Golem> t, Level l) { super(t, l); }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MANO, 0); b.define(AIRE, false); }
     /** 0 sablazo, 1 punio izquierdo, 2 sable con las dos manos. */ public int mano() { return entityData.get(MANO) & 3; }
