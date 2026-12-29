@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="ajedrez_pelusa"
-version=1.0.0
+version="${version}"
 displayName="Ajedrez de Pelusa"
 logoFile="assets/ajedrez_pelusa/icon.png"
 authors="val_313"

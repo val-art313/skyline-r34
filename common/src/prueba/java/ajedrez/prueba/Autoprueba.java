@@ -20,7 +20,7 @@ public final class Autoprueba {
     private static TableroEntity cli(Minecraft m) { var l = m.level.getEntitiesOfClass(TableroEntity.class, m.player.getBoundingBox().inflate(12)); return l.isEmpty() ? null : l.get(0); }
     private static void mira(Minecraft m, Vec3 v) { Vec3 d = v.subtract(m.player.getEyePosition()); m.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z))); m.player.setXRot((float) Math.toDegrees(-Math.atan2(d.y, Math.hypot(d.x, d.z)))); }
     private static void clic(Minecraft m, String c) { TableroEntity e = cli(m); if (e == null) { ok("no hay tablero", false); return; } int k = Posicion.casilla(c); mira(m, e.punto(Escena.cx(k), Escena.ALTO + (e.mirada.partida.pos.t[k] == 0 ? 0 : .15), Escena.cz(k), e.lado())); usar(); }
-    private static void usar() { KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(1)); }
+    private static void usar() { KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.Type.MOUSE.getOrCreate(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT)); }
     public static void tick(Minecraft m) {
         if (m.player == null || m.level == null || m.getSingleplayerServer() == null) return; t++;
         switch (t) {
