@@ -85,7 +85,7 @@ public class TableroEntity extends Entity {
     private void termino() {
         cortar(); entityData.set(PARTIDA, partida.texto()); modo(0, 1, 0); int g = partida.gano(); boolean gana = g >= 0 && g == 1 == negras();
         if (g < 0) { decir("tablas", 3); suena("maullido", 18); } else if (gana) { decir("pierde", 4); suena("final", 16); triste = 34; } else { decir(partida.fin() == Partida.Fin.ABANDONO ? "abandono" : "gana", partida.fin() == Partida.Fin.ABANDONO ? 2 : 4); suena("ronroneo", 18); }
-        if (gana && level() instanceof ServerLevel n) { Player p = dueno(); if (p != null) { n.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.2, p.getZ(), 24, .6, .7, .6, 0); p.giveExperiencePoints(nivel() == 0 ? 5 : nivel() == 1 ? 20 : 60); } }
+        if (gana && level() instanceof ServerLevel n) { Player p = dueno(); if (p != null) { n.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1.1, getZ(), 30, .8, .35, .8, 0); p.giveExperiencePoints(nivel() == 0 ? 5 : nivel() == 1 ? 20 : 60); } }
     }
     private int triste;
     private void cortar() { if (motor != null) motor.cortar(); if (idea != null) idea.cancel(true); idea = null; motor = null; if (piensa()) modo(7, 1, 0); }

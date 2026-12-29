@@ -131,6 +131,8 @@ def salida(g,cel):
         for c,(a_,b_) in enumerate(((0,0),(1,0),(1,1),(0,1))): i=q[c]; S.append((V[i],((x+1+a_*(TI-2)),(y+1+b_*(TI-2))),N[i],so[i],hu[i],pe[i],A(1,1,1)))
     mech(g,V,Q,N,S); orejas(g,S); ojos(g,S); bigotes(g,S); return S
 def suma(S,pts,uvs,n,s,h,w,c,cc=None):
+    m=np.asarray(n if np.ndim(n)==1 else n[0],float)
+    if np.dot(np.cross(np.asarray(pts[1])-pts[0],np.asarray(pts[2])-pts[0]),m)<0: pts,uvs=pts[::-1],uvs[::-1]; cc=None if cc is None else cc[::-1]; n=n if np.ndim(n)==1 else n[::-1]
     for i in range(4): S.append((pts[i],uvs[i],n if np.ndim(n)==1 else n[i],s,h,w,c if cc is None else cc[i]))
 PY=1144 # arriba de esto, piel; abajo, mechones y ojos
 def flujo(g,p,n):

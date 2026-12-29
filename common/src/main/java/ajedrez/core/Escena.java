@@ -26,7 +26,7 @@ public final class Escena {
             if (vuela && (s == b || s == ti)) { int o = s == b ? a : td; float u = k * k * (3 - 2 * k); double lx = cx(s) - cx(o), lz = cz(s) - cz(o), l = Math.hypot(lx, lz); x = cx(o) + (float) lx * u; z = cz(o) + (float) lz * u; boolean salta = (c & 7) == Posicion.CABALLO || s == ti || p.comidas.get(n - 1) != 0; y = (float) Math.sin(Math.PI * k) * (salta ? .42F + .06F * (float) l : .10F); ladeo = (float) Math.sin(2 * Math.PI * k) * .16F; if (s == b && Posicion.corona(ult) != 0) c = Posicion.PEON | c & 8; }
             if (s == elegida) y += .05F + .012F * (float) Math.sin(t * .15F); else if (s == mirada && !vuela) y += .02F;
             boolean cae = p.fin() == Partida.Fin.MATE && !vuela && s == q.rey[q.turnoNegro ? 1 : 0]; if (cae) { float g = Math.clamp((t - VUELO) / 9, 0, 1); ladeo = 1.5F * g * g; y += .085F * g; }
-            e.fichas.add(new Ficha(c, x, y, z, c >= 8 ? (float) Math.PI : 0, ladeo, 1, s == elegida ? 0xFFFFFF : 0xF4F4F4)); e.marcas.add(new Marca(SOMBRA, x, z, .5F * (1 - y * .5F), .0016F, (int) (150 * Math.max(.2F, 1 - y * 1.4F)) << 24, false));
+            e.fichas.add(new Ficha(c, x, y, z, c >= 8 ? (float) Math.PI : 0, ladeo, 1, s == elegida ? 0xFFFFFF : 0xF4F4F4)); e.marcas.add(new Marca(SOMBRA, x, z, .5F * (1 - y * .5F), .0115F, (int) (150 * Math.max(.2F, 1 - y * 1.4F)) << 24, false));
         }
         int bl = 0, ne = 0; int m = p.comidas.size(); for (int i = 0; i < m; i++) { // las comidas van al borde, del lado de quien las comio
             int c = p.comidas.get(i); if (c == 0) continue; boolean negra = c >= 8; int o = negra ? ne++ : bl++; float s = negra ? 1 : -1, x = s * 1.392F, z = s * (1.18F - o * .125F), y = REPISA, g = negra ? (float) Math.PI : 0;
@@ -34,15 +34,15 @@ public final class Escena {
             e.fichas.add(new Ficha(c, x, y, z, g, 0, vuela && i == m - 1 ? 1 - .46F * Math.clamp(k * 1.5F - .5F, 0, 1) : .54F, 0xE8E8E8));
         }
         float g = negrasAbajo ? -1 : 1; for (int i = 0; i < 8; i++) { // letras y numeros en la esquina de las casillas del borde, derechos para el jugador
-            float f = (i - 3.5F) * CASILLA; int fila = negrasAbajo ? 7 - i : i; boolean osc = (i & 1) == 0; e.marcas.add(new Marca(LETRA + 8 + fila, g * (-4 * CASILLA + .038F), g * (-f - .108F), .085F, .0014F, osc ? 0xFFD8C6A8 : 0xFF5A463A, negrasAbajo)); e.marcas.add(new Marca(LETRA + (negrasAbajo ? 7 - i : i), g * (f + .118F), g * (4 * CASILLA - .042F), .085F, .0014F, osc ? 0xFFD8C6A8 : 0xFF5A463A, negrasAbajo)); }
+            float f = (i - 3.5F) * CASILLA; int fila = negrasAbajo ? 7 - i : i; boolean osc = (i & 1) == 0; e.marcas.add(new Marca(LETRA + 8 + fila, g * (-4 * CASILLA + .038F), g * (-f - .108F), .10F, .0100F, osc ? 0xFFD8C6A8 : 0xFF5A463A, negrasAbajo)); e.marcas.add(new Marca(LETRA + (negrasAbajo ? 7 - i : i), g * (f + .118F), g * (4 * CASILLA - .042F), .10F, .0100F, osc ? 0xFFD8C6A8 : 0xFF5A463A, negrasAbajo)); }
         return e;
     }
-    private void marca(int d, int s, float m, int c) { marcas.add(new Marca(d, cx(s), cz(s), m, .002F + marcas.size() * .00006F, c, false)); }
+    private void marca(int d, int s, float m, int c) { marcas.add(new Marca(d, cx(s), cz(s), m, .0065F + marcas.size() * .00012F, c, false)); }
 
     /** m: del tablero (con el 0 en el piso) a la vista. */
-    public void piezas(Lienzo l, Mat m, boolean lejos) { for (Ficha f : fichas) { Malla q = Malla.pieza(f.pieza & 7, lejos); Mat w = new Mat(m).mover(f.x, ALTO + f.y, f.z).giraX(f.ladeo).giraY(f.giro).escala(f.tam); q.pulido(l, w, f.pieza >= 8 ? Malla.NEGRO : Malla.BLANCO, f.tinte); } }
+    public void piezas(Lienzo l, Mat m, boolean lejos) { for (Ficha f : fichas) { Malla q = Malla.pieza(f.pieza & 7, lejos); Mat w = new Mat(m).mover(f.x, ALTO + .004F + f.y, f.z).giraX(f.ladeo).giraY(f.giro).escala(f.tam); q.pulido(l, w, f.pieza >= 8 ? Malla.NEGRO : Malla.BLANCO, f.tinte); } }
     public static void casillas(Lienzo l, Mat m) {
-        float s = 1 / (float) Math.sqrt(m.a * m.a + m.d * m.d + m.g * m.g), nx = m.b * s, ny = m.e * s, nz = m.h * s, h = CASILLA / 2 - .003F, y = ALTO + .0008F; for (int c = 0; c < 64; c++) { boolean osc = ((c & 7) + (c >> 3) & 1) == 0; float x = cx(c), z = cz(c); for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) { float x0 = x - h + i * h, z0 = z - h + j * h; int cel = osc ? Malla.CASILLA_NEGRA : Malla.CASILLA_BLANCA, co = -1; q(l, m, x0, y, z0, nx, ny, nz, cel, co); q(l, m, x0, y, z0 + h, nx, ny, nz, cel, co); q(l, m, x0 + h, y, z0 + h, nx, ny, nz, cel, co); q(l, m, x0 + h, y, z0, nx, ny, nz, cel, co); } }
+        float s = 1 / (float) Math.sqrt(m.a * m.a + m.d * m.d + m.g * m.g), nx = m.b * s, ny = m.e * s, nz = m.h * s, h = CASILLA / 2 - .003F, y = ALTO + .004F, r = 4 * CASILLA + .004F, b = ALTO + .0004F; q(l, m, -r, b, -r, nx, ny, nz, Malla.CASILLA_BLANCA, 0xFF3C2417); q(l, m, -r, b, r, nx, ny, nz, Malla.CASILLA_BLANCA, 0xFF3C2417); q(l, m, r, b, r, nx, ny, nz, Malla.CASILLA_BLANCA, 0xFF3C2417); q(l, m, r, b, -r, nx, ny, nz, Malla.CASILLA_BLANCA, 0xFF3C2417); for (int c = 0; c < 64; c++) { boolean osc = ((c & 7) + (c >> 3) & 1) == 0; float x = cx(c), z = cz(c); for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) { float x0 = x - h + i * h, z0 = z - h + j * h; int cel = osc ? Malla.CASILLA_NEGRA : Malla.CASILLA_BLANCA, co = -1; q(l, m, x0, y, z0, nx, ny, nz, cel, co); q(l, m, x0, y, z0 + h, nx, ny, nz, cel, co); q(l, m, x0 + h, y, z0 + h, nx, ny, nz, cel, co); q(l, m, x0 + h, y, z0, nx, ny, nz, cel, co); } }
         Malla.de("mesa").pulido(l, m2(m), -1, 0xFFFFFF);
     }
     private static Mat m2(Mat m) { return new Mat(m).mover(0, ALTO, 0); }
