@@ -7,7 +7,7 @@ displayName="Amiga Bufona"
 iconFile="assets/amiga_bufona/icon.png"
 authors="val_313"
 description='''
-Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama.
+Una amiga bufona que te acompana a todos lados, te defiende y se sienta a brincar en la cama. Modelo: isabelle_thicc_ de isaac13359 (Sketchfab, CC BY 4.0), modificado: con ropa agregada.
 '''
 
 [[dependencies.${mod_id}]]

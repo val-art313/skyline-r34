@@ -9,4 +9,7 @@ Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te 
 - Mide 3 bloques de alto; se agacha para pasar por puertas y pasillos de 2.
 - Te defiende y no puede morir. Va con vos al Nether y al End mientras lleves el cascabel prendido (brilla).
 
-El modelo es un archivo que pasó el autor del mod; el esqueleto, las animaciones y los sonidos se hicieron para el mod. Falta anotar el autor y la licencia del modelo original.
+Modelo del personaje: "isabelle_thicc_", de isaac13359
+https://sketchfab.com/3d-models/isabelle-thicc-59947962a08f44debe45efa4ab445684
+Licencia: CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
+Cambios hechos para el mod: se la vistio con chaleco, pollera y short, la camisa cambio de color, se saco la escopeta, se escalo a 3 bloques de alto y se usan animaciones nuevas.
