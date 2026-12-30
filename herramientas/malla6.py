@@ -35,7 +35,8 @@ def mete(v,n,u,w,c,f):
   global b0; Vs.append(v);Ns.append(n);Us.append(u);Ws.append(w);Cs.append(np.broadcast_to(np.array(c,float),(len(v),3)));Fs.append(f+b0); b0+=len(v)
 q=PZ[0]; v=aj(q['v']); W=np.einsum('nk,nkb->nb',q['W'],B[q['J']]); cola=W[:,H['pelo']]; brz=W[:,8:14].sum(1); cad=(cola<.05)&(brz<.05); f=q['f']; c=np.full((len(v),3),255.); u=q['u'].copy(); u=np.clip(u,.0005,.9995)*[S/AN,1]
 # short: bajo la pollera la piel se separa en triangulos lisos azules
-sh=((v[:,1]>34)&(v[:,1]<CIN+6)&cad)[f].all(1); mete(v,q['n'],u,W,(255,)*3,f[~sh]); us,iv=np.unique(f[sh],return_inverse=True); mete(v[us]+q['n'][us]*.15,q['n'][us],np.tile(BL,(len(us),1)),W[us],OSC,iv.reshape(-1,3)); cv,cw=v[cad],W[cad]
+sh=((v[:,1]>34)&(v[:,1]<CIN+6)&cad)[f].all(1); tap=((v[:,1]>CIN+.5)&(v[:,1]<78.5)&cad)[f].all(1); mete(v,q['n'],u,W,(255,)*3,f[~sh&~tap]); sh&=~tap;  # lo que el chaleco tapa entero no se dibuja, asi no asoma
+us,iv=np.unique(f[sh],return_inverse=True); mete(v[us]+q['n'][us]*.15,q['n'][us],np.tile(BL,(len(us),1)),W[us],OSC,iv.reshape(-1,3)); cv,cw=v[cad],W[cad]
 exec(open('/home/claude/herr/malla3.py').read().split('def corta(')[1].join(['def corta(','']).split('def agrega(')[0])
 def parte(P,X,T,eje,val):  # corta derecho por un plano y se queda con los dos lados
   o=[1,0,2] if eje==0 else [0,1,2]; a=corta(P[:,o],X,T,val,True); b=corta(P[:,o],X,T,val,False); n=len(a[0]); return np.vstack([a[0],b[0]])[:,o],np.vstack([a[1],b[1]]),np.vstack([a[2],b[2]+n])
