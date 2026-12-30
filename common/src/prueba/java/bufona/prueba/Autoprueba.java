@@ -30,7 +30,7 @@ public final class Autoprueba {
             case 445 -> { ok("I: cambia de personaje", c(m) != null && c(m).numero() == 1 && !c(m).gata()); for (int k = 0; k < 1; k++) KeyMapping.click(Teclas.gata.getDefaultKey()); }
             case 452 -> ok("K solo es de Nicole", c(m) != null && !c(m).gata());
             case 460 -> { cmd(m, "execute in minecraft:the_nether run forceload add -16 -16 16 16"); cmd(m, "summon husk 2.5 -60 14.5"); }
-            case 700 -> { ok("lo defiende", m.level.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, m.player.getBoundingBox().inflate(20)).isEmpty() && m.player.isAlive()); cmd(m, "execute in minecraft:the_nether run fill -4 99 -4 4 99 4 stone"); cmd(m, "execute in minecraft:the_nether run fill -4 100 -4 4 104 4 air"); cmd(m, "execute in minecraft:the_nether run tp @p 0 100 0"); }
+            case 700 -> { ok("lo defiende", m.level.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, m.player.getBoundingBox().inflate(20)).isEmpty() && m.player.isAlive()); cmd(m, "execute in minecraft:the_nether run fill -5 99 -5 5 105 5 stone hollow"); cmd(m, "execute in minecraft:the_nether run tp @p 0 100 0"); }
             case 900 -> { ok("va con el al Nether", c(m) != null && c(m).level() == j(m).level() && j(m).level().dimension() == net.minecraft.world.level.Level.NETHER); System.out.println("[Bufona] TERMINO con " + mal + " fallas"); m.stop(); }
             default -> { }
         }
