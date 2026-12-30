@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Agarrarse de un borde, correrse de costado y subir. Mueve solamente al jugador de esta computadora. */
 public final class Trepar {
     /** Los pies cuelgan a esta distancia por debajo del borde. */
-    public static final double LARGO = 1.88;
+    public static final double LARGO = 1.75;
     private static final int SUBIDA = 13;
     public static int estado = Datos.LIBRE;
     public static Direction pared = Direction.NORTH;

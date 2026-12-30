@@ -100,86 +100,78 @@ public final class Animador {
     // ---- las piernas y el balanceo
     private void suelo(Datos d) {
         float m = 1 - quieto, r = corre * suave(vel, 2, 4), a = agacha, giro = Math.min(1, Math.abs(gira) * .09F) * quieto;
-        float dura = mezcla(mezcla(.56F, .5F, suave(vel, 1, 3.7F)), .36F, r), amp = Math.min(zancada() * dura / 2, mezcla(mezcla(6.4F, 8.4F, r), 4.6F, a)) * m;
-        float l = (float) Math.sqrt(dirX * dirX + dirZ * dirZ), dx = l < .01F ? 0 : dirX / l, dz = l < .01F ? -1 : dirZ / l, atras = Math.max(0, dz), lado = Math.abs(dx);
-        amp *= 1 - .35F * lado - .15F * atras; r *= 1 - .7F * atras; float alza = mezcla(mezcla(2.6F, 6.2F, r), 2, a) * m + giro * 1.8F; float[] v = f.v;
+        float l = (float) Math.sqrt(dirX * dirX + dirZ * dirZ), dx = l < .01F ? 0 : dirX / l, dz = l < .01F ? -1 : dirZ / l, atras = Math.max(0, dz), lado = Math.abs(dx); r *= 1 - .7F * atras;
+        float abre = mezcla(mezcla(suave(vel, 0, 3.7F) * 33, 47, r), 24 * suave(vel, 0, 1), a) * m * (1 - .3F * lado - .15F * atras); float[] v = f.v;
         for (int s = 0; s < 2; s++) {
-            float u = resto(paso + s * .5F), e = s == 0 ? -1 : 1, av, alto = 0, ab = mezcla(mezcla(2.2F, 1.6F, r), 2.8F, a);
-            if (u < dura) av = 1 - 2 * u / dura; // apoyado va hacia atras a la velocidad del piso: no patina
-            else { // en el aire sale y llega con la misma velocidad que tenia apoyado
-                float t = (u - dura) / (1 - dura), n = -2 * (1 - dura) / dura, t2 = t * t, t3 = t2 * t; av = limitar(-(2 * t3 - 3 * t2 + 1) + (t3 - 2 * t2 + t) * n + (-2 * t3 + 3 * t2) + (t3 - t2) * n, -1.25F, 1.3F);
-                alto = sin((float) Math.pow(t, .8) * 3.1416F); alto *= alto * .35F + .65F;
-            }
-            float x = e * ab + dx * av * amp, z = dz * av * amp + (s == 0 ? .5F : -.6F) * quieto * (1 - .6F * a) + 1.3F * a * quieto * -e;
-            if (lado > .3F && x * e < .9F) x = e * .9F; // de costado no se cruzan
-            float talon = u >= dura ? r * (1 - (u - dura) / (1 - dura)) * 3.2F * alto : 0; // al correr el talon sube atras
-            f.pie(s, x * e, alto * alza + talon, z + talon * .5F, mezcla(mezcla(6, 3, r), 14, a));
+            // apoyada va hacia atras pareja; en el aire vuelve mas rapido y llega frenando
+            float u = resto(paso + s * .5F), e = s == 0 ? 1 : -1, dura = mezcla(.54F, .44F, r), av = u < dura ? cos(u / dura * 3.1416F) * .72F + (1 - 2 * u / dura) * .28F : -cos((u - dura) / (1 - dura) * 3.1416F);
+            float p = av * abre * dz + (s == 0 ? 2.2F : -2.6F) * quieto * (1 - a) + (s == 0 ? 3 : -27) * a * quieto + sin(u * 6.2832F) * giro * 13, ab = av * abre * dx * -e * .62F;
+            if (ab < -3) ab = -3 - (ab + 3) * -.25F; // de costado no se cruzan
+            f.pierna(s, p, ab + mezcla(1.6F, 0, m) + 1.5F * a, mezcla(4, 0, m) + 3 * a);
         }
-        float o = onda(paso + .25F), c2 = cos((paso - dura / 2) * 4 * (float) Math.PI), resp = onda(tiempoIdle / 78), resp2 = onda(tiempoIdle / 78 - .12F), cambia = onda(tiempoIdle / 260) * quieto;
-        // al caminar la cadera sube cuando la pierna pasa por abajo; al correr es al reves: ahi amortigua y despues vuela
-        v[CY] = m * (mezcla(1, 1.5F, r) + c2 * mezcla(-.55F, 1.2F, r)) + 4 * a; v[CX] = onda(paso + .25F - dura / 2) * mezcla(.7F, .35F, r) * m + cambia * .6F; v[CZ] = 3.4F * a - .5F * r * m;
-        v[CP] = mezcla(1, 5, r) * m * -dz + 12 * a; v[CG] = (mezcla(6, 12, r) * o * -dz + dx * 26 * (dz > .2F ? 1 : -1) * -(1 - r * .3F)) * m; v[CR] = onda(paso + .25F - dura / 2) * mezcla(2.5F, 3.5F, r) * m + cambia * 1.4F;
-        v[PP] = mezcla(3, 11, r) * m * (dz > 0 ? -.4F : 1) + 18 * a + (.8F + resp) * quieto + c2 * mezcla(.8F, 2.2F, r) * m; v[PG] = -v[CG] - mezcla(5, 11, r) * onda(paso + .22F) * -dz * m; v[PR] = -v[CR] * 1.25F; v[KR] = -v[CR] * .2F;
-        for (int s = 0; s < 2; s++) { // cada brazo acompana a la pierna contraria, y el codo llega un poquito despues
-            float e = s == 0 ? 1 : -1, y = o * e * -dz, y2 = onda(paso + .25F - .07F) * e * -dz; boolean lleno = s == 0 ? d.llenaD : d.llenaI; float k = (lleno ? .62F : 1) * (1 - .55F * a) * (1 - .35F * lado);
-            float hom = mezcla(y * 30 - 2, y * 42 - 2, r) * k * m - (resp2 * 1.2F + 1) * quieto - 14 * a, codo = mezcla(16 - y2 * 11, 78 - y2 * 14, r) * m + (7 + resp2) * quieto + 22 * a;
-            if (lleno) { hom -= 9 + 4 * quieto; codo += mezcla(18, -8, r); }
-            f.brazo(s, hom, mezcla(-3, -8 + y * 6, r) * m, (4 + resp2 * .8F) * quieto + mezcla(4.5F, 9, r) * m + 5 * a, codo, mezcla(-5, -20, r) * m - 5 * quieto, lleno ? 4 : 0);
-            f.hombro(s, resp * .2F * quieto + r * m * .4F, -y * mezcla(.25F, .7F, r) * m);
+        // el pie que mas baja toca el piso: el cuerpo sube y baja como un pendulo
+        float alto = -1; for (int s = 0; s < 2; s++) { int i = PIERNA + s * POR_PIERNA; alto = Math.max(alto, cos(v[i] * RAD) * cos(v[i + LR] * RAD)); }
+        float o = onda(paso + .25F), c2 = cos(paso * 4 * (float) Math.PI), resp = onda(tiempoIdle / 78), resp2 = onda(tiempoIdle / 78 - .12F), cambia = onda(tiempoIdle / 260) * quieto;
+        v[CY] = 12 * (1 - alto) * mezcla(1, .8F, r) - r * m * 1.1F * (.5F + .5F * c2); v[CX] = -onda(paso) * mezcla(.6F, .3F, r) * m + cambia * .5F; v[CZ] = 1.6F * a - .4F * r * m; v[BAJA] = 4.2F * a; v[ALTO] = -.14F * a + resp * .008F * quieto + c2 * mezcla(.006F, .022F, r) * m;
+        v[CG] = mezcla(6, 11, r) * o * dz * -1 * m + dx * 24 * (dz > .2F ? 1 : -1) * -(1 - r * .3F) * m; v[CR] = onda(paso) * mezcla(2.2F, 3, r) * m + cambia * 1.2F;
+        v[CP] = 0; v[PP] = mezcla(3.5F, 15, r) * m * (dz > 0 ? -.6F : 1) + 22 * a + (.8F + resp * .9F) * quieto - c2 * mezcla(.8F, 2, r) * m; v[PG] = -v[CG] - mezcla(4.5F, 10, r) * onda(paso + .22F) * -dz * m; v[PR] = -v[CR] * 1.3F; v[KR] = -v[CR] * .2F;
+        for (int s = 0; s < 2; s++) { // cada brazo acompana a la pierna contraria, un poquito despues
+            float e = s == 0 ? 1 : -1, y = onda(paso + .22F) * e * -dz; boolean lleno = s == 0 ? d.llenaD : d.llenaI; float k = (lleno ? .6F : 1) * (1 - .55F * a) * (1 - .35F * lado);
+            f.brazo(s, mezcla(y * 34 * suave(vel, 0, 3.7F) - 2, y * 56 - 6, r) * k * m - (resp2 * 1.4F + 1) * quieto - 21 * a - (lleno ? 13 : 0), mezcla(-2, -7, r) * m, (3.2F + resp2 * .9F) * quieto + mezcla(3.5F, 7, r) * m + 7 * a, lleno ? 4 : 0);
+            f.hombro(s, resp * .2F * quieto, -y * mezcla(.25F, .6F, r) * m);
         }
     }
 
     // ---- saltar y caer
     private void aire(Datos d) {
-        float s = suave(sube, -.9F, .7F), larga = suave(tAire, 9, 22), r = suave(vel, 1.5F, 4.5F), dz = dirZ > .3F ? 1 : -1, o = onda(tiempoIdle / 9), o2 = onda(tiempoIdle / 9 + .3F); boolean der = paso < .5F; float[] v = g.v;
-        v[CP] = mezcla(mezcla(1, 4, r), 1, 1 - s); v[PP] = mezcla(8, mezcla(2, 9, r), s) + larga * 6;
+        float s = suave(sube, -.9F, .7F), larga = suave(tAire, 9, 22), r = suave(vel, 1.5F, 4.5F), dz = dirZ > .3F ? -1 : 1, o = onda(tiempoIdle / 9), o2 = onda(tiempoIdle / 9 + .3F); boolean der = paso < .5F; float[] v = g.v;
+        v[PP] = mezcla(8, mezcla(2, 12, r), s) + larga * 6; v[ALTO] = .045F * s;
         for (int i = 0; i < 2; i++) {
-            boolean ad = i == 0 == der; // la rodilla de adelante sube, la otra empuja atras
-            float ya = mezcla(ad ? 2.4F : 1, ad ? 4.8F : 1, s), za = mezcla(ad ? -2.2F : 1.2F, ad ? mezcla(-1.6F, -4.6F, r) : mezcla(1.6F, 6.4F, r), s) * (dz < 0 ? 1 : -.7F);
-            g.pie(i, 2.3F + larga * 1.2F, ya + larga * (i == 0 ? o : o2) * 1.2F, za + larga * (i == 0 ? o2 : o) * 2.2F, 8);
-            boolean lleno = i == 0 ? d.llenaD : d.llenaI; float k = lleno ? .55F : 1, h = mezcla(-26, ad ? 26 : -50, s * mezcla(.35F, 1, r)), ab = mezcla(34, 14, s) + larga * 48;
-            g.brazo(i, (h + larga * (i == 0 ? o : o2) * 26) * k, 0, ab * k, mezcla(28, 38, s) - larga * 10, -8, 4); g.hombro(i, .5F, 0);
+            boolean ad = i == 0 == der; // una pierna va adelante y la otra empuja atras
+            float p = ad ? mezcla(-9, mezcla(-16, -44, r), s) : mezcla(7, mezcla(9, 38, r), s);
+            g.pierna(i, p * dz + larga * (i == 0 ? o : o2) * 15, 2.5F + larga * 7, 3);
+            boolean lleno = i == 0 ? d.llenaD : d.llenaI; float k = lleno ? .55F : 1, h = mezcla(-22, ad ? 30 : -46, s * mezcla(.4F, 1, r)), ab = mezcla(34, 15, s) + larga * 52;
+            g.brazo(i, (h + larga * (i == 0 ? o : o2) * 26) * k, 0, ab * k, 4); g.hombro(i, .5F, 0);
         }
     }
 
     // ---- escaleras y enredaderas
     private void escalera(Datos d) {
-        float f0 = (float) (d.alto * 1.05), m = suave(Math.abs(d.vy), .005F, .06F); float[] v = g.v; v[CZ] = .8F; v[CP] = 3; v[PP] = 4; v[CR] = onda(f0) * 4 * m; v[PR] = -v[CR] * 1.6F; v[PG] = onda(f0) * 6 * m;
+        float f0 = (float) (d.alto * 1.05), m = suave(Math.abs(d.vy), .005F, .06F); float[] v = g.v; v[CZ] = 1; v[PP] = 5; v[CR] = onda(f0) * 3 * m; v[PR] = -v[CR] * 1.6F; v[PG] = onda(f0) * 6 * m;
         for (int i = 0; i < 2; i++) {
-            float u = resto(f0 + i * .5F), t = u < .6F ? 1 - u / .6F : suave((u - .6F) / .4F), suelta = u < .6F ? 0 : sin((u - .6F) / .4F * 3.1416F), e = i == 0 ? -1 : 1;
-            g.mano(i, 1, e * 3.8F, 5 - 9 * t, -6.2F + suelta * 1.6F, 25); g.brazo(i, -110, 0, 8, 60, 0, 0);
-            float w = resto(f0 + i * .5F + .5F), tp = w < .6F ? 1 - w / .6F : suave((w - .6F) / .4F), sp = w < .6F ? 0 : sin((w - .6F) / .4F * 3.1416F); g.pie(i, 2.4F, .3F + 5.6F * tp, -3.4F + sp * 1.8F, 12);
+            float o = onda(f0 + i * .5F), suelta = Math.max(0, onda(f0 + i * .5F + .25F)) * m;
+            g.brazo(i, -112 - o * 34 + suelta * 8, -10, 5, 0); g.pierna(i, -20 + o * 17 + suelta * -6, 4, 4);
         }
     }
 
     // ---- agua
     private void flota(Datos d) {
-        float t = braceo, m = suave(vel, .4F, 2); float[] v = g.v; v[CP] = 4 + 10 * m; v[PP] = 4 + 4 * m; v[CY] = onda(t) * .5F;
-        for (int i = 0; i < 2; i++) { float a = onda(t + i * .5F), b = onda(t + i * .5F + .25F); g.pie(i, 2.8F + b * .8F, 1.8F + a * 1.2F, .8F + b * 2.6F + 3 * m, 14); g.brazo(i, -34 + a * 10, b * 24, 34 + b * 12, 36 + a * 14, 0, 4); }
+        float t = braceo, m = suave(vel, .4F, 2); float[] v = g.v; v[PP] = 7 + 14 * m; v[CY] = onda(t) * .5F;
+        for (int i = 0; i < 2; i++) { float a = onda(t + i * .5F), b = onda(t + i * .5F + .25F); g.pierna(i, a * 17 + 14 * m, 7 + b * 3, 5); g.brazo(i, -40 + a * 14, b * 26, 36 + b * 14, 4); }
     }
     private void nada(Datos d) {
-        // brazada: estirar, abrir y barrer, juntar en el pecho y volver a estirar
-        float t = d.agua ? resto(tiempoIdle / 23) : paso, patada = d.agua ? tiempoIdle / 8 : paso, p, r, c, y = 0; float[] v = g.v; // en el piso: gatea con lo que avanza
-        if (t < .25F) { p = -174; r = 4; c = 4; } else if (t < .6F) { float q = suave((t - .25F) / .35F); p = mezcla(-174, -92, q); r = mezcla(4, 62, sin(q * 2.2F)); c = mezcla(4, 34, q); }
-        else if (t < .78F) { float q = suave((t - .6F) / .18F); p = mezcla(-92, -62, q); r = mezcla(50, 6, q); c = mezcla(34, 112, q); y = -8 * q; } else { float q = suave((t - .78F) / .22F); p = mezcla(-62, -174, q); r = mezcla(6, 4, q); c = mezcla(112, 4, q); y = -8 * (1 - q); }
-        for (int i = 0; i < 2; i++) { g.brazo(i, p, y, r, c, 0, 10); float k = onda(patada + i * .5F); g.pie(i, 2, .3F + Math.max(0, k) * .6F, k * 3, 4); }
-        v[PP] = -4 + 4 * onda(t); v[CR] = 3 * onda(patada); v[PR] = -v[CR];
+        // brazada: estirar, abrir y barrer, y volver a estirar
+        float t = d.agua ? resto(tiempoIdle / 23) : paso, patada = d.agua ? tiempoIdle / 8 : paso, p, r; float[] v = g.v; // en el piso: gatea con lo que avanza
+        if (t < .22F) { p = -176; r = 3; } else if (t < .66F) { float q = suave((t - .22F) / .44F); p = mezcla(-176, -34, q); r = mezcla(3, 14, q) + 62 * sin(q * 3.1416F); } else { float q = suave((t - .66F) / .34F); p = mezcla(-34, -176, q); r = mezcla(14, 3, q); }
+        for (int i = 0; i < 2; i++) { g.brazo(i, p, 0, r, 10); g.pierna(i, onda(patada + i * .5F) * 19, 2, 0); }
+        v[PP] = -3 + 4 * onda(t); v[CR] = 3 * onda(patada); v[PR] = -v[CR];
     }
     private void vuela(Datos d) {
-        float ad = -dirZ * suave(vel, .5F, 6), o = onda(tiempoIdle / 46), o2 = onda(tiempoIdle / 46 + .3F); float[] v = g.v; v[CP] = 4 + 16 * ad; v[PP] = 3 + 13 * ad; v[CY] = o * .4F;
-        for (int i = 0; i < 2; i++) { float e = i == 0 ? 1 : .55F; g.pie(i, 2.2F, 1.1F + 1.6F * e * (1 - e) * 4 + (i == 0 ? o : o2) * .4F, 1.5F + 5.5F * ad + e * 1.8F, 6); g.brazo(i, -10 + 28 * Math.max(0, ad) + o2 * 3, 0, 18 + o * 3 + (i == 0 ? 0 : 3), 24, -8, 4); }
+        float ad = -dirZ * suave(vel, .5F, 6), o = onda(tiempoIdle / 46), o2 = onda(tiempoIdle / 46 + .3F); float[] v = g.v; v[PP] = 4 + 30 * ad; v[CY] = o * .4F;
+        for (int i = 0; i < 2; i++) { g.pierna(i, 7 + 32 * ad + (i == 0 ? -5 : 5) + (i == 0 ? o : o2) * 3, 3, 3); g.brazo(i, -6 + 26 * Math.max(0, ad) + o2 * 3, 0, 15 + o * 3, 4); }
     }
-    /** Sentado como en un escalon: rodillas al frente y las piernas colgando. */
     private void sentado() {
         float o = onda(tiempoIdle / 78); float[] v = g.v; v[PP] = 3 + o;
-        for (int i = 0; i < 2; i++) { g.pie(i, mezcla(3.2F, 6.8F, monta), mezcla(i == 0 ? 5.6F : 6.6F, 3, monta), mezcla(i == 0 ? -7.6F : -8.6F, -3.8F, monta), mezcla(10, 38, monta)); g.brazo(i, mezcla(-24, -44, monta) - o, -4, 5, mezcla(24, 40, monta), -8, 4); }
+        for (int i = 0; i < 2; i++) { g.pierna(i, mezcla(-82, -58, monta), 2, mezcla(17, 34, monta)); g.brazo(i, mezcla(-38, -46, monta) - o, -5, 5, 4); }
     }
 
     // ---- peso: aterrizar, frenar, girar
     private void peso(Datos d) {
-        float[] v = f.v; float k = (1 - nada) * (1 - sienta * .8F), c = limitar(cae.v, -1.2F, 6) * k;
-        v[CY] += c; v[PP] += c * 4.4F + inclina.v * .55F * k; v[CP] += inclina.v * .6F * k; v[CR] += ladea.v * .5F * k; v[PR] += ladea.v * .45F * k + tuerce.v * .12F; v[PG] += tuerce.v * k; v[KP] += c * 2; v[CZ] += c * .55F;
-        for (int i = 0; i < 2; i++) { int b = BRAZO + i * POR_BRAZO; float e = i == 0 ? 1 : -1; v[b + BR] += Math.max(-4, brazos.v * .8F) + Math.abs(hombros.v) * .25F; v[b + BP] += c * -5 + hombros.v * e * .5F * k; v[b + BC] += Math.max(-4, c * 7); }
+        float[] v = f.v; float k = (1 - nada) * (1 - sienta * .8F), c = limitar(cae.v, -1, 5) * k, flex = Math.max(0, c);
+        // al caer separa las piernas y baja el torso: asi amortigua sin doblar nada
+        v[BAJA] += flex * .6F; v[ALTO] += -flex * .055F + Math.max(-.03F, -c) * .03F; v[PP] += c * 6 + (inclina.v * 1.1F) * k; v[CR] += ladea.v * .35F * k; v[PR] += ladea.v * .6F * k + tuerce.v * .12F; v[PG] += tuerce.v * k; v[KP] += c * 2; v[CZ] += c * .5F;
+        v[PIERNA + LP] -= flex * 9 * quieto; v[PIERNA + POR_PIERNA + LP] += flex * 8 * quieto; if (flex > 0 && quieto > .3F) v[CY] += 12 * (1 - cos(flex * 9 * RAD)) * quieto;
+        for (int i = 0; i < 2; i++) { int b = BRAZO + i * POR_BRAZO; float e = i == 0 ? 1 : -1; v[b + BR] += Math.max(-4, brazos.v * .8F) + Math.abs(hombros.v) * .25F; v[b + BP] += c * -9 + hombros.v * e * .5F * k; }
         // un golpe recibido empuja el pecho hacia atras
         v[PP] -= empuja.v * 9; v[CZ] += empuja.v * 1.6F;
     }
@@ -187,40 +179,42 @@ public final class Animador {
     // ---- brazos: romper, pegar, poner, comer, cubrirse
     private void arriba(Datos d) {
         float[] v = f.v; float libre = 1 - borde;
-        if (trabajo > .001F) { float w = trabajo * libre; Acciones.trabajo(cualTrabajo, vuelta, tv); aplicar(tv, w, trabajoLado); apuntar(d, w, trabajoLado, .55F); }
+        if (trabajo > .001F) { float w = trabajo * libre; Acciones.trabajo(cualTrabajo, vuelta, tv); aplicar(tv, w, trabajoLado); apuntar(d, w, trabajoLado, .6F); }
         for (int n = 2; n >= 0; n--) {
             Gesto x = gestos[n]; if (x.cual == 0) continue; float sale = 1 - suave(x.t, Acciones.SUELTA[x.cual], Acciones.DURA[x.cual]); x.peso = suave(x.entra) * sale * libre;
-            Acciones.gesto(x.cual, x.t, x.v); aplicar(x.v, x.peso, x.lado); apuntar(d, x.peso, x.lado, .7F);
+            Acciones.gesto(x.cual, x.t, x.v); aplicar(x.v, x.peso, x.lado); apuntar(d, x.peso, x.lado, .75F);
         }
-        if (come > .001F) { float m = onda(tiempoIdle / 4), w = come * libre; brazo(comeMano - 1, -92 + d.miraX * .5F + m * 5, -34 + d.miraY * (comeMano == 1 ? .5F : -.5F), 6, 66 + m * 6, -10, 10, w); v[KP] += (m * 2.5F - 4) * w; v[PP] += 3 * w; }
-        if (guarda > .001F) { // los dos antebrazos levantados adelante de la cara, rodillas flojas
-            float w = guarda * libre; v[CY] += 1.5F * w; v[PP] += 12 * w; v[CP] += 2 * w; v[KP] += 6 * w; v[CZ] += .6F * w; v[PIE] -= .9F * w; v[PIE + POR_PIE] += .9F * w; v[PIE + Z] += 1.6F * w * quieto; v[PIE + POR_PIE + Z] -= 1.6F * w * quieto;
-            for (int l = 0; l < 2; l++) { float q = l == 0 ? 0 : 6; brazo(l, -78 - q + onda(tiempoIdle / 50 + l * .3F) * 1.5F + empuja.v * 16, -12, 5, 104 + q + empuja.v * 10, -16, 20, w); }
+        if (come > .001F) { float m = onda(tiempoIdle / 4), w = come * libre; brazo(comeMano - 1, -108 + d.miraX * .7F + m * 6, -38 + d.miraY * (comeMano == 1 ? .5F : -.5F), 0, 24, w); v[KP] += (m * 2.5F - 3) * w; v[PP] += 2 * w; }
+        if (guarda > .001F) { // los dos brazos rectos cruzados adelante de la cara
+            float w = guarda * libre; v[PP] += 9 * w; v[KP] += 5 * w; v[CZ] += .8F * w; v[BAJA] += .8F * w; v[PIERNA + LP] += -13 * w * quieto; v[PIERNA + POR_PIERNA + LP] += 13 * w * quieto; v[CY] += .3F * w * quieto;
+            for (int l = 0; l < 2; l++) brazo(l, (l == 0 ? -118 : -106) + d.miraX * .5F + onda(tiempoIdle / 50 + l * .3F) * 1.5F + empuja.v * 16, l == 0 ? -34 : -40, 0, 20, w);
         }
-        if (escudo > .001F) { float w = escudo * libre, e = escudoMano == 2 ? 1 : -1; v[CY] += 1.2F * w; v[PP] += 6 * w; v[PG] += 18 * e * w; v[CG] += 8 * e * w; v[PIE + Z] += 1.8F * w * e * quieto; v[PIE + POR_PIE + Z] -= 1.8F * w * e * quieto; brazo(escudoMano - 1, -72 + d.miraX * .5F, -8, 4, 58, -30, 0, w); }
+        if (escudo > .001F) { float w = escudo * libre, e = escudoMano == 2 ? 1 : -1; v[PP] += 6 * w; v[PG] += 18 * e * w; v[BAJA] += .6F * w; v[PIERNA + LP] += 13 * e * w * quieto; v[PIERNA + POR_PIERNA + LP] -= 13 * e * w * quieto; v[CY] += .3F * w * quieto; brazo(escudoMano - 1, -62 + d.miraX * .5F, -26, 0, 0, w); }
     }
-    private void brazo(int lado, float p, float g, float r, float c, float t, float m, float w) { float[] v = f.v; int i = BRAZO + lado * POR_BRAZO; v[i] += (p - v[i]) * w; v[i + BG] += (g - v[i + BG]) * w; v[i + BR] += (r - v[i + BR]) * w; v[i + BC] += (c - v[i + BC]) * w; v[i + BT] += (t - v[i + BT]) * w; v[i + BM] += (m - v[i + BM]) * w; }
+    private void brazo(int lado, float p, float g, float r, float m, float w) { float[] v = f.v; int i = BRAZO + lado * POR_BRAZO; v[i] += (p - v[i]) * w; v[i + BG] += (g - v[i + BG]) * w; v[i + BR] += (r - v[i + BR]) * w; v[i + BM] += (m - v[i + BM]) * w; }
     /** El golpe va hacia donde se mira. */
-    private void apuntar(Datos d, float w, int lado, float cuanto) { int i = BRAZO + lado * POR_BRAZO; float x = limitar(d.miraX, -70, 75), y = limitar(d.miraY, -45, 45); f.v[i] += x * cuanto * w; f.v[i + BG] += y * (lado == 0 ? 1 : -1) * .5F * w; f.v[PP] += x * (x > 0 ? .26F : .13F) * w; f.v[PG] += y * .35F * w; if (x > 0) f.v[CY] += x * .025F * w; }
+    private void apuntar(Datos d, float w, int lado, float cuanto) { int i = BRAZO + lado * POR_BRAZO; float x = limitar(d.miraX, -70, 75), y = limitar(d.miraY, -45, 45); f.v[i] += x * cuanto * w; f.v[i + BG] += y * (lado == 0 ? 1 : -1) * .5F * w; f.v[PP] += x * (x > 0 ? .26F : .12F) * w; f.v[PG] += y * .35F * w; }
     /** Suma un gesto escrito para la derecha. El otro brazo sigue con lo suyo. */
     private void aplicar(float[] o, float w, int lado) {
         if (w <= 0) return; float[] v = f.v; int i = BRAZO + lado * POR_BRAZO; float e = lado == 0 ? 1 : -1, pisa = (1 - nada) * (1 - sienta);
-        for (int j = 0; j < 6; j++) v[i + j] += (o[1 + j] - v[i + j]) * w;
-        v[i + HF] += -o[8] * .03F * w; v[PG] += (o[8] * e * .72F - v[PG] * .5F) * w; v[CG] += o[8] * e * .28F * w * pisa; v[PP] += o[7] * w * .8F; v[CP] += o[7] * w * .2F * pisa; v[PR] += o[9] * e * w; v[CY] += Math.max(-.4F, o[10]) * w * pisa; v[CZ] += o[11] * w * pisa;
-        // da un pasito con el golpe
-        int p = PIE + (1 - lado) * POR_PIE, q = PIE + lado * POR_PIE; float k = w * quieto * pisa; v[p + Z] += (Math.min(0, o[11]) * 1.1F - .8F) * k; v[q + Z] += 1.3F * k;
+        for (int j = 0; j < 4; j++) v[i + j] += (o[1 + j] - v[i + j]) * w;
+        v[i + HF] += -o[6] * .03F * w; v[PG] += (o[6] * e - v[PG] * .5F) * w; v[PP] += o[5] * w; v[PR] += o[7] * e * w; v[BAJA] += Math.max(0, o[8]) * w * pisa; v[CY] += Math.min(0, o[8]) * w * pisa; v[CZ] += o[9] * w * pisa;
+        // da un paso con el golpe: la cadera avanza y los pies se quedan donde estaban
+        float k = w * quieto * pisa, z = (float) Math.toDegrees(Math.asin(limitar(o[9] / 12, -.5F, .5F))); v[PIERNA + (1 - lado) * POR_PIERNA] += (-6 - z * .3F) * k; v[PIERNA + lado * POR_PIERNA] += (7 - z) * k;
     }
 
     // ---- agarrado de un borde
     private void borde(Datos d) {
-        float bordeY = 24 - (float) (d.bordeAlto - d.alto) * PX, u = ladoCorre, o = onda(tiempoIdle / 60), q = suave(bordeY, -9, 14) * trepa, cos = Math.abs(costado), s1 = suave(bordeY, 10, 19) * trepa; float[] v = g.v; suelta = s1;
+        float bordeY = 24 - (float) (d.bordeAlto - d.alto) * PX, o = onda(tiempoIdle / 60), q = suave(bordeY, -4, 14) * trepa, cos = Math.abs(costado), s1 = suave(bordeY, 9, 18) * trepa; float[] v = g.v; suelta = s1;
         // bordeY: donde quedan las manos vistas desde el cuerpo; al trepar el cuerpo sube y ellas se quedan
-        v[CZ] = mezcla(1.5F, 1.1F, q); v[CP] = mezcla(-3, 10, q); v[PP] = mezcla(4, 24 * (1 - suave(bordeY, 14, 24)), trepa); v[CY] = mezcla(.2F + o * .15F, 1.5F * sin(q * 3.1416F), trepa); v[CR] = -costado * 6; v[PR] = costado * 3; v[KP] = 6 * trepa;
+        v[CZ] = mezcla(1.4F, .6F, q); v[PP] = mezcla(1, 30 * sin(suave(bordeY, -6, 24) * 3.1416F), trepa); v[CR] = -costado * 5; v[PR] = costado * 3;
         for (int i = 0; i < 2; i++) {
-            float e = i == 0 ? -1 : 1, w = resto(u + i * .5F), mueve = cos * (w < .5F ? 0 : sin((w - .5F) * 6.2832F)), corr = cos * (w < .5F ? 1 - w * 4 : -1 + suave((w - .5F) * 2) * 2) * -Math.signum(costado) * 2.2F;
-            g.mano(i, 1 - s1, e * 4.6F + corr, bordeY - mueve * 1.6F + .6F, -5.6F, mezcla(20, 62, q)); g.brazo(i, -24, 0, 8, 26, 0, 0);
-            // pies contra la pared; al trepar primero sube una rodilla y despues la otra
-            float sub = i == 0 ? suave(bordeY, 2, 13) : suave(bordeY, 9, 21), alto = mezcla(-.4F + (i == 0 ? 2.6F : 0) + mueve * 1.6F, Math.max(0, 24 - bordeY) + 1.2F * sin(sub * 3.1416F), sub * trepa), z = mezcla(-2.6F, mezcla(-3.2F, -.5F, sub), trepa); g.pie(i, 2.6F + corr * e * .5F, alto, z, 12);
+            float e = i == 0 ? -1 : 1, w = resto(ladoCorre + i * .5F), mueve = cos * (w < .5F ? 0 : sin((w - .5F) * 6.2832F)), corr = cos * (w < .5F ? 1 - w * 4 : -1 + suave((w - .5F) * 2) * 2) * -Math.signum(costado) * 2.2F;
+            // el brazo es recto: la mano se apoya sobre el borde tan lejos como le de el largo
+            float dy = bordeY - 3, z = -Math.max(5.6F, (float) Math.sqrt(Math.max(0, 9.5F * 9.5F - dy * dy)));
+            g.mano(i, 1 - s1, e * 4.8F + corr, bordeY - mueve * 1.6F, z); g.brazo(i, -18, 0, 10, 0);
+            float sub = i == 0 ? sin(suave(bordeY, -2, 17) * 3.1416F) : sin(suave(bordeY, 8, 23) * 3.1416F);
+            g.pierna(i, mezcla((i == 0 ? -7 : 4) + o * 2 * -e, 6 - sub * 78, trepa), 3 + corr * e * 2 + mueve * 4 + sub * trepa * 12, 4);
         }
     }
 }

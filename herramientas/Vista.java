@@ -26,18 +26,12 @@ public class Vista {
     /** Caja de a pixeles, para que se vea como el juego. */
     static void caja(Pose s, int parte, float x0, float y0, float z0, float w, float h, float d, Color c) {
         for (int cara = 0; cara < 6; cara++) { int eje = cara / 2; float[] t = {w, h, d}, o = {x0, y0, z0}; int a = eje == 0 ? 1 : 0, b = eje == 2 ? 1 : 2;
-            for (int i = 0; i < t[a]; i++) for (int j = 0; j < t[b]; j++) { float[][] p = new float[4][3]; for (int k = 0; k < 4; k++) { float[] q = new float[3]; q[eje] = o[eje] + (cara % 2 == 0 ? 0 : t[eje]); q[a] = o[a] + i + (k == 1 || k == 2 ? 1 : 0); q[b] = o[b] + j + (k >= 2 ? 1 : 0); doblar(s, parte, q, eje == 1 ? 0 : (a == 1 ? i : j) + y0 < Pose.donde(parte) - .01F ? -1 : 1, p[k]); }
+            for (int i = 0; i < t[a]; i++) for (int j = 0; j < t[b]; j++) { float[][] p = new float[4][3]; for (int k = 0; k < 4; k++) { float[] q = new float[3]; q[eje] = o[eje] + (cara % 2 == 0 ? 0 : t[eje]); q[a] = o[a] + i + (k == 1 || k == 2 ? 1 : 0); q[b] = o[b] + j + (k >= 2 ? 1 : 0); s.punto(parte, q[0], q[1], q[2], p[k]); }
                 float[] m = new float[3]; m[eje] = o[eje] + (cara % 2 == 0 ? 0 : t[eje]); m[a] = o[a] + i + .5F; m[b] = o[b] + j + .5F; quad(p, c.de(m[0], m[1], m[2], cara)); } }
-    }
-    /** mitad: -1 el pixel esta arriba de la articulacion, 1 abajo, 0 tapa. */
-    static void doblar(Pose s, int parte, float[] q, int mitad, float[] o) {
-        float a = s.dobla[parte], j = Pose.donde(parte); o[0] = q[0]; o[1] = q[1]; o[2] = q[2]; if (a != 0) { float h = Pose.corte(j, a, q[2]) - j; float lo = parte < 4 ? -2 : 0, hi = parte < 4 ? 10 : 12;
-            if (mitad < 0) o[1] = lo + (q[1] - lo) * (j + h - lo) / (j - lo); else if (mitad > 0 || q[1] > j) { float y = hi - (hi - q[1]) * (hi - j + (mitad == 0 ? 0 : h)) / (hi - j); Pose.abajo(mitad == 0 ? q[1] : y, q[2], j, a, o); } }
-        s.giro[parte].girar(o[0], o[1], o[2], o); for (int i = 0; i < 3; i++) o[i] += s.lugar[parte][i];
     }
     static void objeto(Pose s, int lado, float largo, boolean pico) {
         int parte = Pose.BRAZO_D + lado; float m = (float) Math.toRadians(s.muneca[lado]), e = lado == 0 ? -1 : 1; Giro g = new Giro().euler(m, 0, 0); float[] o = new float[3];
-        BiConsumer<float[], float[][]> pon = (v, sal) -> { g.girar(v[0], v[1], v[2], o); Pose.abajo(o[1] + 9.5F, o[2], Pose.CODO, s.dobla[parte], o); s.giro[parte].girar(o[0], o[1], o[2], sal[0]); for (int q = 0; q < 3; q++) sal[0][q] += s.lugar[parte][q]; };
+        BiConsumer<float[], float[][]> pon = (v, sal) -> { g.girar(v[0], v[1], v[2], o); s.punto(parte, o[0], o[1] + 9.5F, o[2], sal[0]); };
         for (int i = -5; i < largo; i++) barra(pon, -.5F, -.5F, -i - 1, 1, 1, i < 0 || pico ? MADERA : i == 0 ? 0x336666 : METAL, i > 0 && !pico ? 1.6F : 0);
         if (pico) for (int i = -5; i <= 5; i++) barra(pon, -.5F, i - .5F, -largo + 1 + Math.abs(i) * .35F, 1, 1, METAL, 0);
     }
@@ -73,8 +67,8 @@ public class Vista {
         e("correpega", (t, d) -> { d.llenaD = true; d.adelante = .281F; d.corre = true; }, (t, a) -> { if (t == 20) a.gesto(4, 0); if (t == 28) a.gesto(5, 0); }, false);
         String[] w = {"", "pico", "hacha", "pala", "azada", "manos", "filo"}; for (int i = 1; i < w.length; i++) { int q = i; e(w[i], (t, d) -> { d.llenaD = q != 5; d.miraX = q == 3 ? 45 : 10; }, (t, a) -> { if (t >= 20 && t < 50 && t % 4 == 0) a.trabaja(q, 0); }, q != 6); }
         e("cubre", (t, d) -> d.cubre = t > 20 && t < 40, (t, a) -> { if (t == 32) a.aguanta(.5F); }, false); e("escudo", (t, d) -> { d.escudo = t > 20 ? 2 : 0; d.llenaD = true; }, Vista::nada, false); e("come", (t, d) -> d.come = t > 20 ? 1 : 0, Vista::nada, false);
-        e("cuelga", (t, d) -> { d.borde = 1; d.piso = false; d.alto = 0; d.bordeAlto = 1.88; d.costado = t > 40 ? 1 : 0; }, Vista::nada, false);
-        e("trepa", (t, d) -> { d.piso = t > 34; d.borde = t < 20 ? 1 : t < 34 ? 2 : 0; float q = Math.max(0, Math.min(1, (t - 20) / 13)); d.alto = 1.88 * q * q * (3 - 2 * q); d.bordeAlto = 1.88; }, Vista::nada, false);
+        e("cuelga", (t, d) -> { d.borde = 1; d.piso = false; d.alto = 0; d.bordeAlto = 1.75; d.costado = t > 40 ? 1 : 0; }, Vista::nada, false);
+        e("trepa", (t, d) -> { d.piso = t > 34; d.borde = t < 20 ? 1 : t < 34 ? 2 : 0; float q = Math.max(0, Math.min(1, (t - 20) / 13)); d.alto = 1.75 * q * q * (3 - 2 * q); d.bordeAlto = 1.75; }, Vista::nada, false);
         e("escalera", (t, d) -> { d.piso = false; d.escalera = true; d.vy = .12F; d.alto = t * .12; }, Vista::nada, false); e("agua", (t, d) -> { d.agua = true; d.piso = false; }, Vista::nada, false); e("nadar", (t, d) -> { d.agua = true; d.piso = false; d.nada = 1; d.adelante = .15F; }, Vista::nada, false);
         e("vuela", (t, d) -> { d.vuela = true; d.piso = false; d.adelante = t > 25 ? .5F : 0; }, Vista::nada, false); e("sentado", (t, d) -> d.asiento = 1, Vista::nada, false); e("montado", (t, d) -> d.asiento = 2, Vista::nada, false);
         e("gira", (t, d) -> d.gira = t > 20 && t < 40 ? 12 : 0, Vista::nada, false);
