@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="parlante_portatil"
+version="${version}"
+displayName="Parlante Portatil"
+logoFile="assets/parlante_portatil/icon.png"
+authors="val_313"
+description='''Parlante portatil: pega un link de YouTube, Kick, Twitch o lo que sea y se escucha en 100 bloques, con pantalla flotante.'''
+
+[[dependencies.parlante_portatil]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.parlante_portatil]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

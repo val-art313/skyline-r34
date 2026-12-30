@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+group = 'parlante'
+base { archivesName = "parlante-portatil-forge-${minecraft_version}" }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// El codigo y los recursos comunes estan en ../common
+sourceSets.main {
+    java.srcDir '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+
+minecraft {
+    runs {
+        configureEach { workingDir = layout.projectDirectory.dir('run') }
+        register('client') { if (project.hasProperty('prueba')) { args '--quickPlaySingleplayer', 'prueba'; systemProperty 'renderpearl.vulkan.allowcpudevice', 'true' } }
+        register('server') { args '--nogui' }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies { implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}") }
+
+processResources { def v = project.version; inputs.property 'version', v; filesMatching('META-INF/mods.toml') { expand 'version': v } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Con -Pprueba se agrega la prueba automatica (nunca va en el .jar que se reparte)
+if (project.hasProperty('prueba')) sourceSets.main { java.srcDir '../common/src/prueba/java' }
+
+tasks.register('rutas') { doLast { new File(projectDir, 'rutas.txt').text = sourceSets.main.compileClasspath.asPath } }
