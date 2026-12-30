@@ -2,7 +2,7 @@
 import json,os,subprocess,glob,wave
 import numpy as np
 from piper import PiperVoice,SynthesisConfig
-F={'esperame':['¡Esperáme, no me dejes atrás!','¡Esperame! ¡No me dejes atrás!'],'con_vos':['Con vos voy a donde sea.','¡Con vos voy a donde sea!'],'atras_mio':['¡Ponéte atrás mío!','¡Ponete atrás mío!'],'aguanta':['¡Aguantá, ya casi!','¡Aguantá! ¡Ya casi!']}
+F={'atras_mio':['Ponete atrás mío.','¡Ponete atrás mío, ya!','¡Ponete... atrás mío!','¡Ponete atrás [[mˈiːo]]!','¡Ponete, atrás mí-o!']}
 os.makedirs('salida',exist_ok=True); p=PiperVoice.load('voces/es_MX-claude-high.onnx')
 for k,t in F.items():
   for i,x in enumerate(t):
