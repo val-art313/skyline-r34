@@ -2,7 +2,7 @@
 import json,os,subprocess,glob,wave
 import numpy as np
 from piper import PiperVoice,SynthesisConfig
-F={}  # frase: textos a probar. Vacio: solo escucha los audios que ya estan en el mod
+F={'aguanta':['¡Aguantá, ya casi!','¡Aguantá, ya casi, ya casi!']}  # frase: textos a probar. Vacio: solo escucha los audios que ya estan en el mod
 os.makedirs('salida',exist_ok=True); p=PiperVoice.load('voces/es_MX-claude-high.onnx')
 for k,t in F.items():
   for i,x in enumerate(t):
