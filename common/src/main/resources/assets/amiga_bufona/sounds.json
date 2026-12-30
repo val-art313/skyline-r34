@@ -32,10 +32,6 @@
    {
     "name": "amiga_bufona:no_pares1",
     "attenuation_distance": 24
-   },
-   {
-    "name": "amiga_bufona:no_pares2",
-    "attenuation_distance": 24
    }
   ]
  },
@@ -44,10 +40,6 @@
   "sounds": [
    {
     "name": "amiga_bufona:correte1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "amiga_bufona:correte2",
     "attenuation_distance": 24
    }
   ]
@@ -58,10 +50,6 @@
    {
     "name": "amiga_bufona:go1",
     "attenuation_distance": 24
-   },
-   {
-    "name": "amiga_bufona:go2",
-    "attenuation_distance": 24
    }
   ]
  },
@@ -70,10 +58,6 @@
   "sounds": [
    {
     "name": "amiga_bufona:esperame1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "amiga_bufona:esperame2",
     "attenuation_distance": 24
    }
   ]
@@ -84,10 +68,6 @@
    {
     "name": "amiga_bufona:con_vos1",
     "attenuation_distance": 24
-   },
-   {
-    "name": "amiga_bufona:con_vos2",
-    "attenuation_distance": 24
    }
   ]
  },
@@ -97,10 +77,6 @@
    {
     "name": "amiga_bufona:atras_mio1",
     "attenuation_distance": 24
-   },
-   {
-    "name": "amiga_bufona:atras_mio2",
-    "attenuation_distance": 24
    }
   ]
  },
@@ -109,10 +85,6 @@
   "sounds": [
    {
     "name": "amiga_bufona:aguanta1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "amiga_bufona:aguanta2",
     "attenuation_distance": 24
    }
   ]
