@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "cuerpo_vivo_prueba", "version": "1.0.0", "name": "Prueba de Cuerpo Vivo", "environment": "*", "entrypoints": { "fabric-client-gametest": ["cuerpovivo.prueba.Capturas"] } }

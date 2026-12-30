@@ -1,0 +1,10 @@
+# Cuerpo Vivo 2 (Minecraft 26.4.1)
+
+Movimiento nuevo para Fabric (con Fabric API), NeoForge y Forge, hecho desde cero.
+
+- **Animaciones fluidas:** parado, caminar, correr, agacharse, saltar, caer, pegar, romper y poner bloques, lanzar, comer, escudo, escaleras, agua, volar y sentarse. Brazos y piernas siempre rectos. Se pega y se pica con una sola mano.
+- **Cuerpo en primera persona:** mirando para abajo se ven el torso y las piernas, con la armadura puesta. **B** lo prende y lo apaga.
+- **Cubrirse:** mantener **V**. Frena la mitad del golpe y del empuje si viene de adelante. Se camina mas lento y no se puede pegar.
+- **Trepar bordes:** saltar contra una pared con **W + Espacio**. Espacio sube, A y D mueven de costado, Shift suelta. Dejando W y Espacio apretados sube de corrido.
+- Las teclas se cambian en Opciones > Controles. En `config/cuerpo_vivo.properties` se puede apagar cada parte.
+- En un servidor sin el mod se ven las animaciones y el cuerpo y se puede trepar, pero cubrirse no frena el dano.

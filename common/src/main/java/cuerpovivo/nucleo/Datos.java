@@ -1,0 +1,19 @@
+package cuerpovivo.nucleo;
+
+/** Lo que hace el jugador en este cuadro. Velocidades en bloques por tick. */
+public final class Datos {
+    public static final int LIBRE = 0, CUELGA = 1, TREPA = 2;
+    /** Tipo de asiento: silla/bote, o montado a caballo. */
+    public static final int PARADO = 0, SENTADO = 1, MONTADO = 2;
+    public float tiempo, miraX, miraY, adelante, derecha, vy, gira;
+    public double alto;
+    public boolean piso, agachado, corre, escalera, agua, vuela, zurdo, cubre, llenaD, llenaI, pesada, quieto;
+    public int asiento, borde;
+    public float nada;
+    /** Alto del borde (mismo sistema que alto) y para que lado se corre colgado, -1 a 1. */
+    public double bordeAlto; public float costado;
+    /** Usa algo: come o toma con una mano (0 nada, 1 derecha, 2 izquierda) o se cubre con el escudo (igual). */
+    public int come, escudo;
+    /** Primera persona: 0 a 1. */
+    public float ojos;
+}

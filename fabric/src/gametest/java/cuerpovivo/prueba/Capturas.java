@@ -1,0 +1,137 @@
+package cuerpovivo.prueba;
+
+import cuerpovivo.*;
+import cuerpovivo.cliente.*;
+import cuerpovivo.nucleo.Acciones;
+import cuerpovivo.nucleo.Datos;
+import net.minecraft.core.BlockPos;
+import java.util.function.BooleanSupplier;
+import java.util.function.Function;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.*;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Options;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+
+/** Hace todos los movimientos en el juego de verdad, controla que anden y saca fotos. */
+@SuppressWarnings("UnstableApiUsage")
+public final class Capturas implements FabricClientGameTest {
+    private ClientGameTestContext c;
+    private TestSingleplayerContext w;
+    private int mal;
+
+    @Override public void runTest(ClientGameTestContext c) {
+        this.c = c; c.getInput().resizeWindow(1280, 720);
+        try (TestSingleplayerContext w = c.worldBuilder().create()) {
+            this.w = w; w.getConnection().waitForChunksRender();
+            for (String s : new String[]{"/gamerule spawn_mobs false", "/gamerule show_advancement_messages false", "/gamerule send_command_feedback false", "/difficulty normal", "/time set 2500", "/weather clear 1000000", "/gamemode survival @p"}) cmd(s);
+            c.runOnClient(m -> m.options.renderDistance().set(8)); espera(40);
+            primera(); pasos(); golpes(); bloques(); cubrirse(); trepar(); varios();
+            System.err.println("[Vivo] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal + " controles");
+        }
+    }
+
+    // ---- primera persona: el cuerpo y la mano
+    private void primera() {
+        ir(0, 0); vista(CameraType.FIRST_PERSON); mirar(0, 0); espera(10); foto("01-ojos-0"); for (int a : new int[]{30, 50, 70, 90}) { mirar(0, a); espera(8); foto("01-ojos-" + a); }
+        ok("dibuja el cuerpo en primera persona", c.computeOnClient(m -> Primera.veces > 0));
+        c.getInput().pressKey(Cliente.verCuerpo); espera(4); int n = c.computeOnClient(m -> Primera.veces); espera(5); ok("la tecla B lo saca", c.computeOnClient(m -> Primera.veces) == n); foto("01-sin-cuerpo"); c.getInput().pressKey(Cliente.verCuerpo); espera(4); ok("y lo vuelve a poner", c.computeOnClient(m -> Primera.veces) > n);
+        equipo(true); espera(5); mirar(0, 65); espera(6); foto("02-ojos-armadura"); mirar(0, 40); espera(5); foto("02-ojos-armadura-40"); equipo(false);
+        mirar(0, 60); mantener(o -> o.keyUp); espera(12); for (int k = 0; k < 4; k++) { foto("03-ojos-camina-" + k); espera(2); } mantener(o -> o.keySprint); espera(14); for (int k = 0; k < 4; k++) { foto("04-ojos-corre-" + k); espera(2); } mirar(0, 5); espera(6); for (int k = 0; k < 6; k++) { foto("05-1p-corre-" + k); espera(1); } mirar(0, 60); espera(5); tecla(o -> o.keyJump, 2); espera(3); foto("06-ojos-salta-a"); espera(4); foto("06-ojos-salta-b"); espera(6); soltar(o -> o.keySprint); soltar(o -> o.keyUp); espera(10);
+        mantener(o -> o.keyShift); espera(14); foto("07-ojos-agachado"); mirar(0, 85); espera(5); foto("07-ojos-agachado-85"); soltar(o -> o.keyShift); espera(10);
+        mirar(0, 3); espera(10); foto("10-1p-mano"); for (int g = 0; g < 3; g++) { tecla(o -> o.keyAttack, 0); for (int k = 0; k < 6; k++) { espera(1); foto("11-1p-punio-" + g + "-" + k); } espera(4); } espera(20);
+        mano("diamond_sword"); espera(20); foto("12-1p-espada"); for (int g = 0; g < 3; g++) { tecla(o -> o.keyAttack, 0); for (int k = 0; k < 7; k++) { espera(1); foto("13-1p-tajo-" + g + "-" + k); } espera(3); } espera(20);
+        c.getInput().holdKey(Cliente.cubrirse); espera(14); foto("14-1p-cubre-espada"); mano("air"); espera(16); foto("14-1p-cubre"); mirar(0, 55); espera(5); foto("14-ojos-cubre"); mirar(0, 3); c.getInput().releaseKey(Cliente.cubrirse); mano("diamond_sword"); espera(14); mantener(o -> o.keyUp); mantener(o -> o.keySprint); espera(14); for (int k = 0; k < 4; k++) { foto("15-1p-corre-espada-" + k); espera(2); } mirar(0, 60); espera(4); foto("15-ojos-corre-espada"); soltar(o -> o.keyUp); soltar(o -> o.keySprint); espera(15);
+        ir(40, 0); cmd("/fill 38 -60 2 42 -57 2 stone"); mano("iron_pickaxe"); mirar(0, 10); espera(15); cmd("/effect give @p mining_fatigue 60 2 true"); mantener(o -> o.keyAttack); espera(12); for (int k = 0; k < 10; k++) { foto("16-1p-pica-" + k); espera(1); } soltar(o -> o.keyAttack); mano("air"); espera(15); mantener(o -> o.keyAttack); espera(12); for (int k = 0; k < 6; k++) { foto("17-1p-pica-mano-" + k); espera(1); } soltar(o -> o.keyAttack); espera(12);
+        mano("grass_block 9"); mirar(0, 30); espera(15); tecla(o -> o.keyUse, 0); for (int k = 0; k < 5; k++) { espera(1); foto("18-1p-pone-" + k); } cmd("/effect clear @p"); mano("filled_map"); espera(15); foto("19-1p-mapa"); mano("air"); espera(5);
+        cmd("/item replace entity @p weapon.offhand with shield"); mano("iron_sword"); espera(12); foto("19-1p-escudo-quieto"); mantener(o -> o.keyUse); espera(12); foto("19-1p-escudo"); soltar(o -> o.keyUse); cmd("/clear @p"); espera(10);
+    }
+    // ---- tercera persona
+    private void pasos() {
+        ir(80, 0); vista(CameraType.THIRD_PERSON_BACK); espera(10); orbita(35, 8, "20-parado"); ok("anima el cuerpo", c.computeOnClient(m -> Dibujo.veces > 0));
+        mantener(o -> o.keyUp); espera(14); for (int k = 0; k < 5; k++) { orbita(80, 5, "21-camina-" + k); espera(2); } mantener(o -> o.keySprint); espera(14); for (int k = 0; k < 6; k++) { orbita(80, 5, "22-corre-" + k); espera(1); } orbita(20, 5, "22-corre-frente"); orbita(160, 10, "22-corre-atras"); ok("corre", c.computeOnClient(m -> m.player.isSprinting()) && borde(Datos.LIBRE));
+        tecla(o -> o.keyJump, 3); orbita(80, 5, "23-salta-a"); espera(4); orbita(80, 5, "23-salta-b"); espera(3); orbita(80, 5, "23-salta-c"); espera(8); soltar(o -> o.keySprint); soltar(o -> o.keyUp); espera(12);
+        mantener(o -> o.keyLeft); espera(12); orbita(0, 5, "24-de-costado"); soltar(o -> o.keyLeft); equipo(true); espera(8); orbita(35, 8, "25-armadura"); mantener(o -> o.keyShift); espera(16); orbita(60, 5, "26-agachado-armadura"); equipo(false); espera(3); orbita(80, 5, "26-agachado"); mantener(o -> o.keyUp); espera(12); for (int k = 0; k < 3; k++) { orbita(80, 5, "27-agachado-camina-" + k); espera(4); } soltar(o -> o.keyUp); soltar(o -> o.keyShift); espera(12);
+        cmd("/tp @p ~ ~14 ~"); espera(16); orbita(30, 5, "28-cae"); cmd("/effect give @p resistance 5 5 true"); hasta(5, () -> c.computeOnClient(m -> m.player.onGround())); espera(2); orbita(60, 5, "28-cae-piso"); espera(20);
+    }
+    private void golpes() {
+        ir(100, 0); for (int g = 0; g < 3; g++) serie("30-punio-" + g); espera(30); mano("diamond_sword"); espera(12); for (int g = 0; g < 3; g++) serie("31-espada-" + g); espera(30); mano("iron_axe"); espera(12); serie("32-hacha-0"); serie("32-hacha-1"); espera(30); mano("air");
+        ok("no queda ningun gesto colgado", !gesto());
+    }
+    private void serie(String n) { tecla(o -> o.keyAttack, 0); espera(1); ok(n + " mueve el brazo", gesto()); for (int k = 0; k < 6; k++) { if (k > 0 && k < 5) orbita(40, 5, n + "-" + k); espera(1); } espera(4); }
+    private boolean gesto() { return c.computeOnClient(m -> { for (var g : Cliente.de(m.player).animo.gestos) if (g.cual != 0) return true; return false; }); }
+    private boolean trabaja() { return c.computeOnClient(m -> Cliente.de(m.player).animo.trabajando()); }
+    private void bloques() {
+        ir(200, 0); cmd("/fill 198 -60 2 202 -58 2 stone"); espera(5); mano("diamond_pickaxe"); mirar(0, 25); espera(10); cmd("/effect give @p mining_fatigue 60 1 true"); mantener(o -> o.keyAttack); espera(8); for (int k = 0; k < 6; k++) { orbita(60, 5, "40-pica-" + k); espera(2); } ok("esta picando", trabaja()); cmd("/effect clear @p");
+        ok("rompe el bloque", hasta(6, () -> s(v -> { for (var b : BlockPos.betweenClosed(200, -60, 2, 200, -58, 2)) if (v.overworld().getBlockState(b).isAir()) return true; return false; }))); soltar(o -> o.keyAttack); espera(20); ok("deja de picar", !trabaja());
+        ir(220, 0); mano("diamond_shovel"); mirar(0, 60); espera(10); mantener(o -> o.keyAttack); espera(5); orbita(60, 5, "41-pala"); soltar(o -> o.keyAttack); espera(20); mano("air"); espera(8);
+        ir(240, 0); mano("oak_planks 1"); mirar(0, 40); espera(12); tecla(o -> o.keyUse, 1); orbita(60, 5, "42-pone-a"); espera(1); orbita(60, 5, "42-pone-b"); ok("gesto de poner", c.computeOnClient(m -> Cliente.de(m.player).animo.gestos[0].cual == Acciones.PONER)); espera(1); orbita(60, 5, "42-pone-c"); ok("pone el bloque", s(v -> { for (var b : BlockPos.betweenClosed(238, -60, 0, 243, -58, 4)) if (!v.overworld().getBlockState(b).isAir()) return true; return false; })); mano("air"); espera(10);
+        ir(250, 0); mano("snowball 3"); mirar(0, 0); espera(12); tecla(o -> o.keyUse, 1); orbita(60, 5, "43-lanza-a"); espera(2); orbita(60, 5, "43-lanza-b"); ok("gesto de lanzar", c.computeOnClient(m -> Cliente.de(m.player).animo.gestos[0].cual == Acciones.LANZAR)); espera(12);
+        ir(260, 0); mano("bread 3"); cmd("/effect give @p hunger 3 100 true"); espera(50); mantener(o -> o.keyUse); espera(12); orbita(30, 5, "44-come"); soltar(o -> o.keyUse); mano("bow"); cmd("/give @p arrow 5"); espera(10); mantener(o -> o.keyUse); espera(18); orbita(40, 5, "45-arco"); soltar(o -> o.keyUse); espera(10); cmd("/clear @p"); espera(5);
+        cmd("/item replace entity @p weapon.offhand with shield"); mano("iron_sword"); espera(12); mantener(o -> o.keyUse); espera(12); orbita(30, 5, "46-escudo"); soltar(o -> o.keyUse); cmd("/clear @p"); espera(10);
+    }
+    private float danio(boolean cubre, double lejos) {
+        cmd("/effect give @p instant_health 1 5 true"); espera(25); if (cubre) { c.getInput().holdKey(Cliente.cubrirse); espera(12); }
+        float a = s(v -> { ServerPlayer p = j(v); p.setHealth(20); var z = new net.minecraft.world.entity.monster.zombie.Husk(net.minecraft.world.entity.EntityTypes.HUSK, v.overworld()); double r = Math.toRadians(p.getYRot()); z.setPos(p.getX() - Math.sin(r) * lejos, p.getY(), p.getZ() + Math.cos(r) * lejos); p.hurtServer(v.overworld(), v.overworld().damageSources().mobAttack(z), 8); return 20 - p.getHealth(); });
+        espera(2); if (cubre) { orbita(30, 5, "51-aguanta-" + (lejos > 0 ? "frente" : "atras")); c.getInput().releaseKey(Cliente.cubrirse); } espera(20); return a;
+    }
+    private void cubrirse() {
+        ir(300, 0); c.getInput().holdKey(Cliente.cubrirse); espera(12); ok("se cubre", c.computeOnClient(m -> Cliente.cubierto())); orbita(30, 5, "50-cubre"); orbita(90, 5, "50-cubre-costado");
+        double z = c.computeOnClient(m -> m.player.getZ()); mantener(o -> o.keyUp); espera(20); double v = (c.computeOnClient(m -> m.player.getZ()) - z) / 20; ok("cubierto camina despacio: " + v, v > .03 && v < .14); soltar(o -> o.keyUp); mano("iron_sword"); espera(5); tecla(o -> o.keyAttack, 1); ok("cubierto no pega", !gesto()); mano("air"); c.getInput().releaseKey(Cliente.cubrirse); espera(15); ok("se descubre", !c.computeOnClient(m -> Cliente.cubierto()));
+        float sin = danio(false, 2), con = danio(true, 2), atras = danio(true, -2); ok("cubrirse frena la mitad: " + sin + " -> " + con, sin > 5 && Math.abs(con - sin / 2) < .3); ok("de atras no frena: " + atras, Math.abs(atras - sin) < .3); ok("llega el aviso del servidor", c.computeOnClient(m -> Cliente.avisos > 0));
+    }
+    private void agarrarse(int x, int alto) { ir(x, 0); cmd("/fill " + (x - 2) + " -60 2 " + (x + 2) + " " + (-61 + alto) + " 6 stone_bricks"); espera(5); mantener(o -> o.keyUp); espera(8); mantener(o -> o.keyJump); boolean g = hasta(3, () -> borde(Datos.CUELGA)); soltar(o -> o.keyJump); soltar(o -> o.keyUp); ok("se agarra del borde de " + alto, g); }
+    private void trepar() {
+        for (int alto = 2; alto <= 3; alto++) {
+            int x = 400 + alto * 20; vista(CameraType.THIRD_PERSON_BACK); agarrarse(x, alto); espera(12); ok("se queda colgado", borde(Datos.CUELGA)); orbita(150, 8, "60-cuelga-" + alto); orbita(90, 8, "60-cuelga-costado-" + alto); vista(CameraType.FIRST_PERSON); espera(15); foto("60-1p-cuelga-" + alto); mirar(0, 60); espera(4); foto("60-ojos-cuelga-" + alto); mirar(0, 5); vista(CameraType.THIRD_PERSON_BACK);
+            double lx = c.computeOnClient(m -> m.player.getX()); mantener(o -> o.keyLeft); espera(8); orbita(150, 8, "61-de-costado-" + alto); espera(7); soltar(o -> o.keyLeft); double lx2 = c.computeOnClient(m -> m.player.getX()); ok("se mueve de costado: " + (lx2 - lx), lx2 - lx > .4); mantener(o -> o.keyLeft); espera(60); soltar(o -> o.keyLeft); ok("no se pasa de la punta", borde(Datos.CUELGA)); if (alto == 3) { espera(100); ok("aguanta colgado", borde(Datos.CUELGA)); }
+            boolean ojos = alto == 2; if (ojos) vista(CameraType.FIRST_PERSON); tecla(o -> o.keyJump, 1); for (int k = 0; k < 7; k++) { if (ojos) foto("62-1p-trepa-" + k); else orbita(120, 8, "62-trepa-" + k); espera(2); } vista(CameraType.THIRD_PERSON_BACK);
+            ok("sube al borde de " + alto, hasta(3, () -> borde(Datos.LIBRE) && c.computeOnClient(m -> m.player.onGround())) && y() > -60 + alto - .05); espera(10); ok("no se cae", y() > -60 + alto - .05);
+        }
+        ir(480, 0); cmd("/fill 478 -60 2 482 -58 6 stone_bricks"); espera(5); mantener(o -> o.keyUp); espera(8); mantener(o -> o.keyJump); hasta(3, () -> borde(Datos.CUELGA)); ok("con W y espacio apretados sube de corrido", hasta(4, () -> c.computeOnClient(m -> m.player.onGround()) && y() > -57.05)); soltar(o -> o.keyJump); soltar(o -> o.keyUp); espera(10);
+        agarrarse(500, 3); espera(5); tecla(o -> o.keyShift, 3); ok("con Shift se suelta", borde(Datos.LIBRE)); espera(15); ok("cae al piso", y() < -59.9);
+        agarrarse(510, 3); espera(5); mirar(180, 0); espera(3); tecla(o -> o.keyJump, 1); espera(3); ok("de espaldas se tira para atras", borde(Datos.LIBRE)); espera(20);
+        ir(520, 0); cmd("/fill 518 -60 2 522 -58 6 stone_bricks"); cmd("/fill 518 -56 0 522 -56 6 stone_bricks"); espera(5); mantener(o -> o.keyUp); espera(8); mantener(o -> o.keyJump); espera(25); soltar(o -> o.keyJump); soltar(o -> o.keyUp); ok("sin lugar arriba no se agarra", borde(Datos.LIBRE) && y() < -57.5); espera(15);
+        ir(540, 0); cmd("/fill 538 -60 2 542 -60 6 stone_bricks"); espera(5); mantener(o -> o.keyUp); espera(8); tecla(o -> o.keyJump, 4); espera(12); soltar(o -> o.keyUp); ok("un bloque lo salta normal", y() > -59.05 && borde(Datos.LIBRE)); espera(5);
+        agarrarse(560, 3); espera(5); cmd("/fill 558 -60 2 562 -58 6 air"); espera(4); ok("si rompen el borde se suelta", borde(Datos.LIBRE)); espera(20);
+    }
+    private void varios() {
+        ir(700, 0); cmd("/fill 700 -60 2 700 -52 2 stone"); cmd("/fill 700 -60 1 700 -53 1 ladder[facing=north]"); espera(5); mirar(0, 0); mantener(o -> o.keyUp); espera(16); for (int k = 0; k < 3; k++) { orbita(150, 5, "70-escalera-" + k); espera(4); } soltar(o -> o.keyUp); espera(5);
+        ir(720, 0); cmd("/fill 716 -64 -4 724 -61 4 water"); cmd("/tp @p 720.5 -62 0.5"); espera(20); mantener(o -> o.keyJump); espera(20); orbita(40, 5, "71-agua"); soltar(o -> o.keyJump); mantener(o -> o.keySprint); mantener(o -> o.keyUp); espera(3); mirar(0, 10); espera(12); orbita(90, 5, "72-nada"); soltar(o -> o.keyUp); soltar(o -> o.keySprint); espera(5);
+        ir(740, 0); cmd("/summon minecart 744.5 -60 0.5"); espera(5); s(v -> { for (var e : v.overworld().getAllEntities()) if (e.getType().toString().contains("minecart")) { j(v).startRiding(e, true, true); return 1; } return 0; }); espera(15); orbita(60, 5, "73-sentado"); vista(CameraType.FIRST_PERSON); mirar(0, 50); espera(5); foto("73-ojos-sentado"); vista(CameraType.THIRD_PERSON_BACK); tecla(o -> o.keyShift, 4); espera(10); cmd("/kill @e[type=!player]");
+        ir(750, 0); cmd("/summon mannequin 750.5 -60 3.5 {Rotation:[150f,0f]}"); vista(CameraType.FIRST_PERSON); espera(15); foto("74-maniqui"); int id = s(v -> { for (var e : v.overworld().getAllEntities()) if (e.getType().toString().contains("mannequin")) return e.getId(); return -1; });
+        c.runOnClient(m -> Cliente.recibir(new HaceOtro(id, new Hace(Hace.CUBRE, 1, 0, 0, 0)))); espera(12); foto("74-otro-cubre"); c.runOnClient(m -> { Cliente.recibir(new HaceOtro(id, new Hace(Hace.CUBRE, 0, 0, 0, 0))); Cliente.recibir(new HaceOtro(id, new Hace(Hace.GESTO, Acciones.DIRECTO, 0, 0, 0))); }); espera(3); foto("74-otro-pega"); cmd("/kill @e[type=!player]");
+        vista(CameraType.THIRD_PERSON_BACK); cmd("/gamemode creative @p"); ir(760, 0); espera(10); tecla(o -> o.keyJump, 2); espera(2); tecla(o -> o.keyJump, 2); espera(5); ok("en creativo se puede volar", c.computeOnClient(m -> m.player.getAbilities().flying)); mantener(o -> o.keyUp); espera(15); orbita(80, 5, "75-vuela"); soltar(o -> o.keyUp); cmd("/gamemode survival @p"); espera(20);
+        ir(780, 0); vista(CameraType.FIRST_PERSON); c.getInput().pressKey(o -> o.keyInventory); espera(10); foto("76-inventario"); c.getInput().pressKey(o -> o.keyInventory); espera(5);
+        cmd("/setblock 780 -60 2 red_bed[part=foot,facing=south]"); cmd("/setblock 780 -60 3 red_bed[part=head,facing=south]"); cmd("/time set 14000"); espera(5); s(v -> { j(v).startSleeping(new BlockPos(780, -60, 2)); return 0; }); espera(10); vista(CameraType.THIRD_PERSON_BACK); foto("77-duerme"); ok("duerme", c.computeOnClient(m -> m.player.isSleeping())); cmd("/time set 2500"); c.runOnClient(m -> m.gui.setScreen(null)); s(v -> { j(v).stopSleeping(); return 0; }); espera(10);
+        vista(CameraType.FIRST_PERSON); cmd("/kill @p"); espera(8); c.runOnClient(m -> m.player.respawn()); espera(30); ok("revive bien", c.computeOnClient(m -> m.player.isAlive()));
+    }
+
+    // ---- ayudantes
+    private void ir(int x, int z) { cmd("/tp @p " + x + ".5 -60 " + z + ".5 0 5"); espera(25); }
+    private void mirar(float g, float x) { c.runOnClient(m -> { m.player.setYRot(g); m.player.setXRot(x); }); }
+    private boolean borde(int q) { return c.computeOnClient(m -> Trepar.estado == q); }
+    private double y() { return c.computeOnClient(m -> m.player.getY()); }
+    private void mano(String i) { cmd("/item replace entity @p weapon.mainhand with " + i); }
+    private void equipo(boolean si) { String[] a = {"head", "helmet", "chest", "chestplate", "legs", "leggings", "feet", "boots"}; for (int k = 0; k < 8; k += 2) cmd("/item replace entity @p armor." + a[k] + " with " + (si ? "diamond_" + a[k + 1] : "air")); }
+    private void mantener(Function<Options, KeyMapping> f) { c.getInput().holdKey(f::apply); }
+    private void soltar(Function<Options, KeyMapping> f) { c.getInput().releaseKey(f::apply); }
+    private void tecla(Function<Options, KeyMapping> f, int t) { if (t == 0) { c.getInput().pressKey(f::apply); return; } mantener(f); espera(t); soltar(f); }
+    private void vista(CameraType t) { c.runOnClient(m -> m.options.setCameraType(t)); }
+    /** Foto alrededor del jugador (0 de frente, 180 de atras): gira y acerca solo la camara, sin que pase el tiempo. */
+    private void orbita(float desde, float alto, String n) {
+        float[] v = new float[4]; double[] lejos = new double[1];
+        c.runOnClient(m -> { var p = m.player; v[0] = p.getYRot(); v[1] = p.getXRot(); v[2] = p.yRotO; v[3] = p.xRotO; float g = (Trepar.agarrado() ? Trepar.pared.toYRot() : p.yBodyRot) + desde + 180; p.setYRot(g); p.yRotO = g; p.setXRot(alto); p.xRotO = alto; m.options.setCameraType(CameraType.THIRD_PERSON_BACK); m.gui.hud.toggle(); var a = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE); lejos[0] = a.getBaseValue(); a.setBaseValue(2.6); });
+        foto(n); c.runOnClient(m -> { var p = m.player; p.setYRot(v[0]); p.setXRot(v[1]); p.yRotO = v[2]; p.xRotO = v[3]; m.gui.hud.toggle(); p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE).setBaseValue(lejos[0]); });
+    }
+    private void espera(int t) { c.waitTicks(t); }
+    private ServerPlayer j(MinecraftServer v) { return v.getPlayerList().getPlayers().get(0); }
+    private <T> T s(Function<MinecraftServer, T> f) { return w.getServer().computeOnServer(f::apply); }
+    private boolean hasta(double seg, BooleanSupplier b) { for (int n = 0; n < seg * 20; n++) { if (b.getAsBoolean()) return true; c.waitTicks(1); } return b.getAsBoolean(); }
+    private void ok(String que, boolean v) { System.err.println("[Vivo] " + (v ? "BIEN  " : "MAL   ") + que); if (!v) { mal++; if (mal < 20) foto("mal-" + mal); } }
+    private void foto(String n) { c.takeScreenshot(n); }
+    private void cmd(String s) { try { w.getServer().runCommand(s); } catch (RuntimeException | AssertionError e) { System.err.println("[Vivo] comando rechazado: " + s + " -> " + e.getMessage()); } }
+}

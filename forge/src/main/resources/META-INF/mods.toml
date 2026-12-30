@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="cuerpo_vivo"
+version="${version}"
+displayName="Cuerpo Vivo"
+logoFile="assets/cuerpo_vivo/icon.png"
+authors="val_313"
+description='''Movimiento nuevo y fluido: caminar, correr, agacharse, saltar, pegar, cubrirse, poner y romper bloques y trepar bordes. Tambien se ve el cuerpo en primera persona.'''
+
+[[mixins]]
+config="cuerpo_vivo.mixins.json"
+
+[[dependencies.cuerpo_vivo]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cuerpo_vivo]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"
