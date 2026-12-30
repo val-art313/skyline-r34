@@ -105,8 +105,9 @@ public final class Animador {
         float re = suave(dz, .05F, .5F); // para atras es la misma caminata pasada al reves
         Clips.sumar(Clips.CAMINA_1, paso, camina * (1 - con) * (1 - re), d.zurdo, g); Clips.sumar(Clips.CAMINA_2, paso, camina * con * (1 - re), d.zurdo, g);
         Clips.sumar(Clips.CAMINA_1, -paso, camina * (1 - con) * re, d.zurdo, g); Clips.sumar(Clips.CAMINA_2, -paso, camina * con * re, d.zurdo, g); Clips.sumar(Clips.CORRE_2, paso, m * r, d.zurdo, g);
-        if (r * m > .001F && con < .999F) { // al correr con la mano vacia los dos brazos hacen lo mismo que el libre, media vuelta despues
-            Cuadro b = otro.limpiar(); Clips.sumar(Clips.CORRE_2, paso + .5F, 1, !d.zurdo, b); int i = BRAZO + (d.zurdo ? 1 : 0) * POR_BRAZO; Cuadro a = tercero.limpiar(); Clips.sumar(Clips.CORRE_2, paso, 1, d.zurdo, a); for (int j = 0; j < 6; j++) v[i + j] += (b.v[i + j] - a.v[i + j]) * m * r * (1 - con);
+        if (r * m > .001F) { // al correr los brazos van uno y uno: el de la mano principal hace lo mismo que el libre, media vuelta despues
+            Cuadro b = otro.limpiar(); Clips.sumar(Clips.CORRE_2, paso, 1, !d.zurdo, b); // el espejo ya trae la media vuelta
+             int i = BRAZO + (d.zurdo ? 1 : 0) * POR_BRAZO; Cuadro a = tercero.limpiar(); Clips.sumar(Clips.CORRE_2, paso, 1, d.zurdo, a); for (int j = 0; j < 6; j++) v[i + j] += (b.v[i + j] - a.v[i + j]) * m * r;
         }
         float lado = Math.abs(dx);
         for (int s = 0; s < 2; s++) {

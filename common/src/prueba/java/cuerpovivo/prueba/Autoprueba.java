@@ -11,7 +11,7 @@ import net.minecraft.world.entity.monster.zombie.Husk;
 
 /** Prueba corta para NeoForge y Forge. No va en el mod. */
 public final class Autoprueba {
-    private static int t, mal, veces; private static float quito; private static boolean colgo; private static double alto = -99;
+    private static int t, mal, veces; private static float quito; private static boolean colgo, acepto; private static double alto = -99;
     private static void ok(String que, boolean v) { System.out.println("[Vivo] " + (v ? "BIEN  " : "MAL   ") + que); if (!v) mal++; }
     private static void cmd(Minecraft m, String s) { IntegratedServer v = m.getSingleplayerServer(); v.execute(() -> v.getCommands().performPrefixedCommand(v.createCommandSourceStack(), s)); }
     private static void golpe(Minecraft m) {
@@ -19,7 +19,7 @@ public final class Autoprueba {
         v.execute(() -> { ServerPlayer p = v.getPlayerList().getPlayers().get(0); p.setHealth(20); Husk z = new Husk(EntityTypes.HUSK, v.overworld()); double r = Math.toRadians(p.getYRot()); z.setPos(p.getX() - Math.sin(r) * 2, p.getY(), p.getZ() + Math.cos(r) * 2); p.hurtServer(v.overworld(), v.overworld().damageSources().mobAttack(z), 8); quito = 20 - p.getHealth(); });
     }
     public static void tick(Minecraft m) {
-        if (m.level == null && m.gui.screen() != null) for (var k : java.util.List.copyOf(m.gui.screen().children())) if (k instanceof net.minecraft.client.gui.components.AbstractButton q && q.getMessage().getString().startsWith("I Know")) { q.onPress(null); return; }
+        if (!acepto && m.level == null && m.gui.screen() != null) for (var k : java.util.List.copyOf(m.gui.screen().children())) if (k instanceof net.minecraft.client.gui.components.AbstractButton q && q.getMessage().getString().startsWith("I Know")) { acepto = true; q.onPress(null); return; }
         if (m.player == null || m.level == null || m.getSingleplayerServer() == null) return;
         t++; if (Trepar.estado == Datos.CUELGA) colgo = true; if (m.player.onGround()) alto = Math.max(alto, m.player.getY());
         switch (t) {
