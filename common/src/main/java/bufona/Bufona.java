@@ -28,7 +28,7 @@ public final class Bufona {
     public static void recibir(Orden o, ServerPlayer p) {
         if (p == null || !p.isAlive() || p.isSpectator()) return; Companera c = Companera.de(p); if (c == null) { p.sendOverlayMessage(Component.translatable("amiga_bufona.falta")); return; }
         if (o.que() == Orden.MODELO) { c.cambiar(p); p.sendOverlayMessage(Component.translatable("amiga_bufona.ahora_es", Component.translatable("amiga_bufona.modelo." + c.modelo().id))); }
-        else if (o.que() == Orden.GATA) { if (!c.modelo().gata) p.sendOverlayMessage(Component.translatable("amiga_bufona.solo_gata")); else p.sendOverlayMessage(Component.translatable(c.gatear(p) ? "amiga_bufona.cuatro_patas" : "amiga_bufona.dos_patas")); }
+        else if (o.que() == Orden.GATA) { p.sendOverlayMessage(Component.translatable(c.gatear(p) ? "amiga_bufona.cuatro_patas" : "amiga_bufona.dos_patas")); }
     }
     public static Identifier id(String r) { return Identifier.fromNamespaceAndPath(ID, r); }
     public static Item crearItem() { return new CascabelItem(new Item.Properties().setId(ITEM_KEY).stacksTo(1).rarity(Rarity.RARE)); }

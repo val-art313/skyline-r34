@@ -6,7 +6,7 @@ Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te 
 - **Clic derecho:** la llama. **Agachado + clic derecho:** la despide. **Agachado + clic derecho en una cama:** se sienta en esa.
 - **Quedate quieto 3 segundos cerca de una cama** y va sola. Si te alejás, te sigue.
 - **Clic derecho sobre ella:** te espera sentada en el piso, o te vuelve a seguir.
-- **Tecla K:** Nicole camina en cuatro patas, como una gata. Otra vez K y se para.
+- **Tecla K:** camina en cuatro patas, como un gato. Lo hacen todos los personajes. Otra vez K y se para.
 - **Tecla I:** cambia de personaje: Nicole, Pomni, Pomni grande, Fredbear, Nami, Isabelle y vuelve a empezar. Queda guardado en el cascabel.
 - Las dos teclas se cambian en Opciones > Controles.
 - Nicole mide 2,5 bloques; las demas, 3 (la primera Pomni, 1,9). Se agacha para pasar por puertas y pasillos de 2.

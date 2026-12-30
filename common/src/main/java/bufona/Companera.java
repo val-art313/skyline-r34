@@ -73,15 +73,15 @@ public class Companera extends PathfinderMob {
     public static Companera asegurar(ServerPlayer p) {
         if (!p.isAlive() || p.isSpectator()) return null; Companera c = de(p); if (c != null) return c;
         ServerLevel n = p.level(); c = new Companera(Bufona.companera.get(), n); Vec3 v = c.lugar(p); if (v == null) return null;
-        c.duenio = p.getUUID(); c.entityData.set(MODELO, Math.floorMod(CascabelItem.dato(p, "modelo"), Modelo.CUANTOS)); c.entityData.set(GATA, c.modelo().gata && CascabelItem.dato(p, "gata") == 1); c.ancla = p.position(); c.snapTo(v.x, v.y, v.z, hacia(v, p.position()), 0); c.setYBodyRot(c.getYRot()); c.setYHeadRot(c.getYRot()); if (!n.addFreshEntity(c)) return null;
+        c.duenio = p.getUUID(); c.entityData.set(MODELO, Math.floorMod(CascabelItem.dato(p, "modelo"), Modelo.CUANTOS)); c.entityData.set(GATA, CascabelItem.dato(p, "gata") == 1); c.ancla = p.position(); c.snapTo(v.x, v.y, v.z, hacia(v, p.position()), 0); c.setYBodyRot(c.getYRot()); c.setYHeadRot(c.getYRot()); if (!n.addFreshEntity(c)) return null;
         TODAS.put(p.getUUID(), c); c.humo(); n.broadcastEntityEvent(c, SALUDA); return c;
     }
     public ServerPlayer duenio() { return duenio != null && level() instanceof ServerLevel n && n.getPlayerByUUID(duenio) instanceof ServerPlayer p ? p : null; }
     public boolean esDe(Entity e) { return e != null && e.getUUID().equals(duenio); }
     public int modo() { return entityData.get(MODO); } public float giro() { return entityData.get(GIRO); }
-    public Modelo modelo() { return Modelo.de(entityData.get(MODELO)); } public int numero() { return entityData.get(MODELO); } public boolean gata() { return entityData.get(GATA) && modelo().gata; }
+    public Modelo modelo() { return Modelo.de(entityData.get(MODELO)); } public int numero() { return entityData.get(MODELO); } public boolean gata() { return entityData.get(GATA); }
     /** El personaje que sigue; despues del ultimo vuelve el primero. */
-    public void cambiar(ServerPlayer p) { int m = (numero() + 1) % Modelo.CUANTOS; entityData.set(MODELO, m); entityData.set(GATA, false); CascabelItem.guardar(p, m, false); humo(); }
+    public void cambiar(ServerPlayer p) { int m = (numero() + 1) % Modelo.CUANTOS; entityData.set(MODELO, m); CascabelItem.guardar(p, m, gata()); humo(); }
     /** Se pone en cuatro patas o se para. Devuelve si quedo en cuatro patas. */
     public boolean gatear(ServerPlayer p) { boolean g = !gata(); entityData.set(GATA, g); CascabelItem.guardar(p, numero(), g); return g; }
     public boolean enCama() { return sentada; } public boolean espera() { return espera; }
@@ -121,7 +121,7 @@ public class Companera extends PathfinderMob {
         seguir(p, d); if (d < 10) mirar(p);
         if (descanso == 0 && quieto > QUIETO && tickCount % BUSCA == 0 && !p.isPassenger()) buscarCama(p);
     }
-    private void mirar(Entity e) { getLookControl().setLookAt(e.getX(), e.getEyeY() - (gata() ? -.65 : (modelo().alto - 1.9) * .73), e.getZ(), 20, 30); /* sus ojos no quedan a la altura de la caja */ }
+    private void mirar(Entity e) { getLookControl().setLookAt(e.getX(), e.getEyeY() - (gata() ? modelo().alto * .42 - 1.7 : (modelo().alto - 1.9) * .73), e.getZ(), 20, 30); /* sus ojos no quedan a la altura de la caja */ }
     private void seguir(ServerPlayer p, double d) {
         Vec3 paso = p.position().subtract(antes); antes = p.position(); if (paso.lengthSqr() > 1) paso = Vec3.ZERO; anda = anda.scale(.7).add(paso.x * .3, 0, paso.z * .3); boolean corre = anda.lengthSqr() > .015;
         if (d < 3 && !corre) { getNavigation().stop(); trabada = 0; marca = null; return; }

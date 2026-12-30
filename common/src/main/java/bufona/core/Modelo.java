@@ -5,16 +5,23 @@ public final class Modelo {
     public final String id; /** Alto en bloques. */ public final float alto; /** Bloques por unidad del modelo. */ public final float escala;
     /** Altura del giro de la cadera, y de ahi a lo que toca el colchon. */ final float cadera, asiento; /** De la cadera a la rodilla y de la rodilla a la suela. */ final float muslo, pierna;
     /** Cuanto bajan los brazos para quedar al costado. */ final float brazo; /** Agachada: muslo, rodilla y torso. */ final float dobla, rodilla, torso; /** Cuanto acompania el pie a la pierna sentada. */ final float pie; /** Tiene cola; si no, ese hueso es el pelo. */ final boolean cola;
-    /** La primera, mas baja que las demas: sentada le cuelgan los pies. */ final boolean chica; /** Sabe caminar en cuatro patas. */ public final boolean gata;
-    private Modelo(String id, float alto, float escala, float cadera, float asiento, float muslo, float pierna, float brazo, float dobla, float rodilla, float torso, float pie, boolean cola, boolean chica, boolean gata) { this.id = id; this.alto = alto; this.escala = escala; this.cadera = cadera; this.asiento = asiento; this.muslo = muslo; this.pierna = pierna; this.brazo = brazo; this.dobla = dobla; this.rodilla = rodilla; this.torso = torso; this.pie = pie; this.cola = cola; this.chica = chica; this.gata = gata; }
+    /** La primera, mas baja que las demas: sentada le cuelgan los pies. */ final boolean chica;
+    /** Para caminar en cuatro patas, alto y fondo (y, z) de cada articulacion: cadera, torso, pecho, hombro; largo del brazo y del antebrazo; muslo, rodilla, tobillo; del tobillo a la punta del pie; y de la munieca a la palma. */ final float[] patas;
+    private Modelo(String id, float alto, float escala, float cadera, float asiento, float muslo, float pierna, float brazo, float dobla, float rodilla, float torso, float pie, boolean cola, boolean chica, float... patas) { this.id = id; this.alto = alto; this.escala = escala; this.cadera = cadera; this.asiento = asiento; this.muslo = muslo; this.pierna = pierna; this.brazo = brazo; this.dobla = dobla; this.rodilla = rodilla; this.torso = torso; this.pie = pie; this.cola = cola; this.chica = chica; this.patas = patas; }
     private static final float GRANDE = 3 / 126.1F;
     private static final Modelo[] TODOS = {
-        new Modelo("nicole", 2.5F, 2.5F / 126.1F, 61, 8.8F, 29, 36.6F, 66, -84, 122, 28, 1, true, false, true),
-        new Modelo("pomni", 1.9F, .0151F, 60.5F, 7.6F, 26, 37, 72, -92, 136, 36, .9F, false, true, false),
-        new Modelo("pomni_grande", 3, GRANDE, 58.5F, 7.6F, 26, 37, 66, -92, 136, 36, .9F, false, false, false),
-        new Modelo("fredbear", 3, GRANDE, 51.4F, 10.5F, 20, 36, 66, -92, 136, 36, .9F, false, false, false),
-        new Modelo("nami", 3, GRANDE, 67.5F, 7.8F, 28, 44, 71, -84, 122, 28, 1, false, false, false),
-        new Modelo("isabelle", 3, GRANDE, 54.5F, 10.8F, 25, 34, 60, -84, 122, 28, 1, true, false, false)};
+        new Modelo("nicole", 2.5F, 2.5F / 126.1F, 61, 8.8F, 29, 36.6F, 66, -84, 122, 28, 1, true, false,
+            62, 0, 70, 3, 78, 4, 82.3F, 3, 17, 12, 61, 0, 32, -1, 8, -5.5F, 8.5F, 4.6F),
+        new Modelo("pomni", 1.9F, .0151F, 60.5F, 7.6F, 26, 37, 72, -92, 136, 36, .9F, false, true,
+            62, 1, 69, 1, 81, 0, 91, -2, 16.5F, 13.5F, 60.5F, 1.2F, 37, 1.2F, 10.5F, -2.8F, 5.6F, 2.4F),
+        new Modelo("pomni_grande", 3, GRANDE, 58.5F, 7.6F, 26, 37, 66, -92, 136, 36, .9F, false, false,
+            60, 0, 66, 1, 74.5F, .5F, 82, -2.2F, 10.9F, 11.5F, 58.5F, 0, 32.5F, 1.2F, 5.5F, -1, 11, 3.8F),
+        new Modelo("fredbear", 3, GRANDE, 51.4F, 10.5F, 20, 36, 66, -92, 136, 36, .9F, false, false,
+            49.9F, -1.9F, 57.3F, .9F, 72.2F, .9F, 82, -.3F, 17.5F, 16.6F, 51.4F, -1.8F, 31.4F, .9F, .7F, -1.7F, 8, 3.4F),
+        new Modelo("nami", 3, GRANDE, 67.5F, 7.8F, 28, 44, 71, -84, 122, 28, 1, false, false,
+            69.2F, 2, 78.2F, 2, 90.1F, 1.5F, 99.4F, -1.5F, 17.7F, 12, 67.7F, 2, 39.6F, 2.4F, 5, -.8F, 9, 2.2F),
+        new Modelo("isabelle", 3, GRANDE, 54.5F, 10.8F, 25, 34, 60, -84, 122, 28, 1, true, false,
+            58.9F, 0, 64.2F, 0, 74.1F, 0, 85.6F, .5F, 14.5F, 15.7F, 54.5F, 0, 29.4F, 0, 3.3F, .1F, 10, 2.8F)};
     public static final int CUANTOS = TODOS.length;
     /** Cualquier numero sirve: da la vuelta. */ public static Modelo de(int i) { return TODOS[Math.floorMod(i, CUANTOS)]; }
 }

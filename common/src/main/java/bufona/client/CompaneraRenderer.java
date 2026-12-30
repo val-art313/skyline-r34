@@ -23,12 +23,12 @@ import org.joml.Matrix4f;
 /** Dobla la malla con los huesos de la pose y la dibuja. */
 public class CompaneraRenderer extends EntityRenderer<Companera, EstadoCompanera> {
     /** La malla de cada personaje, de cerca y de lejos, y su textura. Se leen la primera vez que hacen falta. */
-    private record Dibujo(Cuerpo cerca, Cuerpo lejos, RenderType piel) { }
+    private record Dibujo(Cuerpo cerca, Cuerpo lejos, Cuerpo gataCerca, Cuerpo gataLejos, RenderType piel) { }
     private static final Dibujo[] DIBUJOS = new Dibujo[Modelo.CUANTOS]; private static float[] puntos = new float[0], normales = puntos;
     public CompaneraRenderer(EntityRendererProvider.Context c) { super(c); shadowRadius = .55F; dibujo(0); }
     private static Cuerpo leer(String n) throws IOException { try (InputStream e = CompaneraRenderer.class.getResourceAsStream("/assets/amiga_bufona/malla/" + n + ".bin")) { return e == null ? null : new Cuerpo(e); } }
     private static synchronized Dibujo dibujo(int i) {
-        if (DIBUJOS[i] == null) try { String n = Modelo.de(i).id; Cuerpo c = leer(n), l = leer(n + "_lejos"); if (c == null) throw new IOException(n); DIBUJOS[i] = new Dibujo(c, l == null ? c : l, RenderTypes.entityCutoutCull(Bufona.id("textures/entity/" + n + ".png"))); if (puntos.length < c.p.length) { puntos = new float[c.p.length]; normales = new float[c.p.length]; } } catch (IOException x) { throw new IllegalStateException("falta el modelo de la companera", x); }
+        if (DIBUJOS[i] == null) try { String n = Modelo.de(i).id; Cuerpo c = leer(n), l = leer(n + "_lejos"), g = leer(n + "_gata"), h = leer(n + "_gata_lejos"); if (c == null) throw new IOException(n); DIBUJOS[i] = new Dibujo(c, l == null ? c : l, g == null ? c : g, h != null ? h : l == null ? c : l, RenderTypes.entityCutoutCull(Bufona.id("textures/entity/" + n + ".png"))); int t = Math.max(c.p.length, DIBUJOS[i].gataCerca.p.length); if (puntos.length < t) { puntos = new float[t]; normales = new float[t]; } } catch (IOException x) { throw new IllegalStateException("falta el modelo de la companera", x); }
         return DIBUJOS[i];
     }
     @Override public EstadoCompanera createRenderState() { return new EstadoCompanera(); }
@@ -39,7 +39,7 @@ public class CompaneraRenderer extends EntityRenderer<Companera, EstadoCompanera
         float c = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot); s.cuerpo = d.modo == 0 ? c : Mth.rotLerp(Math.clamp(d.sentada * 2, 0, 1), c, e.giro()); d.giro = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - s.cuerpo); d.mira = e.getXRot(pt);
     }
     @Override public void submit(EstadoCompanera s, PoseStack p, SubmitNodeCollector out, CameraRenderState c) {
-        super.submit(s, p, out, c); Dibujo k = dibujo(s.modelo); Cuerpo z = s.distanceToCameraSq > 26 * 26 ? k.lejos : k.cerca; /* de lejos, menos detalle */ float es = s.d.m.escala; float[] h = Animo.pose(s.d).huesos(z); int luz = s.lightCoords; float baja = 1 - Math.clamp(s.d.sentada, 0, 1);
+        super.submit(s, p, out, c); Dibujo k = dibujo(s.modelo); boolean le = s.distanceToCameraSq > 26 * 26, ga = s.d.gatea > 0; Cuerpo z = ga ? le ? k.gataLejos : k.gataCerca : le ? k.lejos : k.cerca; /* de lejos, menos detalle */ float es = s.d.m.escala; float[] h = Animo.pose(s.d).huesos(z); int luz = s.lightCoords; float baja = 1 - Math.clamp(s.d.sentada, 0, 1);
         p.pushPose(); p.mulPose(new Matrix4f().rotateY((float) Math.toRadians(-s.cuerpo)).scale(es).translate(0, -Cuerpo.SUELO * baja, 0)); out.submitCustomGeometry(p, k.piel, (q, v) -> puntos(z, es, h, q, v, luz)); p.popPose();
     }
     private static synchronized void puntos(Cuerpo b, float es, float[] h, PoseStack.Pose pose, VertexConsumer out, int luz) {
