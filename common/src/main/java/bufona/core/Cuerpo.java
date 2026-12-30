@@ -8,7 +8,6 @@ import java.io.InputStream;
 /** La malla del personaje: puntos con su textura, su color y los huesos que los mueven. */
 public final class Cuerpo {
     public static final int CADERA = 0, TORSO = 1, PECHO = 2, CABEZA = 3, GORRO_D = 4, GORRO_I = 5, PUNTA_D = 6, PUNTA_I = 7, BRAZO_D = 8, ANTEBRAZO_D = 9, MANO_D = 10, BRAZO_I = 11, ANTEBRAZO_I = 12, MANO_I = 13, MUSLO_D = 14, PIERNA_D = 15, PIE_D = 16, MUSLO_I = 17, PIERNA_I = 18, PIE_I = 19, PELO = 20, HUESOS = 21;
-    /** Bloques por unidad del modelo: queda de 3 bloques de alto. */ public static final float ESCALA = 3 / 126.1F;
     /** Altura de la suela. */ public static final float SUELO = -4.6F;
     public final int puntos, cuadros; public final int[] padre; public final float[][] pivote; public final float[] p, n, u, w; public final int[] color; public final byte[] h; public final char[] q;
 

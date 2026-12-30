@@ -11,5 +11,20 @@
  "amiga_bufona.te_sigue": "She follows you",
  "amiga_bufona.te_espera": "She waits here",
  "subtitles.amiga_bufona.cascabel": "Bell jingles",
- "subtitles.amiga_bufona.brinco": "Bounces on the bed"
+ "subtitles.amiga_bufona.brinco": "Bounces on the bed",
+ "key.category.amiga_bufona.companera": "Amiga Bufona",
+ "key.amiga_bufona.cuatro_patas": "Walk on all fours",
+ "key.amiga_bufona.modelo": "Change character",
+ "amiga_bufona.ayuda5": "K key: on all fours · I key: another character",
+ "amiga_bufona.falta": "Call her with the bell first",
+ "amiga_bufona.ahora_es": "Now she is %s",
+ "amiga_bufona.cuatro_patas": "On all fours, like a cat",
+ "amiga_bufona.dos_patas": "Standing again",
+ "amiga_bufona.solo_gata": "Only Nicole walks on all fours",
+ "amiga_bufona.modelo.nicole": "Nicole",
+ "amiga_bufona.modelo.pomni": "Pomni",
+ "amiga_bufona.modelo.pomni_grande": "Big Pomni",
+ "amiga_bufona.modelo.fredbear": "Fredbear",
+ "amiga_bufona.modelo.nami": "Nami",
+ "amiga_bufona.modelo.isabelle": "Isabelle"
 }

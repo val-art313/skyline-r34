@@ -6,10 +6,20 @@ Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te 
 - **Clic derecho:** la llama. **Agachado + clic derecho:** la despide. **Agachado + clic derecho en una cama:** se sienta en esa.
 - **Quedate quieto 3 segundos cerca de una cama** y va sola. Si te alejás, te sigue.
 - **Clic derecho sobre ella:** te espera sentada en el piso, o te vuelve a seguir.
-- Mide 3 bloques de alto; se agacha para pasar por puertas y pasillos de 2.
+- **Tecla K:** Nicole camina en cuatro patas, como una gata. Otra vez K y se para.
+- **Tecla I:** cambia de personaje: Nicole, Pomni, Pomni grande, Fredbear, Nami, Isabelle y vuelve a empezar. Queda guardado en el cascabel.
+- Las dos teclas se cambian en Opciones > Controles.
+- Nicole mide 2,5 bloques; las demas, 3 (la primera Pomni, 1,9). Se agacha para pasar por puertas y pasillos de 2.
 - Te defiende y no puede morir. Va con vos al Nether y al End mientras lleves el cascabel prendido (brilla).
 
-Modelo del personaje: "isabelle_thicc_", de isaac13359
+Modelos de los personajes que piden credito:
+
+Isabelle: "isabelle_thicc_", de isaac13359
 https://sketchfab.com/3d-models/isabelle-thicc-59947962a08f44debe45efa4ab445684
 Licencia: CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
 Cambios hechos para el mod: se la vistio con chaleco, pollera y short, la camisa cambio de color, se saco la escopeta, se escalo a 3 bloques de alto y se usan animaciones nuevas.
+
+Fredbear: "Fredbear_FNIA", de enterprisecode041
+https://sketchfab.com/3d-models/fredbear-fnia-3f8e7084c72c418b88d6fd39b70236d8
+Licencia: CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
+Cambios hechos para el mod: se le agrego un short, se escalo a 3 bloques de alto y se usan animaciones nuevas.

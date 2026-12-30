@@ -11,5 +11,20 @@
  "amiga_bufona.te_sigue": "Te sigue",
  "amiga_bufona.te_espera": "Te espera acá",
  "subtitles.amiga_bufona.cascabel": "Suena un cascabel",
- "subtitles.amiga_bufona.brinco": "Brinca en la cama"
+ "subtitles.amiga_bufona.brinco": "Brinca en la cama",
+ "key.category.amiga_bufona.companera": "Amiga Bufona",
+ "key.amiga_bufona.cuatro_patas": "Caminar en cuatro patas",
+ "key.amiga_bufona.modelo": "Cambiar de personaje",
+ "amiga_bufona.ayuda5": "Tecla K: en cuatro patas · Tecla I: otro personaje",
+ "amiga_bufona.falta": "Primero llámala con el cascabel",
+ "amiga_bufona.ahora_es": "Ahora es %s",
+ "amiga_bufona.cuatro_patas": "En cuatro patas, como una gata",
+ "amiga_bufona.dos_patas": "Parada otra vez",
+ "amiga_bufona.solo_gata": "Solo Nicole camina en cuatro patas",
+ "amiga_bufona.modelo.nicole": "Nicole",
+ "amiga_bufona.modelo.pomni": "Pomni",
+ "amiga_bufona.modelo.pomni_grande": "Pomni grande",
+ "amiga_bufona.modelo.fredbear": "Fredbear",
+ "amiga_bufona.modelo.nami": "Nami",
+ "amiga_bufona.modelo.isabelle": "Isabelle"
 }

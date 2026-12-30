@@ -1,9 +1,14 @@
 package bufona;
 
+import bufona.core.Modelo;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -17,7 +22,14 @@ public final class Bufona {
     public static final SoundEvent CASCABEL = SoundEvent.createVariableRangeEvent(id("cascabel")), BRINCO = SoundEvent.createVariableRangeEvent(id("brinco"));
     public static Supplier<Item> item;
     public static Supplier<EntityType<Companera>> companera;
+    /** Manda una tecla al servidor. Lo completa cada modloader. */ public static Consumer<CustomPacketPayload> alServidor = m -> { };
     private Bufona() { }
+    /** Llega de los jugadores: solo mueve a la companera del que toco la tecla. */
+    public static void recibir(Orden o, ServerPlayer p) {
+        if (p == null || !p.isAlive() || p.isSpectator()) return; Companera c = Companera.de(p); if (c == null) { p.sendOverlayMessage(Component.translatable("amiga_bufona.falta")); return; }
+        if (o.que() == Orden.MODELO) { c.cambiar(p); p.sendOverlayMessage(Component.translatable("amiga_bufona.ahora_es", Component.translatable("amiga_bufona.modelo." + c.modelo().id))); }
+        else if (o.que() == Orden.GATA) { if (!c.modelo().gata) p.sendOverlayMessage(Component.translatable("amiga_bufona.solo_gata")); else p.sendOverlayMessage(Component.translatable(c.gatear(p) ? "amiga_bufona.cuatro_patas" : "amiga_bufona.dos_patas")); }
+    }
     public static Identifier id(String r) { return Identifier.fromNamespaceAndPath(ID, r); }
     public static Item crearItem() { return new CascabelItem(new Item.Properties().setId(ITEM_KEY).stacksTo(1).rarity(Rarity.RARE)); }
     /** No se guarda con el mundo: el cascabel la vuelve a traer, asi nunca queda repetida ni perdida. */

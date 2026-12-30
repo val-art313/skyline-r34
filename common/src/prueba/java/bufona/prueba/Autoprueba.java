@@ -1,6 +1,8 @@
 package bufona.prueba;
 
 import bufona.*;
+import bufona.client.Teclas;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.server.IntegratedServer;
@@ -23,6 +25,10 @@ public final class Autoprueba {
             case 230 -> { ok("lo sigue", c(m) != null && c(m).distanceTo(j(m)) < 6); m.player.setXRot(20); System.out.println("[Bufona] FOTO"); cmd(m, "setblock 0 -60 8 red_bed[part=foot,facing=east]"); cmd(m, "setblock 1 -60 8 red_bed[part=head,facing=east]"); }
             case 90, 200, 280 -> cmd(m, "kill @e[type=slime]");
             case 420 -> { if (c(m) != null) System.out.println("[Bufona] esta en " + c(m).position() + " y pelea con " + c(m).getTarget()); ok("se sienta en la cama", c(m) != null && c(m).enCama()); ok("el cliente la ve sentada", m.level.getEntitiesOfClass(Companera.class, m.player.getBoundingBox().inflate(12)).stream().anyMatch(x -> x.sienta >= 1 && x.modo() == 1)); System.out.println("[Bufona] FOTO2"); }
+            case 425 -> KeyMapping.click(Teclas.gata.getDefaultKey());
+            case 435 -> { ok("K: en cuatro patas", c(m) != null && c(m).gata()); KeyMapping.click(Teclas.modelo.getDefaultKey()); }
+            case 445 -> { ok("I: cambia de personaje", c(m) != null && c(m).numero() == 1 && !c(m).gata()); for (int k = 0; k < 1; k++) KeyMapping.click(Teclas.gata.getDefaultKey()); }
+            case 452 -> ok("K solo es de Nicole", c(m) != null && !c(m).gata());
             case 460 -> { cmd(m, "execute in minecraft:the_nether run forceload add -16 -16 16 16"); cmd(m, "summon husk 2.5 -60 14.5"); }
             case 700 -> { ok("lo defiende", m.level.getEntitiesOfClass(net.minecraft.world.entity.monster.zombie.Husk.class, m.player.getBoundingBox().inflate(20)).isEmpty() && m.player.isAlive()); cmd(m, "execute in minecraft:the_nether run fill -4 99 -4 4 99 4 stone"); cmd(m, "execute in minecraft:the_nether run fill -4 100 -4 4 104 4 air"); cmd(m, "execute in minecraft:the_nether run tp @p 0 100 0"); }
             case 900 -> { ok("va con el al Nether", c(m) != null && c(m).level() == j(m).level() && j(m).level().dimension() == net.minecraft.world.level.Level.NETHER); System.out.println("[Bufona] TERMINO con " + mal + " fallas"); m.stop(); }

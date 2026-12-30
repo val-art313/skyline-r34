@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -38,6 +39,12 @@ public class CascabelItem extends Item {
         for (int i = 0; i < v.getContainerSize(); i++) { ItemStack s = v.getItem(i); if (s.is(Bufona.item.get())) { if (si) s.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true); else s.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE); } }
     }
 
+    /** Que personaje es y si anda en cuatro patas: queda guardado en el cascabel. */
+    public static int dato(Player p, String que) { Inventory v = p.getInventory(); ItemStack s = p.containerMenu.getCarried(); for (int i = 0; i < v.getContainerSize() && !activo(s); i++) s = v.getItem(i); return activo(s) ? s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getIntOr(que, 0) : 0; }
+    public static void guardar(Player p, int modelo, boolean gata) {
+        Inventory v = p.getInventory(); for (int i = -1; i < v.getContainerSize(); i++) { ItemStack s = i < 0 ? p.containerMenu.getCarried() : v.getItem(i); if (activo(s)) CustomData.update(DataComponents.CUSTOM_DATA, s, t -> { t.putInt("modelo", modelo); t.putInt("gata", gata ? 1 : 0); }); }
+    }
+
     @Override public InteractionResult use(Level l, Player p, InteractionHand h) {
         if (!(p instanceof ServerPlayer j)) return InteractionResult.SUCCESS;
         l.playSound(null, p.getX(), p.getY(), p.getZ(), Bufona.CASCABEL, SoundSource.PLAYERS, .8F, p.isShiftKeyDown() ? .8F : 1);
@@ -56,6 +63,6 @@ public class CascabelItem extends Item {
     @Override public void inventoryTick(ItemStack s, ServerLevel n, Entity e, EquipmentSlot z) { if (e instanceof ServerPlayer j && j.tickCount % 10 == 0 && activo(s)) Companera.asegurar(j); }
 
     @Override public void appendHoverText(ItemStack s, Item.TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
-        for (int k = 1; k <= 4; k++) out.accept(Component.translatable("amiga_bufona.ayuda" + k).withStyle(k == 1 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+        for (int k = 1; k <= 5; k++) out.accept(Component.translatable("amiga_bufona.ayuda" + k).withStyle(k == 1 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
     }
 }

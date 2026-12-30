@@ -1,7 +1,9 @@
 package bufona.prueba;
 
 import bufona.*;
+import bufona.client.Teclas;
 import bufona.core.Animo;
+import bufona.core.Modelo;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -22,10 +24,10 @@ public final class Capturas implements FabricClientGameTest {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule show_advancement_messages false"); cmd("/difficulty normal"); cmd("/time set 3000"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(10); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
-            cascabel(); sigue(); agacharse(); cama(); camaContraLaPared(); duerme(); espera(); pelea(); inmortal(); lugares(); dimension(); muerte(); costo(); poner(2700); ok("antes de salir", ella() == 1); guardado = w.getWorldSave();
+            cascabel(); sigue(); agacharse(); cama(); camaContraLaPared(); duerme(); espera(); pelea(); inmortal(); enCuatroPatas(); personajes(); lugares(); dimension(); muerte(); costo(); poner(2700); tecla(true); tecla(true); tecla(true); ok("antes de salir", ella() == 1 && numero() == 3); guardado = w.getWorldSave();
         }
         try (TestSingleplayerContext w = guardado.open()) {
-            this.w = w; espera(160); foto("60-al-volver-a-entrar"); ok("al volver a entrar al mundo sigue con vos, una sola", ella() == 1 && dist() < 8);
+            this.w = w; espera(160); foto("60-al-volver-a-entrar"); ok("al volver a entrar al mundo sigue con vos, una sola", ella() == 1 && dist() < 8); ok("y sigue siendo el mismo personaje", numero() == 3);
             System.err.println("[Bufona] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal);
         }
     }
@@ -44,7 +46,7 @@ public final class Capturas implements FabricClientGameTest {
     private float agacha() { return c.computeOnClient(m -> { for (Entity e : m.level.entitiesForRendering()) if (e instanceof Companera x) return x.agacha; return -1F; }); }
     /** Mide 3 bloques: por una puerta o un pasillo de 2 pasa agachada. */
     private void agacharse() {
-        poner(1600); ok("parada derecha", agacha() == 0); ok("mide 3 bloques", c.computeOnClient(m -> { try (var e = Companera.class.getResourceAsStream("/assets/amiga_bufona/malla/companera.bin")) { var b = new bufona.core.Cuerpo(e); float[] p = new float[b.puntos * 3], n = p.clone(); b.doblar(Animo.pose(new Animo.Datos()).huesos(b), p, n); float a = 999, z = -999; for (int k = 1; k < p.length; k += 3) { a = Math.min(a, p[k]); z = Math.max(z, p[k]); } return Math.abs((z - a) * bufona.core.Cuerpo.ESCALA - 3) < .03; } catch (java.io.IOException x) { return false; } }));
+        poner(1600); ok("parada derecha", agacha() == 0); for (int k = 0; k < Modelo.CUANTOS; k++) { float a = alto(k, 0); System.err.println("[Bufona] " + Modelo.de(k).id + " mide " + a); ok(Modelo.de(k).id + " mide lo que tiene que medir", Math.abs(a - Modelo.de(k).alto) < .03); } ok("Nicole mide 2,5 bloques", Math.abs(alto(0, 0) - 2.5F) < .03); ok("en cuatro patas es mas baja", alto(0, 1) < 1.5F);
         cmd("/fill 1590 -60 8 1612 -57 14 glass"); cmd("/fill 1600 -60 8 1600 -59 14 air"); cmd("/tp @p 1600.5 -60 12.5"); espera(45); ok("se agacha en el pasillo", agacha() > .9F); mira("13-agachada-de-frente", 20, 1.0, 2.2); mira("13-agachada-de-costado", 90, .8, 2.4);
         cmd("/tp @p 1600.5 -60 19.5"); float[] mx = {0}; for (int k = 0; k < 40; k++) { espera(2); mx[0] = Math.max(mx[0], agacha()); if (k == 8 || k == 12) mira("14-pasillo-" + k, 60, 1.2, 3); } espera(40); ok("cruza y se endereza", dist() < 6 && agacha() < .05F);
     }
@@ -72,6 +74,26 @@ public final class Capturas implements FabricClientGameTest {
         poner(2100); cmd("/summon husk 2105.5 -60 4.5"); cmd("/summon husk 2097.5 -60 6.5"); espera(25); for (int k = 0; k < 6; k++) { mira("40-pelea-" + k, 60, 1.4, 3.4); espera(4); } ok("te defiende", hasta(25, () -> s(s -> !hay(s, Husk.class)))); ok("y seguis vivo", vida() > 6); cmd("/kill @e[type=item]"); cmd("/kill @e[type=experience_orb]");
         cmd("/summon villager 2102.5 -60 2.5"); cmd("/summon wolf 2099.5 -60 3.5"); espera(60); ok("no ataca a los buenos", s(s -> hayTipo(s, "villager"))); cmd("/kill @e[type=villager]"); cmd("/kill @e[type=wolf]");
     }
+    private float alto(int k, float gatea) { return c.computeOnClient(m -> { try (var e = Companera.class.getResourceAsStream("/assets/amiga_bufona/malla/" + Modelo.de(k).id + ".bin")) { var b = new bufona.core.Cuerpo(e); float[] p = new float[b.puntos * 3], n = p.clone(); var d = new Animo.Datos(); d.m = Modelo.de(k); d.gatea = gatea; b.doblar(Animo.pose(d).huesos(b), p, n); float a = 999, z = -999; for (int q = 1; q < p.length; q += 3) { a = Math.min(a, p[q]); z = Math.max(z, p[q]); } return (z - a) * d.m.escala; } catch (java.io.IOException x) { return -1F; } }); }
+    private void tecla(boolean modelo) { c.getInput().pressKey(modelo ? Teclas.modelo : Teclas.gata); espera(6); }
+    private int numero() { return s(s -> yo(s).numero()); } private boolean gata() { return s(s -> yo(s).gata()); }
+    private float gatea() { return c.computeOnClient(m -> { for (Entity e : m.level.entitiesForRendering()) if (e instanceof Companera x) return x.gatea; return -1F; }); }
+    /** La tecla K. */
+    private void enCuatroPatas() {
+        poner(2800); ok("empieza parada", !gata() && gatea() == 0); c.getInput().pressKey(Teclas.gata); espera(4); mira("70-baja", 70, .9, 2.4); espera(14); ok("K la pone en cuatro patas", gata() && gatea() == 1); foto("71-desde-el-jugador"); mira("72-gata-de-frente", 15, .7, 1.9); mira("72-gata-de-costado", 85, .6, 2.1); mira("72-gata-de-atras", 165, 1.0, 2.3);
+        c.getInput().holdKey(o -> o.keyUp); espera(50); for (int k = 0; k < 40; k++) { mira(String.format("h-%03d", k), 65, .7, 2.5); } for (int k = 0; k < 4; k++) { mira("73-camina-" + k, 100, .6, 2.3); espera(2); } ok("te sigue en cuatro patas", dist() < 7 && gata()); c.getInput().holdKey(o -> o.keySprint); espera(30); mira("74-corre", 80, .6, 2.6); ok("y tambien si corres", dist() < 9); c.getInput().releaseKey(o -> o.keySprint); c.getInput().releaseKey(o -> o.keyUp); espera(50);
+        poner(2900); tecla(false); espera(12); cmd("/fill 2890 -60 8 2912 -57 14 glass"); cmd("/fill 2900 -60 8 2900 -59 14 air"); cmd("/tp @p 2900.5 -60 12.5"); espera(45); ok("en un pasillo bajo no hace falta que se agache", agacha() == 0 && gatea() == 1); mira("75-gata-en-el-pasillo", 25, .8, 1.8); cmd("/tp @p 2900.5 -60 19.5"); espera(90); ok("lo cruza", dist() < 6);
+        poner(2950); tecla(false); cama(2952, 3, "south"); ok("va a la cama en cuatro patas y se sienta", hasta(14, this::enCama)); espera(30); mira("76-sentada", 30, 1.0, 2.6); cmd("/tp @p 2972.5 -60 0.5"); espera(60); ok("al bajar sigue en cuatro patas", !enCama() && gata() && gatea() == 1);
+        poner(3000); tecla(false); cmd("/summon husk 3005.5 -60 4.5"); espera(22); for (int k = 0; k < 3; k++) { mira("77-pelea-" + k, 60, 1.0, 3); espera(4); } ok("tambien te defiende", hasta(25, () -> s(s -> !hay(s, Husk.class)))); cmd("/kill @e[type=item]"); cmd("/kill @e[type=experience_orb]");
+        s(s -> { yo(s).discard(); return 0; }); espera(25); ok("si reaparece, sigue en cuatro patas", ella() == 1 && gata()); tecla(false); espera(14); ok("K otra vez la para", !gata() && gatea() == 0);
+    }
+    /** La tecla I. */
+    private void personajes() {
+        poner(3100); for (int k = 1; k < Modelo.CUANTOS; k++) { tecla(true); ok("I: " + Modelo.de(k).id, numero() == k && ella() == 1); espera(22); float lejos = Modelo.de(k).alto < 2 ? 2.2F : 3; mira("80-" + k + "-" + Modelo.de(k).id, 20, 1.2, lejos); tecla(false); ok("K no le cambia nada a " + Modelo.de(k).id, !gata()); }
+        s(s -> { yo(s).discard(); return 0; }); espera(25); ok("si reaparece, es el mismo personaje", ella() == 1 && numero() == Modelo.CUANTOS - 1); tecla(true); ok("despues del ultimo vuelve Nicole", numero() == 0);
+        for (int k = 1; k < Modelo.CUANTOS; k++) { poner(3150 + k * 30); for (int q = 0; q < k; q++) tecla(true); cama(3152 + k * 30, 3, "south"); ok(Modelo.de(k).id + " se sienta en la cama", numero() == k && hasta(14, this::enCama)); espera(40); mira("81-" + k + "-cama-" + Modelo.de(k).id, 35, 1.0, 2.6); }
+        poner(3400); agachado(true); c.getInput().pressKey(o -> o.keyUse); espera(6); agachado(false); c.getInput().pressKey(Teclas.modelo); c.getInput().pressKey(Teclas.gata); espera(6); ok("sin ella las teclas no hacen nada", ella() == 0);
+    }
     private void inmortal() {
         poner(2200); s(s -> { var n = s.overworld(); var d = n.damageSources(); for (var x : java.util.List.of(d.generic(), d.magic(), d.onFire(), d.lava(), d.fall(), d.drown(), d.wither(), d.playerAttack(j(s)))) yo(s).hurtServer(n, x, 1000); return 0; }); cmd("/gamemode creative @p"); cmd("/summon tnt 2201 -60 1 {fuse:0}"); espera(20); ok("no puede morir", ella() == 1 && s(s -> yo(s).getHealth() == 40)); cmd("/kill @e[type=amiga_bufona:companera]"); espera(25); ok("ni con /kill", ella() == 1);
     }
@@ -84,7 +106,7 @@ public final class Capturas implements FabricClientGameTest {
     }
     private void muerte() { poner(2600); cmd("/kill @p"); espera(15); ok("si moris se va", ella() == 0); c.runOnClient(m -> m.player.respawn()); espera(30); ok("sin cascabel no vuelve", ella() == 0); }
     /** Cuanto tarda en doblarse la malla: tiene que entrar de sobra en un cuadro. */
-    private void costo() { float ms = c.computeOnClient(m -> { try (var e = Companera.class.getResourceAsStream("/assets/amiga_bufona/malla/companera.bin")) { var b = new bufona.core.Cuerpo(e); float[] p = new float[b.puntos * 3], n = new float[b.puntos * 3]; long a = 0; for (int k = 0; k < 400; k++) { if (k == 200) a = System.nanoTime(); var d = new Animo.Datos(); d.edad = k; b.doblar(Animo.pose(d).huesos(b), p, n); } return (System.nanoTime() - a) / 200 / 1e6F; } catch (java.io.IOException x) { return 99F; } }); System.err.println("[Bufona] doblar la malla: " + ms + " ms"); ok("es liviana", ms < 4); }
+    private void costo() { float ms = c.computeOnClient(m -> { try (var e = Companera.class.getResourceAsStream("/assets/amiga_bufona/malla/nami.bin")) { var b = new bufona.core.Cuerpo(e); float[] p = new float[b.puntos * 3], n = new float[b.puntos * 3]; long a = 0; for (int k = 0; k < 400; k++) { if (k == 200) a = System.nanoTime(); var d = new Animo.Datos(); d.edad = k; b.doblar(Animo.pose(d).huesos(b), p, n); } return (System.nanoTime() - a) / 200 / 1e6F; } catch (java.io.IOException x) { return 99F; } }); System.err.println("[Bufona] doblar la malla: " + ms + " ms"); ok("es liviana", ms < 4); }
 
     private void ir(int x) { cmd("/clear @p"); cmd("/effect clear @p"); cmd("/gamemode survival @p"); cmd("/effect give @p minecraft:instant_health 1 5"); cmd("/effect give @p minecraft:saturation 1 5"); cmd("/tp @p " + x + ".5 -60 0.5 0 10"); vista(CameraType.FIRST_PERSON); espera(35); }
     private void poner(int x) { ir(x); s(s -> { Companera a = Companera.de(j(s)); if (a != null) a.discard(); j(s).getInventory().setSelectedSlot(0); var i = new net.minecraft.world.item.ItemStack(Bufona.item.get()); i.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true); j(s).getInventory().setItem(0, i); return 0; }); c.runOnClient(m -> m.player.getInventory().setSelectedSlot(0)); hasta(5, () -> ella() == 1); espera(10); }
@@ -98,7 +120,7 @@ public final class Capturas implements FabricClientGameTest {
     private <T> T s(Function<MinecraftServer, T> f) { return w.getServer().computeOnServer(f::apply); } private void vista(CameraType t) { c.runOnClient(m -> m.options.setCameraType(t)); espera(1); }
     /** Foto mirandola a ella: g es desde que lado (0 = de frente), con una camara suelta. */
     private void mira(String n, float g, double alto0, double lejos0) { double alto = alto0 * 1.5, lejos = lejos0 * 1.5;
-        boolean si = c.computeOnClient(m -> { Companera x = null; for (Entity e : m.level.entitiesForRendering()) if (e instanceof Companera q) x = q; if (x == null) return false; double a = Math.toRadians((x.modo() != 0 ? x.giro() : x.yBodyRot) + g); double cy = x.modo() != 0 ? 1.0 : 1.55; if (lejos < 2) cy = 2.4; Vec3 v = x.position(), o = v.add(-Math.sin(a) * lejos, alto, Math.cos(a) * lejos); ArmorStand k = new ArmorStand(m.level, o.x, o.y, o.z); m.player.getInventory().setSelectedSlot(8); double ey = k.getEyeHeight(), h = lejos, dy = alto - cy; k.snapTo(o.x, o.y - ey, o.z, (float) Math.toDegrees(Math.atan2(o.x - v.x, v.z - o.z)), (float) Math.toDegrees(Math.atan2(dy, h))); k.setYHeadRot(k.getYRot()); k.yHeadRotO = k.getYRot(); k.setOldPosAndRot(); m.options.setCameraType(CameraType.FIRST_PERSON); m.setCameraEntity(k); var cam = m.gameRenderer.mainCamera(); try { for (var f : net.minecraft.client.Camera.class.getDeclaredFields()) if (f.getName().startsWith("eyeHeight")) { f.setAccessible(true); f.setFloat(cam, (float) ey); } } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); } return true; });
+        boolean si = c.computeOnClient(m -> { Companera x = null; for (Entity e : m.level.entitiesForRendering()) if (e instanceof Companera q) x = q; if (x == null) return false; double a = Math.toRadians((x.modo() != 0 ? x.giro() : x.yBodyRot) + g); double cy = x.modo() != 0 ? 1.0 : 1.55; if (lejos < 2) cy = 2.05; if (x.gata() && x.modo() == 0) cy = .75; Vec3 v = x.position(), o = v.add(-Math.sin(a) * lejos, alto, Math.cos(a) * lejos); ArmorStand k = new ArmorStand(m.level, o.x, o.y, o.z); m.player.getInventory().setSelectedSlot(8); double ey = k.getEyeHeight(), h = lejos, dy = alto - cy; k.snapTo(o.x, o.y - ey, o.z, (float) Math.toDegrees(Math.atan2(o.x - v.x, v.z - o.z)), (float) Math.toDegrees(Math.atan2(dy, h))); k.setYHeadRot(k.getYRot()); k.yHeadRotO = k.getYRot(); k.setOldPosAndRot(); m.options.setCameraType(CameraType.FIRST_PERSON); m.setCameraEntity(k); var cam = m.gameRenderer.mainCamera(); try { for (var f : net.minecraft.client.Camera.class.getDeclaredFields()) if (f.getName().startsWith("eyeHeight")) { f.setAccessible(true); f.setFloat(cam, (float) ey); } } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); } return true; });
         if (!si) { System.err.println("[Bufona] sin foto " + n); return; } espera(1); foto(n); c.runOnClient(m -> { m.setCameraEntity(m.player); m.player.getInventory().setSelectedSlot(0); });
     }
     private void espera(int t) { c.waitTicks(t); } private boolean hasta(double g, BooleanSupplier b) { for (int n = 0; n < g * 20; n++) { if (b.getAsBoolean()) return true; c.waitTicks(1); } return b.getAsBoolean(); }
