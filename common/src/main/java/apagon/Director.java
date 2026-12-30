@@ -14,7 +14,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
@@ -64,7 +63,7 @@ public final class Director {
         List<BlockPos> f = Red.recorrer(n, c.generador, false); BlockPos tr = null; for (BlockPos p : f) { BlockState s = n.getBlockState(p); if (s.getBlock() instanceof Aparato a && a.tipo == Aparato.Tipo.TRANSFORMADOR && s.getValue(Aparato.ACTIVO)) tr = p; }
         if (tr != null && (c.tormenta || nivel > 2)) {
             n.setBlock(tr, n.getBlockState(tr).setValue(Aparato.ACTIVO, false), Block.UPDATE_ALL); Efectos.chispas(n, tr, 40); Efectos.sonar(n, tr, "chispa", 2, .6F);
-            if (c.tormenta && n.canSeeSky(tr.above())) { var r = EntityType.LIGHTNING_BOLT.create(n, EntitySpawnReason.TRIGGERED); if (r != null) { r.snapTo(Vec3.atBottomCenterOf(tr)); r.setVisualOnly(true); n.addFreshEntity(r); } }
+            if (c.tormenta && n.canSeeSky(tr.above())) { var r = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("lightning_bolt")).create(n, EntitySpawnReason.TRIGGERED); if (r != null) { r.snapTo(Vec3.atBottomCenterOf(tr)); ((net.minecraft.world.entity.LightningBolt) r).setVisualOnly(true); n.addFreshEntity(r); } }
         } else if (nivel < 4 && Red.saltar(n, f)) return; else if (tr == null) { if (nivel > 2) { g.roto = true; Efectos.chispas(n, c.generador, 30); } g.apagar("ahogo"); }
         // por si quedo otro camino con corriente
         if (Red.anda(n, c.generador)) g.apagar("ahogo");
