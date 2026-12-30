@@ -48,7 +48,7 @@ public class Companera extends PathfinderMob {
     private static final EntityDataAccessor<Float> GIRO = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.FLOAT);
     private static final byte SALUDA = 101;
     /** Ticks quieto para que busque una cama, cada cuanto busca, y a que distancia. */ public static final int QUIETO = 60, BUSCA = 30, RADIO = 7;
-    /** Cuanto se mete desde el borde del colchon. */ private static final double BORDE = .3;
+    /** Cuanto se mete desde el borde del colchon. */ private static final double BORDE = .06;
     private static final Map<UUID, Companera> TODAS = new HashMap<>();
 
     /** Un lugar para sentarse: donde, mirando para que lado, y de que lado de la cama se sube. */

@@ -41,7 +41,7 @@ def parte(P,X,T,eje,val):  # corta derecho por un plano y se queda con los dos l
   o=[1,0,2] if eje==0 else [0,1,2]; a=corta(P[:,o],X,T,val,True); b=corta(P[:,o],X,T,val,False); n=len(a[0]); return np.vstack([a[0],b[0]])[:,o],np.vstack([a[1],b[1]]),np.vstack([a[2],b[2]+n])
 for q in PZ[1:3]:
   v=aj(q['v']); W=np.einsum('nk,nkb->nb',q['W'],B[q['J']]); n=len(v); X=np.hstack([W,q['n']]); P,X,T=corta(v,X,q['f'],CIN-.4,True); P,X,T=parte(P,X,T,0,-12.5); P,X,T=parte(P,X,T,0,12.5); P,X,T=parte(P,X,T,1,87.4); P,X,T=parte(P,X,T,0,-7.); P,X,T=parte(P,X,T,0,7.)
-  W,N_=X[:,:len(HU)],X[:,len(HU):]; W=np.clip(W,0,None)
+  W,N_=X[:,:len(HU)],X[:,len(HU):]; W=np.clip(W,0,None); k_=(1-ss(P[:,1],70.5,77))[:,None]*(np.abs(P[:,0])<12.5)[:,None]; W=W*(1-k_)+k_*np.eye(len(HU))[H['torso']]
   man=np.abs(P[T].mean(1)[:,0])>12.5; cue=(P[T].mean(1)[:,1]>87.4)&(np.abs(P[T].mean(1)[:,0])<7); bl=man|cue
   for k,cc in((bl,BLANCO),(~bl,(255,)*3)):
     us,iv=np.unique(T[k],return_inverse=True); p=P[us]; uv=np.tile(BL,(len(us),1)) if cc is BLANCO else np.stack([(S+4+(np.clip(p[:,0],-19.5,19.5)/40+.5)*(C0-8))/AN,(4+(1-(p[:,1]-62)/34)*(C0-8))/AL],1); mete(p,N_[us]/(np.linalg.norm(N_[us],axis=1,keepdims=True)+1e-9),uv,W[us],cc,iv.reshape(-1,3))
@@ -52,11 +52,12 @@ for y in ys:
   for a,b in zip(h[:-1],h[1:]):
     e=b-a; D=di[:,0]*e[1]-di[:,1]*e[0]; t=(a[0]*e[1]-a[1]*e[0])/np.where(abs(D)<1e-9,1e-9,D); w=(a[0]*di[:,1]-a[1]*di[:,0])/np.where(abs(D)<1e-9,1e-9,D); r=np.where((t>0)&(w>=-1e-6)&(w<=1+1e-6),np.maximum(r,t),r)
   rad.append(r)
-rad=np.array(rad)+.9+.7*np.clip((ys-CIN+13)/6,0,1)[:,None]; rad=np.maximum.accumulate(rad,0); g=gaussian_filter1d(gaussian_filter1d(rad,2.5,axis=1,mode='wrap'),1.6,axis=0,mode='nearest'); rad=np.maximum(g,rad*.985)
+rad=np.array(rad)+.9+1.5*np.clip((ys-CIN+13)/6,0,1)[:,None]; rad=np.maximum.accumulate(rad,0); g=gaussian_filter1d(gaussian_filter1d(rad,2.5,axis=1,mode='wrap'),1.6,axis=0,mode='nearest'); rad=np.maximum(g,rad*.985)
 tt=np.clip((ys-CIN)/(RUE-CIN),0,1)[:,None]; rad=rad+tt*1.2+.55*tt*np.cos(an*16)[None]  # caida y pliegues suaves
 sk=np.stack([di[:,0]*rad,np.repeat(ys[:,None],M,1),di[:,1]*rad+cz],-1); dd,ix=tr.query(sk.reshape(-1,3),k=16); q_=1/(dd+1)**2; w=((cw[ix]*q_[...,None]).sum(1)/q_.sum(1)[:,None]).reshape(len(ys),M,-1); w=gaussian_filter1d(gaussian_filter1d(w,4,axis=1,mode='wrap'),2,axis=0,mode='nearest')
 for a in('pierna','pie'):  # la tela no sigue a la pantorrilla
   for s in'DI': w[...,H['muslo'+s]]+=w[...,H[a+s]]; w[...,H[a+s]]=0
+k_=ss(ys,58,66)[:,None,None]; w=w*(1-k_)+k_*np.eye(len(HU))[H['torso']]  # la cintura se mueve igual que el chaleco
 i0=np.arange(len(ys)-1)[:,None]; k0=np.arange(M)[None]; a=i0*M+k0; b=i0*M+(k0+1)%M; T=np.concatenate([np.stack([a,a+M,b],-1).reshape(-1,3),np.stack([b,a+M,b+M],-1).reshape(-1,3)]); P=sk.reshape(-1,3); Nn=np.zeros_like(P); cr=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); [np.add.at(Nn,T[:,k],cr) for k in range(3)]; Nn/=np.linalg.norm(Nn,axis=1,keepdims=True)
 if (Nn*(P-[0,0,cz]))[:,[0,2]].sum()<0: T=T[:,::-1]; Nn=-Nn
 fila=T.min(1)//M; w=w.reshape(-1,len(HU))
