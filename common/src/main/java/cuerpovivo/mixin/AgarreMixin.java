@@ -1,6 +1,7 @@
 package cuerpovivo.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import cuerpovivo.cliente.Convive;
 import cuerpovivo.cliente.Dibujo;
 import cuerpovivo.cliente.Llevado;
 import cuerpovivo.nucleo.Pose;
@@ -16,5 +17,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(PlayerModel.class)
 abstract class AgarreMixin {
     @Inject(method = "translateToHand(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V", at = @At("TAIL"))
-    private void vivo$mano(AvatarRenderState s, HumanoidArm l, PoseStack p, CallbackInfo ci) { Llevado q = (Llevado) s; if (!q.vivo$activo()) return; int i = l == HumanoidArm.RIGHT ? 0 : 1; Pose o = q.vivo$pose(); Dibujo.muneca(p, o.muneca[i] * o.peso * o.brazo[i]); }
+    private void vivo$mano(AvatarRenderState s, HumanoidArm l, PoseStack p, CallbackInfo ci) { Llevado q = (Llevado) s; if (!q.vivo$activo()) return; int i = l == HumanoidArm.RIGHT ? 0 : 1; Pose o = q.vivo$pose(); if (Convive.brazoTomado(s) == i) return; Dibujo.muneca(p, o.muneca[i] * o.peso * o.brazo[i] * Convive.lugar(s)); }
 }

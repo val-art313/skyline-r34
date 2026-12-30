@@ -37,6 +37,7 @@ def pruebaJar = tasks.register('pruebaJar', Jar) {
 // Abre el juego real, maneja el mod y guarda capturas en build/run/clientGameTest/screenshots
 tasks.register('capturas', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 	mods.from pruebaJar
+	mods.from fileTree(dir: '../otros-mods', include: '*.jar')
 	jvmArgs.add('-Dfabric.client.gametest')
 	useXVFB = System.getenv('CI') != null
 }

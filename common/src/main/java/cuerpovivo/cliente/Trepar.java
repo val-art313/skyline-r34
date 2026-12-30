@@ -39,7 +39,7 @@ public final class Trepar {
         LocalPlayer p = m.player; Options o = m.options;
         boolean teclas = m.gui.screen() == null, espacio = teclas && o.keyJump.isDown(), toca = espacio && !espacioAntes; espacioAntes = espacio;
         if (descanso > 0) descanso--;
-        boolean puede = Config.trepar && p.isAlive() && !p.isSpectator() && !p.isPassenger() && !p.getAbilities().flying && !p.isFallFlying() && !p.isInWater() && !p.isInLava() && !p.isSleeping() && !p.isSwimming() && !(p.onClimbable() && !agarrado());
+        boolean puede = Config.trepar && p.isAlive() && !p.isSpectator() && !p.isPassenger() && !p.getAbilities().flying && !p.isFallFlying() && !p.isInWater() && !p.isInLava() && !p.isSleeping() && !p.isSwimming() && !Convive.garras(p) && !Convive.sinPeso(p) && !(p.onClimbable() && !agarrado());
         if (!puede) { soltar(0); enAire = 0; return; }
         enAire = p.onGround() ? 0 : enAire + 1; tics++;
         switch (estado) {

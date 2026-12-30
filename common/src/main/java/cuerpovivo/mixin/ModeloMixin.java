@@ -13,5 +13,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(HumanoidModel.class)
 abstract class ModeloMixin {
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
-    private void vivo$pose(HumanoidRenderState s, CallbackInfo ci) { if (s instanceof Llevado l && l.vivo$activo()) Dibujo.posar((HumanoidModel<?>) (Object) this, l.vivo$pose()); }
+    private void vivo$pose(HumanoidRenderState s, CallbackInfo ci) { if (s instanceof Llevado l && l.vivo$activo()) Dibujo.posar((HumanoidModel<?>) (Object) this, l.vivo$pose(), s); }
 }

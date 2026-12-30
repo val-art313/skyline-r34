@@ -4,6 +4,6 @@
   "package": "cuerpovivo.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": ["DanioMixin", "EmpujeMixin"],
-  "client": ["GolpeMixin", "JuegoMixin", "TecladoMixin", "EstadoMixin", "ExtraerMixin", "CuerpoMixin", "ModeloMixin", "AgarreMixin", "ManosMixin"],
+  "client": ["GolpeMixin", "JuegoMixin", "TecladoMixin", "EstadoMixin", "ExtraerMixin", "CuerpoMixin", "ModeloMixin", "AgarreMixin", "ManosMixin", "ElytraMixin", "LoroMixin"],
   "injectors": { "defaultRequire": 1 }
 }

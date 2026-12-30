@@ -52,7 +52,7 @@ public final class Cliente {
 
     public static Ficha de(Entity e) { return FICHAS.computeIfAbsent(e, k -> new Ficha()); }
     public static KeyMapping[] teclas(KeyMapping.Category c) {
-        cubrirse = new KeyMapping("key.cuerpo_vivo.cubrirse", InputConstants.KEY_V, c); verCuerpo = new KeyMapping("key.cuerpo_vivo.ver_cuerpo", InputConstants.KEY_B, c); return new KeyMapping[]{cubrirse, verCuerpo};
+        cubrirse = new KeyMapping("key.cuerpo_vivo.cubrirse", InputConstants.KEY_V, c); verCuerpo = new KeyMapping("key.cuerpo_vivo.mostrar_cuerpo", InputConstants.KEY_O, c); return new KeyMapping[]{cubrirse, verCuerpo};
     }
     public static boolean cubierto() { return cubre; }
     /** Cubierto o colgado no se pega ni se usan cosas. */
@@ -61,7 +61,7 @@ public final class Cliente {
     // ---- una vez por tick
     public static void tick(Minecraft m) {
         if (!listo) { listo = true; Config.leer(m.gameDirectory.toPath()); }
-        LocalPlayer p = m.player; if (p == null || m.level == null) { cubre = false; Trepar.olvidar(); return; }
+        contexto = NADA; LocalPlayer p = m.player; if (p == null || m.level == null) { cubre = false; Trepar.olvidar(); return; }
         if (m.isPaused()) return;
         while (verCuerpo != null && verCuerpo.consumeClick()) { Config.cuerpo = !Config.cuerpo; Config.guardar(); }
         Trepar.tick(m);
@@ -135,7 +135,7 @@ public final class Cliente {
         d.tiempo = s.ageInTicks; d.miraX = s.xRot; d.miraY = s.yRot; d.vy = (float) (a.getY() - a.yo); d.alto = a.yo + (a.getY() - a.yo) * pt; d.gira = f.vuelta; d.quieto = s.isPassenger;
         d.adelante = (float) (-Math.sin(r) * vx + Math.cos(r) * vz); d.derecha = (float) (-Math.cos(r) * vx - Math.sin(r) * vz);
         d.piso = a.onGround(); d.agachado = s.isCrouching; d.corre = a.isSprinting(); d.escalera = a.onClimbable() && !d.piso && d.borde == 0; d.agua = s.isInWater; d.nada = s.swimAmount;
-        f.quietoEnAire = d.piso || Math.abs(d.vy) > .02F ? 0 : dt > 0 ? f.quietoEnAire + 1 : f.quietoEnAire; d.vuela = !d.piso && d.borde == 0 && (propio ? ((LocalPlayer) a).getAbilities().flying : f.quietoEnAire > 60) && !s.isFallFlying;
+        f.quietoEnAire = d.piso || Math.abs(d.vy) > .02F ? 0 : dt > 0 ? f.quietoEnAire + 1 : f.quietoEnAire; d.vuela = !d.piso && d.borde == 0 && (Convive.sinPeso(a) || propio ? ((LocalPlayer) a).getAbilities().flying : f.quietoEnAire > 60) && !s.isFallFlying;
         d.asiento = !s.isPassenger ? Datos.PARADO : a.getVehicle() instanceof LivingEntity ? Datos.MONTADO : Datos.SENTADO;
         d.bordeAlto = f.alto; d.costado = propio ? Trepar.costado : d.borde == Datos.CUELGA ? Giro.limitar(d.derecha * 16, -1, 1) : 0;
         boolean zurdo = s.mainArm == HumanoidArm.LEFT, manoLlena = !a.getMainHandItem().isEmpty(), otraLlena = !a.getOffhandItem().isEmpty(); d.zurdo = zurdo; d.llenaD = zurdo ? otraLlena : manoLlena; d.llenaI = zurdo ? manoLlena : otraLlena;
@@ -148,7 +148,7 @@ public final class Cliente {
         // con arco, ballesta, tridente, catalejo, cuerno, cepillo y lanzas los brazos los mueve el juego
         boolean lanza = s.currentSwing != null && s.currentSwing.animation().type() != SwingAnimationType.WHACK, dosD = s.rightArmPose.isTwoHanded(), dosI = s.leftArmPose.isTwoHanded(), nadie = d.borde != 0 || d.cubre;
         f.brazoD = Giro.seguir(f.brazoD, nadie || libre(s.rightArmPose) && !dosI && !(lanza && !zurdo) ? 1 : 0, .45F, dt); f.brazoI = Giro.seguir(f.brazoI, nadie || libre(s.leftArmPose) && !dosD && !(lanza && zurdo) ? 1 : 0, .45F, dt); f.pose.brazo[0] = f.brazoD; f.pose.brazo[1] = f.brazoI;
-        java.util.Arrays.fill(f.pose.oculta, false); if (propio) { if (Primera.dibujando()) Primera.acomodar(a, s, f, vista); MANOS.calcular(f.animo, d, vista, zurdo ? 1 : 0, !manoLlena, s.isUsingItem, dt); manosListas = true; }
+        java.util.Arrays.fill(f.pose.oculta, false); if (propio) { if (!Primera.dibujando() || dt > 0) Primera.mirar(a, s.xRot, dt); MANOS.calcular(f.animo, d, vista, zurdo ? 1 : 0, !manoLlena, s.isUsingItem, dt); manosListas = true; }
         lleva.vivo$pose().copiar(f.pose);
     }
 

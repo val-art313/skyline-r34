@@ -32,7 +32,7 @@ public final class Autoprueba {
             case 290 -> { ok("se cubre", Cliente.cubierto()); golpe(m); }
             case 296 -> { ok("cubierto duele la mitad: " + quito, quito > 2.5 && quito < 4.5); ok("llega el aviso del servidor", Cliente.avisos > 0); Cliente.cubrirse.setDown(false); m.options.setCameraType(CameraType.FIRST_PERSON); veces = Primera.veces; }
             case 310 -> { m.player.setXRot(65); m.player.setYRot(0); }
-            case 325 -> { ok("dibuja el cuerpo en primera persona", Primera.veces > veces); System.out.println("[Vivo] FOTO2"); }
+            case 325 -> { ok("dibuja el cuerpo en primera persona", Primera.veces > veces); ok("los brazos van en el cuerpo", Primera.brazos()); System.out.println("[Vivo] FOTO2"); }
             case 380 -> { ok("sigue vivo", m.player.isAlive()); System.out.println("[Vivo] TERMINO con " + mal + " fallas"); m.stop(); }
             default -> { }
         }
