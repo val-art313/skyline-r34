@@ -7,11 +7,11 @@ REC=dict(generador=(['HHH','RCR','HCH'],dict(H=H,R=RS,C=CU),1),tablero=(['HHH','
 for n,(p,k,c) in REC.items():
   w(D+f'apagon/recipe/{n}.json',{'type':'minecraft:crafting_shaped','category':'misc','pattern':p,'key':k,'result':{'id':'apagon:'+n,'count':c}})
   llave='minecraft:copper_ingot' if n not in('ropero','cable') else ('minecraft:oak_planks' if n=='ropero' else 'minecraft:copper_ingot')
-  w(D+f'apagon/advancement/recipes/{n}.json',{'parent':'minecraft:recipes/root','criteria':{'tiene':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':'minecraft:redstone' if n!='ropero' else '#minecraft:planks'}]}},'receta':{'trigger':'minecraft:recipe_unlocked','conditions':{'recipe':'apagon:'+n}}},'requirements':[['tiene','receta']],'rewards':{'recipes':['apagon:'+n]}})
+  w(D+f'apagon/advancement/recipes/{n}.json',{'parent':'minecraft:recipes/root','criteria':{'tiene':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':'minecraft:redstone' if n!='ropero' else '#minecraft:planks'}]}},'receta':{'trigger':'minecraft:recipe_unlocked','conditions':{'recipes':['apagon:'+n]}}},'requirements':[['tiene','receta']],'rewards':{'recipes':['apagon:'+n]}})
 BL=['generador','tablero','transformador','aislador','interruptor','lampara','tubo','tele','camara','monitor','alarma','heladera','ropero']
 for n in BL:
   e={'type':'minecraft:item','name':'apagon:'+n}
-  if n in('heladera','ropero'): e['condition']={'type':'minecraft:block_state_property','block':'apagon:'+n,'properties':{'half':'lower'}}
+  if n in('heladera','ropero'): e['condition']={'type':'minecraft:match_block','blocks':'apagon:'+n,'state':{'half':'lower'}}
   w(D+f'apagon/loot_table/blocks/{n}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[e]}]})
 w(D+'minecraft/tags/block/mineable/pickaxe.json',{'values':['apagon:'+n for n in BL if n!='ropero']}); w(D+'minecraft/tags/block/mineable/axe.json',{'values':['apagon:ropero']})
 def it(n,p,a=1,b=1): return {'type':'minecraft:item','name':n,'weight':p,**({'modifier':{'type':'minecraft:set_count','count':{'type':'minecraft:uniform','min':a,'max':b}}} if b>1 else {})}

@@ -8,9 +8,9 @@
      "type": "minecraft:item",
      "name": "apagon:heladera",
      "condition": {
-      "type": "minecraft:block_state_property",
-      "block": "apagon:heladera",
-      "properties": {
+      "type": "minecraft:match_block",
+      "blocks": "apagon:heladera",
+      "state": {
        "half": "lower"
       }
      }

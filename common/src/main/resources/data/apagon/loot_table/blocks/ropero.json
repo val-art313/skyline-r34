@@ -8,9 +8,9 @@
      "type": "minecraft:item",
      "name": "apagon:ropero",
      "condition": {
-      "type": "minecraft:block_state_property",
-      "block": "apagon:ropero",
-      "properties": {
+      "type": "minecraft:match_block",
+      "blocks": "apagon:ropero",
+      "state": {
        "half": "lower"
       }
      }

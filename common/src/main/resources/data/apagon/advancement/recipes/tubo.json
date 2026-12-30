@@ -14,7 +14,9 @@
   "receta": {
    "trigger": "minecraft:recipe_unlocked",
    "conditions": {
-    "recipe": "apagon:tubo"
+    "recipes": [
+     "apagon:tubo"
+    ]
    }
   }
  },
