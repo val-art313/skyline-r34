@@ -82,6 +82,7 @@ public final class Animo {
 
     // ---- en cuatro patas, como una gata. Cada personaje usa sus propias medidas
     /** Ticks de camino que dura un paso de las cuatro patas. */ private static final float CICLO = 7.2F; /** Que parte del paso tiene la pata en el piso. */ private static final float APOYO = .64F;
+    /** Lo mas adelante que llega el muslo, en grados. */ private static final float TOPE = -58;
     /** Donde va la pata en su paso (t de 0 a 1): {adelante, levanta}, de -1 a 1 y de 0 a 1. */
     private static float[] pata(float t) { t -= (float) Math.floor(t); if (t < APOYO) return new float[]{1 - 2 * t / APOYO, 0}; float s = (t - APOYO) / (1 - APOYO); return new float[]{-1 + 2 * suave(s), sen(s * (float) Math.PI)}; }
     /** Dos huesos de largo a y b que tienen que llegar de un punto a otro: los giros de cada uno, en grados (0 = para abajo, positivo = para atras). */
@@ -98,7 +99,7 @@ public final class Animo {
         for (int l = 0; l < 2; l++) {
             float e = l == 0 ? 1 : -1, k = l * .5F, zan = 12 + 3 * corre; float[] h = pata(f + k), a = pata(f + k + .25F); // atras derecha, adelante derecha, atras izquierda, adelante izquierda
             // atras: apoya la punta del pie, con el talon levantado
-            float talon = 38 + 26 * h[1] * v + 14 * Math.max(0, -h[0]) * v, zp = an[1] - atras + h[0] * zan * v + e * 2.5F * q, yp = 2 + h[1] * 8 * v + aire * 6; float[] to = rota(new float[]{yp, zp}, talon, tob, -m[16]), g = alcanza(to[0] - an[0], to[1] - an[1], mu, pi, true); float m1 = g[0] - rm + aire * 12, m2 = g[1] - rp + aire * 18;
+            float talon = 38 + 26 * h[1] * v + 14 * Math.max(0, -h[0]) * v, zp = an[1] - atras + h[0] * zan * v + e * 2.5F * q, yp = 2 + h[1] * 8 * v + aire * 6; float[] to = rota(new float[]{yp, zp}, talon, tob, -m[16]), g = alcanza(to[0] - an[0], to[1] - an[1], mu, pi, true); for (int n = 0; n < 80 && g[0] < TOPE; n++) { to[1] -= .3F; g = alcanza(to[0] - an[0], to[1] - an[1], mu, pi, true); } /* la rodilla nunca pasa el lomo: antes, el pie mas atras */ float m1 = g[0] - rm + aire * 12, m2 = g[1] - rp + aire * 18;
             p.de(l == 0 ? MUSLO_D : MUSLO_I, m1 - A, 0, -5 * e); p.de(l == 0 ? PIERNA_D : PIERNA_I, m2 - m1, 0, 0); p.de(l == 0 ? PIE_D : PIE_I, talon - m2, 0, 0);
             // adelante: la mano apoyada, los dedos para adelante
             float zm = ho[1] + 1.5F + a[0] * brazo * .3F * v - e * 1.5F * q, ym = m[17] + a[1] * brazo * .22F * v + aire * 5; float[] b = alcanza(ym - ho[0], zm - ho[1], m[8], m[9], false); float gx = 90 + b[0] - S - aire * 25, co = b[1] - b[0], ma = -(90 + b[1]) + 42 * a[1] * v + 4;
