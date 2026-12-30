@@ -114,7 +114,7 @@ public class Companera extends PathfinderMob {
         super.customServerAiStep(n); ServerPlayer p = duenio(); if (p == null) return; double d = Math.sqrt(distanceToSqr(p));
         if (descanso > 0) descanso--; if (ancla.distanceToSqr(p.position()) > 9) { ancla = p.position(); quieto = 0; } else quieto++;
         if (besoTira > 0 && --besoTira == Animo.VOLADOR - Animo.TIRA) corazones(n, p, true); if (tickCount % 20 == 0 && beso == 0 && besoTira == 0 && getTarget() == null && quieto > 100 && d < 6 && random.nextInt(90) == 0) besar(p);
-        boolean suelo = p.onGround(); if (estaba && !suelo && p.getY() - altoAntes > .1 && d < 7 && onGround() && !sentada && !espera && beso == 0 && besoTira == 0 && !p.getAbilities().flying && techo() > modelo().alto + .6) jumpFromGround(); estaba = suelo; altoAntes = p.getY(); // si salta el jugador, ella tambien
+        boolean suelo = p.onGround(); if (estaba && !suelo && p.getY() - altoAntes > .1 && d < 7 && onGround() && !sentada && !espera && beso == 0 && besoTira == 0 && !p.getAbilities().flying && level().noBlockCollision(this, new AABB(getX() - .25, getY() + .1, getZ() - .25, getX() + .25, getY() + modelo().alto + .9, getZ() + .25))) jumpFromGround(); estaba = suelo; altoAntes = p.getY(); // si salta el jugador, ella tambien
         if (sentada) { sentadaEnCama(p, d); return; }
         if (isInWall() && tickCount % 10 == 0) traer(p);
         if (espera) { getNavigation().stop(); if (d > 40) { espera = false; entityData.set(MODO, Animo.PARADA); traer(p); } else if (!onGround() && !isInWater() && tickCount % 20 == 0 && getDeltaMovement().y < -.5) { espera = false; entityData.set(MODO, Animo.PARADA); } else if (d < 10) mirar(p); return; }
