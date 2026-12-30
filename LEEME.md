@@ -28,4 +28,4 @@ https://sketchfab.com/3d-models/fredbear-fnia-3f8e7084c72c418b88d6fd39b70236d8
 Licencia: CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
 Cambios hechos para el mod: se le agrego un short, se escalo a 3 bloques de alto y se usan animaciones nuevas.
 
-Voces: generadas con ElevenLabs (elevenlabs.io). "Valeria": Nicole, las dos Pomni e Isabelle. "Tara": Alex, Nami y Fredbear.
+Voces: generadas con ElevenLabs (elevenlabs.io). "Valeria": Nicole, las dos Pomni e Isabelle. "Tara": Nami. "Meher": Alex y Fredbear.

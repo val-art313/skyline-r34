@@ -19,7 +19,7 @@ public final class BufonaFabric implements ModInitializer {
         Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("cascabel"), Bufona.CASCABEL); Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("brinco"), Bufona.BRINCO); Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("beso"), Bufona.BESO);
         Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("no_pares"), Bufona.NO_PARES); Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("correte"), Bufona.CORRETE); Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("go"), Bufona.GO);
         Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("esperame"), Bufona.ESPERAME); Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("con_vos"), Bufona.CON_VOS); Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("atras_mio"), Bufona.ATRAS_MIO); Registry.register(BuiltInRegistries.SOUND_EVENT, Bufona.id("aguanta"), Bufona.AGUANTA);
-        Bufona.OTRA.values().forEach(s -> Registry.register(BuiltInRegistries.SOUND_EVENT, s.location(), s));
+        Bufona.OTRA.values().forEach(s -> Registry.register(BuiltInRegistries.SOUND_EVENT, s.location(), s)); Bufona.TERCERA.values().forEach(s -> Registry.register(BuiltInRegistries.SOUND_EVENT, s.location(), s));
         PayloadTypeRegistry.serverboundPlay().register(Orden.TYPE, Orden.CODEC); ServerPlayNetworking.registerGlobalReceiver(Orden.TYPE, (m, c) -> Bufona.recibir(m, c.player()));
     }
 }

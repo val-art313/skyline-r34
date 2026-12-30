@@ -24,8 +24,9 @@ public final class Bufona {
     public static final SoundEvent CASCABEL = SoundEvent.createVariableRangeEvent(id("cascabel")), BRINCO = SoundEvent.createVariableRangeEvent(id("brinco")), BESO = SoundEvent.createVariableRangeEvent(id("beso"));
     /** Lo que dice en voz alta. */ public static final SoundEvent NO_PARES = SoundEvent.createVariableRangeEvent(id("no_pares")), CORRETE = SoundEvent.createVariableRangeEvent(id("correte")), GO = SoundEvent.createVariableRangeEvent(id("go")),
         ESPERAME = SoundEvent.createVariableRangeEvent(id("esperame")), CON_VOS = SoundEvent.createVariableRangeEvent(id("con_vos")), ATRAS_MIO = SoundEvent.createVariableRangeEvent(id("atras_mio")), AGUANTA = SoundEvent.createVariableRangeEvent(id("aguanta"));
-    /** Las mismas frases con la otra voz. */ public static final Map<SoundEvent, SoundEvent> OTRA = new LinkedHashMap<>();
-    static { for (SoundEvent s : new SoundEvent[]{NO_PARES, CORRETE, GO, ESPERAME, CON_VOS, ATRAS_MIO, AGUANTA}) OTRA.put(s, SoundEvent.createVariableRangeEvent(id("otra_" + s.location().getPath()))); }
+    /** Las mismas frases con las otras dos voces. */ public static final Map<SoundEvent, SoundEvent> OTRA = new LinkedHashMap<>(), TERCERA = new LinkedHashMap<>();
+    static { for (SoundEvent s : new SoundEvent[]{NO_PARES, CORRETE, GO, ESPERAME, CON_VOS, ATRAS_MIO, AGUANTA}) { OTRA.put(s, SoundEvent.createVariableRangeEvent(id("otra_" + s.location().getPath()))); TERCERA.put(s, SoundEvent.createVariableRangeEvent(id("tercera_" + s.location().getPath()))); } }
+    /** Esa frase en la voz de este personaje. */ public static SoundEvent en(SoundEvent s, int voz) { return voz == 2 ? TERCERA.get(s) : voz == 1 ? OTRA.get(s) : s; }
     public static Supplier<Item> item;
     public static Supplier<EntityType<Companera>> companera;
     /** Manda una tecla al servidor. Lo completa cada modloader. */ public static Consumer<CustomPacketPayload> alServidor = m -> { };
