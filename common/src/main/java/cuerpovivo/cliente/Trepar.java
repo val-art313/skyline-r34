@@ -81,11 +81,11 @@ public final class Trepar {
         double falta = borde - p.getY(); p.resetFallDistance();
         if (tics > 32 || falta > 2.3 || baja && falta > 1) { soltar(10); return; }
         if (falta > -.004) {
-            double meta = desde + (borde + .02 - desde) * Giro.suave(Math.min(1, tics / (float) SUBIDA)), sube = Math.clamp(meta - p.getY(), .015, .34), h = falta < .35 ? .07 : .02;
+            double meta = desde + (borde + .02 - desde) * Giro.suave(Math.min(1, tics / (float) SUBIDA)), sube = Math.clamp(meta - p.getY(), .015, .34), h = falta < .4 ? .12 : .02;
             if (tics >= SUBIDA) sube = Math.min(.2, falta + .02);
             p.setDeltaMovement(pared.getStepX() * h, sube, pared.getStepZ() * h); if (tics == 5) polvo(p, 4);
         } else if (p.onGround() && apoyado(p)) { p.setDeltaMovement(pared.getStepX() * .08, -.05, pared.getStepZ() * .08); soltar(5); }
-        else p.setDeltaMovement(pared.getStepX() * .15, p.onGround() ? -.02 : 0, pared.getStepZ() * .15);
+        else p.setDeltaMovement(pared.getStepX() * .2, p.onGround() ? -.02 : 0, pared.getStepZ() * .2);
     }
 
     private static void soltar(int pausa) { if (!agarrado()) return; estado = Datos.LIBRE; costado = 0; tics = 0; descanso = pausa; avisar(); }

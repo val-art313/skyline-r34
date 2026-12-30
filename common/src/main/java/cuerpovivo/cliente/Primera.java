@@ -30,8 +30,8 @@ public final class Primera {
     /** Corre el cuerpo para que el cuello quede justo detras y debajo de los ojos, haga lo que haga. */
     static void acomodar(Avatar a, AvatarRenderState s, Cliente.Ficha f, float vista) {
         Pose p = f.pose; p.oculta[Pose.CABEZA] = p.oculta[Pose.BRAZO_D] = p.oculta[Pose.BRAZO_I] = true;
-        float k = s.scale / Animador.PX, atras = (.21F + .11F * Giro.suave(s.xRot, 15, 80)) * s.scale; double b = Math.toRadians(s.bodyRot), v = Math.toRadians(vista); float[] n = p.lugar[Pose.TORSO];
-        if (!s.chestEquipment.isEmpty()) atras += .06F * s.scale;
+        float k = s.scale / Animador.PX, atras = (.10F + .15F * Giro.suave(s.xRot, 45, 95)) * s.scale; double b = Math.toRadians(s.bodyRot), v = Math.toRadians(vista); float[] n = p.lugar[Pose.TORSO];
+        if (!s.chestEquipment.isEmpty()) atras += .04F * s.scale;
         double der = Math.cos(b) * n[0] * k + Math.sin(b) * n[2] * k, fre = Math.sin(b) * n[0] * k - Math.cos(b) * n[2] * k; // lo que se corrio el cuello, en el mundo
         s.x += -der + Math.sin(v) * atras; s.z += -fre - Math.cos(v) * atras;
         float cuello = (24 - n[1]) * k - (s.isCrouching ? .125F * s.scale : 0), tope = (float) (ojos - s.y) - .19F * s.scale; if (cuello > tope) s.y -= cuello - tope;

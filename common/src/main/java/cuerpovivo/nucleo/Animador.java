@@ -15,7 +15,7 @@ public final class Animador {
     private final Cuadro f = new Cuadro(), g = new Cuadro();
     private final Esqueleto hueso = new Esqueleto();
     private float vel, dirX, dirZ = -1, paso, quieto = 1, corre, agacha, aire, sube, tAire, escala, agua, nada, vuela, sienta, monta, borde, trepa, come, escudo, gira;
-    private float adelanteAntes, derechaAntes, ladoCorre, tiempoIdle, braceo, vyAire, costado;
+    private float suelta, adelanteAntes, derechaAntes, ladoCorre, tiempoIdle, braceo, vyAire, costado;
     private int comeMano = 1, escudoMano = 2; private boolean pisoAntes = true, primero = true, armado;
     /** Cubrirse con los brazos, y romper bloques: que trabajo, en que parte de la vuelta y cuanto pesa. */
     public float guarda, trabajo, vuelta; public int cualTrabajo, trabajoLado, trabajoAntes; private float resta;
@@ -38,6 +38,8 @@ public final class Animador {
     public void duele() { tuerce.vel += (resto(tiempoIdle * .37F) > .5F ? 5 : -5); empuja.vel += .9F; }
     public float fase() { return paso; } public float rapidez() { return vel; } public float corriendo() { return corre; } public float golpeCaida() { return cae.v; } public float enAire() { return aire; }
     public float deQuieto() { return quieto; } public float agachadoDe() { return agacha; } public float bordeDe() { return borde; }
+    /** 0 colgado, 1 ya subio y suelta las manos. */
+    public float apoyado() { return suelta; }
 
     // ---- cada cuadro
     public void calcular(Datos d, float dt, Pose s) {
@@ -52,7 +54,7 @@ public final class Animador {
         if (sienta > .001F) { g.limpiar(); sentado(); f.hacia(g, sienta); }
         peso(d);
         arriba(d);
-        if (borde > .001F) { g.limpiar(); borde(d); f.hacia(g, borde); }
+        if (borde <= .001F) suelta = 0; else { g.limpiar(); borde(d); f.hacia(g, borde); }
         hueso.armar(f, mezcla(d.miraX, -45, nada), d.miraY, d.agachado ? PX / 8 : 0, s);
         s.brazo[0] = s.brazo[1] = 1;
     }
@@ -85,7 +87,7 @@ public final class Animador {
         cae.mover(0, dt); brazos.mover(limitar(-d.vy * 14, -10, 16) * enPiso(cae1), dt); empuja.mover(0, dt);
         // gestos y trabajo
         for (Gesto x : gestos) { if (x.cual == 0) continue; x.t += dt; x.entra = Math.min(1, x.entra + dt / 1.6F); if (x.t >= Acciones.DURA[x.cual]) { x.cual = 0; x.peso = 0; } }
-        resta = Math.max(0, resta - dt); trabajo = seguir(trabajo, resta > 0 ? 1 : 0, resta > 0 ? .5F : .3F, dt); if (trabajo > .01F) vuelta += dt / Acciones.VUELTA[cualTrabajo]; else trabajo = 0;
+        resta = Math.max(0, resta - dt); trabajo = seguir(trabajo, resta > 0 ? 1 : 0, resta > 0 ? .5F : .3F, dt); if (trabajo > .01F || resta > 0) vuelta += dt / Acciones.VUELTA[cualTrabajo]; else trabajo = 0;
     }
     private static float enPiso(boolean aire) { return aire ? 1 : 0; }
 
@@ -203,14 +205,14 @@ public final class Animador {
 
     // ---- agarrado de un borde
     private void borde(Datos d) {
-        float bordeY = 24 - (float) (d.bordeAlto - d.alto) * PX, o = onda(tiempoIdle / 60), q = suave(bordeY, -4, 14) * trepa, cos = Math.abs(costado), suelta = suave(bordeY, 11, 20) * trepa; float[] v = g.v;
+        float bordeY = 24 - (float) (d.bordeAlto - d.alto) * PX, o = onda(tiempoIdle / 60), q = suave(bordeY, -4, 14) * trepa, cos = Math.abs(costado), s1 = suave(bordeY, 9, 18) * trepa; float[] v = g.v; suelta = s1;
         // bordeY: donde quedan las manos vistas desde el cuerpo; al trepar el cuerpo sube y ellas se quedan
         v[CZ] = mezcla(1.4F, .6F, q); v[PP] = mezcla(1, 30 * sin(suave(bordeY, -6, 24) * 3.1416F), trepa); v[CR] = -costado * 5; v[PR] = costado * 3;
         for (int i = 0; i < 2; i++) {
             float e = i == 0 ? -1 : 1, w = resto(ladoCorre + i * .5F), mueve = cos * (w < .5F ? 0 : sin((w - .5F) * 6.2832F)), corr = cos * (w < .5F ? 1 - w * 4 : -1 + suave((w - .5F) * 2) * 2) * -Math.signum(costado) * 2.2F;
             // el brazo es recto: la mano se apoya sobre el borde tan lejos como le de el largo
             float dy = bordeY - 3, z = -Math.max(5.6F, (float) Math.sqrt(Math.max(0, 9.5F * 9.5F - dy * dy)));
-            g.mano(i, 1 - suelta, e * 4.8F + corr, bordeY - mueve * 1.6F, z); g.brazo(i, -18, 0, 10, 0);
+            g.mano(i, 1 - s1, e * 4.8F + corr, bordeY - mueve * 1.6F, z); g.brazo(i, -18, 0, 10, 0);
             float sub = i == 0 ? sin(suave(bordeY, -2, 17) * 3.1416F) : sin(suave(bordeY, 8, 23) * 3.1416F);
             g.pierna(i, mezcla((i == 0 ? -7 : 4) + o * 2 * -e, 6 - sub * 78, trepa), 3 + corr * e * 2 + mueve * 4 + sub * trepa * 12, 4);
         }

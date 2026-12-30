@@ -18,8 +18,8 @@ public final class Manos {
     private static final float[][][] G = new float[CUANTAS][][];
     static {
         G[DIRECTO] = new float[][]{{0, .02F, -.02F, .06F, 0, 0, 0, 0, 0, 0}, {1.2F, .07F, -.06F, .26F, 0, -4, 0, 0, 0, 0}, {2.7F, -.34F, .20F, -.52F, 4, 10, 0, 0, 0, 0}, {3.8F, -.30F, .16F, -.44F, 3, 8, 0, 0, 0, 0}, {6.2F, -.08F, .02F, -.08F, 0, 2, 0, 0, 0, 0}, {9, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
-        G[CRUZADO] = new float[][]{{0, .08F, .04F, .04F, 0, -8, 0, 0, 0, 0}, {1.3F, .24F, .10F, .10F, 0, -24, 0, 0, 0, 0}, {2.8F, -.22F, .20F, -.40F, 4, 14, 8, 0, 0, 0}, {3.9F, -.62F, .16F, -.30F, 4, 40, 14, 0, 0, 0}, {5.2F, -.66F, .04F, -.14F, 0, 44, 12, 0, 0, 0}, {7.6F, -.22F, -.06F, 0, 0, 14, 4, 0, 0, 0}, {10, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
-        G[GANCHO] = new float[][]{{0, .02F, -.12F, .06F, -4, 0, 0, 0, 0, 0}, {1.6F, .04F, -.42F, .16F, -14, 0, 0, 0, 0, 0}, {3.2F, -.28F, .16F, -.40F, 6, 8, 4, 0, 0, 0}, {4.6F, -.36F, .50F, -.30F, 22, 10, 6, 0, 0, 0}, {5.8F, -.34F, .48F, -.22F, 22, 10, 6, 0, 0, 0}, {8.2F, -.10F, .10F, -.04F, 6, 3, 2, 0, 0, 0}, {11, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+        G[CRUZADO] = new float[][]{{0, .08F, .04F, .04F, 0, -8, 0, 0, 0, 0}, {1.3F, .24F, .10F, .10F, 0, -24, 0, 0, 0, 0}, {2.8F, -.22F, .20F, -.40F, 4, 14, 8, 0, 0, 0}, {3.9F, -.46F, .14F, -.38F, 3, 26, 10, 0, 0, 0}, {5.2F, -.46F, .02F, -.24F, 0, 28, 8, 0, 0, 0}, {7.6F, -.22F, -.06F, 0, 0, 14, 4, 0, 0, 0}, {10, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+        G[GANCHO] = new float[][]{{0, .02F, -.12F, .06F, -4, 0, 0, 0, 0, 0}, {1.6F, .04F, -.42F, .16F, -14, 0, 0, 0, 0, 0}, {3.2F, -.28F, .16F, -.40F, 6, 8, 4, 0, 0, 0}, {4.6F, -.36F, .32F, -.34F, 12, 10, 6, 0, 0, 0}, {5.8F, -.34F, .30F, -.26F, 12, 10, 6, 0, 0, 0}, {8.2F, -.10F, .08F, -.06F, 4, 3, 2, 0, 0, 0}, {11, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
         G[TAJO] = new float[][]{{0, .06F, .08F, .03F, 0, 0, 0, 6, 0, -8}, {1.3F, .14F, .22F, .10F, 0, -6, 0, 22, 0, -32}, {2.5F, -.30F, .12F, -.26F, 0, 12, 0, -54, 10, 26}, {3.6F, -.78F, -.16F, -.20F, 0, 34, 0, -86, 16, 62}, {5, -.86F, -.34F, -.04F, 0, 40, 0, -84, 14, 66}, {7.5F, -.34F, -.26F, .02F, 0, 14, 0, -34, 4, 26}, {10, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
         G[REVES] = new float[][]{{0, -.44F, -.10F, .02F, 0, 20, 0, -24, 0, 36}, {1.3F, -.66F, .06F, .06F, 0, 34, 0, -14, 0, 62}, {2.6F, -.20F, .12F, -.28F, 0, 6, 0, -66, -8, 0}, {3.7F, .32F, .14F, -.16F, 0, -24, 0, -72, -14, -52}, {5.1F, .44F, .04F, 0, 0, -30, 0, -58, -12, -58}, {7.5F, .20F, -.06F, .02F, 0, -12, 0, -22, -4, -22}, {10, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
         G[HACHAZO] = new float[][]{{0, 0, .14F, .06F, 0, 0, 0, 14, 0, 0}, {2, -.06F, .46F, .18F, 0, 0, 0, 46, 0, 4}, {3.6F, -.20F, .16F, -.34F, 0, 6, 0, -62, 0, 8}, {4.8F, -.26F, -.36F, -.26F, 0, 8, 0, -108, 0, 12}, {6.4F, -.25F, -.40F, -.16F, 0, 8, 0, -100, 0, 12}, {9.5F, -.10F, -.20F, 0, 0, 2, 0, -34, 0, 4}, {12.5F, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
@@ -52,7 +52,7 @@ public final class Manos {
         sumar(o, .5F * .012F * onda(d.tiempo / 156), resp * .008F * q, 0, resp * .5F, 0, 0, 0, 0, 0);
         float s1 = onda(f) * e, s2 = onda(f + .25F) * e, c2 = cos(f * 4 * (float) Math.PI);
         sumar(o, s1 * .016F * v, c2 * .010F * v, s2 * .022F * v, 0, s1 * 1.2F * v, -s1 * 1.6F * v, s2 * 2 * v, 0, 0);
-        if (vacia) sumar(o, -.05F * r + s1 * .02F * r, (.05F + s2 * .15F) * r, -s2 * .26F * r, s2 * 9 * r, 0, 0, 0, 0, 0);
+        if (vacia) sumar(o, -.05F * r + s1 * .02F * r, (.01F + s2 * .085F) * r, -s2 * .17F * r, s2 * 5 * r, 0, 0, 0, 0, 0);
         else sumar(o, (-.05F + s1 * .035F) * r, (-.05F + c2 * .028F) * r, s2 * .07F * r, 0, 4 * r, 0, (-12 + s2 * 5) * r, 0, (16 - s1 * 4) * r);
         sumar(o, 0, -.03F * a.agachadoDe() * q, .02F * a.agachadoDe(), 0, 0, 0, 0, 0, 5 * a.agachadoDe() * q);
         // peso: se atrasa al girar la vista, sube al caer y se hunde al aterrizar
@@ -61,9 +61,9 @@ public final class Manos {
         // cubrirse: el brazo recto cruzado adelante de la cara
         float g = a.guarda; if (vacia) sumar(o, -.10F * g, .36F * g, .02F * g, 6 * g, 10 * g, 34 * g, 0, 0, 0); else sumar(o, -.30F * g, .10F * g, -.04F * g, 0, 4 * g, 0, -8 * g, 0, 62 * g);
         // trabajo y gestos, de la mano que corresponda
-        if (a.trabajo > .001F) { curva(T[a.cualTrabajo], a.vuelta, true, k); poner(a.trabajoLado == 0 ? derecha : izquierda, k, a.trabajo); }
+        if (a.trabajo > .001F) { curva(T[a.cualTrabajo], resto(a.vuelta), true, k); poner(a.trabajoLado == 0 ? derecha : izquierda, k, a.trabajo); }
         for (int n = 2; n >= 0; n--) { Animador.Gesto x = a.gestos[n]; if (x.cual == 0) continue; curva(G[x.cual], x.t, false, k); poner(x.lado == 0 ? derecha : izquierda, k, x.peso); }
-        float b = a.bordeDe(); if (b > 0) for (int i = 0; i < 9; i++) { float w = i == 0 ? -.12F : i == 1 ? .50F : i == 2 ? -.06F : i == 3 ? 8 : 0; o[i] += (w - o[i]) * b; }
+        float b = a.bordeDe() * (1 - a.apoyado()); if (b > 0) for (int i = 0; i < 9; i++) { float w = i == 0 ? -.12F : i == 1 ? .33F : i == 2 ? -.06F : i == 3 ? 4 : 0; o[i] += (w - o[i]) * b; }
     }
     /** Mientras dura el gesto, el balanceo se aquieta. */
     private static void poner(float[] o, float[] k, float w) { for (int i = 0; i < 9; i++) o[i] = o[i] * (1 - w * .7F) + k[i + 1] * w; }
