@@ -6,7 +6,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
-/** K: en cuatro patas. I: cambia de personaje. U: un beso. Se pueden cambiar en Controles. */
+/** K: en cuatro patas, como un perro. I: cambia de personaje. U: un beso. Se pueden cambiar en Controles. */
 public final class Teclas {
     public static KeyMapping gata, modelo, beso;
     private Teclas() { }

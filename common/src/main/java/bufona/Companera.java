@@ -59,7 +59,7 @@ public class Companera extends PathfinderMob {
     private record Asiento(BlockPos cama, Vec3 punto, float giro, int modo, BlockPos lado) { }
 
     /** Negativo: yendo a darle el beso; positivo: besando. */ private int beso, besoTira; private boolean besoIzq;
-    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private boolean estaba = true; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
+    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private boolean estaba = true; private double altoAntes; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
     // lado del jugador: lo que usa el dibujo
     public float sienta, sientaO, aire, aireO, agacha, agachaO, gatea, gateaO, salto = 1; public int modoVisto, tiempo, saludo = -1, besoT = -1; public boolean besoVuela; public final Fisica fisica = new Fisica(); public float sube; private int brinco = -1;
 
@@ -114,7 +114,7 @@ public class Companera extends PathfinderMob {
         super.customServerAiStep(n); ServerPlayer p = duenio(); if (p == null) return; double d = Math.sqrt(distanceToSqr(p));
         if (descanso > 0) descanso--; if (ancla.distanceToSqr(p.position()) > 9) { ancla = p.position(); quieto = 0; } else quieto++;
         if (besoTira > 0 && --besoTira == Animo.VOLADOR - Animo.TIRA) corazones(n, p, true); if (tickCount % 20 == 0 && beso == 0 && besoTira == 0 && getTarget() == null && quieto > 100 && d < 6 && random.nextInt(90) == 0) besar(p);
-        boolean suelo = p.onGround(); if (estaba && !suelo && p.getY() - p.yo > .2 && d < 7 && onGround() && !sentada && !espera && beso == 0 && besoTira == 0 && !p.getAbilities().flying && techo() > modelo().alto + .6) jumpFromGround(); estaba = suelo; // si salta el jugador, ella tambien
+        boolean suelo = p.onGround(); if (estaba && !suelo && p.getY() - altoAntes > .1 && d < 7 && onGround() && !sentada && !espera && beso == 0 && besoTira == 0 && !p.getAbilities().flying && techo() > modelo().alto + .6) jumpFromGround(); estaba = suelo; altoAntes = p.getY(); // si salta el jugador, ella tambien
         if (sentada) { sentadaEnCama(p, d); return; }
         if (isInWall() && tickCount % 10 == 0) traer(p);
         if (espera) { getNavigation().stop(); if (d > 40) { espera = false; entityData.set(MODO, Animo.PARADA); traer(p); } else if (!onGround() && !isInWater() && tickCount % 20 == 0 && getDeltaMovement().y < -.5) { espera = false; entityData.set(MODO, Animo.PARADA); } else if (d < 10) mirar(p); return; }
@@ -174,7 +174,7 @@ public class Companera extends PathfinderMob {
     private void girar(ServerPlayer p) { float g = hacia(position(), p.position()); setYRot(g); setYBodyRot(g); }
     private void corazones(ServerLevel n, ServerPlayer p, boolean lejos) {
         Vec3 o = p.getEyePosition().add(0, -.1, 0), m = new Vec3(getX(), getY() + modelo().alto * (sentada || espera ? .5 : .75), getZ()), l = m.subtract(o); double d = Math.max(.1, l.length());
-        if (!lejos) { Vec3 c = o.add(l.x / d * .32, .05, l.z / d * .32); n.sendParticles(ParticleTypes.HEART, c.x, c.y + .1, c.z, 5, .22, .14, .22, .02); n.playSound(null, c.x, c.y, c.z, Bufona.BESO, getSoundSource(), .8F, .95F + random.nextFloat() * .1F); return; }
+        if (!lejos) { Vec3 c = o.add(l.x / d * .32, .05, l.z / d * .32), e = o.add(l.x / d * .75, .5, l.z / d * .75); /* mas alla de la cara, para no tapar la vista */ n.sendParticles(ParticleTypes.HEART, e.x, e.y, e.z, 4, .3, .12, .3, .02); n.playSound(null, c.x, c.y, c.z, Bufona.BESO, getSoundSource(), .8F, .95F + random.nextFloat() * .1F); return; }
         for (double k = .7; k < d - .3; k += .55) n.sendParticles(ParticleTypes.HEART, m.x - l.x * k / d, m.y - l.y * k / d, m.z - l.z * k / d, 1, .06, .06, .06, 0);
     }
 
