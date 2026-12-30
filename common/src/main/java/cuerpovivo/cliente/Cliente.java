@@ -52,7 +52,7 @@ public final class Cliente {
 
     public static Ficha de(Entity e) { return FICHAS.computeIfAbsent(e, k -> new Ficha()); }
     public static KeyMapping[] teclas(KeyMapping.Category c) {
-        cubrirse = new KeyMapping("key.cuerpo_vivo.cubrirse", InputConstants.KEY_V, c); verCuerpo = new KeyMapping("key.cuerpo_vivo.mostrar_cuerpo", InputConstants.KEY_O, c); return new KeyMapping[]{cubrirse, verCuerpo};
+        cubrirse = new KeyMapping("key.cuerpo_vivo.cubrirse", InputConstants.KEY_V, c); verCuerpo = new KeyMapping("key.cuerpo_vivo.cuerpo_propio", InputConstants.KEY_Y, c); return new KeyMapping[]{cubrirse, verCuerpo};
     }
     public static boolean cubierto() { return cubre; }
     /** Cubierto o colgado no se pega ni se usan cosas. */

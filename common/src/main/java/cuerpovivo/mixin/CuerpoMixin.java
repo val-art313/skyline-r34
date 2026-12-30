@@ -25,7 +25,7 @@ abstract class CuerpoMixin {
     private void vivo$cuerpo(Camera c, Frustum f, DeltaTracker t, LevelRenderState s, CallbackInfo ci) {
         if (!Primera.toca(c)) return;
         Entity e = c.entity(); float pt = t.getGameTimeDeltaPartialTick(true); Vec3 o = c.position();
-        if (!isEntityVisible(e, f, o.x, o.y, o.z, pt, Util.getMillis())) return; // otro mod lo tapa a proposito, por ejemplo adentro del samurai
+        if (!isEntityVisible(e, f, o.x, o.y, o.z, pt, Util.getMillis())) { Primera.tapado(); return; } // otro mod lo tapa a proposito, por ejemplo adentro del samurai
         Primera.empieza(c); try { EntityRenderState q = extractEntity(e, pt); Primera.acomodar(q); s.entityRenderStates.add(q); } finally { Primera.termina(); }
     }
 }

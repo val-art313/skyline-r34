@@ -4,7 +4,7 @@ Movimiento nuevo para Fabric (con Fabric API), NeoForge y Forge, hecho desde cer
 
 - **Animaciones fluidas:** parado, caminar, correr, agacharse, saltar, caer, pegar, romper y poner bloques, lanzar, comer, escudo, escaleras, agua, volar y sentarse. Brazos y piernas siempre rectos. Se pega y se pica con una sola mano.
 - **Agachado:** el torso baja, se inclina y se achica, con una pierna adelante.
-- **Cuerpo en primera persona:** mirando para abajo se ven el torso, las piernas y los brazos pegados al cuerpo, con la armadura y lo que lleven en las manos; ahi no queda ninguna mano suelta en la pantalla. **O** lo prende y lo apaga.
+- **Cuerpo en primera persona:** mirando para abajo se ven el torso, las piernas y los brazos pegados al cuerpo, con la armadura y lo que lleven en las manos; ahi no queda ninguna mano suelta en la pantalla. **Y** lo prende y lo apaga.
 - **Cubrirse:** mantener **V**. Frena la mitad del golpe y del empuje si viene de adelante. Se camina mas lento y no se puede pegar.
 - **Trepar bordes:** saltar contra una pared con **W + Espacio**. Espacio sube, A y D mueven de costado, Shift suelta. Dejando W y Espacio apretados sube de corrido.
 - Las teclas se cambian en Opciones > Controles. En `config/cuerpo_vivo.properties` se puede apagar cada parte.
