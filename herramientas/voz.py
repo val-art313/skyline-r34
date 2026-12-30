@@ -2,7 +2,7 @@
 import json,os,subprocess,glob,wave
 import numpy as np
 from piper import PiperVoice,SynthesisConfig
-F={'atras_mio':['Ponete atrás mío.','¡Ponete atrás mío, ya!','¡Ponete... atrás mío!','¡Ponete atrás [[mˈiːo]]!','¡Ponete, atrás mí-o!']}
+F={}  # frase: textos a probar. Vacio: solo escucha los audios que ya estan en el mod
 os.makedirs('salida',exist_ok=True); p=PiperVoice.load('voces/es_MX-claude-high.onnx')
 for k,t in F.items():
   for i,x in enumerate(t):
@@ -11,6 +11,6 @@ for k,t in F.items():
         with wave.open(f'salida/{k}_{i}{j}{r}.wav','wb') as o: p.synthesize_wav(x,o,syn_config=SynthesisConfig(length_scale=l,noise_scale=n,noise_w_scale=w))
 from faster_whisper import WhisperModel
 m=WhisperModel('small',compute_type='int8'); R={}
-for f in sorted(glob.glob('salida/*.wav')):
+for f in sorted(glob.glob('salida/*.wav')+glob.glob('common/src/main/resources/assets/amiga_bufona/sounds/*[12].ogg')):
   a=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-af','apad=pad_dur=0.5','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32); s=list(m.transcribe(a,language='es',beam_size=5)[0]); R[os.path.basename(f)]=[' '.join(x.text.strip() for x in s),round(sum(x.avg_logprob for x in s)/max(1,len(s)),2)]
 json.dump(R,open('salida/dice.json','w'),ensure_ascii=False,indent=0)
