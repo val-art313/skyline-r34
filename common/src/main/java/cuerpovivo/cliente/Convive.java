@@ -2,6 +2,7 @@ package cuerpovivo.cliente;
 
 import java.lang.reflect.Method;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -30,6 +31,8 @@ public final class Convive {
         if (piezas(s) != null) return 0; if (arena == null) return 1;
         try { return 1 - Math.clamp((Float) arena.invoke(s), 0F, 1F); } catch (ReflectiveOperationException | RuntimeException e) { arena = null; return 1; }
     }
+    /** La camara es el ojo de Arenas Vivas o el sombrero de Clown Rat: ahi tambien se tiene que ver el cuerpo propio, y con los dos mods juntos uno le gana al otro. */
+    public static boolean desdeAfuera(Entity camara) { String n = camara == null ? "" : camara.getClass().getName(); return n.equals("arena.Ojo") || n.equals("clown.Sombrero"); }
     /** Con las garras puestas, las paredes las trepan ellas. */
     public static boolean garras(LivingEntity e) { return e.getItemBySlot(EquipmentSlot.CHEST).getItem().toString().equals("garras_mecanicas:garras"); }
     /** Algo lo sostiene en el aire: no esta cayendo. */

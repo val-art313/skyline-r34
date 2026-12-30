@@ -46,6 +46,8 @@ public final class Cliente {
     public static KeyMapping cubrirse, verCuerpo;
     /** Mensajes que llegaron del servidor (lo mira la prueba). */
     public static int avisos;
+    /** El cuerpo propio ya se preparo para dibujar en este cuadro. */
+    public static boolean propio;
     private static boolean listo, cubre; private static int avisoCubre, avisoTrabajo, contexto; private static ItemStack usadoD = ItemStack.EMPTY, usadoI = ItemStack.EMPTY;
     private static final Manos MANOS = new Manos(); private static boolean manosListas;
     private Cliente() { }
@@ -123,7 +125,7 @@ public final class Cliente {
     private static boolean libre(ArmPose p) { return p == ArmPose.EMPTY || p == ArmPose.ITEM || p == ArmPose.BLOCK; }
 
     public static void extraer(Avatar a, AvatarRenderState s, float pt) {
-        Llevado lleva = (Llevado) s; Minecraft m = Minecraft.getInstance(); boolean propio = a == m.player; lleva.vivo$activo(Config.animar || propio && Primera.dibujando()); if (!Config.animar && !propio) return;
+        Llevado lleva = (Llevado) s; Minecraft m = Minecraft.getInstance(); boolean propio = a == m.player; if (propio) Cliente.propio = true; lleva.vivo$activo(Config.animar || propio && Primera.dibujando()); if (!Config.animar && !propio) return;
         Ficha f = de(a); Datos d = f.d; int t = a.tickCount; float dt = f.antes < 0 || s.ageInTicks < f.antes - 5 ? 0 : Giro.limitar(s.ageInTicks - f.antes, 0, 10); if (dt > 0 || f.antes < 0 || s.ageInTicks < f.antes - 5) f.antes = s.ageInTicks;
         // agarrado de un borde el cuerpo mira a la pared
         if (propio) { d.borde = Trepar.estado; if (Trepar.agarrado()) f.haciaPared = Trepar.pared.toYRot(); f.alto = Trepar.borde; } else d.borde = t <= f.bordeHasta && f.bordeHasta - t < 20 ? f.borde : 0;
