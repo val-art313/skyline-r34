@@ -68,7 +68,7 @@ public final class Acrobacia {
     private static boolean hueco(LocalPlayer p) { Vec3 c = p.position(); return p.level().noBlockCollision(p, new AABB(c.x - .05, c.y - .3, c.z - .05, c.x + .05, c.y - .01, c.z + .05)); }
     /** Altura del borde que se alcanza con las manos desde ese lugar, o NaN. */
     private static double busca(LocalPlayer p, Vec3 c, Direction d) {
-        double x = c.x + d.getStepX() * .52, z = c.z + d.getStepZ() * .52, y = c.y, top = Double.NaN; AABB q = new AABB(x - .14, y + 1.15, z - .14, x + .14, y + 2.25, z + .14); for (VoxelShape s : p.level().getBlockCollisions(p, q)) { double t = 0; for (AABB b : s.toAabbs()) if (b.intersects(q)) t = Math.max(t, b.maxY); if (t > 0 && (Double.isNaN(top) || t > top)) top = t; }
+        double x = c.x + d.getStepX() * .52, z = c.z + d.getStepZ() * .52, y = c.y, top = Double.NaN; AABB q = new AABB(x - .14, y + 1.15, z - .14, x + .14, y + 2.25, z + .14); for (VoxelShape s : p.level().getBlockCollisions(p, q)) { double t = Double.NEGATIVE_INFINITY; for (AABB b : s.toAabbs()) if (b.intersects(q)) t = Math.max(t, b.maxY); if (t > Double.NEGATIVE_INFINITY && (Double.isNaN(top) || t > top)) top = t; }
         if (Double.isNaN(top) || top > y + 2.25 || !p.level().noBlockCollision(p, new AABB(x - .14, top + .01, z - .14, x + .14, top + .5, z + .14))) return Double.NaN; AABB b = p.getBoundingBox().move(c.x - p.getX(), 0, c.z - p.getZ()); return p.level().noBlockCollision(p, b.setMinY(top - .3).setMaxY(top - .05).deflate(.05, 0, .05).move(d.getStepX() * .3, 0, d.getStepZ() * .3)) ? Double.NaN : top;
     }
     /** Arriba del borde hay lugar para pararse (o al menos agacharse). */
