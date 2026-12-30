@@ -1,0 +1,20 @@
+package movi.mixin;
+
+import movi.client.Acrobacia;
+import movi.client.Cliente;
+import net.minecraft.client.player.ClientInput;
+import net.minecraft.client.player.KeyboardInput;
+import net.minecraft.world.entity.player.Input;
+import net.minecraft.world.phys.Vec2;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Colgado, las teclas mueven las manos y no los pies; cubierto se camina despacio. */
+@Mixin(KeyboardInput.class)
+abstract class TecladoMixin extends ClientInput {
+    @Inject(method = "tick", at = @At("TAIL")) private void movi$quieto(CallbackInfo ci) {
+        if (Acrobacia.fijo()) { keyPresses = Input.EMPTY; moveVector = Vec2.ZERO; } else if (Cliente.cubierto()) { Input k = keyPresses; keyPresses = new Input(k.forward(), k.backward(), k.left(), k.right(), false, k.shift(), false); moveVector = moveVector.scale(.45F); }
+    }
+}

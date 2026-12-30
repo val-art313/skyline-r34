@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "movi.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["PlayerAcceso", "DanioMixin", "EmpujeMixin"],
+  "client": ["GolpeMixin", "JuegoMixin", "TecladoMixin", "ParteMixin", "EstadoMixin", "ExtraerMixin", "ModeloMixin", "AgarreMixin", "ManosMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "id": "cuerpo_vivo",
+ "version": "${version}",
+ "name": "Cuerpo Vivo",
+ "description": "Movimiento nuevo y realista: caminar, correr, agacharse, pegar, cubrirse, poner y romper bloques, trepar bordes y saltar en paredes.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/cuerpo_vivo/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["movi.fabric.MoviFabric"], "client": ["movi.fabric.MoviFabricClient"] },
+ "mixins": ["cuerpo_vivo.mixins.json"],
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

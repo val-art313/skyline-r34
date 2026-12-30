@@ -1,0 +1,28 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Cuerpo Vivo"
+iconFile="assets/cuerpo_vivo/icon.png"
+authors="val_313"
+description='''
+Movimiento nuevo y realista: caminar, correr, agacharse, pegar, cubrirse, poner y romper bloques, trepar bordes y saltar en paredes.
+'''
+
+[[mixins]]
+config="cuerpo_vivo.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_minimo},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
