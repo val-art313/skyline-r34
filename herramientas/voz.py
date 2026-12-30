@@ -14,3 +14,4 @@ m=WhisperModel('small',compute_type='int8'); R={}
 for f in sorted(glob.glob('salida/*.wav')+glob.glob('common/src/main/resources/assets/amiga_bufona/sounds/*[12].ogg')):
   a=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-af','apad=pad_dur=0.5','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32); s=list(m.transcribe(a,language='es',beam_size=5)[0]); R[os.path.basename(f)]=[' '.join(x.text.strip() for x in s),round(sum(x.avg_logprob for x in s)/max(1,len(s)),2)]
 json.dump(R,open('salida/dice.json','w'),ensure_ascii=False,indent=0)
+# escuchadas: Valeria (1) y Tara (2)

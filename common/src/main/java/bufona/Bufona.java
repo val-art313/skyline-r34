@@ -1,6 +1,8 @@
 package bufona;
 
 import bufona.core.Modelo;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -22,6 +24,8 @@ public final class Bufona {
     public static final SoundEvent CASCABEL = SoundEvent.createVariableRangeEvent(id("cascabel")), BRINCO = SoundEvent.createVariableRangeEvent(id("brinco")), BESO = SoundEvent.createVariableRangeEvent(id("beso"));
     /** Lo que dice en voz alta. */ public static final SoundEvent NO_PARES = SoundEvent.createVariableRangeEvent(id("no_pares")), CORRETE = SoundEvent.createVariableRangeEvent(id("correte")), GO = SoundEvent.createVariableRangeEvent(id("go")),
         ESPERAME = SoundEvent.createVariableRangeEvent(id("esperame")), CON_VOS = SoundEvent.createVariableRangeEvent(id("con_vos")), ATRAS_MIO = SoundEvent.createVariableRangeEvent(id("atras_mio")), AGUANTA = SoundEvent.createVariableRangeEvent(id("aguanta"));
+    /** Las mismas frases con la otra voz. */ public static final Map<SoundEvent, SoundEvent> OTRA = new LinkedHashMap<>();
+    static { for (SoundEvent s : new SoundEvent[]{NO_PARES, CORRETE, GO, ESPERAME, CON_VOS, ATRAS_MIO, AGUANTA}) OTRA.put(s, SoundEvent.createVariableRangeEvent(id("otra_" + s.location().getPath()))); }
     public static Supplier<Item> item;
     public static Supplier<EntityType<Companera>> companera;
     /** Manda una tecla al servidor. Lo completa cada modloader. */ public static Consumer<CustomPacketPayload> alServidor = m -> { };

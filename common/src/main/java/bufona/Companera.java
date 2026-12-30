@@ -62,7 +62,7 @@ public class Companera extends PathfinderMob {
 
     /** Un beso porque si: uno cada tantos segundos en promedio, si el jugador esta quieto al lado. */ public static int cada = 90;
     /** Negativo: yendo a darle el beso; positivo: besando. */ private int beso, besoTira; private boolean besoIzq;
-    /** La voz: cuanto falta para poder hablar de nuevo, hace cuanto que corren juntos, y lo ultimo que dijo. */ private int callada, corriendo, seguidos; public SoundEvent dijo; public int frases;
+    /** La voz: cuanto falta para poder hablar de nuevo, hace cuanto que corren juntos, y lo ultimo que dijo. */ private int callada, corriendo, seguidos; public SoundEvent dijo, sono; public int frases;
     private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private boolean estaba = true; private double altoAntes; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
     // lado del jugador: lo que usa el dibujo
     public float sienta, sientaO, aire, aireO, agacha, agachaO, gatea, gateaO, salto = 1; public int modoVisto, tiempo, saludo = -1, besoT = -1; public boolean besoVuela; public final Fisica fisica = new Fisica(); public float sube; private int brinco = -1;
@@ -139,8 +139,8 @@ public class Companera extends PathfinderMob {
     }
     /** Dice una frase si no acaba de hablar. minimo: ticks de silencio despues. */
     private boolean decir(ServerLevel n, SoundEvent s, int minimo) {
-        if (callada > 0 || sentada || asiento != null || espera || gata() || beso != 0 || besoTira != 0 || isSilent()) return false; callada = minimo + random.nextInt(80); dijo = s; frases++;
-        n.playSound(null, this, s, SoundSource.VOICE, 1, modelo().voz * (.98F + random.nextFloat() * .04F)); return true;
+        if (callada > 0 || sentada || asiento != null || espera || gata() || beso != 0 || besoTira != 0 || isSilent()) return false; callada = minimo + random.nextInt(80); dijo = s; frases++; sono = modelo().otraVoz() ? Bufona.OTRA.get(s) : s;
+        n.playSound(null, this, sono, SoundSource.VOICE, 1, modelo().voz * (.98F + random.nextFloat() * .04F)); return true;
     }
     private void mirar(Entity e) { getLookControl().setLookAt(e.getX(), e.getEyeY() - (gata() ? modelo().alto * .42 - 1.7 : (modelo().alto - 1.9) * .73), e.getZ(), 20, 30); /* sus ojos no quedan a la altura de la caja */ }
     private void seguir(ServerPlayer p, double d) {

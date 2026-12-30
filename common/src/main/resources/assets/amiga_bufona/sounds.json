@@ -88,5 +88,68 @@
     "attenuation_distance": 24
    }
   ]
+ },
+ "otra_no_pares": {
+  "subtitle": "subtitles.amiga_bufona.no_pares",
+  "sounds": [
+   {
+    "name": "amiga_bufona:no_pares2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "otra_correte": {
+  "subtitle": "subtitles.amiga_bufona.correte",
+  "sounds": [
+   {
+    "name": "amiga_bufona:correte2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "otra_go": {
+  "subtitle": "subtitles.amiga_bufona.go",
+  "sounds": [
+   {
+    "name": "amiga_bufona:go2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "otra_esperame": {
+  "subtitle": "subtitles.amiga_bufona.esperame",
+  "sounds": [
+   {
+    "name": "amiga_bufona:esperame2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "otra_con_vos": {
+  "subtitle": "subtitles.amiga_bufona.con_vos",
+  "sounds": [
+   {
+    "name": "amiga_bufona:con_vos2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "otra_atras_mio": {
+  "subtitle": "subtitles.amiga_bufona.atras_mio",
+  "sounds": [
+   {
+    "name": "amiga_bufona:atras_mio2",
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "otra_aguanta": {
+  "subtitle": "subtitles.amiga_bufona.aguanta",
+  "sounds": [
+   {
+    "name": "amiga_bufona:aguanta2",
+    "attenuation_distance": 24
+   }
+  ]
  }
 }

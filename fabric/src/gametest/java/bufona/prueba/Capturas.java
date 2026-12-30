@@ -24,7 +24,7 @@ public final class Capturas implements FabricClientGameTest {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule show_advancement_messages false"); cmd("/difficulty normal"); cmd("/time set 3000"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(10); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
-            s(s -> Companera.cada = Integer.MAX_VALUE); cascabel(); sigue(); agacharse(); cama(); camaContraLaPared(); duerme(); espera(); pelea(); inmortal(); enCuatroPatas(); personajes(); besos(); fisicas(); voz(); lugares(); dimension(); muerte(); costo(); poner(2700); tecla(true); tecla(true); tecla(true); ok("antes de salir", ella() == 1 && numero() == 3); guardado = w.getWorldSave();
+            s(s -> Companera.cada = Integer.MAX_VALUE); cascabel(); sigue(); agacharse(); cama(); camaContraLaPared(); duerme(); espera(); pelea(); inmortal(); enCuatroPatas(); personajes(); besos(); fisicas(); voz(); alex(); lugares(); dimension(); muerte(); costo(); poner(2700); tecla(true); tecla(true); tecla(true); ok("antes de salir", ella() == 1 && numero() == 3); guardado = w.getWorldSave();
         }
         try (TestSingleplayerContext w = guardado.open()) {
             this.w = w; espera(160); foto("60-al-volver-a-entrar"); ok("al volver a entrar al mundo sigue con vos, una sola", ella() == 1 && dist() < 8); ok("y sigue siendo el mismo personaje", numero() == 3);
@@ -102,6 +102,14 @@ public final class Capturas implements FabricClientGameTest {
         poner(4645); espera(10); c.getInput().holdKey(o -> o.keyUp); boolean v = hasta(75, () -> dijo().equals("con_vos")); c.getInput().releaseKey(o -> o.keyUp); ok("caminando tranquilos: con vos voy a donde sea", v);
         poner(4650); tecla(false); espera(12); c.getInput().holdKey(o -> o.keyUp); c.getInput().holdKey(o -> o.keySprint); espera(120); c.getInput().releaseKey(o -> o.keySprint); c.getInput().releaseKey(o -> o.keyUp); ok("en cuatro patas no habla", frases() == 0);
         poner(4900); cama(4902, 3, "south"); hasta(14, this::enCama); espera(160); c.getInput().pressKey(Teclas.beso); espera(60); ok("en la cama y con los besos tampoco", frases() == 0);
+    }
+    /** La que trae sus propias animaciones, y la segunda voz. */
+    private void alex() {
+        int n = Modelo.CUANTOS - 1; poner(4700); for (int q = 0; q < n; q++) tecla(true); ok("Alex es la ultima", s(s -> yo(s).modelo().id).equals("alex")); boolean b = false; for (int k = 0; k < 300 && !b; k++) { espera(1); b = c.computeOnClient(m -> { for (Entity e : m.level.entitiesForRendering()) if (e instanceof Companera x) return x.tickCount % Animo.CADA == Animo.CADA - 40 && x.walkAnimation.speed() < .05F; return false; }); }
+        ok("Alex quieta: le toca la pose curiosa", b); mira("99-alex-curiosa", 25, 1.0, 2.0); mira("99-alex-curiosa-costado", 85, 1.0, 2.0);
+        for (int q = 0; q < 24; q++) { s(s -> { var p = j(s); p.teleportTo(p.getX(), p.getY(), p.getZ() + .16); return 0; }); if (q > 15 && q % 3 == 0) mira("99-alex-camina-" + q, 75, 1.0, 2.0); else espera(1); }
+        espera(20); c.getInput().holdKey(o -> o.keyUp); c.getInput().holdKey(o -> o.keySprint); boolean g = hasta(8, () -> dijo().equals("go")); mira("99-alex-corre", 60, 1.0, 2.2); c.getInput().releaseKey(o -> o.keySprint); c.getInput().releaseKey(o -> o.keyUp); ok("Alex habla con la otra voz", g && s(s -> yo(s).sono.location().getPath()).equals("otra_go"));
+        ok("los sonidos de las dos voces estan", c.computeOnClient(m -> { for (var e : Bufona.OTRA.entrySet()) for (var x : new net.minecraft.sounds.SoundEvent[]{e.getKey(), e.getValue()}) if (m.getSoundManager().getSoundEvent(x.location()) == null || m.getSoundManager().getSoundEvent(x.location()).getWeight() < 1) return false; return true; }));
     }
     /** La tecla U. */
     private void besos() {

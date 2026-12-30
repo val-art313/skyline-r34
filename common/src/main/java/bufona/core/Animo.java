@@ -33,9 +33,19 @@ public final class Animo {
     static float festejo(float t) { float c = t / BRINCO, k = c % (SERIE + DESCANSO); return tramo(k, 4.6F, 5.4F) * (1 - tramo(k, 9.6F, 10.4F)); }
 
     public static Pose pose(Datos d) {
-        Pose p = new Pose(); parada(p, d); amortigua(p, d); if (d.agacha > 0) agachada(p, d); float be = besa(d); float ga = suave(d.gatea) * (1 - suave(d.sentada)) * (1 - be); if (ga > 0) { p.hacia(gata(d), ga); p.y += ga * (1 - ga) * 14; } if (d.sentada > 0) { Pose s = new Pose(); sentada(s, d); p.hacia(s, suave(d.sentada)); float arco = d.sentada * (1 - d.sentada) * 4; p.y += arco * 5; }
+        Pose p = new Pose(); parada(p, d); if (d.m.propia()) propia(p, d); amortigua(p, d); if (d.agacha > 0) agachada(p, d); float be = besa(d); float ga = suave(d.gatea) * (1 - suave(d.sentada)) * (1 - be); if (ga > 0) { p.hacia(gata(d), ga); p.y += ga * (1 - ga) * 14; } if (d.sentada > 0) { Pose s = new Pose(); sentada(s, d); p.hacia(s, suave(d.sentada)); float arco = d.sentada * (1 - d.sentada) * 4; p.y += arco * 5; }
         golpe(p, d, ga); saludo(p, d, ga); if (be > 0) { if (d.vuela) besoVolador(p, d); else p.hacia(beso(d, p), inclina(d)); } cabeza(p, d, ga, d.vuela ? 0 : inclina(d)); cuelga(p, d); return p;
     }
+
+    // ---- las que Alex trae en su archivo
+    /** Cada cuanto hace la pose curiosa cuando esta parada, y cuanto tarda, en ticks. */ public static final int CADA = 260, LARGA = 78, AGUANTA = 112;
+    /** Camina con su caminata (corriendo se mezcla con la de todas), y quieta cada tanto se inclina, curiosa, con las manos atras. */
+    private static void propia(Pose p, Datos d) {
+        float v = Math.min(1, d.vel * 1.6F), corre = tramo(d.vel, .55F, 1); if (v > 0) p.hacia(Propia.CAMINA.en((d.paso * .62F / (2 * (float) Math.PI) - .75F) / 2, p), v * (1 - .7F * corre) * (1 - suave(d.aire)) * (1 - suave(d.agacha)));
+        float t = curiosa(d); if (t > 0) p.hacia(Propia.CURIOSA.en(t / LARGA, p), tramo(t, 0, 8) * (1 - tramo(t, AGUANTA, AGUANTA + 14)));
+    }
+    /** Ticks desde que empezo la pose curiosa; 0 si no la esta haciendo. */
+    public static float curiosa(Datos d) { if (!d.m.propia() || d.vel > .05F || d.aire > 0 || d.agacha > 0 || d.sentada > 0 || d.gatea > 0 || d.beso >= 0 || d.golpe > 0) return 0; float t = d.edad % CADA - (CADA - AGUANTA - 14); return Math.max(0, t); }
 
     private static void parada(Pose p, Datos d) {
         float v = Math.min(1, d.vel), w = d.paso * .62F, s = sen(w), c = cos(w), corre = tramo(d.vel, .55F, 1), res = sen(d.edad * .075F), q = 1 - v, a = d.aire;
@@ -92,7 +102,7 @@ public final class Animo {
     private static float[] rota(float[] o, float g, float y, float z) { double a = Math.toRadians(g); return new float[]{(float) (o[0] + y * Math.cos(a) - z * Math.sin(a)), (float) (o[1] + y * Math.sin(a) + z * Math.cos(a))}; }
     private static Pose gata(Datos d) {
         Pose p = new Pose(); float[] m = d.m.patas; float v = Math.min(1, d.vel * 1.6F), corre = tramo(d.vel, .55F, 1), f = d.paso / CICLO, w = f * 2 * (float) Math.PI, res = sen(d.edad * .075F), aire = suave(d.aire), q = 1 - v;
-        float re = (m[10] - m[12]) / (m[8] + m[9]); boolean corta = re < .88F; float A = (corta ? 74 : 84 + Math.max(0, Math.min(6, (re - 1) * 40))) + 2 * sen(w * 2) * v, T = corta ? 12 : 14, P = 2 + res * .8F, S = A + T + P, brazo = m[8] + m[9];
+        float re = (m[10] - m[12]) / (m[8] + m[9]); boolean corta = re < .88F; float A = (corta ? 74 : d.m.propia() ? 80 : 84 + Math.max(0, Math.min(6, (re - 1) * 40))) + 2 * sen(w * 2) * v, T = corta ? 12 : 14, P = 2 + res * .8F, S = A + T + P, brazo = m[8] + m[9];
         // la espalda va a la altura que alcanzan los brazos
         float[] ho = rota(rota(rota(new float[]{0, 0}, A, m[2] - m[0], m[3] - m[1]), A + T, m[4] - m[2], m[5] - m[3]), S, m[6] - m[4], m[7] - m[5]), an = rota(new float[]{0, 0}, A, m[10] - m[0], m[11] - m[1]);
         float alto = m[17] + brazo * .95F - ho[0] + (Math.abs(sen(w + .5F)) * 3.2F - 1.6F) * (1 + .5F * corre) * v + res * .25F - Math.max(-.4F, d.amortigua) * 9, z = -(ho[1] + an[1]) / 2 - 3; ho[0] += alto; ho[1] += z; an[0] += alto; an[1] += z;
