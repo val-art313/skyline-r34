@@ -30,7 +30,7 @@ for i in range(14):
   d.line((i*q+q/2,0,i*q+q/2,C0),fill=(255,250,225,150),width=3); d.line((0,i*q+q/2,C0,i*q+q/2),fill=(255,250,225,150),width=3)
 at.paste(te,(S+4,4)); at.save(R+'textures/entity/companera.png',optimize=True); AN,AL=at.size; BL=np.array([(S+C0/2)/AN,(S*.8)/AL]); print('textura',at.size)
 BLANCO=(250,248,242); AZUL=(48,62,116); OSC=(30,38,74)
-Vs=[];Ns=[];Us=[];Ws=[];Fs=[];Cs=[];b0=0; CIN,RUE=66.5,31.0
+Vs=[];Ns=[];Us=[];Ws=[];Fs=[];Cs=[];b0=0; CIN,RUE=69.5,31.0
 def mete(v,n,u,w,c,f):
   global b0; Vs.append(v);Ns.append(n);Us.append(u);Ws.append(w);Cs.append(np.broadcast_to(np.array(c,float),(len(v),3)));Fs.append(f+b0); b0+=len(v)
 q=PZ[0]; v=aj(q['v']); W=np.einsum('nk,nkb->nb',q['W'],B[q['J']]); cola=W[:,H['pelo']]; brz=W[:,8:14].sum(1); cad=(cola<.05)&(brz<.05); f=q['f']; c=np.full((len(v),3),255.); u=q['u'].copy(); u=np.clip(u,.0005,.9995)*[S/AN,1]
@@ -52,7 +52,7 @@ for y in ys:
   for a,b in zip(h[:-1],h[1:]):
     e=b-a; D=di[:,0]*e[1]-di[:,1]*e[0]; t=(a[0]*e[1]-a[1]*e[0])/np.where(abs(D)<1e-9,1e-9,D); w=(a[0]*di[:,1]-a[1]*di[:,0])/np.where(abs(D)<1e-9,1e-9,D); r=np.where((t>0)&(w>=-1e-6)&(w<=1+1e-6),np.maximum(r,t),r)
   rad.append(r)
-rad=np.array(rad)+.9+.7*np.clip((ys-CIN+9)/5,0,1)[:,None]; rad=np.maximum.accumulate(rad,0); g=gaussian_filter1d(gaussian_filter1d(rad,2.5,axis=1,mode='wrap'),1.6,axis=0,mode='nearest'); rad=np.maximum(g,rad*.985)
+rad=np.array(rad)+.9+.7*np.clip((ys-CIN+13)/6,0,1)[:,None]; rad=np.maximum.accumulate(rad,0); g=gaussian_filter1d(gaussian_filter1d(rad,2.5,axis=1,mode='wrap'),1.6,axis=0,mode='nearest'); rad=np.maximum(g,rad*.985)
 tt=np.clip((ys-CIN)/(RUE-CIN),0,1)[:,None]; rad=rad+tt*1.2+.55*tt*np.cos(an*16)[None]  # caida y pliegues suaves
 sk=np.stack([di[:,0]*rad,np.repeat(ys[:,None],M,1),di[:,1]*rad+cz],-1); dd,ix=tr.query(sk.reshape(-1,3),k=16); q_=1/(dd+1)**2; w=((cw[ix]*q_[...,None]).sum(1)/q_.sum(1)[:,None]).reshape(len(ys),M,-1); w=gaussian_filter1d(gaussian_filter1d(w,4,axis=1,mode='wrap'),2,axis=0,mode='nearest')
 for a in('pierna','pie'):  # la tela no sigue a la pantorrilla
