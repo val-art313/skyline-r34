@@ -7,7 +7,7 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v6
-      - run: python3 -m venv v && v/bin/pip install -q piper-tts faster-whisper && mkdir -p voces salida && cd voces && for v in es_AR-daniela-high es_MX-claude-high; do ../v/bin/python -m piper.download_voices $v; l=${v%%-*}; r=${v#*-}; curl -fsSL "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/$l/${r%-*}/${r##*-}/MODEL_CARD" -o ../salida/$v.txt || true; done; ls -la
+      - run: python3 -m venv v && v/bin/pip install -q piper-tts faster-whisper && mkdir -p voces salida && cd voces && for v in es_MX-claude-high; do ../v/bin/python -m piper.download_voices $v; l=${v%%-*}; r=${v#*-}; curl -fsSL "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/$l/${r%-*}/${r##*-}/MODEL_CARD" -o ../salida/$v.txt || true; done; ls -la
       - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - run: v/bin/python generar.py
       - env: { TOKEN: "${{ github.token }}" }
