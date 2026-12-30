@@ -1,6 +1,7 @@
 package bufona;
 
 import bufona.core.Animo;
+import bufona.core.Fisica;
 import bufona.core.Modelo;
 import java.util.HashMap;
 import java.util.Map;
@@ -49,7 +50,7 @@ public class Companera extends PathfinderMob {
     private static final EntityDataAccessor<Float> GIRO = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> MODELO = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> GATA = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.BOOLEAN);
-    private static final byte SALUDA = 101;
+    private static final byte SALUDA = 101, BESA = 102, TIRA = 103;
     /** Ticks quieto para que busque una cama, cada cuanto busca, y a que distancia. */ public static final int QUIETO = 60, BUSCA = 30, RADIO = 7;
     /** Cuanto se mete desde el borde del colchon. */ private static final double BORDE = .06;
     private static final Map<UUID, Companera> TODAS = new HashMap<>();
@@ -57,9 +58,10 @@ public class Companera extends PathfinderMob {
     /** Un lugar para sentarse: donde, mirando para que lado, y de que lado de la cama se sube. */
     private record Asiento(BlockPos cama, Vec3 punto, float giro, int modo, BlockPos lado) { }
 
-    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
+    /** Negativo: yendo a darle el beso; positivo: besando. */ private int beso, besoTira; private boolean besoIzq;
+    private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private boolean estaba = true; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
     // lado del jugador: lo que usa el dibujo
-    public float sienta, sientaO, aire, aireO, agacha, agachaO, gatea, gateaO, salto = 1; public int modoVisto, tiempo, saludo = -1; private int brinco = -1;
+    public float sienta, sientaO, aire, aireO, agacha, agachaO, gatea, gateaO, salto = 1; public int modoVisto, tiempo, saludo = -1, besoT = -1; public boolean besoVuela; public final Fisica fisica = new Fisica(); public float sube; private int brinco = -1;
 
     public Companera(EntityType<? extends Companera> t, Level l) { super(t, l); getNavigation().setCanOpenDoors(true); getNavigation().setCanFloat(true); }
     public static AttributeSupplier.Builder atributos() { return createMobAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.ATTACK_DAMAGE, 7).add(Attributes.ATTACK_KNOCKBACK, .5).add(Attributes.MOVEMENT_SPEED, .32).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.STEP_HEIGHT, 1); }
@@ -91,15 +93,15 @@ public class Companera extends PathfinderMob {
     // ---- lo que le pide el jugador
     public void despedir() { humo(); discard(); }
     /** Vuelve al lado del jugador y lo sigue. */
-    public void llamar() { ServerPlayer p = duenio(); if (p == null) return; espera = false; levantarse(false); descanso = 200; if (distanceToSqr(p) > 36) traer(p); else getNavigation().moveTo(p, 1.2); level().broadcastEntityEvent(this, SALUDA); }
+    public void llamar() { ServerPlayer p = duenio(); if (p == null) return; espera = false; beso = 0; levantarse(false); descanso = 200; if (distanceToSqr(p) > 36) traer(p); else getNavigation().moveTo(p, 1.2); level().broadcastEntityEvent(this, SALUDA); }
     /** Va a sentarse a esa cama. */
     public boolean aLaCama(BlockPos b, boolean pedida) {
-        Asiento a = asientoEn(b, duenio()); if (a == null) return false; levantarse(false); espera = false; asiento = a; manual = pedida; plazo = 200; trabada = 0; setTarget(null); caminarAlAsiento(); return true;
+        Asiento a = asientoEn(b, duenio()); if (a == null) return false; beso = 0; levantarse(false); espera = false; asiento = a; manual = pedida; plazo = 200; trabada = 0; setTarget(null); caminarAlAsiento(); return true;
     }
     @Override protected InteractionResult mobInteract(Player p, InteractionHand h) {
         if (h != InteractionHand.MAIN_HAND) return InteractionResult.PASS; if (!(level() instanceof ServerLevel n)) return InteractionResult.SUCCESS; n.broadcastEntityEvent(this, SALUDA); if (!(p instanceof ServerPlayer j) || !esDe(p)) return InteractionResult.SUCCESS;
         if (sentada || asiento != null) { levantarse(true); descanso = 600; j.sendOverlayMessage(Component.translatable("amiga_bufona.te_sigue")); return InteractionResult.SUCCESS; }
-        espera = !espera; getNavigation().stop(); setTarget(null); entityData.set(GIRO, hacia(position(), p.position())); entityData.set(MODO, espera ? Animo.PISO : Animo.PARADA); j.sendOverlayMessage(Component.translatable(espera ? "amiga_bufona.te_espera" : "amiga_bufona.te_sigue")); return InteractionResult.SUCCESS;
+        beso = 0; espera = !espera; getNavigation().stop(); setTarget(null); entityData.set(GIRO, hacia(position(), p.position())); entityData.set(MODO, espera ? Animo.PISO : Animo.PARADA); j.sendOverlayMessage(Component.translatable(espera ? "amiga_bufona.te_espera" : "amiga_bufona.te_sigue")); return InteractionResult.SUCCESS;
     }
 
     // ---- cada tick
@@ -111,12 +113,14 @@ public class Companera extends PathfinderMob {
     @Override protected void customServerAiStep(ServerLevel n) {
         super.customServerAiStep(n); ServerPlayer p = duenio(); if (p == null) return; double d = Math.sqrt(distanceToSqr(p));
         if (descanso > 0) descanso--; if (ancla.distanceToSqr(p.position()) > 9) { ancla = p.position(); quieto = 0; } else quieto++;
+        if (besoTira > 0 && --besoTira == Animo.VOLADOR - Animo.TIRA) corazones(n, p, true); if (tickCount % 20 == 0 && beso == 0 && besoTira == 0 && getTarget() == null && quieto > 100 && d < 6 && random.nextInt(90) == 0) besar(p);
+        boolean suelo = p.onGround(); if (estaba && !suelo && p.getY() - p.yo > .2 && d < 7 && onGround() && !sentada && !espera && beso == 0 && besoTira == 0 && !p.getAbilities().flying && techo() > modelo().alto + .6) jumpFromGround(); estaba = suelo; // si salta el jugador, ella tambien
         if (sentada) { sentadaEnCama(p, d); return; }
         if (isInWall() && tickCount % 10 == 0) traer(p);
         if (espera) { getNavigation().stop(); if (d > 40) { espera = false; entityData.set(MODO, Animo.PARADA); traer(p); } else if (!onGround() && !isInWater() && tickCount % 20 == 0 && getDeltaMovement().y < -.5) { espera = false; entityData.set(MODO, Animo.PARADA); } else if (d < 10) mirar(p); return; }
         if (tickCount % 10 == 0) { LivingEntity r = enemigo(n, p); if (r != getTarget()) setTarget(r); }
         LivingEntity r = getTarget(); if (r != null && (!r.isAlive() || r.distanceToSqr(p) > 24 * 24)) { setTarget(null); r = null; }
-        if (d > 22) { traer(p); return; } if (r != null) { asiento = null; quieto = 0; return; }
+        if (d > 22) { beso = 0; traer(p); return; } if (r != null) { beso = 0; asiento = null; quieto = 0; return; } if (beso != 0) { besando(n, p); return; }
         if (asiento != null) { irALaCama(p, d); return; }
         seguir(p, d); if (d < 10) mirar(p);
         if (descanso == 0 && quieto > QUIETO && tickCount % BUSCA == 0 && !p.isPassenger()) buscarCama(p);
@@ -147,6 +151,31 @@ public class Companera extends PathfinderMob {
     private Vec3 piso(Level l, BlockPos b) {
         BlockPos a = b.below(); BlockState s = l.getBlockState(a); VoxelShape f = s.getCollisionShape(l, a); if (f.isEmpty() || !l.getFluidState(b).isEmpty() || !l.getFluidState(a).isEmpty()) return null; double y = a.getY() + f.max(Direction.Axis.Y); if (y > b.getY() + .01) return null;
         Vec3 v = new Vec3(b.getX() + .5, y, b.getZ() + .5); return l.noCollision(this, new AABB(v.x - .3, y + .01, v.z - .3, v.x + .3, y + 1.94, v.z + .3)) ? v : null;
+    }
+
+    // ---- los besos
+    /** Va y le da un beso en el cachete. Si esta sentada, lejos, peleando o sin lugar, se lo tira con la mano. Devuelve si va hasta el. */
+    public boolean besar(ServerPlayer p) {
+        if (beso != 0 || besoTira != 0) return beso != 0; if (sentada || asiento != null || espera || getTarget() != null || p.isPassenger() || p.isSleeping() || distanceToSqr(p) > 100 || techo() < modelo().alto || !lugarBeso(p)) { tirar(); return false; }
+        beso = -80; return true;
+    }
+    private void tirar() { beso = 0; besoTira = Animo.VOLADOR; getNavigation().stop(); level().broadcastEntityEvent(this, TIRA); level().playSound(null, getX(), getY() + modelo().alto * .7, getZ(), Bufona.BESO, getSoundSource(), .7F, 1.05F + random.nextFloat() * .1F); }
+    /** Adelante del jugador y un poco al costado. */
+    private Vec3 dondeBesa(ServerPlayer p) { double g = Math.toRadians(p.getYRot()), l = modelo().alto < 2 ? .5 : .3 + modelo().alto * .2, k = besoIzq ? -.36 : .36; return p.position().add(-Math.sin(g) * l - Math.cos(g) * k, 0, Math.cos(g) * l - Math.sin(g) * k); }
+    private boolean lugarBeso(ServerPlayer p) { for (int i = 0; i < 2; i++) { Vec3 v = dondeBesa(p); if (level().noBlockCollision(this, new AABB(v.x - .3, v.y + .05, v.z - .3, v.x + .3, v.y + modelo().alto, v.z + .3)) && !level().noBlockCollision(this, new AABB(v.x - .2, v.y - .6, v.z - .2, v.x + .2, v.y, v.z + .2))) return true; besoIzq = !besoIzq; } return false; }
+    private void besando(ServerLevel n, ServerPlayer p) {
+        if (beso < 0) {
+            Vec3 q = dondeBesa(p); double dx = q.x - getX(), dz = q.z - getZ(), h = Math.sqrt(dx * dx + dz * dz); if (++beso == 0 || Math.abs(getY() - p.getY()) > 1.2 && h < 1.5 || h < 1.2 && !lugarBeso(p)) { tirar(); return; } mirar(p);
+            if (h > 1.1) { if (tickCount % 5 == 0) getNavigation().moveTo(q.x, q.y, q.z, 1.1); return; } getNavigation().stop(); double k = Math.min(1, .16 / Math.max(h, 1e-4)); setPos(getX() + dx * k, getY(), getZ() + dz * k); girar(p);
+            if (h < .08 && onGround()) { beso = Animo.BESO; n.broadcastEntityEvent(this, BESA); } return;
+        }
+        getNavigation().stop(); setDeltaMovement(0, getDeltaMovement().y, 0); girar(p); mirar(p); beso--; if (beso == Animo.BESO - Animo.TOCA && distanceToSqr(p) < 6) corazones(n, p, false); if (distanceToSqr(p) > 9) beso = 0;
+    }
+    private void girar(ServerPlayer p) { float g = hacia(position(), p.position()); setYRot(g); setYBodyRot(g); }
+    private void corazones(ServerLevel n, ServerPlayer p, boolean lejos) {
+        Vec3 o = p.getEyePosition().add(0, -.1, 0), m = new Vec3(getX(), getY() + modelo().alto * (sentada || espera ? .5 : .75), getZ()), l = m.subtract(o); double d = Math.max(.1, l.length());
+        if (!lejos) { Vec3 c = o.add(l.x / d * .32, .05, l.z / d * .32); n.sendParticles(ParticleTypes.HEART, c.x, c.y + .1, c.z, 5, .22, .14, .22, .02); n.playSound(null, c.x, c.y, c.z, Bufona.BESO, getSoundSource(), .8F, .95F + random.nextFloat() * .1F); return; }
+        for (double k = .7; k < d - .3; k += .55) n.sendParticles(ParticleTypes.HEART, m.x - l.x * k / d, m.y - l.y * k / d, m.z - l.z * k / d, 1, .06, .06, .06, 0);
     }
 
     // ---- pelear
@@ -209,7 +238,7 @@ public class Companera extends PathfinderMob {
     @Override public void onRemoval(Entity.RemovalReason r) { super.onRemoval(r); if (duenio != null) TODAS.remove(duenio, this); }
 
     // ---- lado del jugador
-    @Override public void handleEntityEvent(byte b) { if (b == SALUDA) saludo = 0; else super.handleEntityEvent(b); }
+    @Override public void handleEntityEvent(byte b) { if (b == SALUDA) saludo = 0; else if (b == BESA || b == TIRA) { besoT = 0; besoVuela = b == TIRA; saludo = -1; } else super.handleEntityEvent(b); }
     /** Mide mas de 2 bloques: si el techo (o el marco de una puerta) queda mas bajo, se agacha. */
     private float techo() {
         double y = getY(), t = 3.4; Vec3 p = new Vec3(getX() - xo, 0, getZ() - zo); double l = p.length(); if (l > .03) p = p.scale(.9 / l); else p = Vec3.ZERO;
@@ -218,8 +247,9 @@ public class Companera extends PathfinderMob {
     }
     private void verse() {
         Modelo mo = modelo(); gateaO = gatea; gatea = Math.clamp(gatea + (gata() ? .11F : -.11F), 0, 1); float te = techo(); agachaO = agacha; boolean parada = modo() == Animo.PARADA && sienta <= 0 && !gata(); float ob = parada ? Math.clamp((mo.alto + .02F - te) / Math.max(.3F, mo.alto - 2.1F), 0, 1) : 0; agacha += Math.clamp(ob - agacha, -.12F, .25F); salto = Math.clamp((te - mo.alto * .617F) / .42F, 0, 1);
+        double fx = getX() - xo, fz = getZ() - zo, fg = Math.toRadians(yBodyRot); sube = (float) (getY() - yo); if (sienta > 0) fisica.quieta(); else fisica.paso(sube, (float) (-Math.sin(fg) * fx + Math.cos(fg) * fz), (float) (-Math.cos(fg) * fx - Math.sin(fg) * fz), Mth.wrapDegrees(yBodyRot - yBodyRotO), onGround() || isInWater());
         int m = modo(); sientaO = sienta; aireO = aire; if (m != Animo.PARADA && m != modoVisto) { modoVisto = m; tiempo = 0; brinco = -1; } if (m == Animo.PARADA && sienta <= 0) { modoVisto = 0; tiempo = 0; brinco = -1; }
-        sienta = Math.clamp(sienta + (m != Animo.PARADA ? .125F : -.2F), 0, 1); if (modoVisto != 0) tiempo++; aire = Math.clamp(aire + (!onGround() && !isInWater() && m == Animo.PARADA && !onClimbable() && Math.abs(getY() - yo) > .06 ? .25F : -.25F), 0, 1); if (saludo >= 0 && ++saludo > 40) saludo = -1;
+        sienta = Math.clamp(sienta + (m != Animo.PARADA ? .125F : -.2F), 0, 1); if (modoVisto != 0) tiempo++; aire = Math.clamp(aire + (!onGround() && !isInWater() && m == Animo.PARADA && !onClimbable() && Math.abs(getY() - yo) > .06 ? .25F : -.25F), 0, 1); if (saludo >= 0 && ++saludo > 40) saludo = -1; if (besoT >= 0 && ++besoT > (besoVuela ? Animo.VOLADOR : Animo.BESO)) besoT = -1;
         if (m != Animo.BORDE && m != Animo.ESTIRADA) return; int i = Animo.brinco(tiempo - Animo.ESPERA); if (i == brinco) return; brinco = i; float f = Math.max(Animo.fuerza(i - 1), 0); if (f > .1F && !isSilent()) level().playLocalSound(getX(), getY(), getZ(), Bufona.BRINCO, getSoundSource(), .22F + .2F * f, .92F + .16F * random.nextFloat(), false);
     }
 }

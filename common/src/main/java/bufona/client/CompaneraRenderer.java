@@ -17,7 +17,9 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 /** Dobla la malla con los huesos de la pose y la dibuja. */
@@ -37,6 +39,12 @@ public class CompaneraRenderer extends EntityRenderer<Companera, EstadoCompanera
     @Override public void extractRenderState(Companera e, EstadoCompanera s, float pt) {
         super.extractRenderState(e, s, pt); Animo.Datos d = s.d = new Animo.Datos(); s.modelo = e.numero(); d.m = e.modelo(); d.gatea = Mth.lerp(pt, e.gateaO, e.gatea); d.edad = e.tickCount + pt; d.paso = e.walkAnimation.position(pt); d.vel = e.walkAnimation.speed(pt); d.modo = e.modoVisto; d.sentada = Mth.lerp(pt, e.sientaO, e.sienta); d.tiempo = e.tiempo + pt; d.golpe = e.getSwingAnimation(pt); d.saludo = e.saludo < 0 ? -1 : e.saludo + pt; d.agacha = Mth.lerp(pt, e.agachaO, e.agacha); d.salto = e.salto; d.aire = Mth.lerp(pt, e.aireO, e.aire);
         float c = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot); s.cuerpo = d.modo == 0 ? c : Mth.rotLerp(Math.clamp(d.sentada * 2, 0, 1), c, e.giro()); d.giro = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - s.cuerpo); d.mira = e.getXRot(pt);
+        d.vertical = e.fisica.vertical(pt); d.adelante = e.fisica.adelante(pt); d.costado = e.fisica.costado(pt); d.amortigua = e.fisica.amortigua(pt); d.sube = e.sube;
+        d.beso = e.besoT < 0 ? -1 : e.besoT + pt; d.vuela = e.besoVuela; Player j = d.beso < 0 ? null : e.level().getNearestPlayer(e, d.vuela ? 16 : 3);
+        if (j != null) { // mira al jugador, y la boca va a su cachete
+            Vec3 a = e.getPosition(pt), b = j.getPosition(pt); double x = b.x - a.x, z = b.z - a.z; d.cacheteZ = (float) Math.clamp(Math.sqrt(x * x + z * z) - .27, .2, 1.3); d.cacheteY = (float) (b.y - a.y + j.getEyeHeight() - .1);
+            if (!d.vuela) { float k = Math.min(1, d.beso / 5); s.cuerpo = Mth.rotLerp(k, s.cuerpo, (float) Math.toDegrees(Math.atan2(-x, z))); d.giro = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - s.cuerpo); }
+        }
     }
     @Override public void submit(EstadoCompanera s, PoseStack p, SubmitNodeCollector out, CameraRenderState c) {
         super.submit(s, p, out, c); Dibujo k = dibujo(s.modelo); boolean le = s.distanceToCameraSq > 26 * 26, ga = s.d.gatea > 0; Cuerpo z = ga ? le ? k.gataLejos : k.gataCerca : le ? k.lejos : k.cerca; /* de lejos, menos detalle */ float es = s.d.m.escala; float[] h = Animo.pose(s.d).huesos(z); int luz = s.lightCoords; float baja = 1 - Math.clamp(s.d.sentada, 0, 1);

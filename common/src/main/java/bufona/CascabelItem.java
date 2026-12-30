@@ -63,6 +63,6 @@ public class CascabelItem extends Item {
     @Override public void inventoryTick(ItemStack s, ServerLevel n, Entity e, EquipmentSlot z) { if (e instanceof ServerPlayer j && j.tickCount % 10 == 0 && activo(s)) Companera.asegurar(j); }
 
     @Override public void appendHoverText(ItemStack s, Item.TooltipContext c, TooltipDisplay d, Consumer<Component> out, TooltipFlag f) {
-        for (int k = 1; k <= 5; k++) out.accept(Component.translatable("amiga_bufona.ayuda" + k).withStyle(k == 1 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+        for (int k = 1; k <= 6; k++) out.accept(Component.translatable("amiga_bufona.ayuda" + k).withStyle(k == 1 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
     }
 }

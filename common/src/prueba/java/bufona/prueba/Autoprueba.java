@@ -25,6 +25,8 @@ public final class Autoprueba {
             case 230 -> { ok("lo sigue", c(m) != null && c(m).distanceTo(j(m)) < 6); m.player.setXRot(20); System.out.println("[Bufona] FOTO"); cmd(m, "setblock 0 -60 8 red_bed[part=foot,facing=east]"); cmd(m, "setblock 1 -60 8 red_bed[part=head,facing=east]"); }
             case 90, 200, 280 -> cmd(m, "kill @e[type=slime]");
             case 420 -> { if (c(m) != null) System.out.println("[Bufona] esta en " + c(m).position() + " y pelea con " + c(m).getTarget()); ok("se sienta en la cama", c(m) != null && c(m).enCama()); ok("el cliente la ve sentada", m.level.getEntitiesOfClass(Companera.class, m.player.getBoundingBox().inflate(12)).stream().anyMatch(x -> x.sienta >= 1 && x.modo() == 1)); System.out.println("[Bufona] FOTO2"); }
+            case 422 -> KeyMapping.click(Teclas.beso.getDefaultKey());
+            case 424 -> ok("U: un beso", m.level.getEntitiesOfClass(Companera.class, m.player.getBoundingBox().inflate(12)).stream().anyMatch(x -> x.besoT >= 0));
             case 425 -> KeyMapping.click(Teclas.gata.getDefaultKey());
             case 435 -> { ok("K: en cuatro patas", c(m) != null && c(m).gata()); KeyMapping.click(Teclas.modelo.getDefaultKey()); }
             case 445 -> { ok("I: cambia de personaje y sigue en cuatro patas", c(m) != null && c(m).numero() == 1 && c(m).gata()); KeyMapping.click(Teclas.gata.getDefaultKey()); }

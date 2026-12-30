@@ -25,5 +25,8 @@
  "amiga_bufona.modelo.pomni_grande": "Pomni grande",
  "amiga_bufona.modelo.fredbear": "Fredbear",
  "amiga_bufona.modelo.nami": "Nami",
- "amiga_bufona.modelo.isabelle": "Isabelle"
+ "amiga_bufona.modelo.isabelle": "Isabelle",
+ "key.amiga_bufona.beso": "Que te dé un beso",
+ "amiga_bufona.ayuda6": "Tecla U: te da un beso",
+ "subtitles.amiga_bufona.beso": "Un beso"
 }

@@ -16,5 +16,14 @@
     "attenuation_distance": 16
    }
   ]
+ },
+ "beso": {
+  "subtitle": "subtitles.amiga_bufona.beso",
+  "sounds": [
+   {
+    "name": "amiga_bufona:beso",
+    "attenuation_distance": 16
+   }
+  ]
  }
 }
