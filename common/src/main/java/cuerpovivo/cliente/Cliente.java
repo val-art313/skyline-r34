@@ -129,7 +129,7 @@ public final class Cliente {
         if (propio) { d.borde = Trepar.estado; if (Trepar.agarrado()) f.haciaPared = Trepar.pared.toYRot(); f.alto = Trepar.borde; } else d.borde = t <= f.bordeHasta && f.bordeHasta - t < 20 ? f.borde : 0;
         f.girado = Giro.seguir(f.girado, d.borde != 0 ? 1 : 0, .5F, dt); float vista = s.bodyRot + s.yRot;
         if (f.girado > .005F) { s.bodyRot += Mth.wrapDegrees(f.haciaPared - s.bodyRot) * f.girado; s.yRot = Giro.limitar(Mth.wrapDegrees(vista - s.bodyRot), -80, 80); }
-        if (propio && Primera.dibujando()) { s.bodyRot = vista - Giro.limitar(Mth.wrapDegrees(vista - s.bodyRot), -22, 22); s.yRot = Mth.wrapDegrees(vista - s.bodyRot); }
+        if (propio && Primera.dibujando()) { s.bodyRot = vista - Giro.limitar(Mth.wrapDegrees(vista - s.bodyRot), -Primera.gira(), Primera.gira()); s.yRot = Mth.wrapDegrees(vista - s.bodyRot); }
         double vx = a.getX() - a.xo, vz = a.getZ() - a.zo, r = Math.toRadians(s.bodyRot); if (vx * vx + vz * vz > 9) vx = vz = 0;
         if (dt > 1e-3F) { f.vuelta = Giro.limitar(Mth.wrapDegrees(s.bodyRot - f.cuerpoAntes) / dt, -40, 40); f.cuerpoAntes = s.bodyRot; }
         d.tiempo = s.ageInTicks; d.miraX = s.xRot; d.miraY = s.yRot; d.vy = (float) (a.getY() - a.yo); d.alto = a.yo + (a.getY() - a.yo) * pt; d.gira = f.vuelta; d.quieto = s.isPassenger;

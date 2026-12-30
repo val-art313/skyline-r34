@@ -46,6 +46,8 @@ public final class Primera {
     }
     /** Cuanto baja la mano de la pantalla, 0 a 1. */
     public static float guardada() { return Giro.suave(paso * 2); }
+    /** Cuantos grados puede quedar girado el cuerpo respecto de la vista: mirando para abajo casi nada, asi ningun hombro tapa la pantalla. */
+    static float gira() { return Giro.mezcla(22, 4, Giro.suave(paso)); }
     /** Los brazos se ven en el cuerpo, y no hay ninguna mano en la pantalla. */
     public static boolean brazos() { return paso > .5F; }
 
@@ -58,7 +60,7 @@ public final class Primera {
             for (int i = Pose.BRAZO_D; i <= Pose.BRAZO_I; i++) p.giro[i].poner(h.por(g.grados(Giro.mezcla(55, -9, k), 0, 0), p.giro[i]));
         }
         float[] n = p.lugar[Pose.TORSO], t = Convive.piezas(s); float nx = n[0], ny = n[1], nz = n[2], w = p.peso; if (t != null) { nx = t[6]; ny = t[7]; nz = t[8]; } else { nx *= w; ny *= w; nz *= w; }
-        float k = s.scale / Animador.PX, vista = Minecraft.getInstance().player.getYRot(), atras = (.13F + .13F * Giro.suave(s.xRot, 45, 95) + (s.chestEquipment.isEmpty() ? 0 : .09F)) * s.scale; double b = Math.toRadians(s.bodyRot), v = Math.toRadians(vista);
+        float k = s.scale / Animador.PX, vista = Minecraft.getInstance().player.getYRot(), atras = (.13F + .13F * Giro.suave(s.xRot, 45, 95) + (s.chestEquipment.isEmpty() ? 0 : .09F) + (t == null ? 0 : .24F)) * s.scale; double b = Math.toRadians(s.bodyRot), v = Math.toRadians(vista);
         double der = Math.cos(b) * nx * k + Math.sin(b) * nz * k, fre = Math.sin(b) * nx * k - Math.cos(b) * nz * k; // lo que se corrio el cuello, en el mundo
         s.x += -der + Math.sin(v) * atras; s.z += -fre - Math.cos(v) * atras;
         float cuello = (24 - ny) * k - (s.isCrouching ? .125F * s.scale : 0), tope = (float) (ojos - s.y) - .19F * s.scale; if (cuello > tope) s.y -= cuello - tope;
