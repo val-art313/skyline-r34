@@ -58,6 +58,7 @@ public class Companera extends PathfinderMob {
     /** Un lugar para sentarse: donde, mirando para que lado, y de que lado de la cama se sube. */
     private record Asiento(BlockPos cama, Vec3 punto, float giro, int modo, BlockPos lado) { }
 
+    /** Un beso porque si: uno cada tantos segundos en promedio, si el jugador esta quieto al lado. */ public static int cada = 90;
     /** Negativo: yendo a darle el beso; positivo: besando. */ private int beso, besoTira; private boolean besoIzq;
     private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private boolean estaba = true; private double altoAntes; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
     // lado del jugador: lo que usa el dibujo
@@ -113,7 +114,7 @@ public class Companera extends PathfinderMob {
     @Override protected void customServerAiStep(ServerLevel n) {
         super.customServerAiStep(n); ServerPlayer p = duenio(); if (p == null) return; double d = Math.sqrt(distanceToSqr(p));
         if (descanso > 0) descanso--; if (ancla.distanceToSqr(p.position()) > 9) { ancla = p.position(); quieto = 0; } else quieto++;
-        if (besoTira > 0 && --besoTira == Animo.VOLADOR - Animo.TIRA) corazones(n, p, true); if (tickCount % 20 == 0 && beso == 0 && besoTira == 0 && getTarget() == null && quieto > 100 && d < 6 && random.nextInt(90) == 0) besar(p);
+        if (besoTira > 0 && --besoTira == Animo.VOLADOR - Animo.TIRA) corazones(n, p, true); if (tickCount % 20 == 0 && beso == 0 && besoTira == 0 && getTarget() == null && quieto > 100 && d < 6 && random.nextInt(cada) == 0) besar(p);
         boolean suelo = p.onGround(); if (estaba && !suelo && p.getY() - altoAntes > .1 && d < 7 && onGround() && !sentada && !espera && beso == 0 && besoTira == 0 && !p.getAbilities().flying && level().noBlockCollision(this, new AABB(getX() - .25, getY() + .1, getZ() - .25, getX() + .25, getY() + modelo().alto + .9, getZ() + .25))) jumpFromGround(); estaba = suelo; altoAntes = p.getY(); // si salta el jugador, ella tambien
         if (sentada) { sentadaEnCama(p, d); return; }
         if (isInWall() && tickCount % 10 == 0) traer(p);
