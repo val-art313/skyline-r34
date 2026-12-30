@@ -1,0 +1,233 @@
+Compiled from "StuckInBodyLayer.java"
+public abstract class net.minecraft.client.renderer.entity.layers.StuckInBodyLayer<M extends net.minecraft.client.model.player.PlayerModel, S> extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.client.renderer.entity.state.AvatarRenderState, M> {
+  private final net.minecraft.client.model.Model<S> model;
+
+  private final S modelState;
+
+  private final net.minecraft.resources.Identifier texture;
+
+  private final net.minecraft.client.renderer.entity.layers.StuckInBodyLayer$PlacementStyle placementStyle;
+
+  public net.minecraft.client.renderer.entity.layers.StuckInBodyLayer(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, net.minecraft.client.renderer.entity.state.AvatarRenderState, M>, net.minecraft.client.model.Model<S>, S, net.minecraft.resources.Identifier, net.minecraft.client.renderer.entity.layers.StuckInBodyLayer$PlacementStyle);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #31                 // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+         5: aload_0
+         6: aload_2
+         7: putfield      #33                 // Field model:Lnet/minecraft/client/model/Model;
+        10: aload_0
+        11: aload_3
+        12: putfield      #35                 // Field modelState:Ljava/lang/Object;
+        15: aload_0
+        16: aload         4
+        18: putfield      #37                 // Field texture:Lnet/minecraft/resources/Identifier;
+        21: aload_0
+        22: aload         5
+        24: putfield      #39                 // Field placementStyle:Lnet/minecraft/client/renderer/entity/layers/StuckInBodyLayer$PlacementStyle;
+        27: return
+
+  protected abstract int numStuck(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+
+  private void submitStuckItem(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, float, float, float, int);
+    Code:
+         0: fload         4
+         2: fload         4
+         4: fmul
+         5: fload         6
+         7: fload         6
+         9: fmul
+        10: fadd
+        11: invokestatic  #62                 // Method net/minecraft/util/Mth.sqrt:(F)F
+        14: fstore        8
+        16: fload         4
+        18: f2d
+        19: fload         6
+        21: f2d
+        22: invokestatic  #68                 // Method java/lang/Math.atan2:(DD)D
+        25: ldc2_w        #69                 // double 57.2957763671875d
+        28: dmul
+        29: d2f
+        30: fstore        9
+        32: fload         5
+        34: f2d
+        35: fload         8
+        37: f2d
+        38: invokestatic  #68                 // Method java/lang/Math.atan2:(DD)D
+        41: ldc2_w        #69                 // double 57.2957763671875d
+        44: dmul
+        45: d2f
+        46: fstore        10
+        48: aload_1
+        49: getstatic     #76                 // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+        52: fload         9
+        54: ldc           #77                 // float 90.0f
+        56: fsub
+        57: invokevirtual #83                 // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        60: aload_1
+        61: getstatic     #86                 // Field com/mojang/math/Axis.ZP:Lcom/mojang/math/Axis;
+        64: fload         10
+        66: invokevirtual #83                 // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        69: aload_2
+        70: aload_0
+        71: getfield      #33                 // Field model:Lnet/minecraft/client/model/Model;
+        74: aload_0
+        75: getfield      #35                 // Field modelState:Ljava/lang/Object;
+        78: aload_1
+        79: aload_0
+        80: getfield      #37                 // Field texture:Lnet/minecraft/resources/Identifier;
+        83: iload_3
+        84: getstatic     #92                 // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+        87: iload         7
+        89: invokeinterface #98,  8           // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;III)V
+        94: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.AvatarRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload         4
+         3: invokevirtual #108                // Method numStuck:(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)I
+         6: istore        7
+         8: iload         7
+        10: ifgt          14
+        13: return
+        14: aload         4
+        16: getfield      #113                // Field net/minecraft/client/renderer/entity/state/AvatarRenderState.id:I
+        19: i2l
+        20: invokestatic  #119                // InterfaceMethod net/minecraft/util/RandomSource.createThreadLocalInstance:(J)Lnet/minecraft/util/RandomSource;
+        23: astore        8
+        25: iconst_0
+        26: istore        9
+        28: iload         9
+        30: iload         7
+        32: if_icmpge     272
+        35: aload_1
+        36: invokevirtual #123                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        39: aload_0
+        40: invokevirtual #127                // Method getParentModel:()Lnet/minecraft/client/model/EntityModel;
+        43: checkcast     #129                // class net/minecraft/client/model/player/PlayerModel
+        46: aload         8
+        48: invokevirtual #133                // Method net/minecraft/client/model/player/PlayerModel.getRandomBodyPart:(Lnet/minecraft/util/RandomSource;)Lnet/minecraft/client/model/geom/ModelPart;
+        51: astore        10
+        53: aload         10
+        55: aload         8
+        57: invokevirtual #137                // Method net/minecraft/client/model/geom/ModelPart.getRandomCube:(Lnet/minecraft/util/RandomSource;)Lnet/minecraft/client/model/geom/ModelPart$Cube;
+        60: astore        11
+        62: aload         10
+        64: aload_1
+        65: invokevirtual #141                // Method net/minecraft/client/model/geom/ModelPart.translateAndRotate:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        68: aload         8
+        70: invokeinterface #145,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        75: fstore        12
+        77: aload         8
+        79: invokeinterface #145,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        84: fstore        13
+        86: aload         8
+        88: invokeinterface #145,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextFloat:()F
+        93: fstore        14
+        95: aload_0
+        96: getfield      #39                 // Field placementStyle:Lnet/minecraft/client/renderer/entity/layers/StuckInBodyLayer$PlacementStyle;
+        99: getstatic     #148                // Field net/minecraft/client/renderer/entity/layers/StuckInBodyLayer$PlacementStyle.ON_SURFACE:Lnet/minecraft/client/renderer/entity/layers/StuckInBodyLayer$PlacementStyle;
+       102: if_acmpne     171
+       105: aload         8
+       107: iconst_3
+       108: invokeinterface #152,  2          // InterfaceMethod net/minecraft/util/RandomSource.nextInt:(I)I
+       113: istore        15
+       115: iload         15
+       117: lookupswitch  { // 2
+                       0: 144
+                       1: 154
+                 default: 164
+            }
+       144: fload         12
+       146: invokestatic  #155                // Method snapToFace:(F)F
+       149: fstore        12
+       151: goto          171
+       154: fload         13
+       156: invokestatic  #155                // Method snapToFace:(F)F
+       159: fstore        13
+       161: goto          171
+       164: fload         14
+       166: invokestatic  #155                // Method snapToFace:(F)F
+       169: fstore        14
+       171: aload_1
+       172: fload         12
+       174: aload         11
+       176: getfield      #158                // Field net/minecraft/client/model/geom/ModelPart$Cube.minX:F
+       179: aload         11
+       181: getfield      #161                // Field net/minecraft/client/model/geom/ModelPart$Cube.maxX:F
+       184: invokestatic  #165                // Method net/minecraft/util/Mth.lerp:(FFF)F
+       187: ldc           #166                // float 16.0f
+       189: fdiv
+       190: fload         13
+       192: aload         11
+       194: getfield      #169                // Field net/minecraft/client/model/geom/ModelPart$Cube.minY:F
+       197: aload         11
+       199: getfield      #172                // Field net/minecraft/client/model/geom/ModelPart$Cube.maxY:F
+       202: invokestatic  #165                // Method net/minecraft/util/Mth.lerp:(FFF)F
+       205: ldc           #166                // float 16.0f
+       207: fdiv
+       208: fload         14
+       210: aload         11
+       212: getfield      #175                // Field net/minecraft/client/model/geom/ModelPart$Cube.minZ:F
+       215: aload         11
+       217: getfield      #178                // Field net/minecraft/client/model/geom/ModelPart$Cube.maxZ:F
+       220: invokestatic  #165                // Method net/minecraft/util/Mth.lerp:(FFF)F
+       223: ldc           #166                // float 16.0f
+       225: fdiv
+       226: invokevirtual #182                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       229: aload_0
+       230: aload_1
+       231: aload_2
+       232: iload_3
+       233: fload         12
+       235: fconst_2
+       236: fmul
+       237: fconst_1
+       238: fsub
+       239: fneg
+       240: fload         13
+       242: fconst_2
+       243: fmul
+       244: fconst_1
+       245: fsub
+       246: fneg
+       247: fload         14
+       249: fconst_2
+       250: fmul
+       251: fconst_1
+       252: fsub
+       253: fneg
+       254: aload         4
+       256: getfield      #184                // Field net/minecraft/client/renderer/entity/state/AvatarRenderState.outlineColor:I
+       259: invokevirtual #186                // Method submitStuckItem:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IFFFI)V
+       262: aload_1
+       263: invokevirtual #189                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       266: iinc          9, 1
+       269: goto          28
+       272: return
+
+  private static float snapToFace(float);
+    Code:
+         0: fload_0
+         1: ldc           #204                // float 0.5f
+         3: fcmpl
+         4: ifle          11
+         7: fconst_1
+         8: goto          13
+        11: ldc           #204                // float 0.5f
+        13: freturn
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: aload         4
+         6: checkcast     #110                // class net/minecraft/client/renderer/entity/state/AvatarRenderState
+         9: fload         5
+        11: fload         6
+        13: invokevirtual #207                // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/AvatarRenderState;FF)V
+        16: return
+}

@@ -1,0 +1,778 @@
+#### client.Camera
+Compiled from "Camera.java"
+public class net.minecraft.client.Camera implements net.minecraft.world.waypoints.TrackedWaypoint$Camera {
+  public static final float PROJECTION_Z_NEAR;
+  private static final float DEFAULT_CAMERA_DISTANCE;
+  private static final org.joml.Vector3fc FORWARDS;
+  private static final org.joml.Vector3fc UP;
+  private static final org.joml.Vector3fc LEFT;
+  public static final float BASE_HUD_FOV;
+  public static final float MAX_FOV;
+  private boolean initialized;
+  private net.minecraft.world.level.Level level;
+  private net.minecraft.world.entity.Entity entity;
+  private net.minecraft.world.phys.Vec3 position;
+  private final net.minecraft.core.BlockPos$MutableBlockPos blockPosition;
+  private final org.joml.Vector3f forwards;
+  private final org.joml.Vector3f panoramicForwards;
+  private final org.joml.Vector3f up;
+  private final org.joml.Vector3f left;
+  private float xRot;
+  private float yRot;
+  private final org.joml.Quaternionf rotation;
+  private boolean detached;
+  private float eyeHeight;
+  private float eyeHeightOld;
+  private final net.minecraft.client.renderer.Projection projection;
+  private net.minecraft.client.renderer.culling.Frustum cullFrustum;
+  private net.minecraft.client.renderer.culling.Frustum capturedFrustum;
+  private boolean captureFrustum;
+  private final org.joml.Matrix4f cachedViewRotMatrix;
+  private final org.joml.Matrix4f cachedViewRotProjMatrix;
+  private long lastProjectionVersion;
+  private int matrixPropertiesDirty;
+  private static final int DIRTY_VIEW_ROT;
+  private static final int DIRTY_VIEW_ROT_PROJ;
+  private float fovModifier;
+  private float oldFovModifier;
+  private float fov;
+  private float hudFov;
+  private net.minecraft.world.level.material.FogType fogType;
+  private float depthFar;
+  private boolean isPanoramicMode;
+  private final net.minecraft.world.attribute.EnvironmentAttributeProbe attributeProbe;
+  private final net.minecraft.client.Minecraft minecraft;
+  public net.minecraft.client.Camera();
+  public void tick();
+  public void update(net.minecraft.client.DeltaTracker);
+  public float getCameraEntityPartialTicks(net.minecraft.client.DeltaTracker);
+  public void extractRenderState(net.minecraft.client.renderer.state.level.CameraRenderState, net.minecraft.client.DeltaTracker);
+  private void tickFov();
+  public net.minecraft.client.renderer.culling.Frustum getCullFrustum();
+  private void prepareCullFrustum();
+  private net.minecraft.client.renderer.culling.Frustum createCullFrustum();
+  public net.minecraft.client.renderer.culling.Frustum getCapturedFrustum();
+  public void captureFrustum();
+  public void killFrustum();
+  private float calculateFov(float);
+  private float calculateHudFov(float);
+  private float modifyFovBasedOnDeathOrFluid(float, float);
+  private void alignWithEntity(float);
+  private float getMaxZoom(float);
+  public boolean isPanoramicMode();
+  public float getFov();
+  public net.minecraft.world.level.material.FogType getFogType();
+  private void setupPerspective(float, float, float, float, float);
+  private void setupOrtho(float, float, float, float, boolean);
+  protected void move(float, float, float);
+  protected void setRotation(float, float);
+  protected void setPosition(double, double, double);
+  protected void setPosition(net.minecraft.world.phys.Vec3);
+  public net.minecraft.world.phys.Vec3 position();
+  public net.minecraft.core.BlockPos blockPosition();
+  public float xRot();
+  public float yRot();
+  public float yaw();
+  public org.joml.Quaternionf rotation();
+  public org.joml.Matrix4f getViewRotationMatrix(org.joml.Matrix4f);
+  public org.joml.Matrix4f getViewRotationProjectionMatrix(org.joml.Matrix4f);
+  public net.minecraft.world.entity.Entity entity();
+  public void setEntity(net.minecraft.world.entity.Entity);
+  public boolean isInitialized();
+  public boolean isDetached();
+  public net.minecraft.world.attribute.EnvironmentAttributeProbe attributeProbe();
+  public net.minecraft.client.Camera$NearPlane getNearPlane(float);
+  private net.minecraft.world.level.material.FogType calculateFogType();
+  public org.joml.Vector3fc forwardVector();
+  public org.joml.Vector3fc panoramicForwards();
+  public org.joml.Vector3fc upVector();
+  public org.joml.Vector3fc leftVector();
+  public void reset();
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+  public void enablePanoramicMode();
+  public void disablePanoramicMode();
+  static {};
+}
+#### client.renderer.LevelRenderer
+Compiled from "LevelRenderer.java"
+public class net.minecraft.client.renderer.LevelRenderer implements java.lang.AutoCloseable {
+  public static final int OIT_NUMBER_OF_DEPTH_BINS;
+  public static final int OIT_TRANSMITTANCE_TARGET_COUNT;
+  private static final net.minecraft.resources.Identifier ENTITY_OUTLINE_POST_CHAIN_ID;
+  private static final int MINIMUM_TRANSPARENT_SORT_COUNT;
+  private static final float CHUNK_VISIBILITY_THRESHOLD;
+  public static final org.joml.Vector4fc DEPTH_BOUNDS_CLEAR_COLOR;
+  public static final org.joml.Vector4fc ZERO_CLEAR_COLOR;
+  private final net.minecraft.client.renderer.GameRenderer gameRenderer;
+  private final net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderDispatcher;
+  private final net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher blockEntityRenderDispatcher;
+  private final net.minecraft.client.renderer.RenderBuffers renderBuffers;
+  private final net.minecraft.client.renderer.feature.FeatureRenderDispatcher featureRenderDispatcher;
+  private final net.minecraft.client.renderer.SubmitNodeStorage submitNodeStorage;
+  private final net.minecraft.client.resources.model.ModelManager modelManager;
+  private final net.minecraft.client.renderer.texture.TextureManager textureManager;
+  private final net.minecraft.client.resources.model.sprite.AtlasManager atlasManager;
+  private final net.minecraft.client.renderer.ShaderManager shaderManager;
+  private final net.minecraft.client.renderer.state.level.LevelRenderState levelRenderState;
+  private final net.minecraft.client.renderer.state.OptionsRenderState optionsRenderState;
+  private net.minecraft.client.renderer.SkyRenderer skyRenderer;
+  private final net.minecraft.client.renderer.CloudRenderer cloudRenderer;
+  private final net.minecraft.client.renderer.WorldBorderRenderer worldBorderRenderer;
+  private final net.minecraft.client.renderer.WeatherEffectRenderer weatherEffectRenderer;
+  private final net.minecraft.client.renderer.SectionOcclusionGraph sectionOcclusionGraph;
+  private final it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection> visibleSections;
+  private final it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection> nearbyVisibleSections;
+  private final it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap<net.minecraft.client.renderer.state.level.TransientBlockRenderState> transientBlocks;
+  private final java.util.concurrent.BlockingQueue<net.minecraft.client.renderer.state.level.TransientBlockRenderState$Removal> transientBlockRemovalQueue;
+  private net.minecraft.client.renderer.ViewArea viewArea;
+  private final com.mojang.blaze3d.pipeline.RenderTarget entityOutlineTarget;
+  private final net.minecraft.client.renderer.LevelTargetBundle targets;
+  private net.minecraft.client.renderer.chunk.SectionRenderDispatcher sectionRenderDispatcher;
+  private net.minecraft.core.BlockPos lastTranslucentSortBlockPos;
+  private int translucencyResortIterationIndex;
+  private com.mojang.renderpearl.api.textures.GpuSampler chunkLayerSampler;
+  private boolean currentFrameRendersEntityOutline;
+  private final boolean multiDrawIndirectAvailable;
+  private boolean usingMultiDrawIndirectForTerrain;
+  private final net.minecraft.gizmos.SimpleGizmoCollector renderThreadGizmos;
+  private net.minecraft.client.renderer.LevelRenderer$FinalizedGizmos finalizedGizmos;
+  public net.minecraft.client.renderer.LevelRenderer(net.minecraft.client.renderer.entity.EntityRenderDispatcher, net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher, net.minecraft.client.resources.model.ModelManager, net.minecraft.client.renderer.texture.TextureManager, net.minecraft.client.resources.model.sprite.AtlasManager, net.minecraft.client.renderer.ShaderManager, net.minecraft.client.renderer.GameRenderer, int, int);
+  public void render(com.mojang.blaze3d.resource.GraphicsResourceAllocator, boolean, net.minecraft.client.renderer.state.level.CameraRenderState, com.mojang.renderpearl.api.buffers.GpuBufferSlice, boolean);
+  private void submitFeatures(net.minecraft.client.renderer.state.level.LevelRenderState, net.minecraft.client.renderer.SubmitNodeCollector, boolean);
+  private void repositionCamera(net.minecraft.client.renderer.state.level.CameraRenderState);
+  private void addSkyPass(com.mojang.blaze3d.framegraph.FrameGraphBuilder, com.mojang.renderpearl.api.buffers.GpuBufferSlice);
+  private boolean shouldRenderSky();
+  private boolean shouldRenderClouds();
+  private void addCloudsPass(com.mojang.blaze3d.framegraph.FrameGraphBuilder, com.mojang.renderpearl.api.buffers.GpuBufferSlice);
+  private void addMainPass(com.mojang.blaze3d.framegraph.FrameGraphBuilder, net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame, com.mojang.renderpearl.api.buffers.GpuBufferSlice, net.minecraft.client.renderer.chunk.ChunkSectionsToRender, boolean);
+  private void blitSky(com.mojang.renderpearl.api.commands.RenderPass, com.mojang.renderpearl.api.textures.GpuSampler);
+  private void blitClouds(net.minecraft.client.renderer.oit.OitStage, com.mojang.renderpearl.api.commands.RenderPass);
+  private void executeSeeThrough(net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame, com.mojang.blaze3d.pipeline.RenderTarget);
+  private void executeAlwaysOnTop(net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame, com.mojang.blaze3d.pipeline.RenderTarget, boolean);
+  private boolean frameHasAlwaysOnTopGizmos();
+  private void executeSolid(net.minecraft.client.renderer.chunk.ChunkSectionsToRender, net.minecraft.client.renderer.chunk.ChunkSectionsToRender$ImprovedFogTextures, net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame, com.mojang.renderpearl.api.commands.RenderPass, boolean);
+  private net.minecraft.client.renderer.chunk.ChunkSectionsToRender$ImprovedFogTextures getImprovedFogTextures();
+  private void prepareTranslucents();
+  private void executeOit(net.minecraft.client.renderer.chunk.ChunkSectionsToRender, net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame, boolean);
+  private void executeWaterMask(net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame);
+  private void executeClassicTransparency(net.minecraft.client.renderer.chunk.ChunkSectionsToRender, net.minecraft.client.renderer.chunk.ChunkSectionsToRender$ImprovedFogTextures, net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame, com.mojang.renderpearl.api.commands.RenderPass, boolean);
+  private void executeOutline(net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame);
+  private int extractSectionDrawGroups(boolean, java.util.List<net.minecraft.client.renderer.DynamicGpuData$ChunkSectionInfo>, java.util.Map<net.minecraft.client.renderer.chunk.ChunkSectionLayer, java.util.List<net.minecraft.client.renderer.LevelRenderer$ChunkDrawGroup>>);
+  public net.minecraft.client.renderer.chunk.ChunkSectionsToRender prepareChunkRenders(org.joml.Matrix4fc, boolean);
+  public void addTransientBlock(long, net.minecraft.client.renderer.state.level.TransientBlockRenderState);
+  public void removeTransientBlocksInSection(long, long);
+  private void performTransientBlockRemovals();
+  public net.minecraft.client.renderer.chunk.ChunkSectionsToRender prepareChunkRendersIndirect(org.joml.Matrix4fc, boolean);
+  private void compileSections(net.minecraft.client.renderer.state.level.CameraRenderState);
+  private void checkPoseStack(com.mojang.blaze3d.vertex.PoseStack);
+  private void submitEntities(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.state.level.LevelRenderState, net.minecraft.client.renderer.SubmitNodeCollector);
+  private void submitBlockEntities(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.state.level.LevelRenderState, net.minecraft.client.renderer.SubmitNodeCollector);
+  private void submitBlockDestroyAnimation(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.LevelRenderState);
+  private void submitTransientBlocks(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.LevelRenderState);
+  private void submitBlockOutline(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.LevelRenderState);
+  private void submitHitOutline(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.rendertype.RenderType, net.minecraft.client.renderer.state.level.BlockOutlineRenderState, int, float, boolean);
+  public void resize(int, int);
+  public void endFrame();
+  public void close();
+  public void blitEntityOutline();
+  public void invalidateCompiledGeometry(net.minecraft.client.multiplayer.ClientLevel, net.minecraft.client.Options, net.minecraft.client.Camera, net.minecraft.client.color.block.BlockColors);
+  private void scheduleTranslucentSectionResort(net.minecraft.world.phys.Vec3);
+  private void scheduleResort(net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection, net.minecraft.client.renderer.chunk.TranslucencyPointOfView, net.minecraft.world.phys.Vec3, boolean, boolean);
+  public void clearVisibleSections();
+  public void resetLevelRenderData();
+  public boolean hasRenderedAllSections();
+  public boolean isSectionCompiledAndVisible(net.minecraft.core.BlockPos, long);
+  public net.minecraft.client.renderer.chunk.SectionRenderDispatcher sectionRenderDispatcher();
+  public net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderDispatcher();
+  public net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher blockEntityRenderDispatcher();
+  public net.minecraft.client.renderer.CloudRenderer cloudRenderer();
+  public net.minecraft.client.renderer.SkyRenderer skyRenderer();
+  public net.minecraft.client.renderer.WeatherEffectRenderer weatherEffectRenderer();
+  public net.minecraft.client.renderer.WorldBorderRenderer worldBorderRenderer();
+  public net.minecraft.client.renderer.ViewArea viewArea();
+  public it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection> visibleSections();
+  public it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection> nearbyVisibleSections();
+  public it.unimi.dsi.fastutil.longs.LongCollection expectedChunks();
+  public net.minecraft.client.renderer.SectionOcclusionGraph sectionOcclusionGraph();
+  public net.minecraft.gizmos.Gizmos$TemporaryCollection collectPerFrameRenderThreadGizmos();
+  public boolean isChunkRenderingUsingMultiDrawIndirect();
+  private void finalizeGizmoCollection();
+  public void addMainThreadGizmos(java.util.List<net.minecraft.gizmos.SimpleGizmoCollector$GizmoInstance>);
+  private static void lambda$prepareChunkRenders$2(int, com.mojang.renderpearl.api.buffers.GpuBufferSlice[], com.mojang.renderpearl.api.commands.RenderPass$UniformUploader);
+  private static java.util.List lambda$prepareChunkRenders$1(net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+  private static java.util.List lambda$prepareChunkRenders$0(net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+  private static java.lang.String lambda$executeOutline$0();
+  private static java.lang.String lambda$executeWaterMask$0();
+  private static java.lang.String lambda$executeOit$0();
+  private static java.lang.String lambda$executeAlwaysOnTop$1();
+  private static java.lang.String lambda$executeAlwaysOnTop$0();
+  private static java.lang.String lambda$executeSeeThrough$0();
+  private static java.lang.String lambda$blitClouds$0();
+  private static java.lang.String lambda$blitSky$0();
+  private void lambda$addMainPass$0(com.mojang.renderpearl.api.buffers.GpuBufferSlice, net.minecraft.client.renderer.feature.FeatureRenderDispatcher$PreparedFrame, boolean, net.minecraft.client.renderer.chunk.ChunkSectionsToRender, boolean, boolean);
+  private static java.lang.String lambda$addMainPass$1(boolean);
+  private void lambda$addCloudsPass$0(com.mojang.renderpearl.api.buffers.GpuBufferSlice);
+  private static java.lang.String lambda$addCloudsPass$1();
+  private void lambda$addSkyPass$0(com.mojang.renderpearl.api.buffers.GpuBufferSlice);
+  private static java.lang.String lambda$addSkyPass$1();
+  static {};
+}
+#### client.renderer.extract.LevelExtractor
+Compiled from "LevelExtractor.java"
+public class net.minecraft.client.renderer.extract.LevelExtractor implements net.minecraft.server.packs.resources.ResourceManagerReloadListener {
+  private static final float CHUNK_VISIBILITY_THRESHOLD;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.client.renderer.LevelRenderer levelRenderer;
+  private net.minecraft.client.multiplayer.ClientLevel level;
+  private net.minecraft.client.SectionUpdateTracker sectionUpdateTracker;
+  private final net.minecraft.client.renderer.state.level.LevelRenderState levelRenderState;
+  public final net.minecraft.client.renderer.debug.DebugRenderer debugRenderer;
+  public final net.minecraft.client.renderer.debug.GameTestBlockHighlightRenderer gameTestBlockHighlightRenderer;
+  private final java.util.Deque<net.minecraft.client.renderer.extract.TransientBlock> transientBlockQueue;
+  private final net.minecraft.gizmos.SimpleGizmoCollector mainThreadGizmos;
+  private double prevCamRotX;
+  private double prevCamRotY;
+  private int lastViewDistance;
+  private boolean shouldInvalidateCompiledGeometry;
+  private boolean shouldResetLevelRenderData;
+  private boolean shouldResetChunkLayerSampler;
+  private boolean shouldResetSkyRenderer;
+  public net.minecraft.client.renderer.extract.LevelExtractor(net.minecraft.client.Minecraft, net.minecraft.client.renderer.state.level.LevelRenderState, net.minecraft.client.renderer.LevelRenderer);
+  public void extract(net.minecraft.client.DeltaTracker, net.minecraft.client.Camera, float);
+  private void drainTransientBlockQueue();
+  private void extractVisibleEntities(net.minecraft.client.Camera, net.minecraft.client.renderer.culling.Frustum, net.minecraft.client.DeltaTracker, net.minecraft.client.renderer.state.level.LevelRenderState);
+  public boolean isEntityVisible(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.culling.Frustum, double, double, double, float, long);
+  private net.minecraft.client.renderer.entity.state.EntityRenderState extractEntity(net.minecraft.world.entity.Entity, float);
+  private void extractVisibleBlockEntities(net.minecraft.client.Camera, float, net.minecraft.client.renderer.state.level.LevelRenderState);
+  private void extractBlockDestroyAnimation(net.minecraft.client.Camera, net.minecraft.client.renderer.state.level.LevelRenderState);
+  private void extractBlockOutline(net.minecraft.client.Camera, net.minecraft.client.renderer.state.level.LevelRenderState);
+  private void extractGizmos();
+  private static java.util.List<net.minecraft.gizmos.SimpleGizmoCollector$GizmoInstance> filterGizmos(java.util.List<net.minecraft.gizmos.SimpleGizmoCollector$GizmoInstance>, boolean);
+  private void extractPlayerState(net.minecraft.client.Camera, net.minecraft.client.DeltaTracker, float, net.minecraft.client.renderer.state.level.PlayerRenderState);
+  private static net.minecraft.world.level.block.state.BlockState getViewBlockingState(net.minecraft.client.player.LocalPlayer, net.minecraft.client.renderer.culling.Frustum);
+  private void applyFrustum(net.minecraft.client.renderer.culling.Frustum);
+  private static boolean shouldShowEntityOutlines(net.minecraft.client.Camera, net.minecraft.client.renderer.state.level.PlayerRenderState);
+  public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager);
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+  public void allChanged();
+  public void resetSampler();
+  public void blockChanged(net.minecraft.core.BlockPos, int);
+  private void setBlockDirty(net.minecraft.core.BlockPos, boolean);
+  public void setBlocksDirty(int, int, int, int, int, int);
+  public void setBlockDirty(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.state.BlockState);
+  public void setSectionDirtyWithNeighbors(int, int, int);
+  public void setSectionRangeDirty(int, int, int, int, int, int);
+  public void setSectionDirty(int, int, int);
+  private void setSectionDirty(int, int, int, boolean);
+  public void queueTransientBlock(net.minecraft.client.renderer.extract.TransientBlock);
+  public net.minecraft.gizmos.Gizmos$TemporaryCollection collectPerFrameMainThreadGizmos();
+  public int countRenderedSections();
+  public void sectionStatistics(java.util.function.BiConsumer<java.lang.String, java.util.function.Consumer<net.minecraft.client.gui.components.debug.DebugFact>>);
+  public int getRenderedEntityCount();
+  public int getTotalEntityCount();
+  public double totalSections();
+  public double lastViewDistance();
+  private static void lambda$sectionStatistics$4(net.minecraft.client.renderer.chunk.SectionRenderDispatcher, net.minecraft.client.gui.components.debug.DebugFact);
+  private static void lambda$sectionStatistics$3(net.minecraft.client.renderer.chunk.SectionRenderDispatcher, net.minecraft.client.gui.components.debug.DebugFact);
+  private void lambda$sectionStatistics$2(net.minecraft.client.gui.components.debug.DebugFact);
+  private static void lambda$sectionStatistics$1(net.minecraft.client.gui.components.debug.DebugFact);
+  private static void lambda$sectionStatistics$0(int, int, net.minecraft.client.gui.components.debug.DebugFact);
+  private static net.minecraft.util.Continuation lambda$getViewBlockingState$1(net.minecraft.client.player.LocalPlayer, net.minecraft.world.phys.AABB, org.apache.commons.lang3.mutable.MutableObject, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  private static boolean lambda$getViewBlockingState$0(net.minecraft.world.level.block.state.BlockState);
+  private static boolean lambda$filterGizmos$0(net.minecraft.gizmos.SimpleGizmoCollector$GizmoInstance);
+  private void lambda$extract$0(net.minecraft.client.multiplayer.ClientChunkCache, long);
+}
+#### client.renderer.GameRenderer
+Compiled from "GameRenderer.java"
+public class net.minecraft.client.renderer.GameRenderer implements java.lang.AutoCloseable,net.minecraft.world.waypoints.TrackedWaypoint$Projector,net.minecraft.server.packs.resources.ResourceManagerReloadListener {
+  private static final net.minecraft.resources.Identifier BLUR_POST_CHAIN_ID;
+  public static net.minecraft.resources.Identifier END_OF_FRAME_POST_EFFECT;
+  public static final int MAX_BLUR_RADIUS;
+  private static final org.slf4j.Logger LOGGER;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.client.renderer.state.GameRenderState gameRenderState;
+  public final net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer firstPersonHandsAndItemsRenderer;
+  private final net.minecraft.client.renderer.ScreenEffectRenderer screenEffectRenderer;
+  private final net.minecraft.client.renderer.DebugCrosshairRenderer debugCrosshairRenderer;
+  private final net.minecraft.client.renderer.RenderBuffers renderBuffers;
+  private final com.mojang.blaze3d.pipeline.RenderTarget mainRenderTarget;
+  private final com.mojang.blaze3d.pipeline.RenderTarget hud3DTarget;
+  private float bossOverlayWorldDarkening;
+  private float bossOverlayWorldDarkeningO;
+  private boolean renderBlockOutline;
+  private long lastScreenshotAttempt;
+  private boolean hasWorldScreenshot;
+  private final net.minecraft.client.renderer.Lightmap lightmap;
+  private final net.minecraft.client.renderer.LightmapRenderStateExtractor lightmapRenderStateExtractor;
+  private final net.minecraft.client.renderer.UiLightmap uiLightmap;
+  private boolean useUiLightmap;
+  private final net.minecraft.client.renderer.texture.OverlayTexture overlayTexture;
+  protected final net.minecraft.client.renderer.Panorama panorama;
+  private final com.mojang.blaze3d.resource.CrossFrameResourcePool resourcePool;
+  private final net.minecraft.client.renderer.fog.FogRenderer fogRenderer;
+  private final net.minecraft.client.gui.render.GuiRenderer guiRenderer;
+  private final net.minecraft.client.renderer.feature.FeatureRenderDispatcher featureRenderDispatcher;
+  private final net.minecraft.client.renderer.SubmitNodeStorage handAndScreenSubmitNodeStorage;
+  private net.minecraft.resources.Identifier spectatedEntityPostEffect;
+  private boolean spectatedEntityEffectActive;
+  private final net.minecraft.client.Camera mainCamera;
+  private final net.minecraft.client.renderer.Projection hudProjection;
+  private final com.mojang.blaze3d.platform.Lighting lighting;
+  private final net.minecraft.client.renderer.GlobalSettingsUniform globalSettingsUniform;
+  private final net.minecraft.client.renderer.ProjectionMatrixBuffer levelProjectionMatrixBuffer;
+  private final net.minecraft.client.renderer.ProjectionMatrixBuffer hud3dProjectionMatrixBuffer;
+  private final java.util.List<net.minecraft.resources.Identifier> requestedPostEffects;
+  private final java.util.List<net.minecraft.client.renderer.PostChain> appliedPostEffects;
+  private final java.util.List<net.minecraft.resources.Identifier> failedPostEffects;
+  private volatile boolean shouldResetFailedPostEffects;
+  public net.minecraft.client.renderer.GameRenderer(net.minecraft.client.Minecraft, net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer, net.minecraft.client.resources.model.ModelManager, net.minecraft.client.renderer.item.ItemModelResolver);
+  public void close();
+  public net.minecraft.client.renderer.RenderBuffers renderBuffers();
+  public net.minecraft.client.renderer.feature.FeatureRenderDispatcher featureRenderDispatcher();
+  public net.minecraft.client.renderer.state.GameRenderState gameRenderState();
+  public void setRenderBlockOutline(boolean);
+  public void clearSpectatedEntityPostEffect();
+  public void toggleSpectatorPostEffect();
+  public void checkEntityPostEffect(net.minecraft.world.entity.Entity);
+  private void setSpectatedEntityPostEffect(net.minecraft.resources.Identifier);
+  public void processBlurEffect();
+  public static void preloadUiShader(net.minecraft.server.packs.resources.ResourceManager);
+  public void tick();
+  public net.minecraft.resources.Identifier spectatedEntityPostEffect();
+  public java.util.List<net.minecraft.resources.Identifier> getRequestedPostEffects();
+  public java.util.List<net.minecraft.resources.Identifier> getAppliedPostEffects();
+  public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager);
+  public void resize(int, int);
+  private void bobHurt(net.minecraft.client.renderer.state.level.CameraRenderState, com.mojang.blaze3d.vertex.PoseStack);
+  private void bobView(net.minecraft.client.renderer.state.level.CameraRenderState, com.mojang.blaze3d.vertex.PoseStack);
+  private void renderItemInHand(net.minecraft.client.renderer.state.level.CameraRenderState, net.minecraft.client.renderer.state.level.PlayerRenderState, com.mojang.renderpearl.api.textures.GpuTextureView);
+  public static float nightVisionScale(net.minecraft.world.entity.LivingEntity, float);
+  public void update(net.minecraft.client.DeltaTracker);
+  public void extract(net.minecraft.client.DeltaTracker, boolean);
+  public void render();
+  private void preparePostEffects(java.util.List<net.minecraft.resources.Identifier>);
+  private void applyPostEffects();
+  private void tryTakeScreenshotIfNeeded();
+  private void takeAutoScreenshot(java.nio.file.Path);
+  private boolean shouldRenderBlockOutline();
+  public void renderLevel();
+  private void render3dHud(net.minecraft.client.renderer.state.level.CameraRenderState, net.minecraft.client.renderer.state.level.PlayerRenderState, net.minecraft.client.renderer.state.OptionsRenderState, boolean);
+  private void integrate3DHudDepth();
+  private void extractWindow();
+  private void extractCamera(net.minecraft.client.DeltaTracker, float);
+  public void resetData();
+  public float bossOverlayWorldDarkening(float);
+  public net.minecraft.client.Camera mainCamera();
+  public com.mojang.renderpearl.api.textures.GpuTextureView lightmap();
+  public com.mojang.renderpearl.api.textures.GpuTextureView levelLightmap();
+  public net.minecraft.client.renderer.texture.OverlayTexture overlayTexture();
+  public com.mojang.blaze3d.pipeline.RenderTarget mainRenderTarget();
+  public net.minecraft.world.phys.Vec3 projectPointToScreen(net.minecraft.world.phys.Vec3);
+  public double projectHorizonToScreen();
+  public com.mojang.blaze3d.platform.Lighting lighting();
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+  public net.minecraft.client.renderer.Panorama panorama();
+  public void registerPanoramaTextures(net.minecraft.client.renderer.texture.TextureManager);
+  public boolean useImprovedTransparency();
+  private static java.lang.String lambda$integrate3DHudDepth$0();
+  private static java.lang.String lambda$render3dHud$0();
+  private static void lambda$takeAutoScreenshot$0(java.nio.file.Path, com.mojang.blaze3d.platform.NativeImage);
+  private static void lambda$takeAutoScreenshot$1(com.mojang.blaze3d.platform.NativeImage, java.nio.file.Path);
+  private void lambda$tryTakeScreenshotIfNeeded$0(java.nio.file.Path);
+  private static java.lang.String lambda$renderItemInHand$0();
+  static {};
+}
+#### client.renderer.entity.EntityRenderDispatcher
+Compiled from "EntityRenderDispatcher.java"
+public class net.minecraft.client.renderer.entity.EntityRenderDispatcher implements net.minecraft.server.packs.resources.ResourceManagerReloadListener {
+  private java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.client.renderer.entity.EntityRenderer<?, ?>> renderers;
+  private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.player.AbstractClientPlayer>> playerRenderers;
+  private java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.entity.ClientMannequin>> mannequinRenderers;
+  public final net.minecraft.client.renderer.texture.TextureManager textureManager;
+  public net.minecraft.client.Camera camera;
+  public net.minecraft.world.entity.Entity crosshairPickEntity;
+  private final net.minecraft.client.renderer.block.BlockModelResolver blockModelResolver;
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+  private final net.minecraft.client.renderer.MapRenderer mapRenderer;
+  private final net.minecraft.client.resources.model.sprite.AtlasManager atlasManager;
+  private final net.minecraft.client.gui.Font font;
+  public final net.minecraft.client.Options options;
+  private final java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet> entityModels;
+  private final net.minecraft.client.resources.model.EquipmentAssetManager equipmentAssets;
+  private final net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache;
+  private final net.minecraft.client.resources.palette.PalettedTextureManager palettedTextures;
+  public <E extends net.minecraft.world.entity.Entity> int getPackedLightCoords(E, float);
+  public net.minecraft.client.renderer.entity.EntityRenderDispatcher(net.minecraft.client.renderer.texture.TextureManager, net.minecraft.client.renderer.block.BlockModelResolver, net.minecraft.client.renderer.item.ItemModelResolver, net.minecraft.client.renderer.MapRenderer, net.minecraft.client.resources.model.sprite.AtlasManager, net.minecraft.client.gui.Font, net.minecraft.client.Options, java.util.function.Supplier<net.minecraft.client.model.geom.EntityModelSet>, net.minecraft.client.resources.model.EquipmentAssetManager, net.minecraft.client.renderer.PlayerSkinRenderCache, net.minecraft.client.resources.palette.PalettedTextureManager);
+  public <T extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.EntityRenderer<? super T, ?> getRenderer(T);
+  private <T extends net.minecraft.world.entity.Avatar & net.minecraft.client.entity.ClientAvatarEntity> net.minecraft.client.renderer.entity.player.AvatarRenderer<T> getAvatarRenderer(java.util.Map<net.minecraft.world.entity.player.PlayerModelType, net.minecraft.client.renderer.entity.player.AvatarRenderer<T>>, T);
+  public net.minecraft.client.renderer.entity.player.AvatarRenderer<?> getRenderer(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.client.renderer.entity.EntityRenderer<?, ? super S> getRenderer(S);
+  public void prepare(net.minecraft.client.Camera, net.minecraft.world.entity.Entity);
+  public <E extends net.minecraft.world.entity.Entity> boolean shouldRender(E, net.minecraft.client.renderer.culling.Frustum, double, double, double, float);
+  public <E extends net.minecraft.world.entity.Entity> net.minecraft.client.renderer.entity.state.EntityRenderState extractEntity(E, float);
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void extractShadow(S, net.minecraft.world.level.Level);
+  public <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submit(S, net.minecraft.client.renderer.state.level.CameraRenderState, double, double, double, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector);
+  private <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> net.minecraft.CrashReportCategory fillRendererDetails(net.minecraft.client.renderer.entity.EntityRenderer<?, S>, net.minecraft.CrashReport);
+  public void resetCamera();
+  public double distanceToSqr(net.minecraft.world.entity.Entity);
+  public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager);
+}
+#### client.renderer.entity.EntityRenderer
+Compiled from "EntityRenderer.java"
+public abstract class net.minecraft.client.renderer.entity.EntityRenderer<T extends net.minecraft.world.entity.Entity, S extends net.minecraft.client.renderer.entity.state.EntityRenderState> {
+  private static final float SHADOW_POWER_FALLOFF_Y;
+  private static final float MAX_SHADOW_RADIUS;
+  public static final float NAMETAG_SCALE;
+  protected final net.minecraft.client.renderer.entity.EntityRenderDispatcher entityRenderDispatcher;
+  private final net.minecraft.client.gui.Font font;
+  protected float shadowRadius;
+  protected float shadowStrength;
+  protected net.minecraft.client.renderer.entity.EntityRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+  public final int getPackedLightCoords(T, float);
+  protected int getSkyLightLevel(T, net.minecraft.core.BlockPos);
+  protected int getBlockLightLevel(T, net.minecraft.core.BlockPos);
+  public boolean shouldRender(T, net.minecraft.client.renderer.culling.Frustum, double, double, double, float);
+  protected net.minecraft.world.phys.AABB getBoundingBoxForCulling(T, float);
+  protected boolean affectedByCulling(T);
+  public net.minecraft.world.phys.Vec3 getRenderOffset(S);
+  public void submit(S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+  protected boolean shouldShowName(T, double);
+  public net.minecraft.client.gui.Font getFont();
+  protected void submitNameDisplay(S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+  protected final <S extends net.minecraft.client.renderer.entity.state.EntityRenderState> void submitNameDisplay(S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState, int);
+  protected net.minecraft.network.chat.Component getNameTag(T);
+  protected float getShadowRadius(S);
+  protected float getShadowStrength(S);
+  public abstract S createRenderState();
+  public final S createRenderState(T, float);
+  public void extractRenderState(T, S, float);
+  protected void extractNameTags(T, S, float);
+  protected final void extractNameTags(T, S, float, double, double);
+  private void setNameTagAttachment(T, S, float);
+  protected void finalizeRenderState(T, S);
+  public final void extractShadow(S, net.minecraft.client.Minecraft, net.minecraft.world.level.Level);
+  private void extractShadowPiece(S, net.minecraft.world.level.Level, float, net.minecraft.core.BlockPos$MutableBlockPos, net.minecraft.world.level.chunk.ChunkAccess);
+  private static net.minecraft.world.entity.Entity getServerSideEntity(net.minecraft.world.entity.Entity);
+}
+#### client.renderer.state.level.LevelRenderState
+Compiled from "LevelRenderState.java"
+public class net.minecraft.client.renderer.state.level.LevelRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+  public net.minecraft.client.renderer.state.level.CameraRenderState cameraRenderState;
+  public final net.minecraft.client.renderer.state.level.PlayerRenderState playerRenderState;
+  public final java.util.List<net.minecraft.client.renderer.state.level.SectionUpdateRenderState> sectionUpdateRenderStates;
+  public final java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState> entityRenderStates;
+  public final java.util.List<net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> blockEntityRenderStates;
+  public net.minecraft.client.renderer.state.level.BlockOutlineRenderState blockOutlineRenderState;
+  public final java.util.List<net.minecraft.client.renderer.state.level.BlockBreakingRenderState> blockBreakingRenderStates;
+  public final net.minecraft.client.renderer.state.level.WeatherRenderState weatherRenderState;
+  public final net.minecraft.client.renderer.state.level.WorldBorderRenderState worldBorderRenderState;
+  public final net.minecraft.client.renderer.state.level.SkyRenderState skyRenderState;
+  public final net.minecraft.client.renderer.state.level.ParticlesRenderState particlesRenderState;
+  public long gameTime;
+  public float worldPartialTicks;
+  public int lastEntityRenderStateCount;
+  public int cloudColor;
+  public float cloudHeight;
+  public boolean render3dCrosshair;
+  public boolean renderWireframeTerrain;
+  public boolean shouldUseMultiDrawIndirectForTerrain;
+  public java.lang.Runnable playerCompiledSectionCallback;
+  public net.minecraft.client.renderer.state.level.ChunkLoadingRenderState chunkLoadingRenderState;
+  public boolean shouldResetChunkLayerSampler;
+  public boolean shouldShowEntityOutlines;
+  public boolean shouldResetSkyRenderer;
+  public net.minecraft.client.renderer.state.level.LevelRenderState();
+  public void reset();
+}
+#### client.renderer.state.level.CameraRenderState
+Compiled from "CameraRenderState.java"
+public class net.minecraft.client.renderer.state.level.CameraRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+  public net.minecraft.core.BlockPos blockPos;
+  public net.minecraft.world.phys.Vec3 pos;
+  public float xRot;
+  public float yRot;
+  public boolean initialized;
+  public boolean isPanoramicMode;
+  public boolean isFrustumCaptured;
+  public boolean isFirstPerson;
+  public boolean smartCull;
+  public org.joml.Quaternionf orientation;
+  public float cameraEntityPartialTicks;
+  public net.minecraft.client.renderer.culling.Frustum cullFrustum;
+  public net.minecraft.world.level.material.FogType fogType;
+  public net.minecraft.client.renderer.fog.FogData fogData;
+  public float hudFov;
+  public float depthFar;
+  public org.joml.Matrix4f projectionMatrix;
+  public org.joml.Matrix4f viewRotationMatrix;
+  public net.minecraft.client.renderer.state.level.CameraEntityRenderState entityRenderState;
+  public net.minecraft.client.renderer.state.level.CameraRenderState();
+}
+#### client.renderer.state.level.PlayerRenderState
+Compiled from "PlayerRenderState.java"
+public class net.minecraft.client.renderer.state.level.PlayerRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+  public boolean hasPlayer;
+  public net.minecraft.client.renderer.entity.state.AvatarRenderState avatarRenderState;
+  public final net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState firstPersonHandsAndItems;
+  public float portalEffectIntensity;
+  public float nauseaEffectIntensity;
+  public float spinningEffectAngle;
+  public boolean isEyeInWater;
+  public boolean isOnFire;
+  public boolean isUnderWater;
+  public double eyePositionY;
+  public net.minecraft.client.renderer.state.level.PlayerRenderState$BlockOverlay blockOverlay;
+  public net.minecraft.client.renderer.state.level.PlayerRenderState$WaterOverlay waterOverlay;
+  public net.minecraft.client.renderer.state.level.PlayerRenderState$ItemActivationRenderState itemActivation;
+  public net.minecraft.client.renderer.state.level.PlayerRenderState();
+  public void reset();
+}
+#### client.renderer.state.level.FirstPersonHandsAndItemsRenderState
+Compiled from "FirstPersonHandsAndItemsRenderState.java"
+public class net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+  public net.minecraft.world.InteractionHand attackHand;
+  public float viewXRot;
+  public float viewYRot;
+  public float xBob;
+  public float yBob;
+  public boolean isScoping;
+  public int useItemRemainingTicks;
+  public int mainHandUseDuration;
+  public int offHandUseDuration;
+  public int mainHandChargeDuration;
+  public int offHandChargeDuration;
+  public float mainHandSwapScale;
+  public float offHandSwapScale;
+  public net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState$HandRenderSelection handRenderSelection;
+  public net.minecraft.world.item.ItemStack mainHandItem;
+  public net.minecraft.world.item.ItemStack offHandItem;
+  public float mainHandHeight;
+  public float oldMainHandHeight;
+  public float offHandHeight;
+  public float oldOffHandHeight;
+  public final net.minecraft.client.renderer.item.ItemStackRenderState mainHandRenderState;
+  public final net.minecraft.client.renderer.item.ItemStackRenderState offHandRenderState;
+  public final net.minecraft.client.renderer.state.MapRenderState mainHandMapRenderState;
+  public final net.minecraft.client.renderer.state.MapRenderState offHandMapRenderState;
+  public boolean hasMainHandMapData;
+  public boolean hasOffHandMapData;
+  public net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState();
+}
+#### client.renderer.entity.state.EntityRenderState
+Compiled from "EntityRenderState.java"
+public class net.minecraft.client.renderer.entity.state.EntityRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+  public static final int NO_OUTLINE;
+  public net.minecraft.world.entity.EntityType<?> entityType;
+  public double x;
+  public double y;
+  public double z;
+  public float ageInTicks;
+  public float boundingBoxWidth;
+  public float boundingBoxHeight;
+  public float eyeHeight;
+  public double distanceToCameraSq;
+  public boolean isInvisible;
+  public boolean isDiscrete;
+  public boolean displayFireAnimation;
+  public int lightCoords;
+  public int outlineColor;
+  public net.minecraft.world.phys.Vec3 passengerOffset;
+  public net.minecraft.network.chat.Component nameTag;
+  public net.minecraft.network.chat.Component scoreText;
+  public net.minecraft.world.phys.Vec3 nameTagAttachment;
+  public java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState$LeashState> leashStates;
+  public float shadowRadius;
+  public final java.util.List<net.minecraft.client.renderer.entity.state.EntityRenderState$ShadowPiece> shadowPieces;
+  public net.minecraft.client.renderer.entity.state.EntityRenderState();
+  public boolean appearsGlowing();
+  public void fillCrashReportCategory(net.minecraft.CrashReportCategory);
+}
+#### client.renderer.entity.state.LivingEntityRenderState
+Compiled from "LivingEntityRenderState.java"
+public class net.minecraft.client.renderer.entity.state.LivingEntityRenderState extends net.minecraft.client.renderer.entity.state.EntityRenderState {
+  public float bodyRot;
+  public float yRot;
+  public float xRot;
+  public float deathTime;
+  public float walkAnimationPos;
+  public float walkAnimationSpeed;
+  public float scale;
+  public float ageScale;
+  public float ticksSinceKineticHitFeedback;
+  public boolean isUpsideDown;
+  public boolean isFullyFrozen;
+  public boolean isBaby;
+  public boolean isInWater;
+  public boolean isAutoSpinAttack;
+  public boolean hasRedOverlay;
+  public boolean isInvisibleToPlayer;
+  public net.minecraft.core.Direction bedOrientation;
+  public net.minecraft.world.entity.Pose pose;
+  public final net.minecraft.client.renderer.item.ItemStackRenderState headItem;
+  public float wornHeadAnimationPos;
+  public net.minecraft.world.level.block.SkullBlock$Type wornHeadType;
+  public net.minecraft.world.item.component.ResolvableProfile wornHeadProfile;
+  public net.minecraft.client.renderer.entity.state.LivingEntityRenderState();
+  public boolean hasPose(net.minecraft.world.entity.Pose);
+}
+#### client.renderer.entity.state.ArmedEntityRenderState
+Compiled from "ArmedEntityRenderState.java"
+public class net.minecraft.client.renderer.entity.state.ArmedEntityRenderState extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState {
+  public net.minecraft.world.entity.HumanoidArm mainArm;
+  public net.minecraft.client.model.HumanoidModel$ArmPose rightArmPose;
+  public final net.minecraft.client.renderer.item.ItemStackRenderState rightHandItemState;
+  public net.minecraft.world.item.ItemStack rightHandItemStack;
+  public net.minecraft.client.model.HumanoidModel$ArmPose leftArmPose;
+  public final net.minecraft.client.renderer.item.ItemStackRenderState leftHandItemState;
+  public net.minecraft.world.item.ItemStack leftHandItemStack;
+  public net.minecraft.world.entity.LivingEntity$SwingDescription currentSwing;
+  public float swingAnimation;
+  public net.minecraft.client.renderer.entity.state.ArmedEntityRenderState();
+  public net.minecraft.client.renderer.item.ItemStackRenderState getMainHandItemState();
+  public net.minecraft.world.item.ItemStack getMainHandItemStack();
+  public net.minecraft.world.item.ItemStack getUseItemStackForArm(net.minecraft.world.entity.HumanoidArm);
+  public net.minecraft.client.model.HumanoidModel$ArmPose getArmPose(net.minecraft.world.entity.HumanoidArm);
+  public float ticksUsingItem(net.minecraft.world.entity.HumanoidArm);
+  public static void extractArmedEntityRenderState(net.minecraft.world.entity.LivingEntity, net.minecraft.client.renderer.entity.state.ArmedEntityRenderState, net.minecraft.client.renderer.item.ItemModelResolver, float);
+}
+#### client.renderer.entity.state.HumanoidRenderState
+Compiled from "HumanoidRenderState.java"
+public class net.minecraft.client.renderer.entity.state.HumanoidRenderState extends net.minecraft.client.renderer.entity.state.ArmedEntityRenderState {
+  public float swimAmount;
+  public float speedValue;
+  public float maxCrossbowChargeDuration;
+  public float ticksUsingItem;
+  public net.minecraft.world.InteractionHand useItemHand;
+  public boolean isCrouching;
+  public boolean isFallFlying;
+  public boolean isVisuallySwimming;
+  public boolean isPassenger;
+  public boolean isUsingItem;
+  public float elytraRotX;
+  public float elytraRotY;
+  public float elytraRotZ;
+  public net.minecraft.world.item.ItemStack headEquipment;
+  public net.minecraft.world.item.ItemStack chestEquipment;
+  public net.minecraft.world.item.ItemStack legsEquipment;
+  public net.minecraft.world.item.ItemStack feetEquipment;
+  public net.minecraft.client.renderer.entity.state.HumanoidRenderState();
+  public float ticksUsingItem(net.minecraft.world.entity.HumanoidArm);
+}
+#### client.renderer.entity.state.AvatarRenderState
+Compiled from "AvatarRenderState.java"
+public class net.minecraft.client.renderer.entity.state.AvatarRenderState extends net.minecraft.client.renderer.entity.state.HumanoidRenderState {
+  public net.minecraft.world.entity.player.PlayerSkin skin;
+  public float capeFlap;
+  public float capeLean;
+  public float capeLean2;
+  public int arrowCount;
+  public int stingerCount;
+  public boolean isSpectator;
+  public boolean showHat;
+  public boolean showJacket;
+  public boolean showLeftPants;
+  public boolean showRightPants;
+  public boolean showLeftSleeve;
+  public boolean showRightSleeve;
+  public boolean showCape;
+  public float fallFlyingTimeInTicks;
+  public boolean shouldApplyFlyingYRot;
+  public float flyingYRot;
+  public net.minecraft.world.entity.animal.parrot.Parrot$Variant parrotOnLeftShoulder;
+  public net.minecraft.world.entity.animal.parrot.Parrot$Variant parrotOnRightShoulder;
+  public int id;
+  public boolean showExtraEars;
+  public final net.minecraft.client.renderer.item.ItemStackRenderState heldOnHead;
+  public net.minecraft.client.renderer.entity.state.AvatarRenderState();
+  public float fallFlyingScale();
+}
+#### client.renderer.entity.layers.WingsLayer
+Compiled from "WingsLayer.java"
+public class net.minecraft.client.renderer.entity.layers.WingsLayer<S extends net.minecraft.client.renderer.entity.state.HumanoidRenderState, M extends net.minecraft.client.model.EntityModel<S>> extends net.minecraft.client.renderer.entity.layers.RenderLayer<S, M> {
+  private final net.minecraft.client.model.object.equipment.ElytraModel elytraModel;
+  private final net.minecraft.client.model.object.equipment.ElytraModel elytraBabyModel;
+  private final net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer equipmentRenderer;
+  public net.minecraft.client.renderer.entity.layers.WingsLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M>, net.minecraft.client.model.geom.EntityModelSet, net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, S, float, float);
+  private static net.minecraft.resources.Identifier getPlayerElytraTexture(net.minecraft.client.renderer.entity.state.HumanoidRenderState);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+}
+#### client.renderer.entity.layers.CustomHeadLayer
+Compiled from "CustomHeadLayer.java"
+public class net.minecraft.client.renderer.entity.layers.CustomHeadLayer<S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState, M extends net.minecraft.client.model.EntityModel<S> & net.minecraft.client.model.HeadedModel> extends net.minecraft.client.renderer.entity.layers.RenderLayer<S, M> {
+  private static final float ITEM_SCALE;
+  public static final float SKULL_SCALE;
+  private final net.minecraft.client.renderer.entity.layers.CustomHeadLayer$Transforms transforms;
+  private final java.util.function.Function<net.minecraft.world.level.block.SkullBlock$Type, net.minecraft.client.model.object.skull.SkullModelBase> skullModels;
+  private final net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache;
+  public net.minecraft.client.renderer.entity.layers.CustomHeadLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M>, net.minecraft.client.model.geom.EntityModelSet, net.minecraft.client.renderer.PlayerSkinRenderCache);
+  public net.minecraft.client.renderer.entity.layers.CustomHeadLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M>, net.minecraft.client.model.geom.EntityModelSet, net.minecraft.client.renderer.PlayerSkinRenderCache, net.minecraft.client.renderer.entity.layers.CustomHeadLayer$Transforms);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, S, float, float);
+  private net.minecraft.client.renderer.rendertype.RenderType resolveSkullRenderType(net.minecraft.client.renderer.entity.state.LivingEntityRenderState, net.minecraft.world.level.block.SkullBlock$Type);
+  public static void translateToHead(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.entity.layers.CustomHeadLayer$Transforms);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+  private static net.minecraft.client.model.object.skull.SkullModelBase lambda$new$0(net.minecraft.client.model.geom.EntityModelSet, net.minecraft.world.level.block.SkullBlock$Type);
+}
+#### client.renderer.entity.layers.ArrowLayer
+Compiled from "ArrowLayer.java"
+public class net.minecraft.client.renderer.entity.layers.ArrowLayer<M extends net.minecraft.client.model.player.PlayerModel> extends net.minecraft.client.renderer.entity.layers.StuckInBodyLayer<M, net.minecraft.client.renderer.entity.state.ArrowRenderState> {
+  public net.minecraft.client.renderer.entity.layers.ArrowLayer(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, net.minecraft.client.renderer.entity.state.AvatarRenderState, M>, net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+  protected int numStuck(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+}
+#### client.renderer.entity.layers.StuckInBodyLayer
+Compiled from "StuckInBodyLayer.java"
+public abstract class net.minecraft.client.renderer.entity.layers.StuckInBodyLayer<M extends net.minecraft.client.model.player.PlayerModel, S> extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.client.renderer.entity.state.AvatarRenderState, M> {
+  private final net.minecraft.client.model.Model<S> model;
+  private final S modelState;
+  private final net.minecraft.resources.Identifier texture;
+  private final net.minecraft.client.renderer.entity.layers.StuckInBodyLayer$PlacementStyle placementStyle;
+  public net.minecraft.client.renderer.entity.layers.StuckInBodyLayer(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, net.minecraft.client.renderer.entity.state.AvatarRenderState, M>, net.minecraft.client.model.Model<S>, S, net.minecraft.resources.Identifier, net.minecraft.client.renderer.entity.layers.StuckInBodyLayer$PlacementStyle);
+  protected abstract int numStuck(net.minecraft.client.renderer.entity.state.AvatarRenderState);
+  private void submitStuckItem(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, float, float, float, int);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.AvatarRenderState, float, float);
+  private static float snapToFace(float);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+}
+#### client.renderer.entity.layers.Deadmau5EarsLayer
+Compiled from "Deadmau5EarsLayer.java"
+public class net.minecraft.client.renderer.entity.layers.Deadmau5EarsLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel> {
+  private final net.minecraft.client.model.HumanoidModel<net.minecraft.client.renderer.entity.state.AvatarRenderState> model;
+  public net.minecraft.client.renderer.entity.layers.Deadmau5EarsLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>, net.minecraft.client.model.geom.EntityModelSet);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.AvatarRenderState, float, float);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+}
+#### client.renderer.entity.layers.ParrotOnShoulderLayer
+Compiled from "ParrotOnShoulderLayer.java"
+public class net.minecraft.client.renderer.entity.layers.ParrotOnShoulderLayer extends net.minecraft.client.renderer.entity.layers.RenderLayer<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel> {
+  private final net.minecraft.client.model.animal.parrot.ParrotModel model;
+  public net.minecraft.client.renderer.entity.layers.ParrotOnShoulderLayer(net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel>, net.minecraft.client.model.geom.EntityModelSet);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.AvatarRenderState, float, float);
+  private void submitOnShoulder(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.world.entity.animal.parrot.Parrot$Variant, float, float, boolean);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+}
+#### client.renderer.item.ItemStackRenderState
+Compiled from "ItemStackRenderState.java"
+public class net.minecraft.client.renderer.item.ItemStackRenderState implements net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState {
+  net.minecraft.world.item.ItemDisplayContext displayContext;
+  private int activeLayerCount;
+  private boolean animated;
+  private boolean oversizedInGui;
+  private net.minecraft.world.phys.AABB cachedModelBoundingBox;
+  private net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState[] layers;
+  public net.minecraft.client.renderer.item.ItemStackRenderState();
+  public void ensureCapacity(int);
+  public net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState newLayer();
+  public void clear();
+  public void setAnimated();
+  public boolean isAnimated();
+  public void appendModelIdentityElement(java.lang.Object);
+  private net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState firstLayer();
+  public boolean isEmpty();
+  public boolean usesBlockLight();
+  public net.minecraft.client.resources.model.sprite.Material$Baked pickParticleMaterial(net.minecraft.util.RandomSource);
+  public void visitExtents(java.util.function.Consumer<org.joml.Vector3fc>);
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, int, int);
+  public net.minecraft.world.phys.AABB getModelBoundingBox();
+  public void setOversizedInGui(boolean);
+  public boolean isOversizedInGui();
+}

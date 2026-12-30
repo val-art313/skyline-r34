@@ -1,0 +1,146 @@
+@@@@ /tmp/mc/net/minecraft/client/Camera.class
+  public boolean isDetached();
+    Code:
+         0: aload_0
+         1: getfield      #663                // Field detached:Z
+         4: ireturn
+
+@@@@ /tmp/mc/net/minecraft/client/renderer/extract/LevelExtractor.class
+  private void extractVisibleEntities(net.minecraft.client.Camera, net.minecraft.client.renderer.culling.Frustum, net.minecraft.client.DeltaTracker, net.minecraft.client.renderer.state.level.LevelRenderState);
+    Code:
+         0: aload_1
+         1: invokevirtual #175                // Method net/minecraft/client/Camera.position:()Lnet/minecraft/world/phys/Vec3;
+         4: astore        5
+         6: aload         5
+         8: invokevirtual #796                // Method net/minecraft/world/phys/Vec3.x:()D
+        11: dstore        6
+        13: aload         5
+        15: invokevirtual #798                // Method net/minecraft/world/phys/Vec3.y:()D
+        18: dstore        8
+        20: aload         5
+        22: invokevirtual #800                // Method net/minecraft/world/phys/Vec3.z:()D
+        25: dstore        10
+        27: aload_0
+        28: getfield      #139                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        31: getfield      #801                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        34: invokevirtual #805                // Method net/minecraft/client/multiplayer/ClientLevel.tickRateManager:()Lnet/minecraft/world/TickRateManager;
+        37: astore        12
+        39: aload_0
+        40: getfield      #139                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        43: getfield      #160                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        46: invokevirtual #166                // Method net/minecraft/client/Options.getEffectiveRenderDistance:()I
+        49: i2d
+        50: ldc2_w        #806                // double 8.0d
+        53: ddiv
+        54: dconst_1
+        55: ldc2_w        #808                // double 2.5d
+        58: invokestatic  #813                // Method java/lang/Math.clamp:(DDD)D
+        61: aload_0
+        62: getfield      #139                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        65: getfield      #160                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        68: invokevirtual #817                // Method net/minecraft/client/Options.entityDistanceScaling:()Lnet/minecraft/client/OptionInstance;
+        71: invokevirtual #820                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+        74: checkcast     #822                // class java/lang/Double
+        77: invokevirtual #825                // Method java/lang/Double.doubleValue:()D
+        80: dmul
+        81: invokestatic  #831                // Method net/minecraft/world/entity/Entity.setViewScale:(D)V
+        84: aload_0
+        85: getfield      #139                // Field minecraft:Lnet/minecraft/client/Minecraft;
+        88: getfield      #160                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+        91: invokevirtual #834                // Method net/minecraft/client/Options.chunkSectionFadeInTime:()Lnet/minecraft/client/OptionInstance;
+        94: invokevirtual #820                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+        97: checkcast     #822                // class java/lang/Double
+       100: invokevirtual #825                // Method java/lang/Double.doubleValue:()D
+       103: invokestatic  #838                // Method net/minecraft/util/Util.toMillis:(D)J
+       106: lstore        13
+       108: aload_0
+       109: getfield      #220                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+       112: invokevirtual #842                // Method net/minecraft/client/multiplayer/ClientLevel.entitiesForRendering:()Ljava/lang/Iterable;
+       115: invokeinterface #847,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+       120: astore        15
+       122: aload         15
+       124: invokeinterface #400,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       129: ifeq          316
+       132: aload         15
+       134: invokeinterface #404,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       139: checkcast     #827                // class net/minecraft/world/entity/Entity
+       142: astore        16
+       144: aload_3
+       145: aload         12
+       147: aload         16
+       149: invokevirtual #853                // Method net/minecraft/world/TickRateManager.isEntityFrozen:(Lnet/minecraft/world/entity/Entity;)Z
+       152: ifne          159
+       155: iconst_1
+       156: goto          160
+       159: iconst_0
+       160: invokeinterface #616,  2          // InterfaceMethod net/minecraft/client/DeltaTracker.getGameTimeDeltaPartialTick:(Z)F
+       165: fstore        17
+       167: aload_0
+       168: aload         16
+       170: aload_2
+       171: dload         6
+       173: dload         8
+       175: dload         10
+       177: fload         17
+       179: lload         13
+       181: invokevirtual #857                // Method isEntityVisible:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDDFJ)Z
+       184: ifne          190
+       187: goto          122
+       190: aload         16
+       192: aload_1
+       193: invokevirtual #861                // Method net/minecraft/client/Camera.entity:()Lnet/minecraft/world/entity/Entity;
+       196: if_acmpne     232
+       199: aload_1
+       200: invokevirtual #864                // Method net/minecraft/client/Camera.isDetached:()Z
+       203: ifne          232
+       206: aload_1
+       207: invokevirtual #861                // Method net/minecraft/client/Camera.entity:()Lnet/minecraft/world/entity/Entity;
+       210: instanceof    #866                // class net/minecraft/world/entity/LivingEntity
+       213: ifeq          122
+       216: aload_1
+       217: invokevirtual #861                // Method net/minecraft/client/Camera.entity:()Lnet/minecraft/world/entity/Entity;
+       220: checkcast     #866                // class net/minecraft/world/entity/LivingEntity
+       223: invokevirtual #869                // Method net/minecraft/world/entity/LivingEntity.isSleeping:()Z
+       226: ifne          232
+       229: goto          122
+       232: aload         16
+       234: instanceof    #871                // class net/minecraft/client/player/LocalPlayer
+       237: ifeq          252
+       240: aload_1
+       241: invokevirtual #861                // Method net/minecraft/client/Camera.entity:()Lnet/minecraft/world/entity/Entity;
+       244: aload         16
+       246: if_acmpeq     252
+       249: goto          122
+       252: aload         16
+       254: getfield      #874                // Field net/minecraft/world/entity/Entity.tickCount:I
+       257: ifne          290
+       260: aload         16
+       262: aload         16
+       264: invokevirtual #877                // Method net/minecraft/world/entity/Entity.getX:()D
+       267: putfield      #880                // Field net/minecraft/world/entity/Entity.xOld:D
+       270: aload         16
+       272: aload         16
+       274: invokevirtual #883                // Method net/minecraft/world/entity/Entity.getY:()D
+       277: putfield      #886                // Field net/minecraft/world/entity/Entity.yOld:D
+       280: aload         16
+       282: aload         16
+       284: invokevirtual #889                // Method net/minecraft/world/entity/Entity.getZ:()D
+       287: putfield      #892                // Field net/minecraft/world/entity/Entity.zOld:D
+       290: aload_0
+       291: aload         16
+       293: fload         17
+       295: invokevirtual #896                // Method extractEntity:(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;
+       298: astore        18
+       300: aload         4
+       302: getfield      #899                // Field net/minecraft/client/renderer/state/level/LevelRenderState.entityRenderStates:Ljava/util/List;
+       305: aload         18
+       307: invokeinterface #454,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       312: pop
+       313: goto          122
+       316: aload         4
+       318: aload         4
+       320: getfield      #899                // Field net/minecraft/client/renderer/state/level/LevelRenderState.entityRenderStates:Ljava/util/List;
+       323: invokeinterface #902,  1          // InterfaceMethod java/util/List.size:()I
+       328: putfield      #905                // Field net/minecraft/client/renderer/state/level/LevelRenderState.lastEntityRenderStateCount:I
+       331: return
+

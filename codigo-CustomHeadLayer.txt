@@ -1,0 +1,207 @@
+Compiled from "CustomHeadLayer.java"
+public class net.minecraft.client.renderer.entity.layers.CustomHeadLayer<S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState, M extends net.minecraft.client.model.EntityModel<S> & net.minecraft.client.model.HeadedModel> extends net.minecraft.client.renderer.entity.layers.RenderLayer<S, M> {
+  private static final float ITEM_SCALE = 0.625f;
+
+  public static final float SKULL_SCALE = 1.1875f;
+
+  private final net.minecraft.client.renderer.entity.layers.CustomHeadLayer$Transforms transforms;
+
+  private final java.util.function.Function<net.minecraft.world.level.block.SkullBlock$Type, net.minecraft.client.model.object.skull.SkullModelBase> skullModels;
+
+  private final net.minecraft.client.renderer.PlayerSkinRenderCache playerSkinRenderCache;
+
+  public net.minecraft.client.renderer.entity.layers.CustomHeadLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M>, net.minecraft.client.model.geom.EntityModelSet, net.minecraft.client.renderer.PlayerSkinRenderCache);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: getstatic     #52                 // Field net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.DEFAULT:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+         7: invokespecial #55                 // Method "<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/client/renderer/PlayerSkinRenderCache;Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;)V
+        10: return
+
+  public net.minecraft.client.renderer.entity.layers.CustomHeadLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M>, net.minecraft.client.model.geom.EntityModelSet, net.minecraft.client.renderer.PlayerSkinRenderCache, net.minecraft.client.renderer.entity.layers.CustomHeadLayer$Transforms);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #65                 // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+         5: aload_0
+         6: aload         4
+         8: putfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        11: aload_0
+        12: aload_2
+        13: invokedynamic #87,  0             // InvokeDynamic #0:apply:(Lnet/minecraft/client/model/geom/EntityModelSet;)Ljava/util/function/Function;
+        18: invokestatic  #93                 // Method net/minecraft/util/Util.memoize:(Ljava/util/function/Function;)Ljava/util/function/Function;
+        21: putfield      #95                 // Field skullModels:Ljava/util/function/Function;
+        24: aload_0
+        25: aload_3
+        26: putfield      #97                 // Field playerSkinRenderCache:Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+        29: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, S, float, float);
+    Code:
+         0: aload         4
+         2: getfield      #112                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.headItem:Lnet/minecraft/client/renderer/item/ItemStackRenderState;
+         5: invokevirtual #118                // Method net/minecraft/client/renderer/item/ItemStackRenderState.isEmpty:()Z
+         8: ifeq          20
+        11: aload         4
+        13: getfield      #122                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadType:Lnet/minecraft/world/level/block/SkullBlock$Type;
+        16: ifnonnull     20
+        19: return
+        20: aload_1
+        21: invokevirtual #128                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        24: aload_1
+        25: aload_0
+        26: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        29: invokevirtual #132                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.horizontalScale:()F
+        32: aload_0
+        33: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        36: invokevirtual #135                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.verticalScale:()F
+        39: aload_0
+        40: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        43: invokevirtual #132                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.horizontalScale:()F
+        46: invokevirtual #139                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        49: aload_0
+        50: invokevirtual #143                // Method getParentModel:()Lnet/minecraft/client/model/EntityModel;
+        53: astore        7
+        55: aload         7
+        57: invokevirtual #149                // Method net/minecraft/client/model/EntityModel.root:()Lnet/minecraft/client/model/geom/ModelPart;
+        60: aload_1
+        61: invokevirtual #155                // Method net/minecraft/client/model/geom/ModelPart.translateAndRotate:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        64: aload         7
+        66: checkcast     #157                // class net/minecraft/client/model/HeadedModel
+        69: aload_1
+        70: invokeinterface #160,  2          // InterfaceMethod net/minecraft/client/model/HeadedModel.translateToHead:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        75: aload         7
+        77: checkcast     #157                // class net/minecraft/client/model/HeadedModel
+        80: invokeinterface #163,  1          // InterfaceMethod net/minecraft/client/model/HeadedModel.getCustomHeadLayerScale:()F
+        85: fstore        8
+        87: aload_1
+        88: fload         8
+        90: fload         8
+        92: fload         8
+        94: invokevirtual #139                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        97: aload         4
+        99: getfield      #122                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadType:Lnet/minecraft/world/level/block/SkullBlock$Type;
+       102: ifnull        185
+       105: aload_1
+       106: fconst_0
+       107: aload_0
+       108: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+       111: invokevirtual #166                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.skullYOffset:()F
+       114: fconst_0
+       115: invokevirtual #169                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       118: aload_1
+       119: ldc           #37                 // float 1.1875f
+       121: ldc           #37                 // float 1.1875f
+       123: ldc           #37                 // float 1.1875f
+       125: invokevirtual #139                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       128: aload         4
+       130: getfield      #122                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadType:Lnet/minecraft/world/level/block/SkullBlock$Type;
+       133: astore        9
+       135: aload_0
+       136: getfield      #95                 // Field skullModels:Ljava/util/function/Function;
+       139: aload         9
+       141: invokeinterface #173,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+       146: checkcast     #175                // class net/minecraft/client/model/object/skull/SkullModelBase
+       149: astore        10
+       151: aload_0
+       152: aload         4
+       154: aload         9
+       156: invokevirtual #179                // Method resolveSkullRenderType:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lnet/minecraft/world/level/block/SkullBlock$Type;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       159: astore        11
+       161: aload         4
+       163: getfield      #182                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadAnimationPos:F
+       166: aload_1
+       167: aload_2
+       168: iload_3
+       169: aload         10
+       171: aload         11
+       173: aload         4
+       175: getfield      #186                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.outlineColor:I
+       178: aconst_null
+       179: invokestatic  #192                // Method net/minecraft/client/renderer/blockentity/SkullBlockRenderer.submitSkull:(FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/model/object/skull/SkullModelBase;Lnet/minecraft/client/renderer/rendertype/RenderType;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V
+       182: goto          212
+       185: aload_1
+       186: aload_0
+       187: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+       190: invokestatic  #195                // Method translateToHead:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;)V
+       193: aload         4
+       195: getfield      #112                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.headItem:Lnet/minecraft/client/renderer/item/ItemStackRenderState;
+       198: aload_1
+       199: aload_2
+       200: iload_3
+       201: getstatic     #200                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       204: aload         4
+       206: getfield      #186                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.outlineColor:I
+       209: invokevirtual #203                // Method net/minecraft/client/renderer/item/ItemStackRenderState.submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+       212: aload_1
+       213: invokevirtual #206                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       216: return
+
+  private net.minecraft.client.renderer.rendertype.RenderType resolveSkullRenderType(net.minecraft.client.renderer.entity.state.LivingEntityRenderState, net.minecraft.world.level.block.SkullBlock$Type);
+    Code:
+         0: aload_2
+         1: getstatic     #223                // Field net/minecraft/world/level/block/SkullBlock$Types.PLAYER:Lnet/minecraft/world/level/block/SkullBlock$Types;
+         4: if_acmpne     40
+         7: aload_1
+         8: getfield      #227                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadProfile:Lnet/minecraft/world/item/component/ResolvableProfile;
+        11: astore_3
+        12: aload_3
+        13: ifnull        40
+        16: aload_0
+        17: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        20: invokevirtual #231                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.playerSkinRenderTypeResolver:()Ljava/util/function/Function;
+        23: aload_0
+        24: getfield      #97                 // Field playerSkinRenderCache:Lnet/minecraft/client/renderer/PlayerSkinRenderCache;
+        27: aload_3
+        28: invokevirtual #235                // Method net/minecraft/client/renderer/PlayerSkinRenderCache.getOrDefault:(Lnet/minecraft/world/item/component/ResolvableProfile;)Lnet/minecraft/client/renderer/PlayerSkinRenderCache$RenderInfo;
+        31: invokeinterface #173,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+        36: checkcast     #237                // class net/minecraft/client/renderer/rendertype/RenderType
+        39: areturn
+        40: aload_2
+        41: aconst_null
+        42: invokestatic  #241                // Method net/minecraft/client/renderer/blockentity/SkullBlockRenderer.getSkullRenderType:(Lnet/minecraft/world/level/block/SkullBlock$Type;Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+        45: areturn
+
+  public static void translateToHead(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.entity.layers.CustomHeadLayer$Transforms);
+    Code:
+         0: aload_0
+         1: fconst_0
+         2: ldc           #243                // float -0.25f
+         4: aload_1
+         5: invokevirtual #246                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.yOffset:()F
+         8: fadd
+         9: fconst_0
+        10: invokevirtual #169                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        13: aload_0
+        14: getstatic     #252                // Field com/mojang/math/Axis.YP:Lcom/mojang/math/Axis;
+        17: ldc           #253                // float 180.0f
+        19: invokevirtual #257                // Method com/mojang/blaze3d/vertex/PoseStack.rotateDegrees:(Lcom/mojang/math/Axis;F)V
+        22: aload_0
+        23: ldc           #35                 // float 0.625f
+        25: ldc_w         #258                // float -0.625f
+        28: ldc_w         #258                // float -0.625f
+        31: invokevirtual #139                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        34: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: aload         4
+         6: checkcast     #108                // class net/minecraft/client/renderer/entity/state/LivingEntityRenderState
+         9: fload         5
+        11: fload         6
+        13: invokevirtual #261                // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;FF)V
+        16: return
+
+  private static net.minecraft.client.model.object.skull.SkullModelBase lambda$new$0(net.minecraft.client.model.geom.EntityModelSet, net.minecraft.world.level.block.SkullBlock$Type);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #264                // Method net/minecraft/client/renderer/blockentity/SkullBlockRenderer.createModel:(Lnet/minecraft/client/model/geom/EntityModelSet;Lnet/minecraft/world/level/block/SkullBlock$Type;)Lnet/minecraft/client/model/object/skull/SkullModelBase;
+         5: areturn
+}
