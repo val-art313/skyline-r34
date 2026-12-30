@@ -139,7 +139,7 @@ public class Companera extends PathfinderMob {
     }
     /** Dice una frase si no acaba de hablar. minimo: ticks de silencio despues. */
     private boolean decir(ServerLevel n, SoundEvent s, int minimo) {
-        if (callada > 0 || sentada || asiento != null || espera || gata() || beso != 0 || besoTira != 0 || isSilent()) return false; hablando = 50; callada = minimo + random.nextInt(80); dijo = s; frases++; sono = Bufona.en(s, modelo().cualVoz());
+        if (callada > 0 || sentada || asiento != null || espera || gata() || beso != 0 || besoTira != 0 || isSilent()) return false; hablando = 62; callada = minimo + random.nextInt(80); dijo = s; frases++; sono = Bufona.en(s, modelo().cualVoz());
         n.playSound(null, this, sono, SoundSource.VOICE, 1, modelo().voz * (.98F + random.nextFloat() * .04F)); return true;
     }
     private void mirar(Entity e) { getLookControl().setLookAt(e.getX(), e.getEyeY() - (gata() ? modelo().alto * .42 - 1.7 : (modelo().alto - 1.9) * .73), e.getZ(), 20, 30); /* sus ojos no quedan a la altura de la caja */ }

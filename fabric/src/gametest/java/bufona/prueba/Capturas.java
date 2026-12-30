@@ -114,7 +114,7 @@ public final class Capturas implements FabricClientGameTest {
     }
     /** Pegarle con la mano: contesta las frases de a una y no pierde vida. */
     private void toques() {
-        poner(4740); espera(10); var vistas = new java.util.ArrayList<String>(); for (int k = 0; k < 6; k++) { int f = frases(); s(s -> { j(s).attack(yo(s)); return 0; }); espera(2); ok("contesta al toque " + k, frases() == f + 1); vistas.add(dijo()); s(s -> { j(s).attack(yo(s)); return 0; }); espera(2); ok("sin pisar la frase", frases() == f + 1); if (k == 0) foto("99-toque"); espera(55); }
+        poner(4740); espera(10); var vistas = new java.util.ArrayList<String>(); for (int k = 0; k < 6; k++) { int f = frases(); s(s -> { j(s).attack(yo(s)); return 0; }); espera(2); ok("contesta al toque " + k, frases() == f + 1); vistas.add(dijo()); s(s -> { j(s).attack(yo(s)); return 0; }); espera(2); ok("sin pisar la frase", frases() == f + 1); if (k == 0) foto("99-toque"); espera(66); }
         System.err.println("[Bufona] al pegarle: " + vistas); ok("dice las seis, sin repetir", new java.util.HashSet<>(vistas).size() == 6); ok("no le saca vida", s(s -> yo(s).getHealth() == 40)); tecla(false); espera(12); int f = frases(); s(s -> { j(s).attack(yo(s)); return 0; }); espera(3); ok("en cuatro patas no contesta", frases() == f);
     }
     /** La tecla U. */
