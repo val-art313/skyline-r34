@@ -27,6 +27,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -52,6 +53,7 @@ public class Companera extends PathfinderMob {
     private static final EntityDataAccessor<Float> GIRO = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> MODELO = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> GATA = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.BOOLEAN);
+    /** Va a dar un beso o lo esta dando: ahi no se empujan. */ private static final EntityDataAccessor<Boolean> PEGADA = SynchedEntityData.defineId(Companera.class, EntityDataSerializers.BOOLEAN);
     private static final byte SALUDA = 101, BESA = 102, TIRA = 103;
     /** Ticks quieto para que busque una cama, cada cuanto busca, y a que distancia. */ public static final int QUIETO = 60, BUSCA = 30, RADIO = 7;
     /** Cuanto se mete desde el borde del colchon. */ private static final double BORDE = .06;
@@ -69,7 +71,7 @@ public class Companera extends PathfinderMob {
 
     public Companera(EntityType<? extends Companera> t, Level l) { super(t, l); getNavigation().setCanOpenDoors(true); getNavigation().setCanFloat(true); }
     public static AttributeSupplier.Builder atributos() { return createMobAttributes().add(Attributes.MAX_HEALTH, 40).add(Attributes.ATTACK_DAMAGE, 7).add(Attributes.ATTACK_KNOCKBACK, .5).add(Attributes.MOVEMENT_SPEED, .32).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.STEP_HEIGHT, 1); }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MODO, Animo.PARADA); b.define(GIRO, 0F); b.define(MODELO, 0); b.define(GATA, false); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MODO, Animo.PARADA); b.define(GIRO, 0F); b.define(MODELO, 0); b.define(GATA, false); b.define(PEGADA, false); }
     @Override protected void registerGoals() { goalSelector.addGoal(0, new FloatGoal(this)); goalSelector.addGoal(1, new OpenDoorGoal(this, true)); goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true)); }
 
     // ---- quien es de quien
@@ -110,7 +112,7 @@ public class Companera extends PathfinderMob {
 
     // ---- cada tick
     @Override public void tick() {
-        super.tick(); if (isRemoved()) return; if (level().isClientSide()) { verse(); return; }
+        super.tick(); if (isRemoved()) return; if (!level().isClientSide()) entityData.set(PEGADA, beso != 0); setBoundingBox(makeBoundingBox(position())); if (level().isClientSide()) { verse(); return; }
         ServerPlayer p = duenio(); if (p == null) { discard(); return; } if (!p.isAlive() || p.isSpectator()) { despedir(); return; }
         if (tickCount % 10 == 0) { sinCascabel = CascabelItem.lleva(p) ? 0 : sinCascabel + 1; if (sinCascabel > 6) despedir(); }
     }
@@ -246,13 +248,26 @@ public class Companera extends PathfinderMob {
         Vec3 v = null; for (BlockPos b : new BlockPos[]{a.lado, a.lado.below(), a.lado.above()}) if (v == null) v = piso(level(), b); if (v == null) { ServerPlayer p = duenio(); if (p != null && distanceToSqr(p) < 400) v = lugar(p); } if (v != null) setPos(v.x, v.y, v.z);
     }
 
-    // ---- nada la lastima ni la mueve
+    // ---- su cuerpo: ocupa lo que se ve y se la puede empujar
+    private boolean camina;
+    /** Lo que ocupa: segun el personaje, y si esta parada, sentada o en cuatro patas. Para moverse usa la caja angosta de siempre, asi pasa por puertas y pasillos de 2. */
+    @Override protected AABB makeBoundingBox(Vec3 v) {
+        if (camina || entityData == null) return super.makeBoundingBox(v); float a = modelo().alto, h = modo() != Animo.PARADA ? a * .64F : gata() ? a * .58F : a, w = (gata() && modo() == Animo.PARADA ? a * .4F : Math.max(.6F, a * .28F)) / 2; return new AABB(v.x - w, v.y, v.z - w, v.x + w, v.y + h, v.z + w);
+    }
+    @Override public void move(MoverType t, Vec3 v) { camina = true; try { setBoundingBox(makeBoundingBox(position())); super.move(t, v); } finally { camina = false; setBoundingBox(makeBoundingBox(position())); } }
+    /** Caminando contra ella se corre. Sentada en la cama o con un beso, no. */
+    @Override public boolean isPushable() { return isAlive() && !entityData.get(PEGADA) && modo() != Animo.BORDE && modo() != Animo.ESTIRADA; }
+    /** Del lado del jugador, ella tambien lo frena un poco. */
+    @Override protected void pushEntities() { if (level().isClientSide() && isPushable()) super.pushEntities(); }
+    @Override public void push(Entity e) { super.push(e); if (level().isClientSide() || !(e instanceof Player) || !isPushable()) return; double x = getX() - e.getX(), z = getZ() - e.getZ(), l = Math.sqrt(x * x + z * z); if (l > .01) push(x / l * .09, 0, z / l * .09); }
+
+    // ---- nada la lastima
     @Override public boolean hurtServer(ServerLevel n, DamageSource s, float a) { if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) despedir(); else if (esDe(s.getEntity()) && s.getDirectEntity() == s.getEntity()) toque(n); return false; }
     /** Lo que contesta cuando su duenio le pega con la mano: una frase por vez, en orden. */ private static final SoundEvent[] CONTESTA = {Bufona.CORRETE, Bufona.GO, Bufona.ESPERAME, Bufona.CON_VOS, Bufona.ATRAS_MIO, Bufona.AGUANTA};
     /** No le duele: parada, contesta la que sigue, sin pisar la anterior. */
     private void toque(ServerLevel n) { if (hablando > 0) return; int c = callada; callada = 0; if (decir(n, CONTESTA[turno % CONTESTA.length], 60)) turno++; else callada = c; }
     @Override protected void onBelowWorld() { ServerPlayer p = duenio(); if (p == null || !traer(p)) discard(); }
-    @Override public boolean canBeSeenAsEnemy() { return false; } @Override public boolean canBeHitByProjectile() { return false; } @Override public boolean isPushable() { return false; } @Override protected void pushEntities() { } @Override protected void doPush(Entity e) { }
+    @Override public boolean canBeSeenAsEnemy() { return false; } @Override public boolean canBeHitByProjectile() { return false; } @Override protected void doPush(Entity e) { if (level().isClientSide()) super.doPush(e); }
     @Override public boolean canBeLeashed() { return false; } @Override public boolean isAffectedByPotions() { return false; } @Override public boolean canUsePortal(boolean b) { return false; } @Override public boolean removeWhenFarAway(double d) { return false; } @Override public void checkDespawn() { } @Override public boolean causeFallDamage(double d, float f, DamageSource s) { return false; }
     @Override public void travel(Vec3 v) { if (!sentada) super.travel(v); }
     @Override public void onRemoval(Entity.RemovalReason r) { super.onRemoval(r); if (duenio != null) TODAS.remove(duenio, this); }

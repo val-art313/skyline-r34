@@ -12,6 +12,7 @@ Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te 
 - **Fisica:** las orejas, el gorro y el pelo se mueven con inercia al correr, girar, saltar y caer; al aterrizar dobla las rodillas. Si saltas al lado, salta con vos.
 - **Voz:** "¡Go, go, go, go, vente!" cuando salis corriendo, "¡No pares!" mientras siguen corriendo o peleando, y "¡Correte, que vengo!" cuando va contra un enemigo. "¡Ponete atrás mío!" si ya te pegaron, "¡Aguantá, ya casi!" si pelean y te queda poca vida, "¡Esperame, no me dejes atrás!" si te alejás, y "Con vos voy a donde sea." cada tanto, caminando tranquilos. Si le pegas con la mano (parada), contesta una frase por golpe, en orden, y no le duele. Se baja o se apaga en Opciones > Musica y sonidos > Voz.
 - **Alex:** usa las animaciones de su propio modelo: su caminata y, cuando esta quieta, cada tanto se inclina curiosa con las manos atras.
+- **Hitbox:** ocupa lo que se ve (se ve con F3 + B) y la podes empujar caminando contra ella. Si le pedis que espere (clic derecho), la empujas a donde quieras y se queda ahi. Sentada en la cama no se mueve.
 - Las tres teclas se cambian en Opciones > Controles.
 - Nicole mide 2,5 bloques; las demas, 3 (la primera Pomni y Alex, 1,9). Se agacha para pasar por puertas y pasillos de 2.
 - Te defiende y no puede morir. Va con vos al Nether y al End mientras lleves el cascabel prendido (brilla).
