@@ -48,6 +48,7 @@
  "apagon.generador.roto": "El motor está quemado: arreglalo con un lingote de cobre",
  "apagon.generador.vacio": "No tiene combustible: ponele carbón",
  "apagon.generador.otra": "No arrancó. Tirá otra vez",
+ "apagon.generador.arranco": "¡Arrancó!",
  "apagon.transformador.arreglado": "El transformador quedó arreglado",
  "apagon.transformador.sano": "Funciona bien",
  "apagon.transformador.quemado": "Está quemado: arreglalo con un lingote de cobre",

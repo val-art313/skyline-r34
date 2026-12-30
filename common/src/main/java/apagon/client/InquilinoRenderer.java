@@ -32,7 +32,7 @@ public class InquilinoRenderer extends EntityRenderer<Inquilino, EstadoInquilino
         s.cuerpo = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot); d.cabeza = (float) Math.toRadians(Math.clamp(Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - s.cuerpo), -65, 65)); d.mira = (float) Math.toRadians(e.getXRot(pt)) * .7F;
     }
     @Override public void submit(EstadoInquilino s, PoseStack p, SubmitNodeCollector out, CameraRenderState c) {
-        super.submit(s, p, out, c); Cuerpo b = cuerpo(); float[] h = Animo.pose(s.d).huesos(b); int luz = s.lightCoords; p.pushPose(); p.mulPose(new Matrix4f().rotateY((float) Math.toRadians(-s.cuerpo))); out.submitCustomGeometry(p, PIEL, (q, v) -> puntos(b, h, q, v, luz)); p.popPose();
+        super.submit(s, p, out, c); Cuerpo b = cuerpo(); float[] h = Animo.pose(s.d).huesos(b); int luz = s.d.agarra > .1F ? LightCoordsUtil.pack(13, 0) : s.lightCoords; p.pushPose(); p.mulPose(new Matrix4f().rotateY((float) Math.toRadians(-s.cuerpo))); out.submitCustomGeometry(p, PIEL, (q, v) -> puntos(b, h, q, v, luz)); p.popPose();
     }
     private static synchronized void puntos(Cuerpo b, float[] h, PoseStack.Pose pose, VertexConsumer out, int luz) {
         b.doblar(h, puntos, normales); Matrix4f m = new Matrix4f(pose.pose()); float m00 = m.m00(), m10 = m.m10(), m20 = m.m20(), m30 = m.m30(), m01 = m.m01(), m11 = m.m11(), m21 = m.m21(), m31 = m.m31(), m02 = m.m02(), m12 = m.m12(), m22 = m.m22(), m32 = m.m32();

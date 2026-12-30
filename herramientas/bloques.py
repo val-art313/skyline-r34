@@ -182,7 +182,7 @@ def lint(on):
   e=[caja((6.6,6.6,2),(9.4,9.4,11),'negro'),caja((6,6,11),(10,10,12),'oscuro'),caja((5.4,5.4,12),(10.6,10.6,15),'negro',south='*foco'),caja((7.3,9.4,8),(8.7,9.9,10),'rojo'),caja((6.4,6.4,1.4),(9.6,9.6,2.6),'oscuro')]
   if on: q=caja((5.8,5.8,14.98),(10.2,10.2,15.02),'foco',solo=('south',),south='*foco'); e.append(brilla(q))
   tx={k:'apagon:block/'+k for k in('negro','oscuro','rojo')}; tx['foco']='apagon:block/luz_'+('on' if on else 'off'); tx['particle']=tx['negro']
-  D={'gui':{'rotation':[30,225,0],'translation':[0,0,0],'scale':[1.15]*3},'ground':{'translation':[0,3,0],'scale':[.5]*3},'fixed':{'rotation':[0,90,0],'scale':[1]*3},'thirdperson_righthand':{'rotation':[0,180,0],'translation':[0,3,-2],'scale':[.7]*3},'thirdperson_lefthand':{'rotation':[0,180,0],'translation':[0,3,-2],'scale':[.7]*3},'firstperson_righthand':{'rotation':[4,186,0],'translation':[1,3.4,-1.5],'scale':[.85]*3},'firstperson_lefthand':{'rotation':[4,174,0],'translation':[1,3.4,-1.5],'scale':[.85]*3}}
+  D={'gui':{'rotation':[30,225,0],'translation':[0,0,0],'scale':[1.15]*3},'ground':{'translation':[0,3,0],'scale':[.5]*3},'fixed':{'rotation':[0,90,0],'scale':[1]*3},'thirdperson_righthand':{'rotation':[0,180,0],'translation':[0,3,-2],'scale':[.7]*3},'thirdperson_lefthand':{'rotation':[0,180,0],'translation':[0,3,-2],'scale':[.7]*3},'firstperson_righthand':{'rotation':[4,186,0],'translation':[1.5,2.6,-2.5],'scale':[.62]*3},'firstperson_lefthand':{'rotation':[4,174,0],'translation':[1.5,2.6,-2.5],'scale':[.62]*3}}
   json.dump({'gui_light':'side','textures':tx,'elements':e,'display':D},open(R+'models/item/linterna'+('_on' if on else '')+'.json','w'))
 lint(0);lint(1); json.dump({'model':{'type':'minecraft:condition','property':'minecraft:custom_model_data','index':0,'on_true':{'type':'minecraft:model','model':'apagon:item/linterna_on'},'on_false':{'type':'minecraft:model','model':'apagon:item/linterna'}}},open(R+'items/linterna.json','w'))
 def item(n,f):
@@ -197,5 +197,5 @@ item('cable',cable);item('pila',pila);item('fusible',fusi)
 Y,X=np.mgrid[0:270,0:480]; r=np.hypot((X-240)/300,(Y-138)/205); al=ss(.30,1.0,r)*205; a=np.zeros((270,480,4)); a[...,:3]=(6,6,9); a[...,3]=al; w=ss(.42,.0,r)*26; a[...,:3]=np.where((w>al)[...,None],(255,240,200),a[...,:3]); a[...,3]=np.maximum(al,w); guarda('foco',a,'gui')
 a=np.zeros((270,480,4)); a[...,:3]=np.array((30,19,12))*(.6+.6*fbm(270,480,6,4,44))[...,None]; a[...,3]=255; k=(Y-26)%30
 hu=(Y>26)&(Y<236)&(k<17)&(((X>44)&(X<226))|((X>254)&(X<436))); a[...,3]=np.where(hu,ss(0,5,np.minimum(k,17-k).clip(0))*-215+225,255); a[...,:3]=np.where((hu&(k>13))[...,None],(66,44,28),a[...,:3]); guarda('rejas',a,'gui')
-g=np.random.default_rng(3).random((64,64)); a=np.stack([g*255]*3+[60+g*110],-1); guarda('ruido',a,'gui'); a=np.zeros((128,128,4)); a[::3,:,3]=46; guarda('lineas',a,'gui')
+g=np.random.default_rng(3).random((64,64)); a=np.stack([g*255]*3+[26+g*84],-1); guarda('ruido',a,'gui'); a=np.zeros((128,128,4)); a[::3,:,3]=46; guarda('lineas',a,'gui')
 guarda('cable',np.ones((16,16,3))*(28,28,30)*(.8+.4*fbm(16,16,4,3,55))[...,None],'entity')

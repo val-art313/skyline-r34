@@ -35,7 +35,7 @@ public final class Cuarto {
     private static final String[] MUEBLES = {"......", "......", "......", "......", "......", "#.....", "###..#", "###..#", "###..#", "###..#", "###..#", ".....#", "......"};
     /** Lugares donde puede haber un fusible. */
     private static final double[][] LUGARES = {{7.4, 1.05, .9}, {10.1, 1.05, 1.6}, {7.1, 1.05, 5.4}, {10.4, 1.05, 5.4}, {5.5, 1.05, .5}, {12.4, .1, 1.4}, {1.3, .1, 5.3}, {3.6, .1, .7}, {6.8, .1, 4.5}};
-    private static final class Sala { int puestos, t, veces, sale = -1; CuartoEntity dibujo; }
+    private static final class Sala { int puestos, t, veces; CuartoEntity dibujo; /** Lo que se dejo en el piso esta vez: cualquier otra cosa que aparezca es de una visita anterior. */ final java.util.Set<UUID> cosas = new java.util.HashSet<>(); }
     private static final Map<UUID, Sala> SALAS = new HashMap<>();
     private Cuarto() { }
     static void limpiar() { SALAS.clear(); }
@@ -47,7 +47,7 @@ public final class Cuarto {
     public static void llevar(ServerPlayer j) {
         ServerLevel c = j.level().getServer().getLevel(Apagon.CUARTO); if (c == null || adentro(j)) return; olvidar(j); Vec3 p = j.position(); j.addTag(VUELTA + j.level().dimension().identifier() + "|" + p.x + "|" + p.y + "|" + p.z); if (j.isPassenger()) j.stopRiding();
         BlockPos o = origen(j); SALAS.put(j.getUUID(), new Sala()); construir(c, o); entrar(c, j, o); repartir(c, j, o, FUSIBLES);
-        if (Linterna.enMano(j) == null && !tiene(j, "linterna")) { ItemEntity l = new ItemEntity(c, o.getX() + 11.6, Y + 1.05, .6, new ItemStack(Apagon.item("linterna"))); l.setPos(o.getX() + 11.4, Y + .1, 2.5); l.setDeltaMovement(Vec3.ZERO); c.addFreshEntity(l); }
+        if (Linterna.enMano(j) == null && !tiene(j, "linterna")) { ItemEntity l = new ItemEntity(c, o.getX() + 11.6, Y + 1.05, .6, new ItemStack(Apagon.item("linterna"))); l.setPos(o.getX() + 11.4, Y + .1, 2.5); l.setDeltaMovement(Vec3.ZERO); SALAS.get(j.getUUID()).cosas.add(l.getUUID()); c.addFreshEntity(l); }
         j.sendSystemMessage(Component.translatable("apagon.cuarto.despertas").withStyle(net.minecraft.ChatFormatting.GRAY));
     }
     private static boolean tiene(ServerPlayer j, String n) { for (int i = 0; i < j.getInventory().getContainerSize(); i++) if (j.getInventory().getItem(i).is(Apagon.item(n))) return true; return false; }
@@ -59,7 +59,7 @@ public final class Cuarto {
         c.setBlock(o.offset(5, 1, 0), Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 6), Block.UPDATE_ALL); for (ItemEntity i : c.getEntitiesOfClass(ItemEntity.class, caja(o))) i.discard(); for (Inquilino i : c.getEntitiesOfClass(Inquilino.class, caja(o))) i.discard();
     }
     static AABB caja(BlockPos o) { return new AABB(o.getX() - 1, Y - 2, o.getZ() - 1, o.getX() + ANCHO + 1, Y + ALTO + 1, o.getZ() + HONDO + 1); }
-    private static void repartir(ServerLevel c, ServerPlayer j, BlockPos o, int n) { List<double[]> l = new ArrayList<>(List.of(LUGARES)); Collections.shuffle(l, new java.util.Random(j.getRandom().nextLong())); for (int k = 0; k < n; k++) { double[] p = l.get(k); ItemEntity i = new ItemEntity(c, o.getX() + p[0], Y + p[1], o.getZ() + p[2], new ItemStack(Apagon.item("fusible"))); i.setDeltaMovement(Vec3.ZERO); i.setUnlimitedLifetime(); c.addFreshEntity(i); } }
+    private static void repartir(ServerLevel c, ServerPlayer j, BlockPos o, int n) { List<double[]> l = new ArrayList<>(List.of(LUGARES)); Collections.shuffle(l, new java.util.Random(j.getRandom().nextLong())); for (int k = 0; k < n; k++) { double[] p = l.get(k); ItemEntity i = new ItemEntity(c, o.getX() + p[0], Y + p[1], o.getZ() + p[2], new ItemStack(Apagon.item("fusible"))); i.setDeltaMovement(Vec3.ZERO); i.setUnlimitedLifetime(); Sala s = SALAS.get(j.getUUID()); if (s != null) s.cosas.add(i.getUUID()); c.addFreshEntity(i); } }
 
     /** Pone un fusible en la caja de al lado de la puerta. */
     static void fusible(ServerPlayer j, BlockPos p, ItemStack i) {
@@ -68,7 +68,7 @@ public final class Cuarto {
     private static void abrir(ServerPlayer j, Sala s) { s.puestos = FUSIBLES; if (s.dibujo != null) s.dibujo.puestos(FUSIBLES); BlockPos o = origen(j); Efectos.sonar(j.level(), o.offset(0, 1, 2), "puerta_hotel", 1.4F, 1); j.level().setBlock(o.offset(0, 2, 2), Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 12), Block.UPDATE_ALL); j.sendSystemMessage(Component.translatable("apagon.cuarto.abierta").withStyle(net.minecraft.ChatFormatting.YELLOW)); }
     /** Lo agarro adentro: vuelve a empezar, con un fusible ya puesto. */
     static void atrapado(ServerPlayer j) {
-        Sala s = SALAS.get(j.getUUID()); if (s == null || !adentro(j)) return; ServerLevel c = j.level(); BlockPos o = origen(j); s.veces++; s.t = 0; s.sale = -1; sacarFusibles(j); construir(c, o); s.puestos = Math.min(FUSIBLES - 1, s.veces); if (s.dibujo != null) s.dibujo.puestos(s.puestos); entrar(c, j, o); repartir(c, j, o, FUSIBLES - s.puestos); j.sendSystemMessage(Component.translatable("apagon.cuarto.otra_vez").withStyle(net.minecraft.ChatFormatting.GRAY));
+        Sala s = SALAS.get(j.getUUID()); if (s == null || !adentro(j)) return; ServerLevel c = j.level(); BlockPos o = origen(j); s.veces++; s.t = 0; s.cosas.clear(); sacarFusibles(j); construir(c, o); s.puestos = Math.min(FUSIBLES - 1, s.veces); if (s.dibujo != null) s.dibujo.puestos(s.puestos); entrar(c, j, o); repartir(c, j, o, FUSIBLES - s.puestos); j.sendSystemMessage(Component.translatable("apagon.cuarto.otra_vez").withStyle(net.minecraft.ChatFormatting.GRAY));
     }
     private static void sacarFusibles(ServerPlayer j) { var v = j.getInventory(); for (int i = 0; i < v.getContainerSize(); i++) if (v.getItem(i).is(Apagon.item("fusible"))) v.setItem(i, ItemStack.EMPTY); }
     private static void olvidar(ServerPlayer j) { for (String t : List.copyOf(j.entityTags())) if (t.startsWith(VUELTA)) j.removeTag(t); }
@@ -79,7 +79,7 @@ public final class Cuarto {
             if (!j.isAlive()) continue; BlockPos o = origen(j); Sala s = SALAS.get(j.getUUID()); if (s == null) { if (j.isCreative() || j.isSpectator()) continue; s = new Sala(); SALAS.put(j.getUUID(), s); sacarFusibles(j); construir(c, o); entrar(c, j, o); repartir(c, j, o, FUSIBLES); }
             if (s.dibujo == null || s.dibujo.isRemoved()) { s.dibujo = new CuartoEntity(Apagon.cuarto.get(), c); s.dibujo.snapTo(o.getX(), Y, o.getZ(), 0, 0); s.dibujo.puestos(s.puestos); c.addFreshEntity(s.dibujo); }
             int t = ++s.t; if (!caja(o).contains(j.position().add(0, .5, 0)) && !j.isCreative()) entrar(c, j, o); if (j.getFoodData().getFoodLevel() < 7) j.getFoodData().setFoodLevel(7);
-            if (t == 100) Inquilino.traer(j, new Vec3(o.getX() + 1.1, Y, o.getZ() + .9), -60, 2 + Math.min(2, s.veces), null); if (t == 160) j.sendOverlayMessage(Component.translatable("apagon.cuarto.pista")); if (t % 1200 == 300) c.playSound(null, j.getX(), j.getY(), j.getZ(), Apagon.sonido("ambiente"), SoundSource.AMBIENT, .8F, .8F);
+            if (t < 80) for (ItemEntity i : c.getEntitiesOfClass(ItemEntity.class, caja(o))) if (!s.cosas.contains(i.getUUID()) && (i.getItem().is(Apagon.item("fusible")) || i.getItem().is(Apagon.item("linterna")))) i.discard(); if (t == 100) Inquilino.traer(j, new Vec3(o.getX() + 1.1, Y, o.getZ() + .9), -60, 2 + Math.min(2, s.veces), null); if (t == 160) j.sendOverlayMessage(Component.translatable("apagon.cuarto.pista")); if (t % 1200 == 300) c.playSound(null, j.getX(), j.getY(), j.getZ(), Apagon.sonido("ambiente"), SoundSource.AMBIENT, .8F, .8F);
             if (t == 20 * 420 && s.puestos < FUSIBLES) abrir(j, s); // nadie se queda encerrado para siempre
             if (s.puestos >= FUSIBLES && j.getX() < o.getX() + 1.35 && Math.abs(j.getZ() - o.getZ() - 2.25) < .9) volver(j);
         }
@@ -87,7 +87,7 @@ public final class Cuarto {
     }
     /** De vuelta al mismo lugar de donde se lo llevo. */
     public static void volver(ServerPlayer j) {
-        MinecraftServer m = j.level().getServer(); String v = null; for (String t : j.entityTags()) if (t.startsWith(VUELTA)) v = t; sacarFusibles(j); Inquilino i = Inquilino.de(j); if (i != null) i.discard(); olvidar(j); ServerLevel d = m.overworld(); Vec3 p = null;
+        MinecraftServer m = j.level().getServer(); String v = null; for (String t : j.entityTags()) if (t.startsWith(VUELTA)) v = t; sacarFusibles(j); if (adentro(j)) for (ItemEntity e : j.level().getEntitiesOfClass(ItemEntity.class, caja(origen(j)))) e.discard(); Inquilino i = Inquilino.de(j); if (i != null) i.discard(); olvidar(j); ServerLevel d = m.overworld(); Vec3 p = null;
         if (v != null) try { String[] a = v.split("\\|"); ServerLevel x = m.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(a[1]))); if (x != null) { d = x; p = new Vec3(Double.parseDouble(a[2]), Double.parseDouble(a[3]), Double.parseDouble(a[4])); } } catch (RuntimeException e) { p = null; }
         if (p == null) { j.teleport(net.minecraft.world.level.portal.TeleportTransition.createDefault(j, net.minecraft.world.level.portal.TeleportTransition.DO_NOTHING)); } else j.teleportTo(d, p.x, p.y, p.z, Set.of(), j.getYRot(), 0, true);
         j.fallDistance = 0; j.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 160, 3, false, false)); j.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false)); Director.paso(j); Efectos.dar(j, new ItemStack(Apagon.item("pila"), 2)); j.sendSystemMessage(Component.translatable("apagon.cuarto.saliste").withStyle(net.minecraft.ChatFormatting.YELLOW));

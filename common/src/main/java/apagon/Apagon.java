@@ -43,9 +43,11 @@ public final class Apagon {
     public static Block bloque(String n) { return bloques.get(n).get(); } public static Item item(String n) { return items.get(n).get(); }
 
     public static Block crearBloque(String n) {
-        boolean madera = n.equals("ropero"); BlockBehaviour.Properties p = BlockBehaviour.Properties.ofFullCopy(madera ? Blocks.OAK_PLANKS : Blocks.IRON_BLOCK).setId(ResourceKey.create(Registries.BLOCK, id(n))).noOcclusion().strength(n.equals("fusiblera") ? -1 : madera ? 2 : 1.5F, 6).isSuffocating((s, l, b) -> false).isViewBlocking((s, l, b, a) -> false).isRedstoneConductor((s, l, b) -> false).lightLevel(Aparato::luz);
+        boolean madera = n.equals("ropero"); BlockBehaviour.Properties p = BlockBehaviour.Properties.ofFullCopy(madera ? Blocks.OAK_PLANKS : Blocks.IRON_BLOCK).setId(ResourceKey.create(Registries.BLOCK, id(n))).noOcclusion().strength(n.equals("fusiblera") ? -1 : madera ? 2 : 1.5F, 6).isSuffocating((s, l, b) -> false).isViewBlocking((s, l, b, a) -> false).isRedstoneConductor((s, l, b) -> false).lightLevel(luz(n));
         return switch (n) { case "heladera" -> new HeladeraBlock(p); case "ropero" -> new RoperoBlock(p); default -> new Aparato(p, Aparato.Tipo.valueOf(n.toUpperCase(java.util.Locale.ROOT))); };
     }
+    /** El juego calcula la luz mientras arma el bloque, antes de que sepa que aparato es: por eso va por nombre. */
+    private static java.util.function.ToIntFunction<net.minecraft.world.level.block.state.BlockState> luz(String n) { int l = switch (n) { case "heladera" -> 3; case "ropero" -> 0; default -> Aparato.Tipo.valueOf(n.toUpperCase(java.util.Locale.ROOT)).luz; }; return s -> l > 0 && s.hasProperty(Aparato.ACTIVO) && s.getValue(Aparato.ACTIVO) ? l : 0; }
     public static Item crearItem(String n) {
         Item.Properties p = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id(n)));
         return switch (n) { case "cable" -> new CableItem(p); case "linterna" -> new Linterna(p.durability(Linterna.DURA)); case "pila" -> new Ayuda(p.stacksTo(16), "pila", 1); case "fusible" -> new Ayuda(p.stacksTo(16), "fusible", 1); default -> new BloqueItem(bloque(n), p.useBlockDescriptionPrefix(), n); };

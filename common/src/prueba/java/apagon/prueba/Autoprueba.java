@@ -22,6 +22,8 @@ public final class Autoprueba {
     private static void en(Minecraft m, Consumer<ServerPlayer> f) { m.getSingleplayerServer().execute(() -> { try { f.accept(j(m)); } catch (RuntimeException e) { e.printStackTrace(); mal++; } }); }
     private static void usar(Minecraft m, BlockPos p, ItemStack x) { en(m, j -> { j.getInventory().setSelectedSlot(0); j.getInventory().setItem(0, x); j.gameMode.useItemOn(j, j.level(), j.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(p), Direction.UP, p, false)); }); }
     public static void tick(Minecraft m) {
+        // un mundo con una dimension nueva pregunta una vez si se quiere abrir
+        if (m.level == null && m.gui.screen() != null) for (var k : java.util.List.copyOf(m.gui.screen().children())) if (k instanceof net.minecraft.client.gui.components.AbstractButton q && q.getMessage().getString().startsWith("I Know")) { q.onPress(null); return; }
         if (m.player == null || m.level == null || m.getSingleplayerServer() == null) return; t++;
         switch (t) {
             case 60 -> { for (String x : new String[]{"difficulty normal", "gamemode survival @a", "time set 18000", "gamerule advance_time false", "gamerule spawn_mobs false", "tp @p 4.5 -59 6.5 150 5"}) cmd(m, x); en(m, j -> casa = new Casa(j.level(), new BlockPos(0, -60, 0))); }

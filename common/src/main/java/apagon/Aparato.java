@@ -54,7 +54,6 @@ public class Aparato extends Block implements EntityBlock {
         super(p); tipo = t; double[] c = t.c; formas[Direction.NORTH.get2DDataValue()] = box(c[0], c[1], c[2], c[3], c[4], c[5]); formas[Direction.SOUTH.get2DDataValue()] = box(16 - c[3], c[1], 16 - c[5], 16 - c[0], c[4], 16 - c[2]); formas[Direction.EAST.get2DDataValue()] = box(16 - c[5], c[1], c[0], 16 - c[2], c[4], c[3]); formas[Direction.WEST.get2DDataValue()] = box(c[2], c[1], 16 - c[3], c[5], c[4], 16 - c[0]);
         registerDefaultState(defaultBlockState().setValue(MIRA, Direction.NORTH).setValue(ACTIVO, t == Tipo.TABLERO || t == Tipo.TRANSFORMADOR || t == Tipo.INTERRUPTOR));
     }
-    static int luz(BlockState s) { return s.getBlock() instanceof Aparato a && a.tipo != null && s.getValue(ACTIVO) ? a.tipo.luz : 0; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(MIRA, ACTIVO); }
     @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return formas[s.getValue(MIRA).get2DDataValue()]; }
     @Override protected BlockState rotate(BlockState s, Rotation r) { return s.setValue(MIRA, r.rotate(s.getValue(MIRA))); }
@@ -107,7 +106,7 @@ public class Aparato extends Block implements EntityBlock {
         if (s.getValue(ACTIVO)) { if (j.isShiftKeyDown()) n.apagar("ahogo"); else medidor(n, j); return; } if (j.isShiftKeyDown()) { medidor(n, j); return; }
         if (n.roto) { Efectos.sonar(w, p, "cuerda", .8F, .8F); Efectos.chispas(w, p, 6); j.sendOverlayMessage(Component.translatable("apagon.generador.roto")); return; } Efectos.sonar(w, p, "cuerda", 1, .95F + w.getRandom().nextFloat() * .1F); if (n.combustible <= 0) { j.sendOverlayMessage(Component.translatable("apagon.generador.vacio")); return; }
         Efectos.humo(w, p, 3); if (++n.tirones < 4 && w.getRandom().nextInt(3) != 0) { j.sendOverlayMessage(Component.translatable("apagon.generador.otra")); return; }
-        n.tirones = 0; w.setBlock(p, s.setValue(ACTIVO, true), UPDATE_ALL); Efectos.sonar(w, p, "arranque", 1, 1); Red.anotar(n); Red.repartir(w, n);
+        n.tirones = 0; w.setBlock(p, s.setValue(ACTIVO, true), UPDATE_ALL); Efectos.sonar(w, p, "arranque", 1, 1); Red.anotar(n); Red.repartir(w, n); j.sendOverlayMessage(Component.translatable("apagon.generador.arranco"));
     }
     @Override public void animateTick(BlockState s, Level l, BlockPos p, RandomSource r) {
         boolean on = s.getValue(ACTIVO); Direction d = s.getValue(MIRA), c = d.getClockWise();

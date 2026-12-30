@@ -48,6 +48,7 @@
  "apagon.generador.roto": "The engine is burnt: fix it with a copper ingot",
  "apagon.generador.vacio": "No fuel: add coal",
  "apagon.generador.otra": "It did not start. Pull again",
+ "apagon.generador.arranco": "It started!",
  "apagon.transformador.arreglado": "The transformer is fixed",
  "apagon.transformador.sano": "It works fine",
  "apagon.transformador.quemado": "It is burnt: fix it with a copper ingot",
