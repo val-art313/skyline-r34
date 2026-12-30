@@ -56,6 +56,7 @@ public final class Apagon {
     private static ResourceKey<EntityType<?>> llave(String n) { return ResourceKey.create(Registries.ENTITY_TYPE, id(n)); }
     /** No se guardan con el mundo: el director los vuelve a traer si hace falta. */
     public static EntityType<Inquilino> crearInquilino() { return EntityType.Builder.<Inquilino>of(Inquilino::new, MobCategory.MISC).sized(.6F, 1.95F).eyeHeight(1.8F).clientTrackingRange(8).updateInterval(1).noSave().fireImmune().noLootTable().build(llave("inquilino")); }
-    public static EntityType<Escondite> crearEscondite() { return EntityType.Builder.<Escondite>of(Escondite::new, MobCategory.MISC).sized(.2F, .2F).clientTrackingRange(6).updateInterval(20).noSave().noSummon().fireImmune().noLootTable().build(llave("escondite")); }
+    /** Este si se puede guardar, porque si no el juego no deja subirse; vacio desaparece solo. */
+    public static EntityType<Escondite> crearEscondite() { return EntityType.Builder.<Escondite>of(Escondite::new, MobCategory.MISC).sized(.2F, .2F).clientTrackingRange(6).updateInterval(20).noSummon().fireImmune().noLootTable().build(llave("escondite")); }
     public static EntityType<CuartoEntity> crearCuarto() { return EntityType.Builder.<CuartoEntity>of(CuartoEntity::new, MobCategory.MISC).sized(1, 1).clientTrackingRange(8).updateInterval(20).noSave().noSummon().fireImmune().noLootTable().build(llave("cuarto")); }
 }

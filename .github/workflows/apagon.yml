@@ -78,6 +78,7 @@ jobs:
         with: { name: otros-jarfinal, path: salida }
   fotos:
     needs: jar
+    permissions: { contents: write }
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -97,6 +98,11 @@ jobs:
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with: { name: fotos, path: fotos }
+      - if: ${{ !cancelled() }}
+        shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          cd fotos; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "fotos de ${GITHUB_SHA::7}"; git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:apagon-fotos
   guardar:
     needs: [jar, fotos, otros, jarfinal]
     if: ${{ !cancelled() }}

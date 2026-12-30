@@ -34,7 +34,7 @@ public class Escondite extends Entity {
         j.teleportTo(w, j.getX(), j.getY(), j.getZ(), java.util.Set.of(), d.toYRot(), 0, false); j.startRiding(e, true, true); w.playSound(null, b, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, .8F, .8F);
     }
     @Override public void tick() {
-        super.tick(); if (!(level() instanceof ServerLevel w)) return; if (!(getFirstPassenger() instanceof ServerPlayer j) || !(w.getBlockState(blockPosition()).getBlock() instanceof RoperoBlock)) { ejectPassengers(); discard(); return; }
+        super.tick(); if (!(level() instanceof ServerLevel w)) return; if (!(getFirstPassenger() instanceof ServerPlayer j) || !(w.getBlockState(blockPosition()).getBlock() instanceof RoperoBlock)) { ejectPassengers(); discard(); return; } int g = w.getBlockState(blockPosition()).getValue(Aparato.MIRA).get2DDataValue(); if (g != entityData.get(MIRA)) entityData.set(MIRA, g);
         int a = aire(); if (jadeo > 0) { jadeo--; aguanta = false; } else aguanta = j.getLastClientInput().jump() && a > 0; a = Math.clamp(a + (aguanta ? -1 : 1), 0, AIRE_MAX); if (a == 0 && jadeo == 0) { jadeo = 70; w.playSound(null, getX(), getY() + 1, getZ(), Apagon.sonido("jadeo"), SoundSource.PLAYERS, 1, 1); oir(30); }
         if (a != aire()) entityData.set(AIRE, a); if (!aguanta && jadeo == 0 && ++sonar % 50 == 1) w.playSound(null, getX(), getY() + 1, getZ(), Apagon.sonido("respira"), SoundSource.PLAYERS, .5F, 1); if (tickCount % 4 == 0 && ruido() > 0 && aguanta) entityData.set(RUIDO, ruido() - 1);
     }
