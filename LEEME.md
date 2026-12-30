@@ -2,7 +2,7 @@
 
 Movimiento nuevo para Fabric (con Fabric API), NeoForge y Forge, hecho desde cero.
 
-- **Animaciones fluidas:** parado, caminar, correr, agacharse, saltar, caer, pegar, romper y poner bloques, lanzar, comer, escudo, escaleras, agua, volar y sentarse. Brazos y piernas siempre rectos. Se pega y se pica con una sola mano.
+- **Animaciones fluidas:** parado, caminar, correr, agacharse, saltar, caer, pegar, romper y poner bloques, lanzar, comer, escudo, escaleras, agua, volar y sentarse. Codos y rodillas doblan con un quiebre marcado, en bloques. Se pega y se pica con una sola mano.
 - **Cuerpo en primera persona:** mirando para abajo se ven el torso y las piernas, con la armadura puesta. **B** lo prende y lo apaga.
 - **Cubrirse:** mantener **V**. Frena la mitad del golpe y del empuje si viene de adelante. Se camina mas lento y no se puede pegar.
 - **Trepar bordes:** saltar contra una pared con **W + Espacio**. Espacio sube, A y D mueven de costado, Shift suelta. Dejando W y Espacio apretados sube de corrido.

@@ -51,8 +51,8 @@ public final class Capturas implements FabricClientGameTest {
     }
     // ---- tercera persona
     private void pasos() {
-        ir(80, 0); vista(CameraType.THIRD_PERSON_BACK); espera(10); orbita(35, 8, "20-parado"); ok("anima el cuerpo", c.computeOnClient(m -> Dibujo.veces > 0));
-        mantener(o -> o.keyUp); espera(14); for (int k = 0; k < 5; k++) { orbita(80, 5, "21-camina-" + k); espera(2); } mantener(o -> o.keySprint); espera(14); for (int k = 0; k < 6; k++) { orbita(80, 5, "22-corre-" + k); espera(1); } orbita(20, 5, "22-corre-frente"); orbita(160, 10, "22-corre-atras"); ok("corre", c.computeOnClient(m -> m.player.isSprinting()) && borde(Datos.LIBRE));
+        ir(80, 0); vista(CameraType.THIRD_PERSON_BACK); espera(10); orbita(35, 8, "20-parado");
+        mantener(o -> o.keyUp); espera(14); for (int k = 0; k < 5; k++) { orbita(80, 5, "21-camina-" + k); espera(2); } mantener(o -> o.keySprint); espera(14); for (int k = 0; k < 6; k++) { orbita(80, 5, "22-corre-" + k); espera(1); } orbita(20, 5, "22-corre-frente"); orbita(160, 10, "22-corre-atras"); ok("dobla codos y rodillas", c.computeOnClient(m -> Dibujo.dobladas > 0)); ok("corre", c.computeOnClient(m -> m.player.isSprinting()) && borde(Datos.LIBRE));
         tecla(o -> o.keyJump, 3); orbita(80, 5, "23-salta-a"); espera(4); orbita(80, 5, "23-salta-b"); espera(3); orbita(80, 5, "23-salta-c"); espera(8); soltar(o -> o.keySprint); soltar(o -> o.keyUp); espera(12);
         mantener(o -> o.keyLeft); espera(12); orbita(0, 5, "24-de-costado"); soltar(o -> o.keyLeft); equipo(true); espera(8); orbita(35, 8, "25-armadura"); mantener(o -> o.keyShift); espera(16); orbita(60, 5, "26-agachado-armadura"); equipo(false); espera(3); orbita(80, 5, "26-agachado"); mantener(o -> o.keyUp); espera(12); for (int k = 0; k < 3; k++) { orbita(80, 5, "27-agachado-camina-" + k); espera(4); } soltar(o -> o.keyUp); soltar(o -> o.keyShift); espera(12);
         cmd("/tp @p ~ ~14 ~"); espera(16); orbita(30, 5, "28-cae"); cmd("/effect give @p resistance 5 5 true"); hasta(5, () -> c.computeOnClient(m -> m.player.onGround())); espera(2); orbita(60, 5, "28-cae-piso"); espera(20);
@@ -124,7 +124,7 @@ public final class Capturas implements FabricClientGameTest {
     /** Foto alrededor del jugador (0 de frente, 180 de atras): gira y acerca solo la camara, sin que pase el tiempo. */
     private void orbita(float desde, float alto, String n) {
         float[] v = new float[4]; double[] lejos = new double[1];
-        c.runOnClient(m -> { var p = m.player; v[0] = p.getYRot(); v[1] = p.getXRot(); v[2] = p.yRotO; v[3] = p.xRotO; float g = (Trepar.agarrado() ? Trepar.pared.toYRot() : p.yBodyRot) + desde + 180; p.setYRot(g); p.yRotO = g; p.setXRot(alto); p.xRotO = alto; m.options.setCameraType(CameraType.THIRD_PERSON_BACK); m.gui.hud.toggle(); var a = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE); lejos[0] = a.getBaseValue(); a.setBaseValue(2.6); });
+        c.runOnClient(m -> { var p = m.player; v[0] = p.getYRot(); v[1] = p.getXRot(); v[2] = p.yRotO; v[3] = p.xRotO; float g = (m.player.isPassenger() ? m.player.yBodyRot : Trepar.agarrado() ? Trepar.pared.toYRot() : p.yBodyRot) + desde + 180; p.setYRot(g); p.yRotO = g; p.setXRot(alto); p.xRotO = alto; m.options.setCameraType(CameraType.THIRD_PERSON_BACK); m.gui.hud.toggle(); var a = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE); lejos[0] = a.getBaseValue(); a.setBaseValue(2.6); });
         foto(n); c.runOnClient(m -> { var p = m.player; p.setYRot(v[0]); p.setXRot(v[1]); p.yRotO = v[2]; p.xRotO = v[3]; m.gui.hud.toggle(); p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE).setBaseValue(lejos[0]); });
     }
     private void espera(int t) { c.waitTicks(t); }
