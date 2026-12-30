@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,7 +24,7 @@ abstract class CuerpoMixin {
     private void vivo$cuerpo(Camera c, Frustum f, DeltaTracker t, LevelRenderState s, CallbackInfo ci) {
         if (!Primera.toca(c)) return;
         Entity e = c.entity(); float pt = t.getGameTimeDeltaPartialTick(true); Vec3 o = c.position();
-        if (!isEntityVisible(e, f, o.x, o.y, o.z, pt, Util.getMillis())) { Primera.tapado(); return; } // otro mod lo tapa a proposito, por ejemplo adentro del samurai
+        if (!isEntityVisible(e, f, o.x, o.y, o.z, pt, 0L)) { Primera.tapado(); return; } // otro mod lo tapa a proposito, por ejemplo adentro del samurai
         Primera.empieza(c); try { EntityRenderState q = extractEntity(e, pt); Primera.acomodar(q); s.entityRenderStates.add(q); } finally { Primera.termina(); }
     }
 }
