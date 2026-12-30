@@ -62,7 +62,7 @@ public class Companera extends PathfinderMob {
 
     /** Un beso porque si: uno cada tantos segundos en promedio, si el jugador esta quieto al lado. */ public static int cada = 90;
     /** Negativo: yendo a darle el beso; positivo: besando. */ private int beso, besoTira; private boolean besoIzq;
-    /** La voz: cuanto falta para poder hablar de nuevo, hace cuanto que corren juntos, y lo ultimo que dijo. */ private int callada, corriendo, seguidos; public SoundEvent dijo, sono; public int frases;
+    /** La voz: cuanto falta para poder hablar de nuevo, hace cuanto que corren juntos, y lo ultimo que dijo. */ private int callada, corriendo, seguidos, hablando, turno; public SoundEvent dijo, sono; public int frases;
     private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private boolean estaba = true; private double altoAntes; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
     // lado del jugador: lo que usa el dibujo
     public float sienta, sientaO, aire, aireO, agacha, agachaO, gatea, gateaO, salto = 1; public int modoVisto, tiempo, saludo = -1, besoT = -1; public boolean besoVuela; public final Fisica fisica = new Fisica(); public float sube; private int brinco = -1;
@@ -132,14 +132,14 @@ public class Companera extends PathfinderMob {
     }
     // ---- la voz: alienta cuando corren, avisa cuando va a pelear. En la cama, en cuatro patas, esperando o con los besos, no habla
     private void hablar(ServerLevel n, ServerPlayer p, double d) {
-        if (callada > 0) callada--; boolean c = p.isSprinting() && !p.isPassenger() && d < 16; corriendo = c ? corriendo + 1 : 0;
+        if (callada > 0) callada--; if (hablando > 0) hablando--; boolean c = p.isSprinting() && !p.isPassenger() && d < 16; corriendo = c ? corriendo + 1 : 0;
         boolean pelea = getTarget() != null, mal = p.getHealth() <= p.getMaxHealth() * .4F; seguidos = !c && !pelea && d < 8 && anda.lengthSqr() > .004 ? seguidos + 1 : Math.max(0, seguidos - 1);
         if (d > 11 && !pelea && anda.lengthSqr() > .015 && tickCount % 10 == 0) decir(n, Bufona.ESPERAME, 160); else if (pelea && mal && tickCount % 10 == 0) decir(n, Bufona.AGUANTA, 100); else if (seguidos > 300 && tickCount % 20 == 0 && random.nextInt(8) == 0) { if (decir(n, Bufona.CON_VOS, 600)) seguidos = 0; }
         else if (corriendo == 12) decir(n, Bufona.GO, 100); else if (corriendo > 140 && corriendo % 20 == 0 && random.nextInt(6) == 0) decir(n, Bufona.NO_PARES, 100); else if (getTarget() != null && tickCount % 20 == 0 && distanceToSqr(getTarget()) < 9 && random.nextInt(3) == 0) decir(n, Bufona.NO_PARES, 60);
     }
     /** Dice una frase si no acaba de hablar. minimo: ticks de silencio despues. */
     private boolean decir(ServerLevel n, SoundEvent s, int minimo) {
-        if (callada > 0 || sentada || asiento != null || espera || gata() || beso != 0 || besoTira != 0 || isSilent()) return false; callada = minimo + random.nextInt(80); dijo = s; frases++; sono = modelo().otraVoz() ? Bufona.OTRA.get(s) : s;
+        if (callada > 0 || sentada || asiento != null || espera || gata() || beso != 0 || besoTira != 0 || isSilent()) return false; hablando = 50; callada = minimo + random.nextInt(80); dijo = s; frases++; sono = modelo().otraVoz() ? Bufona.OTRA.get(s) : s;
         n.playSound(null, this, sono, SoundSource.VOICE, 1, modelo().voz * (.98F + random.nextFloat() * .04F)); return true;
     }
     private void mirar(Entity e) { getLookControl().setLookAt(e.getX(), e.getEyeY() - (gata() ? modelo().alto * .42 - 1.7 : (modelo().alto - 1.9) * .73), e.getZ(), 20, 30); /* sus ojos no quedan a la altura de la caja */ }
@@ -247,7 +247,10 @@ public class Companera extends PathfinderMob {
     }
 
     // ---- nada la lastima ni la mueve
-    @Override public boolean hurtServer(ServerLevel n, DamageSource s, float a) { if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) despedir(); return false; }
+    @Override public boolean hurtServer(ServerLevel n, DamageSource s, float a) { if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) despedir(); else if (esDe(s.getEntity()) && s.getDirectEntity() == s.getEntity()) toque(n); return false; }
+    /** Lo que contesta cuando su duenio le pega con la mano: una frase por vez, en orden. */ private static final SoundEvent[] CONTESTA = {Bufona.CORRETE, Bufona.GO, Bufona.ESPERAME, Bufona.CON_VOS, Bufona.ATRAS_MIO, Bufona.AGUANTA};
+    /** No le duele: parada, contesta la que sigue, sin pisar la anterior. */
+    private void toque(ServerLevel n) { if (hablando > 0) return; int c = callada; callada = 0; if (decir(n, CONTESTA[turno % CONTESTA.length], 60)) turno++; else callada = c; }
     @Override protected void onBelowWorld() { ServerPlayer p = duenio(); if (p == null || !traer(p)) discard(); }
     @Override public boolean canBeSeenAsEnemy() { return false; } @Override public boolean canBeHitByProjectile() { return false; } @Override public boolean isPushable() { return false; } @Override protected void pushEntities() { } @Override protected void doPush(Entity e) { }
     @Override public boolean canBeLeashed() { return false; } @Override public boolean isAffectedByPotions() { return false; } @Override public boolean canUsePortal(boolean b) { return false; } @Override public boolean removeWhenFarAway(double d) { return false; } @Override public void checkDespawn() { } @Override public boolean causeFallDamage(double d, float f, DamageSource s) { return false; }

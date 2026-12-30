@@ -24,7 +24,7 @@ public final class Capturas implements FabricClientGameTest {
         this.c = c; c.getInput().resizeWindow(1600, 900);
         try (TestSingleplayerContext w = c.worldBuilder().create()) {
             this.w = w; w.getConnection().waitForChunksRender(); cmd("/gamerule spawn_mobs false"); cmd("/gamerule show_advancement_messages false"); cmd("/difficulty normal"); cmd("/time set 3000"); cmd("/weather clear 1000000"); var f = c.computeOnClient(m -> { m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); m.options.renderDistance().set(10); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(20);
-            s(s -> Companera.cada = Integer.MAX_VALUE); cascabel(); sigue(); agacharse(); cama(); camaContraLaPared(); duerme(); espera(); pelea(); inmortal(); enCuatroPatas(); personajes(); besos(); fisicas(); voz(); alex(); lugares(); dimension(); muerte(); costo(); poner(2700); tecla(true); tecla(true); tecla(true); ok("antes de salir", ella() == 1 && numero() == 3); guardado = w.getWorldSave();
+            s(s -> Companera.cada = Integer.MAX_VALUE); cascabel(); sigue(); agacharse(); cama(); camaContraLaPared(); duerme(); espera(); pelea(); inmortal(); enCuatroPatas(); personajes(); besos(); fisicas(); voz(); alex(); toques(); lugares(); dimension(); muerte(); costo(); poner(2700); tecla(true); tecla(true); tecla(true); ok("antes de salir", ella() == 1 && numero() == 3); guardado = w.getWorldSave();
         }
         try (TestSingleplayerContext w = guardado.open()) {
             this.w = w; espera(160); foto("60-al-volver-a-entrar"); ok("al volver a entrar al mundo sigue con vos, una sola", ella() == 1 && dist() < 8); ok("y sigue siendo el mismo personaje", numero() == 3);
@@ -110,6 +110,11 @@ public final class Capturas implements FabricClientGameTest {
         for (int q = 0; q < 24; q++) { s(s -> { var p = j(s); p.teleportTo(p.getX(), p.getY(), p.getZ() + .16); return 0; }); if (q > 15 && q % 3 == 0) mira("99-alex-camina-" + q, 75, 1.0, 2.0); else espera(1); }
         espera(20); c.getInput().holdKey(o -> o.keyUp); c.getInput().holdKey(o -> o.keySprint); boolean g = hasta(8, () -> dijo().equals("go")); mira("99-alex-corre", 60, 1.0, 2.2); c.getInput().releaseKey(o -> o.keySprint); c.getInput().releaseKey(o -> o.keyUp); ok("Alex habla con la otra voz", g && s(s -> yo(s).sono.location().getPath()).equals("otra_go"));
         ok("los sonidos de las dos voces estan", c.computeOnClient(m -> { for (var e : Bufona.OTRA.entrySet()) for (var x : new net.minecraft.sounds.SoundEvent[]{e.getKey(), e.getValue()}) if (m.getSoundManager().getSoundEvent(x.location()) == null || m.getSoundManager().getSoundEvent(x.location()).getWeight() < 1) return false; return true; }));
+    }
+    /** Pegarle con la mano: contesta las frases de a una y no pierde vida. */
+    private void toques() {
+        poner(4740); espera(10); var vistas = new java.util.ArrayList<String>(); for (int k = 0; k < 6; k++) { int f = frases(); s(s -> { j(s).attack(yo(s)); return 0; }); espera(2); ok("contesta al toque " + k, frases() == f + 1); vistas.add(dijo()); s(s -> { j(s).attack(yo(s)); return 0; }); espera(2); ok("sin pisar la frase", frases() == f + 1); if (k == 0) foto("99-toque"); espera(55); }
+        System.err.println("[Bufona] al pegarle: " + vistas); ok("dice las seis, sin repetir", new java.util.HashSet<>(vistas).size() == 6); ok("no le saca vida", s(s -> yo(s).getHealth() == 40)); tecla(false); espera(12); int f = frases(); s(s -> { j(s).attack(yo(s)); return 0; }); espera(3); ok("en cuatro patas no contesta", frases() == f);
     }
     /** La tecla U. */
     private void besos() {
