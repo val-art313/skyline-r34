@@ -15,6 +15,8 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
@@ -60,6 +62,7 @@ public class Companera extends PathfinderMob {
 
     /** Un beso porque si: uno cada tantos segundos en promedio, si el jugador esta quieto al lado. */ public static int cada = 90;
     /** Negativo: yendo a darle el beso; positivo: besando. */ private int beso, besoTira; private boolean besoIzq;
+    /** La voz: cuanto falta para poder hablar de nuevo, hace cuanto que corren juntos, y lo ultimo que dijo. */ private int callada, corriendo, seguidos; public SoundEvent dijo; public int frases;
     private UUID duenio; private Asiento asiento; private boolean sentada, manual, espera; private int plazo, descanso, sinCascabel, trabada; private Vec3 ancla = Vec3.ZERO; private int quieto, marcada; private boolean estaba = true; private double altoAntes; private Vec3 marca, antes = Vec3.ZERO, anda = Vec3.ZERO;
     // lado del jugador: lo que usa el dibujo
     public float sienta, sientaO, aire, aireO, agacha, agachaO, gatea, gateaO, salto = 1; public int modoVisto, tiempo, saludo = -1, besoT = -1; public boolean besoVuela; public final Fisica fisica = new Fisica(); public float sube; private int brinco = -1;
@@ -116,15 +119,28 @@ public class Companera extends PathfinderMob {
         if (descanso > 0) descanso--; if (ancla.distanceToSqr(p.position()) > 9) { ancla = p.position(); quieto = 0; } else quieto++;
         if (besoTira > 0 && --besoTira == Animo.VOLADOR - Animo.TIRA) corazones(n, p, true); if (tickCount % 20 == 0 && beso == 0 && besoTira == 0 && getTarget() == null && quieto > 100 && d < 6 && random.nextInt(cada) == 0) besar(p);
         boolean suelo = p.onGround(); if (estaba && !suelo && p.getY() - altoAntes > .1 && d < 7 && onGround() && !sentada && !espera && beso == 0 && besoTira == 0 && !p.getAbilities().flying && level().noBlockCollision(this, new AABB(getX() - .25, getY() + .1, getZ() - .25, getX() + .25, getY() + modelo().alto + .9, getZ() + .25))) jumpFromGround(); estaba = suelo; altoAntes = p.getY(); // si salta el jugador, ella tambien
+        hablar(n, p, d);
         if (sentada) { sentadaEnCama(p, d); return; }
         if (isInWall() && tickCount % 10 == 0) traer(p);
         if (espera) { getNavigation().stop(); if (d > 40) { espera = false; entityData.set(MODO, Animo.PARADA); traer(p); } else if (!onGround() && !isInWater() && tickCount % 20 == 0 && getDeltaMovement().y < -.5) { espera = false; entityData.set(MODO, Animo.PARADA); } else if (d < 10) mirar(p); return; }
-        if (tickCount % 10 == 0) { LivingEntity r = enemigo(n, p); if (r != getTarget()) setTarget(r); }
+        if (tickCount % 10 == 0) { LivingEntity r = enemigo(n, p); if (r != getTarget()) { if (r != null && getTarget() == null) decir(n, p.getLastHurtByMob() == r && p.tickCount - p.getLastHurtByMobTimestamp() < 60 ? Bufona.ATRAS_MIO : Bufona.CORRETE, 60); /* si ya le pegaron al jugador, lo cubre */ setTarget(r); } }
         LivingEntity r = getTarget(); if (r != null && (!r.isAlive() || r.distanceToSqr(p) > 24 * 24)) { setTarget(null); r = null; }
         if (d > 22) { beso = 0; traer(p); return; } if (r != null) { beso = 0; asiento = null; quieto = 0; return; } if (beso != 0) { besando(n, p); return; }
         if (asiento != null) { irALaCama(p, d); return; }
         seguir(p, d); if (d < 10) mirar(p);
         if (descanso == 0 && quieto > QUIETO && tickCount % BUSCA == 0 && !p.isPassenger()) buscarCama(p);
+    }
+    // ---- la voz: alienta cuando corren, avisa cuando va a pelear. En la cama, en cuatro patas, esperando o con los besos, no habla
+    private void hablar(ServerLevel n, ServerPlayer p, double d) {
+        if (callada > 0) callada--; boolean c = p.isSprinting() && !p.isPassenger() && d < 16; corriendo = c ? corriendo + 1 : 0;
+        boolean pelea = getTarget() != null, mal = p.getHealth() <= p.getMaxHealth() * .4F; seguidos = !c && !pelea && d < 8 && anda.lengthSqr() > .004 ? seguidos + 1 : Math.max(0, seguidos - 1);
+        if (d > 11 && !pelea && anda.lengthSqr() > .015 && tickCount % 10 == 0) decir(n, Bufona.ESPERAME, 160); else if (pelea && mal && tickCount % 10 == 0) decir(n, Bufona.AGUANTA, 100); else if (seguidos > 300 && tickCount % 20 == 0 && random.nextInt(8) == 0) { if (decir(n, Bufona.CON_VOS, 600)) seguidos = 0; }
+        else if (corriendo == 12) decir(n, Bufona.GO, 100); else if (corriendo > 140 && corriendo % 20 == 0 && random.nextInt(6) == 0) decir(n, Bufona.NO_PARES, 100); else if (getTarget() != null && tickCount % 20 == 0 && distanceToSqr(getTarget()) < 9 && random.nextInt(3) == 0) decir(n, Bufona.NO_PARES, 60);
+    }
+    /** Dice una frase si no acaba de hablar. minimo: ticks de silencio despues. */
+    private boolean decir(ServerLevel n, SoundEvent s, int minimo) {
+        if (callada > 0 || sentada || asiento != null || espera || gata() || beso != 0 || besoTira != 0 || isSilent()) return false; callada = minimo + random.nextInt(80); dijo = s; frases++;
+        n.playSound(null, this, s, SoundSource.VOICE, 1, modelo().voz * (.98F + random.nextFloat() * .04F)); return true;
     }
     private void mirar(Entity e) { getLookControl().setLookAt(e.getX(), e.getEyeY() - (gata() ? modelo().alto * .42 - 1.7 : (modelo().alto - 1.9) * .73), e.getZ(), 20, 30); /* sus ojos no quedan a la altura de la caja */ }
     private void seguir(ServerPlayer p, double d) {

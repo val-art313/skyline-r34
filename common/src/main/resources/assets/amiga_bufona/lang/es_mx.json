@@ -28,5 +28,12 @@
  "amiga_bufona.modelo.isabelle": "Isabelle",
  "key.amiga_bufona.beso": "Que te dé un beso",
  "amiga_bufona.ayuda6": "Tecla U: te da un beso",
- "subtitles.amiga_bufona.beso": "Un beso"
+ "subtitles.amiga_bufona.beso": "Un beso",
+ "subtitles.amiga_bufona.no_pares": "¡No pares!",
+ "subtitles.amiga_bufona.correte": "¡Correte, que vengo!",
+ "subtitles.amiga_bufona.go": "¡Go, go, go, go, vente!",
+ "subtitles.amiga_bufona.esperame": "¡Esperame, no me dejes atrás!",
+ "subtitles.amiga_bufona.con_vos": "Con vos voy a donde sea.",
+ "subtitles.amiga_bufona.atras_mio": "¡Ponete atrás mío!",
+ "subtitles.amiga_bufona.aguanta": "¡Aguantá, ya casi!"
 }

@@ -1,8 +1,8 @@
-# Compila el mod de la companera y lo prueba dentro del juego. Los .jar y las fotos quedan en la rama "companera-descargas".
-name: companera
-on: { push: { branches: [companera] }, workflow_dispatch: {} }
+# Compila el mod de la companera y lo prueba dentro del juego. Los .jar y las fotos quedan en la rama "amiga-bufona-descargas".
+name: amiga-bufona
+on: { push: { branches: [amiga-bufona] }, workflow_dispatch: {} }
 permissions: { contents: read }
-concurrency: { group: companera, cancel-in-progress: true }
+concurrency: { group: amiga-bufona, cancel-in-progress: true }
 jobs:
   jar:
     strategy: { fail-fast: false, matrix: { loader: [fabric, neoforge, forge] } }
@@ -107,4 +107,4 @@ jobs:
         run: |
           mkdir salida; find todo -name '*.jar' -exec cp {} salida/ \;; find todo -name 'registro-*.txt' -exec cp {} salida/ \;; mkdir -p salida/otros; cp todo/otros-*/* salida/otros/; [ -d todo/fotos ] && cp -r todo/fotos salida/fotos
           cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Amiga Bufona: jars y fotos de ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:companera-descargas
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:amiga-bufona-descargas

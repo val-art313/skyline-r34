@@ -1,0 +1,15 @@
+# Hace las frases con Piper. Las tomas quedan en la rama "amiga-bufona-voz".
+name: voz
+on: { push: { branches: [amiga-bufona], paths: [herramientas/voz.py] } }
+jobs:
+  voz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 -m venv v && v/bin/pip install -q piper-tts faster-whisper && mkdir -p voces salida && cd voces && ../v/bin/python -m piper.download_voices es_MX-claude-high
+      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: v/bin/python herramientas/voz.py
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Tomas de voz"; git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:amiga-bufona-voz

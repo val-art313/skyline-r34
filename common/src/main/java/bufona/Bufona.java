@@ -20,6 +20,8 @@ public final class Bufona {
     public static final String ID = "amiga_bufona";
     public static final ResourceKey<Item> ITEM_KEY = ResourceKey.create(Registries.ITEM, id("cascabel"));
     public static final SoundEvent CASCABEL = SoundEvent.createVariableRangeEvent(id("cascabel")), BRINCO = SoundEvent.createVariableRangeEvent(id("brinco")), BESO = SoundEvent.createVariableRangeEvent(id("beso"));
+    /** Lo que dice en voz alta. */ public static final SoundEvent NO_PARES = SoundEvent.createVariableRangeEvent(id("no_pares")), CORRETE = SoundEvent.createVariableRangeEvent(id("correte")), GO = SoundEvent.createVariableRangeEvent(id("go")),
+        ESPERAME = SoundEvent.createVariableRangeEvent(id("esperame")), CON_VOS = SoundEvent.createVariableRangeEvent(id("con_vos")), ATRAS_MIO = SoundEvent.createVariableRangeEvent(id("atras_mio")), AGUANTA = SoundEvent.createVariableRangeEvent(id("aguanta"));
     public static Supplier<Item> item;
     public static Supplier<EntityType<Companera>> companera;
     /** Manda una tecla al servidor. Lo completa cada modloader. */ public static Consumer<CustomPacketPayload> alServidor = m -> { };

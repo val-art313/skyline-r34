@@ -28,5 +28,12 @@
  "amiga_bufona.modelo.isabelle": "Isabelle",
  "key.amiga_bufona.beso": "Give me a kiss",
  "amiga_bufona.ayuda6": "U key: she gives you a kiss",
- "subtitles.amiga_bufona.beso": "Kiss"
+ "subtitles.amiga_bufona.beso": "Kiss",
+ "subtitles.amiga_bufona.no_pares": "Don't stop!",
+ "subtitles.amiga_bufona.correte": "Move, coming through!",
+ "subtitles.amiga_bufona.go": "Go, go, go, go, come on!",
+ "subtitles.amiga_bufona.esperame": "Wait up, don't leave me behind!",
+ "subtitles.amiga_bufona.con_vos": "I'd go anywhere with you.",
+ "subtitles.amiga_bufona.atras_mio": "Get behind me!",
+ "subtitles.amiga_bufona.aguanta": "Hang in there, almost done!"
 }

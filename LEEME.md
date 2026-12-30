@@ -10,6 +10,7 @@ Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te 
 - **Tecla I:** cambia de personaje: Nicole, Pomni, Pomni grande, Fredbear, Nami, Isabelle y vuelve a empezar. Queda guardado en el cascabel.
 - **Tecla U:** se acerca y te da un beso en el cachete. Si esta sentada, lejos o no tiene lugar, te lo tira con la mano. A veces lo hace sola, cuando te quedas quieto cerca.
 - **Fisica:** las orejas, el gorro y el pelo se mueven con inercia al correr, girar, saltar y caer; al aterrizar dobla las rodillas. Si saltas al lado, salta con vos.
+- **Voz:** "¡Go, go, go, go, vente!" cuando salis corriendo, "¡No pares!" mientras siguen corriendo o peleando, y "¡Correte, que vengo!" cuando va contra un enemigo. "¡Ponete atrás mío!" si ya te pegaron, "¡Aguantá, ya casi!" si pelean y te queda poca vida, "¡Esperame, no me dejes atrás!" si te alejás, y "Con vos voy a donde sea." cada tanto, caminando tranquilos. Se baja o se apaga en Opciones > Musica y sonidos > Voz.
 - Las tres teclas se cambian en Opciones > Controles.
 - Nicole mide 2,5 bloques; las demas, 3 (la primera Pomni, 1,9). Se agacha para pasar por puertas y pasillos de 2.
 - Te defiende y no puede morir. Va con vos al Nether y al End mientras lleves el cascabel prendido (brilla).
@@ -25,3 +26,5 @@ Fredbear: "Fredbear_FNIA", de enterprisecode041
 https://sketchfab.com/3d-models/fredbear-fnia-3f8e7084c72c418b88d6fd39b70236d8
 Licencia: CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
 Cambios hechos para el mod: se le agrego un short, se escalo a 3 bloques de alto y se usan animaciones nuevas.
+
+Voz: hecha con Piper (https://github.com/OHF-Voice/piper1-gpl) y la voz "claude" de es_MX (https://huggingface.co/rhasspy/piper-voices), licencia Apache 2.0. Es una voz sintetica, no de una persona ni de una actriz.
