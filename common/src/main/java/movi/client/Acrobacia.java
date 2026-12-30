@@ -22,7 +22,7 @@ public final class Acrobacia {
     /** Los pies cuelgan a esta distancia del borde. */
     public static final double CUELGA = 1.95;
     public static int cuerpo = Animo.LIBRE; public static Direction hacia = Direction.NORTH; public static double borde; public static float costado;
-    private static boolean saltoAntes, soltoSalto; private static int tics, espera, aire, aguante = 40, avisado; private static Direction ultima; private static double cima;
+    private static boolean saltoAntes; private static int tics, espera, aire, aguante = 40, avisado; private static Direction ultima; private static double cima;
     private Acrobacia() { }
     /** El juego no mueve al jugador: lo mueve esto. */
     public static boolean fijo() { return cuerpo == Animo.CUELGA || cuerpo == Animo.TREPA; }
@@ -30,7 +30,7 @@ public final class Acrobacia {
     static void nada() { cuerpo = Animo.LIBRE; costado = 0; ultima = null; tics = 0; }
 
     static void tick(Minecraft m) {
-        LocalPlayer p = m.player; Options o = m.options; boolean salto = o.keyJump.isDown(), toca = salto && !saltoAntes; saltoAntes = salto; if (!salto) soltoSalto = true; if (espera > 0) espera--;
+        LocalPlayer p = m.player; Options o = m.options; boolean salto = o.keyJump.isDown(), toca = salto && !saltoAntes; saltoAntes = salto; if (espera > 0) espera--;
         if (p.isSpectator() || p.isPassenger() || p.getAbilities().flying || p.isFallFlying() || p.isInWater() || p.isInLava() || p.onClimbable() && cuerpo != Animo.TREPA || p.isSleeping() || !p.isAlive() || p.isSwimming()) { soltar(p, 0); aire = 0; return; }
         if (p.onGround() && cuerpo != Animo.TREPA) { soltar(p, 0); aguante = 40; ultima = null; aire = 0; return; } aire++;
         boolean ade = o.keyUp.isDown(), baja = o.keyShift.isDown(); Vec3 v = p.getDeltaMovement(); tics++;
@@ -50,7 +50,7 @@ public final class Acrobacia {
             }
             default -> {
                 Direction d = p.getDirection(); boolean toco = pared(p, d, .1);
-                if (Config.trepar && espera == 0 && ade && !baja && aire > 2 && v.y < .16 && (salto || v.y < -.3)) { double b = busca(p, p.position(), d); if (!Double.isNaN(b) && b - p.getY() <= 2.12 && b - p.getY() > 1.2 && cabe(p, d, b)) { cuerpo = Animo.CUELGA; hacia = d; borde = b; tics = 0; costado = 0; soltoSalto = false; p.setDeltaMovement(d.getStepX() * .08, 0, d.getStepZ() * .08); p.setSprinting(false); p.resetFallDistance(); p.playSound(SoundEvents.ARMOR_EQUIP_LEATHER, .8F, .9F); polvo(p, d, 1.9, 4); avisar(true); return; } }
+                if (Config.trepar && espera == 0 && ade && !baja && aire > 2 && v.y < .16 && (salto || v.y < -.3)) { double b = busca(p, p.position(), d); if (!Double.isNaN(b) && b - p.getY() <= 2.12 && b - p.getY() > 1.2 && cabe(p, d, b)) { cuerpo = Animo.CUELGA; hacia = d; borde = b; tics = 0; costado = 0; p.setDeltaMovement(d.getStepX() * .08, 0, d.getStepZ() * .08); p.setSprinting(false); p.resetFallDistance(); p.playSound(SoundEvents.ARMOR_EQUIP_LEATHER, .8F, .9F); polvo(p, d, 1.9, 4); avisar(true); return; } }
                 if (Config.paredes && toca && aire > 3) { Direction w = toco ? d : null; if (w == null) for (Direction x : Direction.values()) if (x.getAxis().isHorizontal() && x != ultima && pared(p, x, .2)) { w = x; break; } if (w != null && w != ultima) { saltar(p, w); return; } }
                 if (Config.paredes && toco && ade && !baja && v.y < -.12 && aguante > 0) { if (cuerpo != Animo.PARED) { cuerpo = Animo.PARED; tics = 0; hacia = d; avisar(true); } hacia = d; aguante--; double y = Math.max(v.y, aguante > 12 ? -.15 : -.15 - (12 - aguante) * .03); p.setDeltaMovement(v.x, y, v.z); p.fallDistance = Math.min(p.fallDistance, 2); if (tics % 4 == 0) { polvo(p, d, .2, 2); polvo(p, d, 1.5, 1); } if (tics % 6 == 1) p.playSound(SoundEvents.ARMOR_EQUIP_LEATHER, .35F, .6F); } else if (cuerpo == Animo.PARED) soltar(p, 0);
             }
@@ -59,7 +59,7 @@ public final class Acrobacia {
     }
     private static void saltar(LocalPlayer p, Direction w) {
         soltar(p, 7); double a = Math.toRadians(p.getYRot()), lx = -Math.sin(a), lz = Math.cos(a), e = lx * w.getStepX() + lz * w.getStepZ(); if (e > 0) { lx -= e * w.getStepX(); lz -= e * w.getStepZ(); }
-        p.setDeltaMovement(-w.getStepX() * .3 + lx * .16, .5, -w.getStepZ() * .3 + lz * .16); ultima = w; aire = 1; aguante = Math.max(aguante, 24); p.resetFallDistance(); ((PlayerAcceso) p).movi$vuelo(0); polvo(p, w, .3, 8); p.playSound(SoundEvents.ARMOR_EQUIP_LEATHER, .8F, .7F); p.playSound(SoundEvents.PLAYER_ATTACK_WEAK, .35F, 1.3F); Cliente.impulso(p); Movi.alServidor.accept(new Orden(Orden.SALTO, 0, w.toYRot(), 0));
+        p.setDeltaMovement(-w.getStepX() * .3 + lx * .16, .5, -w.getStepZ() * .3 + lz * .16); ultima = w; aire = 1; aguante = Math.max(aguante, 24); p.resetFallDistance(); ((PlayerAcceso) p).movi$vuelo(0); polvo(p, w, .3, 8); p.playSound(SoundEvents.ARMOR_EQUIP_LEATHER, .8F, .7F); p.playSound(SoundEvents.PLAYER_ATTACK_WEAK, .35F, 1.3F); Movi.alServidor.accept(new Orden(Orden.SALTO, 0, w.toYRot(), 0));
     }
     private static void soltar(LocalPlayer p, int e) { if (cuerpo != Animo.LIBRE) { cuerpo = Animo.LIBRE; costado = 0; espera = e; Movi.alServidor.accept(new Orden(Orden.CUERPO, Animo.LIBRE, 0, 0)); } }
     private static void avisar(boolean ya) { avisado = 0; Movi.alServidor.accept(new Orden(Orden.CUERPO, cuerpo, giro(), cuerpo == Animo.TREPA ? cima : borde)); }

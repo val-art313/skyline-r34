@@ -39,6 +39,8 @@ public final class Cliente {
     public static KeyMapping cubrirse; private static boolean cubre, leida; private static int avisoCubre, avisoRomper; private static int contexto; private static boolean bloqueD, bloqueI;
     /** Para saber en que se esta usando la mano al momento del golpe. */
     public static final int PEGA = 1, ROMPE = 2, USA = 3;
+    /** Mensajes que llegaron del servidor. */
+    public static int avisos;
     private Cliente() { }
     public static Ficha de(Entity e) { return FICHAS.computeIfAbsent(e, k -> new Ficha()); }
     public static KeyMapping[] teclas(KeyMapping.Category c) { cubrirse = new KeyMapping("key.cuerpo_vivo.cubrirse", InputConstants.KEY_V, c); return new KeyMapping[]{cubrirse}; }
@@ -52,10 +54,9 @@ public final class Cliente {
         if (c) p.setSprinting(false); if (c != cubre || c && ++avisoCubre >= 12) { avisoCubre = 0; Movi.alServidor.accept(new Orden(Orden.CUBRE, c ? 1 : 0, 0, 0)); } cubre = c;
     }
     public static void recibir(Aviso a) {
-        Minecraft m = Minecraft.getInstance(); if (m.level == null) return; Entity e = m.level.getEntity(a.quien()); if (!(e instanceof Avatar)) return; Ficha f = de(e); Orden o = a.orden(); int t = e.tickCount;
+        Minecraft m = Minecraft.getInstance(); if (m.level == null) return; Entity e = m.level.getEntity(a.quien()); if (!(e instanceof Avatar)) return; avisos++; Ficha f = de(e); Orden o = a.orden(); int t = e.tickCount;
         switch (o.que()) { case Orden.AGUANTO -> f.animo.retroceso(.55F); case Orden.CUBRE -> f.cubreHasta = o.valor() == 1 ? t + 30 : -1; case Orden.CUERPO -> { f.cuerpo = o.valor(); f.cuerpoHasta = t + 14; f.giro = o.giro(); f.borde = o.alto(); } case Orden.GOLPE -> { f.avisado = t; f.animo.accion(o.valor() & 63, (o.valor() & 64) != 0); } default -> { } }
     }
-    static void impulso(LocalPlayer p) { }
 
     // ------------------------------------------------------------ golpes
     public static void contexto(int que) {
