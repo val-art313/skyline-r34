@@ -39,6 +39,7 @@ tasks.register('capturas', net.fabricmc.loom.task.prod.ClientProductionRunTask) 
 	mods.from pruebaJar
 	mods.from fileTree(dir: '../otros-mods', include: '*.jar')
 	jvmArgs.add('-Dfabric.client.gametest')
+	jvmArgs.add('-Dcuerpo.parte=' + (System.getenv('PARTE') ?: ''))
 	useXVFB = System.getenv('CI') != null
 }
 

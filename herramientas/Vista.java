@@ -57,7 +57,7 @@ public class Vista {
         e("parado", (t, d) -> { }, Vista::nada, false);
         e("camina", (t, d) -> d.adelante = .216F, Vista::nada, false); e("corre", (t, d) -> { d.adelante = .281F; d.corre = true; }, Vista::nada, false); e("correespada", (t, d) -> { d.adelante = .281F; d.corre = true; d.llenaD = true; }, Vista::nada, false);
         e("atras", (t, d) -> d.adelante = -.2F, Vista::nada, false); e("costado", (t, d) -> d.derecha = .2F, Vista::nada, false); e("diagonal", (t, d) -> { d.derecha = .14F; d.adelante = .15F; }, Vista::nada, false);
-        e("agachado", (t, d) -> d.agachado = t > 2, Vista::nada, false); e("agachacamina", (t, d) -> { d.agachado = true; d.adelante = .065F; }, Vista::nada, false);
+        e("caminaespada", (t, d) -> { d.adelante = .216F; d.llenaD = true; }, Vista::nada, false); e("paradoespada", (t, d) -> d.llenaD = true, Vista::nada, false); e("agachado", (t, d) -> d.agachado = t > 2, Vista::nada, false); e("agachacamina", (t, d) -> { d.agachado = true; d.adelante = .065F; }, Vista::nada, false);
         e("arranca", (t, d) -> { d.adelante = t < 20 ? 0 : t < 45 ? .281F * Math.min(1, (t - 20) / 5) : 0; d.corre = d.adelante > .22; }, Vista::nada, false);
         e("salta", (t, d) -> { if (t >= 20) { float y = salto(t - 20, d); d.piso = y < 0; d.alto = Math.max(0, y); if (y < 0) d.vy = 0; } }, Vista::nada, false);
         e("saltacorre", (t, d) -> { d.adelante = .28F; d.corre = true; if (t >= 20) { float y = salto(t - 20, d); d.piso = y < 0; d.alto = Math.max(0, y); if (y < 0) d.vy = 0; } }, Vista::nada, false);

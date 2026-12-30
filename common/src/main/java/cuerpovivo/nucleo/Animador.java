@@ -12,10 +12,10 @@ public final class Animador {
     public static final class Gesto { public int cual, lado; public float t, entra; public final float[] v = new float[Acciones.COLS]; public float peso; }
     public final Gesto[] gestos = {new Gesto(), new Gesto(), new Gesto()};
 
-    private final Cuadro f = new Cuadro(), g = new Cuadro();
+    private final Cuadro f = new Cuadro(), g = new Cuadro(), otro = new Cuadro(), tercero = new Cuadro();
     private final Esqueleto hueso = new Esqueleto();
     private float vel, dirX, dirZ = -1, paso, quieto = 1, corre, agacha, aire, sube, tAire, escala, agua, nada, vuela, sienta, monta, borde, trepa, come, escudo, gira;
-    private float suelta, adelanteAntes, derechaAntes, ladoCorre, tiempoIdle, braceo, vyAire, costado;
+    private float lleva, suelta, adelanteAntes, derechaAntes, ladoCorre, tiempoIdle, braceo, vyAire, costado;
     private int comeMano = 1, escudoMano = 2; private boolean pisoAntes = true, primero = true, armado;
     /** Cubrirse con los brazos, y romper bloques: que trabajo, en que parte de la vuelta y cuanto pesa. */
     public float guarda, trabajo, vuelta; public int cualTrabajo, trabajoLado, trabajoAntes; private float resta;
@@ -45,7 +45,7 @@ public final class Animador {
     public void calcular(Datos d, float dt, Pose s) {
         if (primero) { primero = false; dt = Math.max(dt, .05F); pisoAntes = d.piso; agacha = d.agachado ? 1 : 0; }
         if (dt > 0) avanzar(d, Math.min(dt, 10));
-        f.limpiar(); suelo(d);
+        f.limpiar(); if (agacha > .001F) suelo(d); if (agacha < .999F) { g.limpiar(); modelos(d); f.hacia(g, 1 - agacha); }
         if (aire > .001F) { g.limpiar(); aire(d); f.hacia(g, aire); }
         if (escala > .001F) { g.limpiar(); escalera(d); f.hacia(g, escala); }
         if (agua > .001F) { g.limpiar(); flota(d); f.hacia(g, agua); }
@@ -79,6 +79,7 @@ public final class Animador {
         sienta = seguir(sienta, d.asiento > 0 ? 1 : 0, .45F, dt); if (d.asiento > 0) monta = seguir(monta, d.asiento == Datos.MONTADO ? 1 : 0, sienta < .1F ? 1 : .4F, dt);
         borde = seguir(borde, enBorde ? 1 : 0, enBorde ? .5F : .38F, dt); trepa = seguir(trepa, d.borde == Datos.TREPA ? 1 : 0, .3F, dt); costado = seguir(costado, d.costado, .3F, dt); if (enBorde) ladoCorre = resto(ladoCorre + dt * Math.abs(d.costado) / 14);
         if (d.come > 0) comeMano = d.come; come = seguir(come, d.come > 0 ? 1 : 0, .32F, dt); if (d.escudo > 0) escudoMano = d.escudo; escudo = seguir(escudo, d.escudo > 0 ? 1 : 0, .4F, dt);
+        lleva = seguir(lleva, (d.zurdo ? d.llenaI : d.llenaD) ? 1 : 0, .25F, dt);
         guarda = seguir(guarda, d.cubre ? 1 : 0, .42F, dt);
         // inercia: el cuerpo se va para atras al arrancar y para adelante al frenar, y se inclina en las curvas
         float aA = limitar((d.adelante - adelanteAntes) / dt, -.2F, .2F), aD = limitar((d.derecha - derechaAntes) / dt, -.2F, .2F); adelanteAntes = d.adelante; derechaAntes = d.derecha;
@@ -93,11 +94,32 @@ public final class Animador {
 
     /** Pixeles que se avanzan en una vuelta completa (dos pasos). */
     private float zancada() {
-        float c = vel < 1.1F ? mezcla(9, 15, vel / 1.1F) : vel < 3.7F ? mezcla(15, 34, (vel - 1.1F) / 2.6F) : mezcla(34, 46, Math.min(2, (vel - 3.7F) / 1.1F));
+        float c = mezcla(mezcla(38, 32, lleva), 46, corre * suave(vel, 2.6F, 4.2F)); // lo que avanzan los pasos de los modelos
         return mezcla(c, 17 + vel * 3, agacha);
     }
 
-    // ---- las piernas y el balanceo
+    // ---- quieto, caminar y correr: las animaciones de los dos modelos
+    private void modelos(Datos d) {
+        float m = 1 - quieto, l = (float) Math.sqrt(dirX * dirX + dirZ * dirZ), dx = l < .01F ? 0 : dirX / l, dz = l < .01F ? -1 : dirZ / l, r = corre * suave(vel, 2.6F, 4.2F) * (1 - Math.max(0, dz)), camina = m * (1 - r), con = lleva; float[] v = g.v;
+        // primero lo que se mueve, para poder apuntarlo hacia donde se camina
+        float re = suave(dz, .05F, .5F); // para atras es la misma caminata pasada al reves
+        Clips.sumar(Clips.CAMINA_1, paso, camina * (1 - con) * (1 - re), d.zurdo, g); Clips.sumar(Clips.CAMINA_2, paso, camina * con * (1 - re), d.zurdo, g);
+        Clips.sumar(Clips.CAMINA_1, -paso, camina * (1 - con) * re, d.zurdo, g); Clips.sumar(Clips.CAMINA_2, -paso, camina * con * re, d.zurdo, g); Clips.sumar(Clips.CORRE_2, paso, m * r, d.zurdo, g);
+        if (r * m > .001F && con < .999F) { // al correr con la mano vacia los dos brazos hacen lo mismo que el libre, media vuelta despues
+            Cuadro b = otro.limpiar(); Clips.sumar(Clips.CORRE_2, paso + .5F, 1, !d.zurdo, b); int i = BRAZO + (d.zurdo ? 1 : 0) * POR_BRAZO; Cuadro a = tercero.limpiar(); Clips.sumar(Clips.CORRE_2, paso, 1, d.zurdo, a); for (int j = 0; j < 6; j++) v[i + j] += (b.v[i + j] - a.v[i + j]) * m * r * (1 - con);
+        }
+        float lado = Math.abs(dx);
+        for (int s = 0; s < 2; s++) {
+            int i = PIERNA + s * POR_PIERNA, b = BRAZO + s * POR_BRAZO; float e = s == 0 ? 1 : -1, p = v[i], ab = p * dx * e * .5F; if (ab < -3) ab = -3 + (ab + 3) * .25F; // de costado no se cruzan
+            float k = Math.abs(dz); v[i] = p * k * (1 - .2F * lado) * (1 - .3F * re); v[i + LR] += ab; v[i + LZ] *= k; v[b] *= .55F + k * .45F - .25F * re; v[b + HF] *= k;
+        }
+        v[PP] *= 1 - 1.3F * re; v[CG] += dx * 24 * (dz > .2F ? 1 : -1) * -(1 - r * .3F) * m; v[PG] -= v[CG];
+        Clips.sumar(Clips.QUIETO_1, tiempoIdle / 40, quieto * (1 - con), d.zurdo, g); Clips.sumar(Clips.QUIETO_2, tiempoIdle / 60, quieto * con, d.zurdo, g);
+        float giro = Math.min(1, Math.abs(gira) * .09F) * quieto; if (giro > .01F) for (int s = 0; s < 2; s++) v[PIERNA + s * POR_PIERNA] += onda(paso + s * .5F) * giro * 13; // pasitos al girar en el lugar
+        for (int s = 0; s < 2; s++) if (s == 0 ? d.llenaD : d.llenaI) v[BRAZO + s * POR_BRAZO + BP] -= 9 * quieto;
+    }
+
+    // ---- agachado
     private void suelo(Datos d) {
         float m = 1 - quieto, r = corre * suave(vel, 2, 4), a = agacha, giro = Math.min(1, Math.abs(gira) * .09F) * quieto;
         float l = (float) Math.sqrt(dirX * dirX + dirZ * dirZ), dx = l < .01F ? 0 : dirX / l, dz = l < .01F ? -1 : dirZ / l, atras = Math.max(0, dz), lado = Math.abs(dx); r *= 1 - .7F * atras;

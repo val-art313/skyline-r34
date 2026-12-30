@@ -16,7 +16,7 @@ public final class Esqueleto {
         lugar(s, Pose.CABEZA, nx, ny, nz); s.giro[Pose.CABEZA].grados(miraX + v[KP], miraY + v[KG], v[KR]);
         for (int l = 0; l < 2; l++) {
             int i = PIERNA + l * POR_PIERNA, parte = Pose.PIERNA_D + l, e = l == 0 ? 1 : -1;
-            a.grados(0, v[CG], v[CR] * .5F).girar(-1.9F * e, 0, 0, p); lugar(s, parte, p[0] + hx, p[1] + hy, p[2] + hz);
+            a.grados(0, v[CG], v[CR] * .5F).girar(-1.9F * e, 0, 0, p); lugar(s, parte, p[0] + hx, p[1] + hy + v[i + LY], p[2] + hz + v[i + LZ]);
             s.giro[parte].grados(v[i], (v[i + LG]) * e + v[CG] * .4F, v[i + LR] * e);
         }
         for (int l = 0; l < 2; l++) {
