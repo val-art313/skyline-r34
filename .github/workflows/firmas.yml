@@ -14,7 +14,7 @@ jobs:
           set +e; chmod +x gradlew; mkdir -p salida
           l=fabric; ./gradlew -p $l rutas --no-configuration-cache > salida/registro.txt 2>&1; F="$(cat fabric/rutas.txt)"
           ver() { echo "#### $1.$2"; javap -c -p -cp "$F" "net.minecraft.$1" | awk -v m=" $2(" '/^  [a-z].*\(/{p=index($0,m)>0} p'; }
-          for c in $(cat clases.txt); do echo "#### $c"; javap -p -cp "$F" "net.minecraft.$c"; done > salida/firmas.txt 2>&1
+          for c in $(cat clases.txt); do echo "#### $c"; javap -p -cp "$F" "net.minecraft.$c"; done > salida/firmas.txt 2>&1; for c in com.mojang.blaze3d.platform.NativeImage com.mojang.blaze3d.vertex.BufferBuilder com.mojang.blaze3d.vertex.VertexConsumer com.mojang.blaze3d.vertex.PoseStack "com.mojang.blaze3d.vertex.PoseStack\$Pose" com.mojang.blaze3d.platform.InputConstants com.mojang.blaze3d.platform.TextureResources; do echo "#### $c"; javap -p -cp "$F" "$c"; done >> salida/firmas.txt 2>&1
           for c in $(cat codigo.txt); do javap -c -p -constants -cp "$F" "net.minecraft.$c" > "salida/codigo-${c##*.}.txt" 2>&1; done
           while read c m; do ver $c $m; done < metodos.txt > salida/metodos.txt 2>&1
           echo "$F" | tr ':' '\n' > salida/rutas.txt

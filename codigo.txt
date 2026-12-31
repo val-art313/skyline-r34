@@ -1,3 +1,1 @@
-client.renderer.LevelRenderer
-client.renderer.feature.CustomFeatureRenderer
-client.renderer.SubmitNodeCollection
+client.renderer.rendertype.RenderTypes
