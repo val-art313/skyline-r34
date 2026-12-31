@@ -27,7 +27,10 @@ public final class Autoprueba {
             case 100 -> { ok("anima el cuerpo", Dibujo.veces > 0); m.options.keyUp.setDown(true); m.options.keySprint.setDown(true); }
             case 118 -> System.out.println("[Vivo] FOTO");
             case 150 -> m.options.keyJump.setDown(true);
-            case 230 -> { m.options.keyUp.setDown(false); m.options.keySprint.setDown(false); m.options.keyJump.setDown(false); ok("se colgo del borde", colgo); ok("trepo", alto > -57.1); golpe(m); }
+            case 194 -> { ok("se queda colgado y no sube solo", Trepar.estado == Datos.CUELGA && alto < -57.5); m.options.keyJump.setDown(false); }
+            case 197 -> m.options.keyJump.setDown(true);
+            case 199 -> m.options.keyJump.setDown(false);
+            case 230 -> { ok("arriba se queda en el bloque, z " + m.player.getZ(), m.player.onGround() && m.player.getZ() < 13);  m.options.keyUp.setDown(false); m.options.keySprint.setDown(false); m.options.keyJump.setDown(false); ok("se colgo del borde", colgo); ok("trepo", alto > -57.1); golpe(m); }
             case 236 -> ok("sin cubrirse duele " + quito, quito > 5);
             case 270 -> Cliente.cubrirse.setDown(true);
             case 290 -> { ok("se cubre", Cliente.cubierto()); golpe(m); }

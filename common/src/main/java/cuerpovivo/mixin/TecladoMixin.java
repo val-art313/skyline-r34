@@ -17,6 +17,7 @@ abstract class TecladoMixin extends ClientInput {
     @Inject(method = "tick", at = @At("TAIL"))
     private void vivo$teclas(CallbackInfo ci) {
         if (Trepar.agarrado()) { keyPresses = Input.EMPTY; moveVector = Vec2.ZERO; }
+        else if (Trepar.frenaW || Trepar.frenaSalto) { Input k = keyPresses; boolean w = Trepar.frenaW; keyPresses = new Input(k.forward() && !w, k.backward(), k.left(), k.right(), k.jump() && !Trepar.frenaSalto, k.shift(), k.sprint() && !w); if (w) moveVector = new Vec2(moveVector.x, 0); }
         else if (Cliente.cubierto()) { Input k = keyPresses; keyPresses = new Input(k.forward(), k.backward(), k.left(), k.right(), false, k.shift(), false); moveVector = moveVector.scale(.45F); }
     }
 }
