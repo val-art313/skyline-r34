@@ -103,12 +103,12 @@ public final class Lector {
         CompoundTag t = new CompoundTag(); int k = s.indexOf('['); t.putString("Name", k < 0 ? s : s.substring(0, k)); if (k < 0) return t; CompoundTag p = new CompoundTag();
         for (String q : s.substring(k + 1, s.endsWith("]") ? s.length() - 1 : s.length()).split(",")) { int i = q.indexOf('='); if (i > 0) p.putString(q.substring(0, i).trim(), q.substring(i + 1).trim()); } t.put("Properties", p); return t;
     }
-    /** Pasa los nombres de versiones viejas a los de ahora y busca el bloque. */
+    /** Pasa los nombres de versiones viejas a los de ahora y busca el bloque. Desde la 26.4 las claves van en minuscula ("id" en lugar de "Name"). */
     private BlockState estado(CompoundTag t) {
         int hoy = SharedConstants.getCurrentVersion().dataVersion().version();
         if (version > 0 && version < hoy) try { Tag n = DataFixers.getDataFixer().update(References.BLOCK_STATE, new Dynamic<Tag>(NbtOps.INSTANCE, t), version, hoy).getValue(); if (n instanceof CompoundTag c) t = c; } catch (RuntimeException e) { /* se usa como vino */ }
-        String nombre = t.getStringOr("Name", "minecraft:air"); Identifier id = Identifier.tryParse(nombre); Block b = id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).orElse(null); if (b == null) { faltan.add(nombre); return AIRE; }
-        BlockState s = b.defaultBlockState(); CompoundTag p = t.getCompoundOrEmpty("Properties"); for (String k : p.keySet()) { Property<?> q = b.getStateDefinition().getProperty(k); if (q != null) s = poner(s, q, p.getStringOr(k, "")); }
+        String nombre = t.getStringOr("id", t.getStringOr("Name", "minecraft:air")); Identifier id = Identifier.tryParse(nombre); Block b = id == null ? null : BuiltInRegistries.BLOCK.getOptional(id).orElse(null); if (b == null) { faltan.add(nombre); return AIRE; }
+        CompoundTag v0 = t; BlockState s = b.defaultBlockState(); CompoundTag p = t.getCompound("properties").orElseGet(() -> v0.getCompoundOrEmpty("Properties")); for (String k : p.keySet()) { Property<?> q = b.getStateDefinition().getProperty(k); if (q != null) s = poner(s, q, p.getStringOr(k, "")); }
         return Reglas.normal(s);
     }
     private static <T extends Comparable<T>> BlockState poner(BlockState s, Property<T> p, String v) { return p.getValue(v).map(x -> s.setValue(p, x)).orElse(s); }
