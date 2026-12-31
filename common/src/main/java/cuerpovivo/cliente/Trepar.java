@@ -83,12 +83,14 @@ public final class Trepar {
     private static void subiendo(LocalPlayer p, Options o, boolean baja) {
         double falta = borde - p.getY(); p.resetFallDistance();
         if (tics > 32 || falta > 2.3 || baja && falta > 1) { soltar(10); return; }
-        if (falta > -.004) {
+        boolean pisa = p.onGround() && falta < .01; // apenas pisa el borde ya no se lo levanta mas
+        if (pisa && apoyado(p, 0) && (apoyado(p, -.3) || !apoyado(p, .3) || p.horizontalCollision)) { // quieto en el bloque
+            p.setDeltaMovement(0, -.05, 0); frenaW = o.keyUp.isDown(); frenaSalto = o.keyJump.isDown(); soltar(5);
+        } else if (!pisa && falta > -.004) {
             double meta = desde + (borde + .02 - desde) * Giro.suave(Math.min(1, tics / (float) SUBIDA)), sube = Math.clamp(meta - p.getY(), .015, .34), h = falta < .4 ? .12 : .02;
             if (tics >= SUBIDA) sube = Math.min(.2, falta + .02);
             p.setDeltaMovement(pared.getStepX() * h, sube, pared.getStepZ() * h); if (tics == 5) polvo(p, 4);
-        } else if (p.onGround() && apoyado(p, 0) && (apoyado(p, -.3) || !apoyado(p, .3) || p.horizontalCollision)) { p.setDeltaMovement(0, -.05, 0); frenaW = o.keyUp.isDown(); frenaSalto = o.keyJump.isDown(); soltar(5); } // quieto en el bloque
-        else { // baja apenas para apoyar los pies: si queda flotando nunca toca el piso y sigue de largo
+        } else { // baja apenas para apoyar los pies: si queda flotando nunca toca el piso y sigue de largo
             boolean sobre = !p.level().noBlockCollision(p, p.getBoundingBox().deflate(.01, 0, .01).move(0, -.06, 0));
             p.setDeltaMovement(pared.getStepX() * .16, sobre ? -.06 : 0, pared.getStepZ() * .16);
         }
