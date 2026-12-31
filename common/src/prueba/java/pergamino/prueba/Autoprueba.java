@@ -26,7 +26,7 @@ public final class Autoprueba {
     public static void tick(Minecraft m) {
         if (m.player == null || m.level == null || m.getSingleplayerServer() == null) return; t++;
         try { switch (t) {
-            case 60 -> { cmd(m, "time set 3000"); cmd(m, "gamemode survival @a"); cmd(m, "tp @p 0.5 -60 0.5 0 15"); cmd(m, "give @p pergamino_constructor:pergamino"); }
+            case 60 -> { cmd(m, "time set 3000"); cmd(m, "gamemode survival @a"); cmd(m, "tp @p 0.5 -60 0.5 0 15"); cmd(m, "give @p pergamino_constructor:pergamino"); cmd(m, "effect give @p resistance infinite 10 true"); }
             case 90 -> tecla(Cliente.panel);
             case 96 -> { ok("la Z abre el panel", m.gui.screen() instanceof pergamino.client.ui.PanelScreen); m.gui.setScreen(null); Cliente.elegir(Cliente.leer("ejemplo:torii"), "ejemplo:torii"); Cliente.instante = false; Cliente.fijada = true; }
             case 100 -> tecla(Cliente.panel);
@@ -34,14 +34,14 @@ public final class Autoprueba {
             case 140 -> System.out.println("[Pergamino] FOTO");
             case 200 -> { m.gui.setScreen(null); tecla(Cliente.rayo); for (Obra.Material x : Cliente.obra.materiales()) cmd(m, "give @p " + BuiltInRegistries.ITEM.getKey(x.item()) + " " + x.total()); }
             case 206 -> ok("la B prende la colocacion", Cliente.instante);
-            case 640 -> { m.gui.setScreen(null); cmd(m, "tp @p " + (p.getX() + 8.5) + " -56 " + (p.getZ() - 9) + " 0 10"); cmd(m, "gamemode spectator @p"); int n = 0; for (int y = 0; y < Cliente.obra.ay; y++) for (int z = 0; z < Cliente.obra.az; z++) for (int x = 0; x < Cliente.obra.ax; x++) { BlockState s = Cliente.obra.bloque(x, y, z); if (!s.isAir() && !Reglas.iguales(s, j(m).level().getBlockState(Cliente.obra.mundo(x, y, z)))) n++; } ok("construyo el torii; faltan " + n, n == 0); ok("se gastaron los materiales", Cliente.tengo(BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse("minecraft:red_concrete")).orElseThrow()) == 0); }
-            case 690 -> { ok("el dibujo nunca fallo", Dibujo.fallas() == 0); System.out.println("[Pergamino] FOTO2"); }
-            case 760 -> { System.out.println("[Pergamino] TERMINO con " + mal + " fallas"); m.stop(); }
-            default -> { if (t > 210 && t < 630 && t % 3 == 0) uno(m); if (t > 210 && t < 630 && t % 3 == 2) usar(); }
+            case 1240 -> { m.gui.setScreen(null); cmd(m, "tp @p " + (p.getX() + 8.5) + " -56 " + (p.getZ() - 9) + " 0 10"); cmd(m, "gamemode spectator @p"); int n = 0; for (int y = 0; y < Cliente.obra.ay; y++) for (int z = 0; z < Cliente.obra.az; z++) for (int x = 0; x < Cliente.obra.ax; x++) { BlockState s = Cliente.obra.bloque(x, y, z); if (!s.isAir() && !Reglas.iguales(s, j(m).level().getBlockState(Cliente.obra.mundo(x, y, z)))) n++; } ok("construyo el torii; faltan " + n, n == 0); ok("se gastaron los materiales", Cliente.tengo(BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.Identifier.parse("minecraft:red_concrete")).orElseThrow()) == 0); }
+            case 1290 -> { ok("el dibujo nunca fallo", Dibujo.fallas() == 0); System.out.println("[Pergamino] FOTO2"); }
+            case 1360 -> { System.out.println("[Pergamino] TERMINO con " + mal + " fallas"); m.stop(); }
+            default -> { if (t > 210 && t < 1230 && t % 3 == 0) uno(m); if (t > 210 && t < 1230 && t % 3 == 2) usar(); }
         } } catch (Exception e) { e.printStackTrace(); ok("error " + e, false); }
     }
     /** Se para cerca del proximo bloque y lo mira. */
     private static void uno(Minecraft m) {
-        Obra o = Cliente.obra; int n = o.ax * o.ay * o.az; for (int k = 0; k < n; k++) { i = k; int x = k % o.ax, z = k / o.ax % o.az, y = k / o.ax / o.az; if (Reglas.costo(o.bloque(x, y, z)) == null || o.estado(x, y, z) == Obra.BIEN) continue; BlockPos b = o.mundo(x, y, z); Vec3 d = new Vec3(b.getX() + .5, b.getY() + .5, b.getZ() + .5); ServerPlayer s = j(m); m.getSingleplayerServer().execute(() -> { s.setNoGravity(true); s.teleportTo(d.x, d.y + 1 - 1.62, d.z - 2.6); }); m.player.setNoGravity(true); m.player.setPos(d.x, d.y + 1 - 1.62, d.z - 2.6); mira(m, d); return; }
+        Obra o = Cliente.obra; int n = o.ax * o.ay * o.az; for (int k = 0; k < n; k++) { i = k; int x = k % o.ax, z = k / o.ax % o.az, y = k / o.ax / o.az; if (Reglas.costo(o.bloque(x, y, z)) == null || o.estado(x, y, z) == Obra.BIEN) continue; BlockPos b = o.mundo(x, y, z); Vec3 d = new Vec3(b.getX() + .5, b.getY() + .5, b.getZ() + .5); double[] q = new double[][]{{.3, 3, .5}, {0, 1, -2.6}, {2.4, .6, 0}, {-2.4, .8, .3}, {0, .8, 2.6}, {.3, -2.4, .5}}[t / 3 % 6]; ServerPlayer s = j(m); m.getSingleplayerServer().execute(() -> { s.setNoGravity(true); s.teleportTo(d.x + q[0], d.y + q[1] - 1.62, d.z + q[2]); }); m.player.setNoGravity(true); m.player.setPos(d.x + q[0], d.y + q[1] - 1.62, d.z + q[2]); mira(m, d); return; }
     }
 }
