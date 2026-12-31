@@ -1,0 +1,14 @@
+world.item.BlockItem place
+world.item.BlockItem placeBlock
+world.item.BlockItem useOn
+server.level.ServerPlayerGameMode useItemOn
+client.multiplayer.MultiPlayerGameMode performUseItemOn
+client.Minecraft startUseItem
+client.Minecraft handleKeybinds
+world.item.BucketItem use
+world.item.BucketItem emptyContents
+client.renderer.rendertype.RenderTypes <clinit>
+client.renderer.rendertype.RenderTypes translucentMovingBlock
+world.level.levelgen.structure.templatesystem.StructureTemplate save
+world.level.levelgen.structure.templatesystem.StructureTemplate load
+nbt.NbtUtils readBlockState
