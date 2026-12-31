@@ -10,4 +10,7 @@ https://sketchfab.com/3d-models/fredbear-fnia-3f8e7084c72c418b88d6fd39b70236d8
 Licencia: CC BY 4.0 - http://creativecommons.org/licenses/by/4.0/
 Cambios hechos para el mod: se le agrego un short, se escalo a 3 bloques de alto y se usan animaciones nuevas.
 
-Voces: generadas con ElevenLabs (elevenlabs.io). "Valeria": Nicole, las dos Pomni e Isabelle. "Tara": Nami. "Meher": Alex y Fredbear.
+Chica Tech: "Tech team girl from the second Bad Guys movie". El archivo no dice el nombre del autor; en su nota da permiso para publicarla, renderizarla y usarla en mods.
+Cambios hechos para el mod: se saco lo que queda tapado por la ropa, se junto la textura y se usan animaciones nuevas.
+
+Voces: generadas con ElevenLabs (elevenlabs.io). "Valeria": Nicole, las dos Pomni e Isabelle. "Tara": Nami y Chica Tech. "Meher": Alex y Fredbear.
