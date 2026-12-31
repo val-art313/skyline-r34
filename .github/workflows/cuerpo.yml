@@ -14,7 +14,7 @@ jobs:
       - shell: bash
         run: |
           set -o pipefail
-          chmod +x gradlew; for i in $(seq 1 12); do ./gradlew -p ${{ matrix.loader }} help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
+          chmod +x gradlew; for i in $(seq 1 12); do timeout 300 ./gradlew -p ${{ matrix.loader }} help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
           ./gradlew -p ${{ matrix.loader }} build --stacktrace 2>&1 | tee registro-${{ matrix.loader }}.txt
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -38,7 +38,7 @@ jobs:
         env: { L: "${{ matrix.loader }}" }
         run: |
           printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null
-          chmod +x gradlew; for i in $(seq 1 12); do ./gradlew -p $L help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
+          chmod +x gradlew; for i in $(seq 1 12); do timeout 300 ./gradlew -p $L help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
           mkdir -p $L/run/mods salida; if [ ${{ matrix.con }} = todos ]; then mkdir -p otros-mods; for b in ajedrez alas apagon calabaza clown-rat companera garras parlante portales tabla taladradora; do git clone -q --depth 1 -b $b-descargas https://github.com/${GITHUB_REPOSITORY} /tmp/m/$b; cp /tmp/m/$b/*-$L-*.jar otros-mods/; done; git clone -q --depth 1 -b descargas https://github.com/${GITHUB_REPOSITORY} /tmp/m/autos; cp /tmp/m/autos/*-$L-*.jar otros-mods/ || true; ls otros-mods; cp otros-mods/*.jar $L/run/mods/; fi; echo eula=true > $L/run/eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\nspawn-monsters=false\ndifficulty=peaceful\n' > $L/run/server.properties
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\n' > $L/run/options.txt
           set +e; timeout 600 ./gradlew -p $L runServer --console=plain > salida/servidor-$L.txt 2>&1 < /dev/null &
@@ -65,7 +65,7 @@ jobs:
       - shell: bash
         run: |
           printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null L=forge
-          chmod +x gradlew; for i in $(seq 1 12); do ./gradlew -p $L help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
+          chmod +x gradlew; for i in $(seq 1 12); do timeout 300 ./gradlew -p $L help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
           mkdir -p $L/run/mods $L/run/saves salida; echo eula=true > $L/run/eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\nspawn-monsters=false\ndifficulty=peaceful\n' > $L/run/server.properties
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\n' > $L/run/options.txt
           sed -i 's/Cliente.tick(Minecraft.getInstance());/& cuerpovivo.prueba.Autoprueba.tick(Minecraft.getInstance());/' $L/src/main/java/cuerpovivo/$L/*Client.java
