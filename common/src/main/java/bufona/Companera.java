@@ -259,7 +259,7 @@ public class Companera extends PathfinderMob {
     @Override public boolean isPushable() { return isAlive() && !entityData.get(PEGADA) && modo() != Animo.BORDE && modo() != Animo.ESTIRADA; }
     /** Del lado del jugador, ella tambien lo frena un poco. */
     @Override protected void pushEntities() { if (level().isClientSide() && isPushable()) super.pushEntities(); }
-    @Override public void push(Entity e) { super.push(e); if (level().isClientSide() || !(e instanceof Player) || !isPushable()) return; double x = getX() - e.getX(), z = getZ() - e.getZ(), l = Math.sqrt(x * x + z * z); if (l > .01) push(x / l * .09, 0, z / l * .09); }
+    @Override public void push(Entity e) { super.push(e); if (level().isClientSide() || !(e instanceof Player) || !isPushable()) return; double x = getX() - e.getX(), z = getZ() - e.getZ(), l = Math.sqrt(x * x + z * z); if (l < .01) return; Vec3 m = e.getKnownMovement(); double f = Math.clamp((m.x * x + m.z * z) / l, 0, .3) * .42; /* solo si camina contra ella: cuando el frena, ella tambien */ push(x / l * f, 0, z / l * f); }
 
     // ---- nada la lastima
     @Override public boolean hurtServer(ServerLevel n, DamageSource s, float a) { if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) despedir(); else if (esDe(s.getEntity()) && s.getDirectEntity() == s.getEntity()) toque(n); return false; }
