@@ -1,0 +1,26 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Pergamino Constructor"
+iconFile="assets/pergamino_constructor/icon.png"
+authors="val_313"
+description='''Un pergamino que proyecta construcciones en morado: elegis el archivo, lo moves, ves los materiales y la vas armando.'''
+
+[[mixins]]
+config="pergamino_constructor.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_minimo},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="pergamino_constructor"
+version="${version}"
+displayName="Pergamino Constructor"
+logoFile="assets/pergamino_constructor/icon.png"
+authors="val_313"
+description='''Un pergamino que proyecta construcciones en morado: elegis el archivo, lo moves, ves los materiales y la vas armando.'''
+
+[[mixins]]
+config="pergamino_constructor.mixins.json"
+
+[[dependencies.pergamino_constructor]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.pergamino_constructor]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

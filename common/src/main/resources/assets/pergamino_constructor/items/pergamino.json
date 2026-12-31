@@ -1,0 +1,24 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "pergamino_constructor:item/pergamino"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:special",
+   "base": "pergamino_constructor:item/pergamino_en_mano",
+   "model": {
+    "type": "pergamino_constructor:pergamino"
+   }
+  }
+ }
+}

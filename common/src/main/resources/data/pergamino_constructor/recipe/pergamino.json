@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "SPS",
+  "PTP",
+  "SPS"
+ ],
+ "key": {
+  "S": "minecraft:stick",
+  "P": "minecraft:paper",
+  "T": "minecraft:purple_dye"
+ },
+ "result": {
+  "id": "pergamino_constructor:pergamino",
+  "count": 1
+ }
+}

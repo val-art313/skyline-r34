@@ -1,0 +1,12 @@
+{
+ "required": true,
+ "package": "pergamino.mixin",
+ "compatibilityLevel": "JAVA_25",
+ "client": [
+  "ClicMixin",
+  "MundoMixin"
+ ],
+ "injectors": {
+  "defaultRequire": 1
+ }
+}

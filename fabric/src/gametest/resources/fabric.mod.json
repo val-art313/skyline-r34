@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "pergamino_constructor_prueba", "version": "1.0.0", "name": "Prueba del pergamino", "environment": "*", "entrypoints": { "fabric-client-gametest": ["pergamino.prueba.Capturas"] } }

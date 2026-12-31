@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "id": "pergamino_constructor",
+ "version": "${version}",
+ "name": "Pergamino Constructor",
+ "description": "Un pergamino que proyecta construcciones en morado: elegis el archivo, lo moves, ves los materiales y la vas armando.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/pergamino_constructor/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["pergamino.fabric.PergaminoFabric"], "client": ["pergamino.fabric.PergaminoFabricClient"] },
+ "mixins": ["pergamino_constructor.mixins.json"],
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}
