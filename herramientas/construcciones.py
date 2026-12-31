@@ -79,7 +79,7 @@ if __name__=='__main__':
     r=Obra();r.p(0,0,0,'stone');r.p(1,0,0,'oak_stairs[facing=east,half=top,shape=straight]');r.p(2,0,0,'oak_log[axis=x]');r.p(3,0,0,'stone_slab[type=double]');r.p(4,0,0,'chest[facing=west,type=single]');r.p(5,0,0,'grass_block[snowy=false]')
     r.p(0,1,0,'candle[candles=3,lit=true]');r.p(3,1,0,'repeater[facing=east,delay=3]');r.p(5,1,0,'grass');r.p(6,0,0,'oak_trapdoor[facing=north,half=top,open=true]');r.p(7,0,0,'piston[facing=down,extended=false]');r.p(8,0,0,'oak_slab[type=top,waterlogged=true]')
     r.p(9,0,0,'stone');r.p(9,1,0,'snow[layers=4]');r.p(10,0,0,'observer[facing=up]');r.p(11,0,0,'furnace[facing=south,lit=true]');r.p(12,0,0,'purple_glazed_terracotta[facing=east]');r.p(13,0,0,'noexiste:cosa');r.p(14,0,0,'grass_path');r.p(15,0,0,'stone')
-    r.litematic(t+'raros.litematic','Raros',version=2975)
+    r.litematic(t+'raros.litematic','Raros',version=2500)
     # del formato viejo de MCEdit: numeros de bloque
     from nbt import guardar,S,BA
     import numpy as np

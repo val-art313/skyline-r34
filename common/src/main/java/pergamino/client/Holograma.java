@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockStateModelSet;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -35,14 +36,14 @@ import pergamino.Pergamino;
 /** Dibuja la construccion en el mundo, morada y medio transparente, y marca lo que esta mal puesto. */
 public final class Holograma {
     private static final Direction[] LADOS = Direction.values(); private static final RenderType BLOQUES = RenderTypes.text(TextureAtlas.LOCATION_BLOCKS), LISO = RenderTypes.text(Pergamino.id("textures/gui/blanco.png")), DETRAS = RenderTypes.textSeeThrough(Pergamino.id("textures/gui/blanco.png"));
-    /** Tope de caras por cuadro, para que una construccion gigante no frene el juego. */ private static final int TOPE = 70000; private static final float CHICO = .0015F;
+    /** Tope de caras por cuadro, para que una construccion gigante no frene el juego. */ private static final int TOPE = 70000, VELO = 24000; private static final float CHICO = .0015F;
     /** El morado con el que se tine todo. */ private static final float R = .80F, G = .56F, B = 1F;
     /** Para la prueba. */ public static int caras, pedazos;
 
     /** Las caras de un pedazo de 16x16x16. */
     private static final class Pedazo {
-        float[] v = new float[64 * 20]; int[] color = new int[64]; int n; int[] orden; long[] clave; double ox = 1e9, oy, oz; final List<int[]> marcas = new ArrayList<>(); int x0, y0, z0;
-        void cara(float[] p, float[] uv, int c) { if (n == color.length) { v = Arrays.copyOf(v, n * 40); color = Arrays.copyOf(color, n * 2); } int o = n * 20; for (int i = 0; i < 4; i++) { v[o + i * 5] = p[i * 3]; v[o + i * 5 + 1] = p[i * 3 + 1]; v[o + i * 5 + 2] = p[i * 3 + 2]; v[o + i * 5 + 3] = uv[i * 2]; v[o + i * 5 + 4] = uv[i * 2 + 1]; } color[n++] = c; }
+        float[] v = new float[64 * 20]; int[] color = new int[64]; boolean[] liso = new boolean[64]; int n; int[] orden; long[] clave; double ox = 1e9, oy, oz; final List<int[]> marcas = new ArrayList<>(); int x0, y0, z0;
+        void cara(float[] p, float[] uv, int c, boolean l) { if (n == color.length) { v = Arrays.copyOf(v, n * 40); color = Arrays.copyOf(color, n * 2); liso = Arrays.copyOf(liso, n * 2); } liso[n] = l; int o = n * 20; for (int i = 0; i < 4; i++) { v[o + i * 5] = p[i * 3]; v[o + i * 5 + 1] = p[i * 3 + 1]; v[o + i * 5 + 2] = p[i * 3 + 2]; v[o + i * 5 + 3] = uv[i * 2]; v[o + i * 5 + 4] = uv[i * 2 + 1]; } color[n++] = c; }
         /** De adelante para atras: asi se ve la cara de afuera y no un revoltijo. */
         void ordenar(double x, double y, double z) {
             ox = x; oy = y; oz = z; if (orden == null || orden.length < n) { orden = new int[n]; clave = new long[n]; }
@@ -66,16 +67,18 @@ public final class Holograma {
         }
         caras = n; pedazos = van.size(); int alfa = Cliente.alfa * 255 / 100 << 24; float fx = (float) -cx, fy = (float) -cy, fz = (float) -cz;
         if (n > 0) out.order(1).submitCustomGeometry(q, BLOQUES, (m, v) -> { for (Pedazo t : van) { float[] w = t.v; for (int i = 0; i < t.n; i++) { int f = t.orden[i], g = f * 20, col = t.color[f] | alfa; for (int j = 0; j < 4; j++, g += 5) v.addVertex(w[g] + fx, w[g + 1] + fy, w[g + 2] + fz, col, w[g + 3], w[g + 4], OverlayTexture.NO_OVERLAY, LightCoordsUtil.FULL_BRIGHT, 0, 1, 0); } } });
-        out.order(2).submitCustomGeometry(q, LISO, (m, v) -> {
+        // un velo morado encima de cada cara, para que se note que es un plano y no un bloque de verdad
+        if (n > 0) out.order(2).submitCustomGeometry(q, LISO, (m, v) -> { int k = 0; for (Pedazo t : van) { if (k > VELO) break; k += t.n; float[] w = t.v; for (int i = 0; i < t.n; i++) { int f = t.orden[i], g = f * 20; if (!t.liso[f]) continue; for (int j = 0; j < 4; j++, g += 5) punto(v, w[g] + fx, w[g + 1] + fy, w[g + 2] + fz, 0x58A03CFF); } } });
+        out.order(3).submitCustomGeometry(q, LISO, (m, v) -> {
             if (Cliente.errores) for (Pedazo t : van) for (int[] k : t.marcas) { int col = k[3] == Obra.OTRO ? 0xFF3A4A : 0xFFB02E; caja(v, k[0] + fx, k[1] + fy, k[2] + fz, 1, 1, 1, .006F, col | 0x48000000); borde(v, k[0] + fx, k[1] + fy, k[2] + fz, 1, 1, 1, .018F, col | 0xE0000000); }
             float lejos = (float) Math.max(0, Math.max(Math.max(-cx, cx - o.ax), Math.max(Math.max(-cz, cz - o.az), Math.max(-cy, cy - o.ay)))), g = .02F + lejos * .0022F; borde(v, fx, fy, fz, o.ax, o.ay, o.az, g, 0xFFB46BFF);
             if (o.capaModo() != Obra.TODAS) borde(v, fx - .06F, fy + o.capa(), fz - .06F, o.ax + .12F, 1, o.az + .12F, g, 0xFFF0C8FF);
         });
-        Cliente.Blanco b = Cliente.blanco; if (b != null) { float x = b.x() + fx, y = b.y() + fy, z = b.z() + fz; int col = b.tiene() ? 0xC98BFF : 0xFF5A6A; float t = .75F + .25F * (float) Math.sin(System.currentTimeMillis() / 140.0); out.order(3).submitCustomGeometry(q, DETRAS, (m, v) -> { borde(v, x, y, z, 1, 1, 1, .025F, col | (int) (255 * t) << 24); caja(v, x, y, z, 1, 1, 1, .004F, col | (int) (60 * t) << 24); }); }
+        Cliente.Blanco b = Cliente.blanco; if (b != null) { float x = b.x() + fx, y = b.y() + fy, z = b.z() + fz; int col = b.tiene() ? 0xC98BFF : 0xFF5A6A; float t = .75F + .25F * (float) Math.sin(System.currentTimeMillis() / 140.0); out.order(4).submitCustomGeometry(q, DETRAS, (m, v) -> { borde(v, x, y, z, 1, 1, 1, .025F, col | (int) (255 * t) << 24); caja(v, x, y, z, 1, 1, 1, .004F, col | (int) (60 * t) << 24); }); }
     }
     private static void seleccion(Cliente.Marca s, SubmitNodeCollector out, PoseStack q, Vec3 c) {
         if (s.a == null && s.b == null) return; BlockPos a = s.a == null ? s.b : s.a, b = s.b == null ? s.a : s.b; float x = (float) (Math.min(a.getX(), b.getX()) - c.x), y = (float) (Math.min(a.getY(), b.getY()) - c.y), z = (float) (Math.min(a.getZ(), b.getZ()) - c.z); int w = Math.abs(a.getX() - b.getX()) + 1, h = Math.abs(a.getY() - b.getY()) + 1, d = Math.abs(a.getZ() - b.getZ()) + 1;
-        out.order(3).submitCustomGeometry(q, DETRAS, (m, v) -> { borde(v, x, y, z, w, h, d, .03F, 0xFFE6B0FF); caja(v, x, y, z, w, h, d, .01F, 0x26B46BFF); if (s.a != null) borde(v, (float) (s.a.getX() - c.x), (float) (s.a.getY() - c.y), (float) (s.a.getZ() - c.z), 1, 1, 1, .04F, 0xFF7DF0FF); if (s.b != null) borde(v, (float) (s.b.getX() - c.x), (float) (s.b.getY() - c.y), (float) (s.b.getZ() - c.z), 1, 1, 1, .045F, 0xFFFFE070); });
+        out.order(4).submitCustomGeometry(q, DETRAS, (m, v) -> { borde(v, x, y, z, w, h, d, .03F, 0xFFE6B0FF); caja(v, x, y, z, w, h, d, .01F, 0x26B46BFF); if (s.a != null) borde(v, (float) (s.a.getX() - c.x), (float) (s.a.getY() - c.y), (float) (s.a.getZ() - c.z), 1, 1, 1, .04F, 0xFF7DF0FF); if (s.b != null) borde(v, (float) (s.b.getX() - c.x), (float) (s.b.getY() - c.y), (float) (s.b.getZ() - c.z), 1, 1, 1, .045F, 0xFFFFE070); });
     }
 
     // ---- armar un pedazo
@@ -93,9 +96,9 @@ public final class Holograma {
         if (s.getRenderShape() == RenderShape.MODEL) {
             partes.clear(); azar.setSeed(s.getSeed(w)); modelos.get(s).collectParts(azar, partes);
             for (BlockStateModelPart k : partes) for (int i = 0; i <= 6; i++) { Direction d = i < 6 ? LADOS[i] : null; if (d != null && (abre >> i & 1) == 0) continue; for (BakedQuad q : k.getQuads(d)) {
-                for (int j = 0; j < 4; j++) { Vector3fc v = q.position(j); long u = q.packedUV(j); p[j * 3] = x + (float) off.x + chico(v.x()); p[j * 3 + 1] = y + (float) off.y + chico(v.y()); p[j * 3 + 2] = z + (float) off.z + chico(v.z()); uv[j * 2] = UVPair.unpackU(u); uv[j * 2 + 1] = UVPair.unpackV(u); }
+                for (int j = 0; j < 4; j++) { Vector3fc v = q.position(j); long u = q.packedUV(j); p[j * 3] = x + (float) off.x + chico(v.x(), q.direction(), Direction.Axis.X); p[j * 3 + 1] = y + (float) off.y + chico(v.y(), q.direction(), Direction.Axis.Y); p[j * 3 + 2] = z + (float) off.z + chico(v.z(), q.direction(), Direction.Axis.Z); uv[j * 2] = UVPair.unpackU(u); uv[j * 2 + 1] = UVPair.unpackV(u); }
                 int c = -1, i2 = q.materialInfo().tintIndex(); if (i2 >= 0) { if (i2 < 4 && tinte[i2] != -2) c = tinte[i2]; else { BlockTintSource f = mc.getBlockColors().getTintSource(s, i2); if (f != null) c = f.colorInWorld(s, n, w); if (i2 < 4) tinte[i2] = c; } }
-                t.cara(p, uv, tono(c, luz(q.direction())));
+                t.cara(p, uv, tono(c, luz(q.direction())), q.materialInfo().layer() == ChunkSectionLayer.SOLID);
             } }
         }
         if (!s.getFluidState().isEmpty()) { FluidModel f = mc.getModelManager().getFluidStateModelSet().get(s.getFluidState()); int c = f.tintSource() == null ? -1 : f.tintSource().colorInWorld(s, n, w); cubo(t, f.stillMaterial().sprite(), c, x, y, z, 0, 0, 0, 1, .89F, 1, abre); }
@@ -106,10 +109,10 @@ public final class Holograma {
     private void cubo(Pedazo t, TextureAtlasSprite f, int c, int x, int y, int z, float a, float b, float d, float e, float g, float h, int abre) {
         for (Direction k : LADOS) {
             if ((abre >> k.ordinal() & 1) == 0) continue; float[] q = switch (k) { case UP -> new float[]{a, g, d, a, g, h, e, g, h, e, g, d}; case DOWN -> new float[]{a, b, h, a, b, d, e, b, d, e, b, h}; case NORTH -> new float[]{e, g, d, e, b, d, a, b, d, a, g, d}; case SOUTH -> new float[]{a, g, h, a, b, h, e, b, h, e, g, h}; case WEST -> new float[]{a, g, d, a, b, d, a, b, h, a, g, h}; case EAST -> new float[]{e, g, h, e, b, h, e, b, d, e, g, d}; };
-            for (int i = 0; i < 4; i++) { float u = k.getAxis() == Direction.Axis.X ? q[i * 3 + 2] : q[i * 3], w = k.getAxis() == Direction.Axis.Y ? q[i * 3 + 2] : 1 - q[i * 3 + 1]; uv[i * 2] = f.getU(Math.clamp(u, 0, 1)); uv[i * 2 + 1] = f.getV(Math.clamp(w, 0, 1)); p[i * 3] = x + chico(q[i * 3]); p[i * 3 + 1] = y + chico(q[i * 3 + 1]); p[i * 3 + 2] = z + chico(q[i * 3 + 2]); } t.cara(p, uv, tono(c, luz(k)));
+            for (int i = 0; i < 4; i++) { float u = k.getAxis() == Direction.Axis.X ? q[i * 3 + 2] : q[i * 3], w = k.getAxis() == Direction.Axis.Y ? q[i * 3 + 2] : 1 - q[i * 3 + 1]; uv[i * 2] = f.getU(Math.clamp(u, 0, 1)); uv[i * 2 + 1] = f.getV(Math.clamp(w, 0, 1)); p[i * 3] = x + chico(q[i * 3], k, Direction.Axis.X); p[i * 3 + 1] = y + chico(q[i * 3 + 1], k, Direction.Axis.Y); p[i * 3 + 2] = z + chico(q[i * 3 + 2], k, Direction.Axis.Z); } t.cara(p, uv, tono(c, luz(k)), true);
         }
     }
-    /** Un pelo mas chico que el bloque, para que no titile contra los que ya estan puestos. */ private static float chico(float v) { return .5F + (v - .5F) * (1 - 2 * CHICO); }
+    /** Cada cara un pelo mas adentro, para que no titile contra los bloques que ya estan puestos. */ private static float chico(float v, Direction d, Direction.Axis e) { return d.getAxis() != e ? v : .5F + (v - .5F) * (1 - 2 * CHICO); }
     private static float luz(Direction d) { return switch (d) { case UP -> 1; case DOWN -> .55F; case NORTH, SOUTH -> .84F; default -> .7F; }; }
     private static int tono(int c, float k) { return (int) ((c >> 16 & 255) * k * R) << 16 | (int) ((c >> 8 & 255) * k * G) << 8 | (int) ((c & 255) * k * B); }
 

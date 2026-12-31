@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 public final class Boton extends AbstractButton {
     /** Para que la prueba lo encuentre. */ public final String clave;
     private final int icono; private final boolean arriba; private final Runnable hace; private Supplier<Component> texto; private BooleanSupplier prendido = () -> false, sirve = () -> true;
-    Boton(String clave, int x, int y, int w, int h, int icono, boolean arriba, Runnable hace) { super(x, y, w, h, Morado.t(clave)); this.clave = clave; this.icono = icono; this.arriba = arriba; this.hace = hace; Component a = Morado.t(clave + ".que"); if (!a.getString().endsWith(".que")) setTooltip(Tooltip.create(a)); }
+    Boton(String clave, int x, int y, int w, int h, int icono, boolean arriba, Runnable hace) { super(x, y, w, h, Morado.t(clave)); this.clave = clave; this.icono = icono; this.arriba = arriba; this.hace = hace; Component a = Morado.t(clave + ".que"); if (!a.getString().endsWith(".que")) { setTooltip(Tooltip.create(a)); setTooltipDelay(java.time.Duration.ofMillis(700)); } }
     Boton texto(Supplier<Component> t) { texto = t; setMessage(t.get()); return this; } Boton prendido(BooleanSupplier p) { prendido = p; return this; } Boton sirve(BooleanSupplier p) { sirve = p; active = p.getAsBoolean(); return this; }
     @Override public void onPress(InputWithModifiers i) { hace.run(); }
     @Override protected void extractContents(GuiGraphicsExtractor g) {

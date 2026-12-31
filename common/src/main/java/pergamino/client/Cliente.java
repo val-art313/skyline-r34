@@ -45,12 +45,12 @@ import pergamino.core.Reglas;
 
 /** Todo lo que el jugador tiene elegido, las teclas, y la colocacion al instante. */
 public final class Cliente {
-    public static final Logger LOG = LoggerFactory.getLogger("Pergamino Constructor"); /** Hasta donde se dibuja, en bloques. */ static final int ALCANCE = 112; public static final int[] PASOS = {1, 5, 10, 50}, ALFAS = {40, 65, 90};
+    public static final Logger LOG = LoggerFactory.getLogger("Pergamino Constructor"); /** Hasta donde se dibuja, en bloques. */ static final int ALCANCE = 112; public static final int[] PASOS = {1, 5, 10, 50}, ALFAS = {45, 70, 90};
     /** La esquina de lo que se esta por guardar. */ public static final class Marca { public BlockPos a, b; }
     /** El bloque del plano que se esta mirando. */ public record Blanco(BlockPos lugar, int x, int y, int z, BlockState bloque, Item item, boolean tiene) { }
 
     public static KeyMapping panel, rayo; public static Path carpeta, ajustes;
-    public static Obra obra; public static Marca marca; public static Blanco blanco; public static boolean instante, fijada, errores = true; public static int pincel, alfa = 65, paso = 1; private static net.minecraft.resources.ResourceKey<Level> dimension; private static String mundo = ""; private static int tick, puso = -99; private static final Map<Long, Integer> mandados = new HashMap<>();
+    public static Obra obra; public static Marca marca; public static Blanco blanco; public static boolean instante, fijada, errores = true; public static int pincel, alfa = 70, paso = 1; private static net.minecraft.resources.ResourceKey<Level> dimension; private static String mundo = ""; private static int tick, puso = -99; private static final Map<Long, Integer> mandados = new HashMap<>();
     private static List<Obra.Material> lista = List.of(); private static Obra listaDe; private static int listaTick = -99; /** Lo que falta pegar en creativo. */ private static int pega = -1;
     private Cliente() { }
     public static Component texto(String k, Object... a) { return Component.translatable(Pergamino.ID + "." + k, a); }
@@ -58,9 +58,9 @@ public final class Cliente {
 
     // ---- arranque
     public static void init(Path juego) {
-        carpeta = juego.resolve("schematics"); ajustes = juego.resolve("config").resolve(Pergamino.ID); PergaminoItem.abrir = () -> { if (marca == null && !recien()) abrir(); }; PergaminoItem.traer = p -> { if (obra != null) { llevar(p); aviso(texto("traida")); } else abrir(); };
+        carpeta = juego.resolve("schematics"); ajustes = juego.resolve("config").resolve(Pergamino.ID); PergaminoItem.abrir = () -> { if (marca == null && !recien() && !(instante && obra != null)) abrir(); }; PergaminoItem.traer = p -> { if (obra != null) { llevar(p); aviso(texto("traida")); } else abrir(); };
         try { Files.createDirectories(carpeta); } catch (IOException e) { LOG.warn("No se pudo crear la carpeta schematics", e); }
-        Properties q = cargar(ajustes.resolve("ajustes.properties")); fijada = si(q, "fijada", false); instante = si(q, "instante", false); errores = si(q, "errores", true); pincel = Math.clamp(num(q, "pincel", 0), 0, 2); alfa = Math.clamp(num(q, "alfa", 65), 20, 100); paso = Math.max(1, num(q, "paso", 1));
+        Properties q = cargar(ajustes.resolve("ajustes.properties")); fijada = si(q, "fijada", false); instante = si(q, "instante", false); errores = si(q, "errores", true); pincel = Math.clamp(num(q, "pincel", 0), 0, 2); alfa = Math.clamp(num(q, "alfa", 70), 20, 100); paso = Math.max(1, num(q, "paso", 1));
     }
     public static KeyMapping[] teclas(KeyMapping.Category c) { panel = new KeyMapping("key." + Pergamino.ID + ".panel", InputConstants.KEY_Z, c); rayo = new KeyMapping("key." + Pergamino.ID + ".instante", InputConstants.KEY_B, c); return new KeyMapping[]{panel, rayo}; }
     private static Properties cargar(Path p) { Properties q = new Properties(); if (Files.isRegularFile(p)) try (Reader r = Files.newBufferedReader(p)) { q.load(r); } catch (IOException | IllegalArgumentException e) { LOG.warn("No se pudo leer {}", p, e); } return q; }
