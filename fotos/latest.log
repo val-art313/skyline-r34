@@ -1,0 +1,515 @@
+[02:13:54] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[02:13:54] [main/INFO]: Mappings not present!
+[02:13:54] [main/INFO]: Loading 54 mods:
+	- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	- fabric-api 0.170.0+26.4.1
+	- fabric-api-base 2.2.0+d014d2f6ed
+	- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	- fabric-biome-api-v1 20.2.11+d014d2f6ed
+	- fabric-block-api-v1 3.2.1+d014d2f6ed
+	- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	- fabric-client-gametest-api-v1 6.0.27+d014d2f6ed
+	- fabric-command-api-v2 4.0.6+d014d2f6ed
+	- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	- fabric-data-attachment-api-v1 2.2.55+d014d2f6ed
+	- fabric-data-generation-api-v1 28.0.17+a5185b5eed
+	- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	- fabric-gametest-api-v1 4.0.56+d014d2f6ed
+	- fabric-item-api-v1 15.0.7+d014d2f6ed
+	- fabric-key-mapping-api-v1 2.1.5+d014d2f6ed
+	- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	- fabric-menu-api-v1 2.0.50+d014d2f6ed
+	- fabric-message-api-v1 7.1.5+d014d2f6ed
+	- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	- fabric-model-loading-api-v1 8.1.6+d014d2f6ed
+	- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	- fabric-object-builder-api-v1 25.0.20+d014d2f6ed
+	- fabric-particles-v1 5.0.43+d014d2f6ed
+	- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	- fabric-registry-sync-v0 8.1.16+d014d2f6ed
+	- fabric-renderer-api-v1 18.0.5+d014d2f6ed
+	- fabric-renderer-indigo 10.0.5+d014d2f6ed
+	- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	- fabric-rendering-v1 30.0.4+d014d2f6ed
+	- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	- fabric-screen-api-v1 6.0.9+d014d2f6ed
+	- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	- fabric-sound-api-v1 2.0.12+d014d2f6ed
+	- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 25
+	- minecraft 26.4.1
+	- pergamino_constructor 1.0.0
+	- pergamino_constructor_prueba 1.0.0
+[02:13:54] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[02:13:56] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[02:13:57] [Datafixer Bootstrap #0/INFO]: 313 Datafixer optimizations took 563 milliseconds
+[02:14:02] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[02:14:02] [Render thread/INFO]: Setting user: Player438
+[02:14:02] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:67)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:165)
+	at knot//net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:455)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:186)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:163)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:101)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:85)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:115)
+	... 5 more
+[02:14:02] [Render thread/INFO]: [Indigo] Registering Indigo renderer!
+[02:14:02] [Render thread/ERROR]: Illegal option value 0 for Anisotropic Filtering
+[02:14:02] [Render thread/INFO]: Backend library: LWJGL version 3.4.3-snapshot
+[02:14:02] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[02:14:02] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.4.1
+[02:14:02] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[02:14:02] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[02:14:03] [Render thread/INFO]: Enabling optional FeatureSet [EXT MultiDraw]
+[02:14:03] [Render thread/INFO]: Optional FeatureSet [AMD Buffer Marker] not supported
+[02:14:03] [Render thread/INFO]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[02:14:03] [Render thread/INFO]: Enabling optional FeatureSet [Wireframe]
+[02:14:03] [Render thread/INFO]: Enabling optional FeatureSet [Calibrated Timestamps]
+[02:14:03] [Render thread/INFO]: Optional FeatureSet [DXGI Surface] not supported
+[02:14:03] [Render thread/INFO]: Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
+[02:14:03] [Render thread/INFO]: Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
+[02:14:03] [Render thread/INFO]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I)
+[02:14:03] [Render thread/INFO]: Created window using SDL video driver: x11
+[02:14:04] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[02:14:04] [Download-2/ERROR]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:703)
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:674)
+	at knot//com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:222)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[02:14:04] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, pergamino_constructor
+[02:14:05] [Worker-Main-1/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[02:14:05] [Worker-Main-2/INFO]: Found unifont_pua-17.0.01.hex, loading
+[02:14:05] [Worker-Main-1/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[02:14:05] [Signaling/WARN]: Signaling authentication rejected; reconnect disabled for this service
+java.util.concurrent.CompletionException: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359)
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:670)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:531)
+	at java.base/java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:635)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:865)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.exec(CompletableFuture.java:504)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+	at knot//com.mojang.authlib.services.signaling.MinecraftServicesSignalingService.lambda$fetchConfiguration$2(MinecraftServicesSignalingService.java:332)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:667)
+	... 8 more
+[02:14:07] [Render thread/INFO]: OpenAL initialized on device Wave File Writer
+[02:14:07] [Render thread/INFO]: Sound engine started
+[02:14:07] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 2048x2048x0 minecraft:textures/atlas/items.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[02:14:07] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[02:14:08] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[02:14:08] [Download-2/ERROR]: Couldn't connect to realms
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:703)
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:674)
+	at knot//com.mojang.realmsclient.client.RealmsClient.clientCompatible(RealmsClient.java:372)
+	at knot//com.mojang.realmsclient.RealmsAvailability.lambda$check$0(RealmsAvailability.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[02:14:12] [Worker-Main-2/INFO]: Loaded 1920 advancements
+[02:14:12] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
+[02:14:12] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@682ce8ed
+[02:14:12] [Render thread/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 1.060 ms
+[02:14:12] [Server thread/INFO]: Starting integrated minecraft server version 26.4.1
+[02:14:12] [Server thread/INFO]: Selecting global world spawn...
+[02:14:13] [Server thread/INFO]: Loading 0 persistent chunks...
+[02:14:13] [Server thread/INFO]: Preparing spawn area: 16%
+[02:14:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[02:14:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[02:14:13] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[02:14:13] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:13] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:13] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:13] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:14] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:14] [Server thread/INFO]: Loading 48 chunks for player spawn...
+[02:14:14] [Server thread/INFO]: Preparing spawn area: 16%
+[02:14:14] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:14] [Server thread/INFO]: Preparing spawn area: 16%
+[02:14:14] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:14] [Server thread/INFO]: Preparing spawn area: 16%
+[02:14:14] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:14] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:14] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:14] [Server thread/INFO]: Preparing spawn area: 58%
+[02:14:15] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:15] [Server thread/INFO]: Time elapsed: 2172 ms
+[02:14:15] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:15] [Server thread/INFO]: Player438[local:E:0d3055f1] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[02:14:15] [Server thread/INFO]: System chat: Player438 joined the game
+[02:14:15] [Server thread/INFO]: Changing view distance to 5, from 10
+[02:14:15] [Render thread/INFO]: Loaded 2 advancements
+[02:14:15] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[02:14:15] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:15] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[02:14:15] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[02:14:15] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:15] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[02:14:16] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:16] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[02:14:16] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:16] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[02:14:16] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[02:14:16] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:16] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[02:14:16] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[02:14:16] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:17] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@485d563c
+[02:14:17] [Render thread/INFO]: World loading finished: ClientLevel screen: null
+[02:14:17] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[02:14:17] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[02:14:17] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[02:14:17] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[02:14:18] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[02:14:18] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[02:14:19] [Server thread/INFO]: System chat: Game rule spawn_mobs is already set to false
+[02:14:19] [Server thread/INFO]: System chat: Game rule show_advancement_messages is now set to false
+[02:14:19] [Server thread/INFO]: System chat: Set minecraft:overworld to 3000 tick(s)
+[02:14:19] [Server thread/INFO]: System chat: Set the weather to clear
+[02:14:19] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, pergamino_constructor
+[02:14:19] [Server thread/INFO]: Changing view distance to 8, from 5
+[02:14:19] [Server thread/INFO]: Saving and pausing game...
+[02:14:19] [Worker-Main-3/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[02:14:19] [Worker-Main-2/INFO]: Found unifont_pua-17.0.01.hex, loading
+[02:14:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[02:14:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[02:14:19] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[02:14:19] [Worker-Main-3/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[02:14:21] [Render thread/INFO]: OpenAL initialized on device Wave File Writer
+[02:14:21] [Render thread/INFO]: Sound engine started
+[02:14:21] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 2048x2048x0 minecraft:textures/atlas/items.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[02:14:21] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[02:14:21] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 3904ms or 78 ticks behind
+[02:14:22] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  lee litematic: 131 bloques
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la torre
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la casita []
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  lee schem 3
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  lee schem 2
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  lee nbt
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  litematic con medidas negativas
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  actualiza nombres viejos
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  avisa de lo desconocido [noexiste:cosa]
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  lee los viejos de numeros: Block{minecraft:stone} Block{minecraft:oak_stairs}[facing=south,half=bottom,shape=straight,waterlogged=false] Block{minecraft:oak_log}[axis=x] Block{minecraft:smooth_stone_slab}[type=top,waterlogged=false] Block{minecraft:spruce_planks} Block{minecraft:stone_bricks} Block{minecraft:purple_wool} Block{minecraft:glass} 
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  archivo roto: roto
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  archivo roto: roto
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  archivo roto: roto
+[02:14:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la receta existe
+[02:14:23] [Server thread/INFO]: System chat: Player438 teletransportado a 0.500000, -60.000000, 0.500000
+[02:14:24] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  sin el pergamino no se abre
+[02:14:24] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[02:14:24] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[02:14:24] [Server thread/INFO]: System chat: Player438 recibió 1 de [Pergamino Constructor]
+[02:14:25] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[02:14:27] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la Z abre el panel
+[02:14:27] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la lista de archivos
+[02:14:28] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  lee la casita
+[02:14:29] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la pone en el mundo
+[02:14:31] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  boton norte
+[02:14:31] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  boton sur
+[02:14:32] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  boton este
+[02:14:32] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  boton oeste
+[02:14:32] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  boton subir
+[02:14:32] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  boton bajar
+[02:14:32] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  vuelve al mismo lugar
+[02:14:32] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  gira a la derecha
+[02:14:33] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  gira a la izquierda
+[02:14:34] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  da toda la vuelta
+[02:14:34] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  paso de 5
+[02:14:35] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  espejo
+[02:14:36] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  traer
+[02:14:37] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la Z tambien lo cierra
+[02:14:39] [Server thread/INFO]: System chat: Player438 teletransportado a -10.500000, -50.000000, -2.500000
+[02:14:39] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Creativo
+[02:14:39] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Creativo
+[02:14:40] [Server thread/INFO]: System chat: Se ha establecido minecraft:overworld a 18000 tic(s)
+[02:14:40] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 3841ms or 76 ticks behind
+[02:14:41] [Server thread/INFO]: System chat: Se ha establecido minecraft:overworld a 3000 tic(s)
+[02:14:41] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Supervivencia
+[02:14:41] [Server thread/INFO]: System chat: Player438 teletransportado a 0.500000, -60.000000, 0.500000
+[02:14:41] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[02:14:42] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  agachado con clic la trae: BlockPos{x=1, y=-60, z=2}
+[02:14:42] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  clic derecho abre el panel
+[02:14:43] [Server thread/INFO]: System chat: Player438 recibió 10 de [Tronco de roble]
+[02:14:43] [Server thread/INFO]: System chat: Player438 recibió 64 de [Adoquín]
+[02:14:43] [Server thread/INFO]: System chat: Player438 recibió 20 de [Escaleras de abeto]
+[02:14:43] [Render thread/INFO]: Loaded 24 advancements
+[02:14:44] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  lista de materiales
+[02:14:44] [Test thread/INFO]: [STDERR]: [Pergamino] [spruce_stairs=110, spruce_planks=65, oak_planks=50, oak_log=44, white_terracotta=44, cobblestone=32, glass_pane=11, spruce_slab=11, torch=4, cobblestone_stairs=3, glass=2, oak_door=1, red_bed=1, chest=1, crafting_table=1, furnace=1, bookshelf=1, flower_pot=1, poppy=1]
+[02:14:44] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  cuenta una puerta y una cama
+[02:14:46] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  vuelve al panel
+[02:14:46] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la lista queda en la pantalla: 12
+[02:14:46] [Server thread/INFO]: System chat: Se eliminaron 95 objeto(s) del jugador Player438
+[02:14:47] [Server thread/INFO]: System chat: Player438 recibió 1 de [Pergamino Constructor]
+[02:14:47] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la B lo prende
+[02:14:47] [Server thread/INFO]: System chat: Player438 teletransportado a 3.500000, -60.000000, 2.500000
+[02:14:48] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  marca que bloque va
+[02:14:48] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  sin material no pone nada
+[02:14:48] [Server thread/INFO]: System chat: Player438 recibió 3 de [Ladrillos de piedra]
+[02:14:48] [Render thread/INFO]: Loaded 33 advancements
+[02:14:49] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  con material si
+[02:14:49] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  gasta uno
+[02:14:49] [Server thread/INFO]: System chat: Se ha cambiado la vel. de tics del objetivo a 20.0 por segundo
+[02:14:49] [Server thread/INFO]: System chat: Se eliminaron 3 objeto(s) del jugador Player438
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 1 de [Pergamino Constructor]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 36 de [Concreto rojo]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 32 de [Escaleras de piedra negra pulida]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 17 de [Piedra negra pulida]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 15 de [Ladrillos de piedra]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 15 de [Baldosa de piedra negra]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 8 de [Escaleras de ladrillos de piedra]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 2 de [Piedra negra]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 2 de [Cadena de hierro]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 2 de [Farol]
+[02:14:49] [Server thread/INFO]: System chat: Player438 recibió 1 de [Bloque de oro]
+[02:14:49] [Render thread/INFO]: Loaded 69 advancements
+[02:14:49] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player438 entidades
+[02:14:57] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2159ms or 43 ticks behind
+[02:15:23] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:36] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:40] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:41] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  el torii quedo igual al plano: []
+[02:15:41] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  se gasto justo, sobran 0
+[02:15:41] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Creativo
+[02:15:41] [Server thread/INFO]: System chat: Player438 teletransportado a 0.500000, -52.000000, -11.500000
+[02:15:41] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Creativo
+[02:15:42] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[02:15:42] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[02:15:43] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  cuenta que esta completa
+[02:15:44] [Server thread/INFO]: System chat: Player438 teletransportado a 38.500000, -60.000000, 0.500000
+[02:15:45] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player438
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Pergamino Constructor]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 4 de [Nieve]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 3 de [Piedra]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 3 de [Vela]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 2 de [Baldosa de piedra]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Escaleras de roble]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Tronco de roble]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Cofre]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Bloque de pasto]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Repetidor de redstone]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Pasto corto]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Escotilla de roble]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Pistón]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Baldosa de roble]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Observador]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Horno]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Azulejo violeta]
+[02:15:45] [Server thread/INFO]: System chat: Player438 recibió 1 de [Tierra]
+[02:15:45] [Render thread/INFO]: Loaded 91 advancements
+[02:15:45] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Supervivencia
+[02:15:45] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:45] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[02:15:50] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2019ms or 40 ticks behind
+[02:15:51] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:53] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:55] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:56] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:57] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:15:58] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  bloques dificiles, girados: []
+[02:15:58] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  se gasto justo, sobran 0
+[02:15:58] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Creativo
+[02:15:58] [Server thread/INFO]: System chat: Player438 teletransportado a 36.500000, -57.000000, 6.500000
+[02:15:59] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Creativo
+[02:15:59] [Server thread/INFO]: Player Player438 standing on air - force-sending blocks below
+[02:16:00] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la puerta trampa y la losa con agua
+[02:16:00] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  las velas vienen apagadas
+[02:16:00] [Server thread/INFO]: System chat: Player438 teletransportado a 78.500000, -60.000000, 2.500000
+[02:16:01] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player438
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Pergamino Constructor]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 110 de [Escaleras de abeto]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 65 de [Madera de abeto]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 50 de [Madera de roble]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 44 de [Tronco de roble]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 44 de [Terracota blanca]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 32 de [Adoquín]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 11 de [Panel de vidrio]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 11 de [Baldosa de abeto]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 4 de [Antorcha]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 3 de [Escaleras de adoquín]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 2 de [Vidrio]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Puerta de roble]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Cama roja]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Cofre]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Mesa de crafteo]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Horno]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Biblioteca]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Maceta]
+[02:16:01] [Server thread/INFO]: System chat: Player438 recibió 1 de [Amapola]
+[02:16:01] [Render thread/INFO]: Loaded 147 advancements
+[02:16:02] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Supervivencia
+[02:16:02] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[02:16:02] [Test thread/INFO]: [STDERR]: [Pergamino] materiales de la casita: 384
+[02:16:02] [Server thread/INFO]: System chat: Player438 teletransportado a 85.500000, -60.000000, -1.500000
+[02:16:03] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  con un clic puso varios: 28
+[02:16:03] [Server thread/INFO]: System chat: No se pudieron aplicar 1 efectos (Player438 es inmune a los efectos o tienen algo más potente)
+[02:17:02] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  la casita quedo igual al plano: []
+[02:17:02] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  se gasto justo, sobran 0
+[02:17:02] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Creativo
+[02:17:02] [Server thread/INFO]: System chat: Player438 teletransportado a 73.500000, -53.000000, -6.500000
+[02:17:02] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Creativo
+[02:17:04] [Server thread/INFO]: System chat: Player438 teletransportado a 85.500000, -59.000000, 5.500000
+[02:17:05] [Server thread/INFO]: System chat: Player438 teletransportado a 124.500000, -60.000000, 0.500000
+[02:17:06] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  arranca por la primera linea
+[02:17:07] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  sube de a una
+[02:17:07] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  baja de a una
+[02:17:08] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2007ms or 40 ticks behind
+[02:17:09] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  vuelve a todas
+[02:17:10] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  solo una
+[02:17:13] [Server thread/INFO]: System chat: Player438 teletransportado a 168.500000, -60.000000, -2.500000
+[02:17:14] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Supervivencia
+[02:17:14] [Server thread/INFO]: System chat: Se cambió el bloque en 164, -57, 6
+[02:17:14] [Server thread/INFO]: System chat: Se cambió el bloque en 164, -59, 5
+[02:17:14] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[02:17:15] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  cuenta uno equivocado y uno mal girado
+[02:17:16] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  un clic endereza el mal girado
+[02:17:16] [Server thread/INFO]: System chat: Player438 teletransportado a 80.500000, -60.000000, -5.500000
+[02:17:17] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  cierra el panel para marcar
+[02:17:17] [Server thread/INFO]: System chat: Se rellenaron 6 bloque(s)
+[02:17:17] [Server thread/INFO]: System chat: Se cambió el bloque en 81, -58, -2
+[02:17:18] [Server thread/INFO]: System chat: Player438 teletransportado a 81.500000, -60.000000, -4.500000
+[02:17:19] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  no rompe ni usa nada
+[02:17:19] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  esquina 1: MutableBlockPos{x=80, y=-60, z=-2}
+[02:17:19] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  pide el nombre
+[02:17:20] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  guarda el archivo
+[02:17:20] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  y se puede volver a leer: 7
+[02:17:21] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  aparece en la lista
+[02:17:21] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  se puede soltar un archivo arriba
+[02:17:22] [Server thread/INFO]: System chat: Player438 teletransportado a 205.500000, -60.000000, -3.500000
+[02:17:23] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  en supervivencia no se pega
+[02:17:23] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Creativo
+[02:17:23] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Creativo
+[02:17:25] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  pega la torre entera: []
+[02:17:27] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player438
+[02:17:27] [Server thread/INFO]: System chat: Player438 recibió 1 de [Pergamino Constructor]
+[02:17:27] [Server thread/INFO]: System chat: Player438 teletransportado a 205.500000, -60.000000, 28.000000
+[02:17:28] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  en creativo no pide materiales
+[02:17:28] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Supervivencia
+[02:17:28] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[02:17:28] [Server thread/INFO]: System chat: Player438 teletransportado a 240.500000, -60.000000, 0.500000
+[02:17:29] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=1600, height=900, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
+[02:17:33] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
+[02:17:34] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=700, height=500, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
+[02:17:34] [Server thread/INFO]: System chat: Player438 teletransportado a 300.500000, -60.000000, 0.500000
+[02:17:38] [Test thread/INFO]: [STDERR]: [Pergamino] la grande tiene 21424
+[02:17:38] [Server thread/INFO]: System chat: Player438 teletransportado a 320.500000, -44.000000, -19.500000
+[02:17:38] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Creativo
+[02:17:38] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Creativo
+[02:17:38] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2007ms or 40 ticks behind
+[02:17:39] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  revisa todo rapido
+[02:17:45] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  el tick es liviano
+[02:17:45] [Server thread/INFO]: System chat: El modo de juego de Player438 cambió a Supervivencia
+[02:17:45] [Server thread/INFO]: System chat: Player438 teletransportado a 0.500000, -60.000000, 0.500000
+[02:17:45] [Render thread/INFO]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[02:17:46] [Server thread/INFO]: Player438 lost connection: Desconectado/a
+[02:17:46] [Server thread/INFO]: System chat: Player438 se desconectó
+[02:17:46] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[02:17:46] [Server thread/INFO]: Stopping server
+[02:17:46] [Server thread/INFO]: Saving players
+[02:17:46] [Server thread/INFO]: Saving worlds
+[02:17:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[02:17:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[02:17:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[02:17:48] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  afuera del mundo no queda nada
+[02:17:48] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@aabd166
+[02:17:49] [Worker-Main-3/INFO]: Loaded 1920 advancements
+[02:17:49] [Render thread/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 473.6 μs
+[02:17:49] [Server thread/INFO]: Starting integrated minecraft server version 26.4.1
+[02:17:49] [Server thread/INFO]: Loading 0 persistent chunks...
+[02:17:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[02:17:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[02:17:49] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[02:17:49] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:49] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:50] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:50] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:50] [Server thread/INFO]: Loading 49 chunks for player spawn...
+[02:17:50] [Server thread/INFO]: Preparando zona de aparición: 16%
+[02:17:50] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:50] [Server thread/INFO]: Preparando zona de aparición: 16%
+[02:17:50] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:50] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:50] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:50] [Server thread/INFO]: Preparando zona de aparición: 18%
+[02:17:50] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:50] [Server thread/INFO]: Time elapsed: 1158 ms
+[02:17:51] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:51] [Server thread/INFO]: Player438[local:E:54b6073f] logged in with entity id 60 at (0.5, -60.0, 0.5)
+[02:17:51] [Server thread/INFO]: System chat: Player438 se conectó
+[02:17:51] [Server thread/INFO]: Changing view distance to 8, from 10
+[02:17:51] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[02:17:51] [Render thread/INFO]: Loaded 147 advancements
+[02:17:51] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:51] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:51] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:51] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:51] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@404180bb
+[02:17:51] [Render thread/INFO]: World loading finished: ClientLevel screen: null
+[02:17:51] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  al volver al mundo la construccion sigue donde estaba
+[02:17:55] [Test thread/INFO]: [STDERR]: [Pergamino] BIEN  el dibujo nunca fallo
+[02:17:55] [Server thread/INFO]: Player438 lost connection: Desconectado/a
+[02:17:55] [Server thread/INFO]: System chat: Player438 se desconectó
+[02:17:55] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[02:17:55] [Server thread/INFO]: Stopping server
+[02:17:55] [Server thread/INFO]: Saving players
+[02:17:55] [Server thread/INFO]: Saving worlds
+[02:17:55] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[02:17:55] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[02:17:55] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[02:17:55] [Test thread/INFO]: [STDERR]: [Pergamino] TERMINO con 0 fallas
+[02:17:55] [Render thread/INFO]: Stopping!
+[02:17:55] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=1600, height=900, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
