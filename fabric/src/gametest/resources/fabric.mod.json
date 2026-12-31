@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "arsenal_vivo_prueba", "version": "1.0.0", "name": "Prueba de Arsenal Vivo", "environment": "*", "entrypoints": { "fabric-client-gametest": ["arsenal.prueba.Capturas"] } }

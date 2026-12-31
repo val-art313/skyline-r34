@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="arsenal_vivo"
+version="${version}"
+displayName="Arsenal Vivo"
+logoFile="assets/arsenal_vivo/icon.png"
+authors="val_313"
+description='''Dos armas con municion infinita: la AK-12 y la escopeta Remington 870, con las manos del jugador, mira, retroceso y animaciones. Hecho para usarse con Cuerpo Vivo. Modelo de la AK-12: BasicModel (Sketchfab, CC BY 4.0).'''
+
+[[mixins]]
+config="arsenal_vivo.mixins.json"
+
+[[dependencies.arsenal_vivo]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.arsenal_vivo]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

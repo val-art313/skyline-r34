@@ -1,0 +1,122 @@
+{
+ "ak12_tiro": {
+  "subtitle": "subtitles.arsenal_vivo.ak12_tiro",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:ak12_tiro1",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "arsenal_vivo:ak12_tiro2",
+    "attenuation_distance": 96
+   },
+   {
+    "name": "arsenal_vivo:ak12_tiro3",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "escopeta_tiro": {
+  "subtitle": "subtitles.arsenal_vivo.escopeta_tiro",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:escopeta_tiro1",
+    "attenuation_distance": 110
+   },
+   {
+    "name": "arsenal_vivo:escopeta_tiro2",
+    "attenuation_distance": 110
+   }
+  ]
+ },
+ "ak12_sacar": {
+  "subtitle": "subtitles.arsenal_vivo.ak12_sacar",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:ak12_sacar",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "escopeta_sacar": {
+  "subtitle": "subtitles.arsenal_vivo.escopeta_sacar",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:escopeta_sacar",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "cargador_sale": {
+  "subtitle": "subtitles.arsenal_vivo.cargador_sale",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:cargador_sale",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "cargador_entra": {
+  "subtitle": "subtitles.arsenal_vivo.cargador_entra",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:cargador_entra",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "cerrojo": {
+  "subtitle": "subtitles.arsenal_vivo.cerrojo",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:cerrojo",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "bomba_atras": {
+  "subtitle": "subtitles.arsenal_vivo.bomba_atras",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:bomba_atras",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "bomba_adelante": {
+  "subtitle": "subtitles.arsenal_vivo.bomba_adelante",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:bomba_adelante",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "cartucho": {
+  "subtitle": "subtitles.arsenal_vivo.cartucho",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:cartucho",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "mover": {
+  "subtitle": "subtitles.arsenal_vivo.mover",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:mover",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "impacto": {
+  "subtitle": "subtitles.arsenal_vivo.impacto",
+  "sounds": [
+   {
+    "name": "arsenal_vivo:impacto",
+    "attenuation_distance": 16
+   }
+  ]
+ }
+}

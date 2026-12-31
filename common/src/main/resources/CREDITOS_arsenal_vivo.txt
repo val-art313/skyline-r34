@@ -1,0 +1,5 @@
+AK-12: basada en "Model (3)" (https://sketchfab.com/3d-models/model-3-2a756dc8174e4daaa1f85fc219b99a25)
+de BasicModel (https://sketchfab.com/BasicModel), con licencia CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+Cambios: se saco el brazo de muestra y se paso a un formato propio; las animaciones son las del modelo.
+Escopeta Remington 870: modelo "lowpoly remington 870" pasado por el autor del mod; el archivo no traia licencia.
+Sonidos: hechos con cuentas (herramientas/sonidos.py).
