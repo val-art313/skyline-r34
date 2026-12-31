@@ -1,0 +1,261 @@
+#### world.level.block.ChestBlock.updateShape
+  protected net.minecraft.world.level.block.state.BlockState updateShape(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.LevelReader, net.minecraft.world.level.ScheduledTickAccess, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource);
+    Code:
+         0: aload_1
+         1: getstatic     #119                // Field WATERLOGGED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+         4: invokevirtual #141                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+         7: checkcast     #121                // class java/lang/Boolean
+        10: invokevirtual #168                // Method java/lang/Boolean.booleanValue:()Z
+        13: ifeq          34
+        16: aload_3
+        17: aload         4
+        19: getstatic     #174                // Field net/minecraft/world/level/material/Fluids.WATER:Lnet/minecraft/world/level/material/FlowingFluid;
+        22: getstatic     #174                // Field net/minecraft/world/level/material/Fluids.WATER:Lnet/minecraft/world/level/material/FlowingFluid;
+        25: aload_2
+        26: invokevirtual #180                // Method net/minecraft/world/level/material/FlowingFluid.getTickDelay:(Lnet/minecraft/world/level/LevelReader;)I
+        29: invokeinterface #186,  4          // InterfaceMethod net/minecraft/world/level/ScheduledTickAccess.scheduleTick:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/Fluid;I)V
+        34: aload_0
+        35: aload         7
+        37: invokevirtual #190                // Method chestCanConnectTo:(Lnet/minecraft/world/level/block/state/BlockState;)Z
+        40: ifeq          138
+        43: aload         5
+        45: invokevirtual #194                // Method net/minecraft/core/Direction.getAxis:()Lnet/minecraft/core/Direction$Axis;
+        48: invokevirtual #197                // Method net/minecraft/core/Direction$Axis.isHorizontal:()Z
+        51: ifeq          138
+        54: aload         7
+        56: getstatic     #111                // Field TYPE:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+        59: invokevirtual #141                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+        62: checkcast     #113                // class net/minecraft/world/level/block/state/properties/ChestType
+        65: astore        9
+        67: aload_1
+        68: getstatic     #111                // Field TYPE:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+        71: invokevirtual #141                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+        74: getstatic     #117                // Field net/minecraft/world/level/block/state/properties/ChestType.SINGLE:Lnet/minecraft/world/level/block/state/properties/ChestType;
+        77: if_acmpne     135
+        80: aload         9
+        82: getstatic     #117                // Field net/minecraft/world/level/block/state/properties/ChestType.SINGLE:Lnet/minecraft/world/level/block/state/properties/ChestType;
+        85: if_acmpeq     135
+        88: aload_1
+        89: getstatic     #101                // Field FACING:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+        92: invokevirtual #141                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+        95: aload         7
+        97: getstatic     #101                // Field FACING:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+       100: invokevirtual #141                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       103: if_acmpne     135
+       106: aload         7
+       108: invokestatic  #201                // Method getConnectedDirection:(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/core/Direction;
+       111: aload         5
+       113: invokevirtual #205                // Method net/minecraft/core/Direction.getOpposite:()Lnet/minecraft/core/Direction;
+       116: if_acmpne     135
+       119: aload_1
+       120: getstatic     #111                // Field TYPE:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+       123: aload         9
+       125: invokevirtual #208                // Method net/minecraft/world/level/block/state/properties/ChestType.getOpposite:()Lnet/minecraft/world/level/block/state/properties/ChestType;
+       128: invokevirtual #109                // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+       131: checkcast     #99                 // class net/minecraft/world/level/block/state/BlockState
+       134: areturn
+       135: goto          161
+       138: aload_1
+       139: invokestatic  #201                // Method getConnectedDirection:(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/core/Direction;
+       142: aload         5
+       144: if_acmpne     161
+       147: aload_1
+       148: getstatic     #111                // Field TYPE:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+       151: getstatic     #117                // Field net/minecraft/world/level/block/state/properties/ChestType.SINGLE:Lnet/minecraft/world/level/block/state/properties/ChestType;
+       154: invokevirtual #109                // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+       157: checkcast     #99                 // class net/minecraft/world/level/block/state/BlockState
+       160: areturn
+       161: aload_0
+       162: aload_1
+       163: aload_2
+       164: aload_3
+       165: aload         4
+       167: aload         5
+       169: aload         6
+       171: aload         7
+       173: aload         8
+       175: invokespecial #210                // Method net/minecraft/world/level/block/AbstractChestBlock.updateShape:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/world/level/ScheduledTickAccess;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/util/RandomSource;)Lnet/minecraft/world/level/block/state/BlockState;
+       178: areturn
+
+#### world.level.block.DoorBlock.setPlacedBy
+  public void setPlacedBy(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_1
+         1: aload_2
+         2: invokevirtual #312                // Method net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;
+         5: aload_3
+         6: getstatic     #108                // Field HALF:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+         9: getstatic     #342                // Field net/minecraft/world/level/block/state/properties/DoubleBlockHalf.UPPER:Lnet/minecraft/world/level/block/state/properties/DoubleBlockHalf;
+        12: invokevirtual #88                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+        15: checkcast     #78                 // class net/minecraft/world/level/block/state/BlockState
+        18: invokevirtual #346                // Method net/minecraft/world/level/Level.setBlockAndUpdate:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z
+        21: pop
+        22: return
+
+#### world.level.block.BedBlock.setPlacedBy
+#### world.level.block.DoublePlantBlock.setPlacedBy
+  public void setPlacedBy(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_2
+         1: invokevirtual #107                // Method net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;
+         4: astore        6
+         6: aload_1
+         7: aload         6
+         9: aload_1
+        10: aload         6
+        12: aload_0
+        13: invokevirtual #122                // Method defaultBlockState:()Lnet/minecraft/world/level/block/state/BlockState;
+        16: getstatic     #21                 // Field HALF:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+        19: getstatic     #123                // Field net/minecraft/world/level/block/state/properties/DoubleBlockHalf.UPPER:Lnet/minecraft/world/level/block/state/properties/DoubleBlockHalf;
+        22: invokevirtual #31                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+        25: checkcast     #19                 // class net/minecraft/world/level/block/state/BlockState
+        28: invokestatic  #126                // Method copyWaterloggedFrom:(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/state/BlockState;
+        31: invokevirtual #130                // Method net/minecraft/world/level/Level.setBlockAndUpdate:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z
+        34: pop
+        35: return
+
+#### world.item.BlockItem.updateCustomBlockEntityTag
+  public static boolean updateCustomBlockEntityTag(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos, net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_0
+         1: invokevirtual #273                // Method net/minecraft/world/level/Level.isClientSide:()Z
+         4: ifeq          9
+         7: iconst_0
+         8: ireturn
+         9: aload_3
+        10: getstatic     #276                // Field net/minecraft/core/component/DataComponents.BLOCK_ENTITY_DATA:Lnet/minecraft/core/component/DataComponentType;
+        13: invokevirtual #279                // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+        16: checkcast     #283                // class net/minecraft/world/item/component/TypedEntityData
+        19: astore        4
+        21: aload         4
+        23: ifnull        90
+        26: aload_0
+        27: aload_2
+        28: invokevirtual #213                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+        31: astore        5
+        33: aload         5
+        35: ifnull        90
+        38: aload         5
+        40: invokevirtual #285                // Method net/minecraft/world/level/block/entity/BlockEntity.getType:()Lnet/minecraft/world/level/block/entity/BlockEntityType;
+        43: astore        6
+        45: aload         6
+        47: aload         4
+        49: invokevirtual #289                // Method net/minecraft/world/item/component/TypedEntityData.type:()Ljava/lang/Object;
+        52: if_acmpeq     57
+        55: iconst_0
+        56: ireturn
+        57: aload         6
+        59: invokevirtual #293                // Method net/minecraft/world/level/block/entity/BlockEntityType.onlyOpCanSetNbt:()Z
+        62: ifeq          78
+        65: aload_1
+        66: ifnull        76
+        69: aload_1
+        70: invokevirtual #298                // Method net/minecraft/world/entity/player/Player.canUseGameMasterBlocks:()Z
+        73: ifne          78
+        76: iconst_0
+        77: ireturn
+        78: aload         4
+        80: aload         5
+        82: aload_0
+        83: invokevirtual #303                // Method net/minecraft/world/level/Level.registryAccess:()Lnet/minecraft/core/RegistryAccess;
+        86: invokevirtual #307                // Method net/minecraft/world/item/component/TypedEntityData.loadInto:(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/core/HolderLookup$Provider;)Z
+        89: ireturn
+        90: iconst_0
+        91: ireturn
+
+#### world.item.BlockItem.updateBlockEntityComponents
+  private static void updateBlockEntityComponents(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #213                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+         5: astore_3
+         6: aload_3
+         7: ifnull        19
+        10: aload_3
+        11: aload_2
+        12: invokevirtual #217                // Method net/minecraft/world/level/block/entity/BlockEntity.applyComponentsFromItemStack:(Lnet/minecraft/world/item/ItemStack;)V
+        15: aload_3
+        16: invokevirtual #223                // Method net/minecraft/world/level/block/entity/BlockEntity.setChanged:()V
+        19: return
+
+#### world.item.BlockItem.getPlaceSound
+  protected net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> getPlaceSound(net.minecraft.world.level.block.sounds.BlockSoundSet);
+    Code:
+         0: aload_1
+         1: invokevirtual #201                // Method net/minecraft/world/level/block/sounds/BlockSoundSet.placeSound:()Ljava/util/Optional;
+         4: aconst_null
+         5: invokevirtual #205                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+         8: checkcast     #211                // class net/minecraft/core/Holder
+        11: areturn
+
+#### world.level.CollisionGetter.isUnobstructed
+  public default boolean isUnobstructed(net.minecraft.world.entity.Entity, net.minecraft.world.phys.shapes.VoxelShape);
+    Code:
+         0: iconst_1
+         1: ireturn
+
+  public default boolean isUnobstructed(net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: aload_2
+         3: aload_3
+         4: invokevirtual #1                  // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+         7: astore        4
+         9: aload         4
+        11: invokevirtual #7                  // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+        14: ifne          33
+        17: aload_0
+        18: aconst_null
+        19: aload         4
+        21: aload_2
+        22: invokevirtual #13                 // Method net/minecraft/world/phys/shapes/VoxelShape.move:(Lnet/minecraft/core/Vec3i;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+        25: invokeinterface #17,  3           // InterfaceMethod isUnobstructed:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/shapes/VoxelShape;)Z
+        30: ifeq          37
+        33: iconst_1
+        34: goto          38
+        37: iconst_0
+        38: ireturn
+
+  public default boolean isUnobstructed(net.minecraft.world.entity.Entity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_1
+         3: invokevirtual #23                 // Method net/minecraft/world/entity/Entity.getBoundingBox:()Lnet/minecraft/world/phys/AABB;
+         6: invokestatic  #29                 // Method net/minecraft/world/phys/shapes/Shapes.create:(Lnet/minecraft/world/phys/AABB;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+         9: invokeinterface #17,  3           // InterfaceMethod isUnobstructed:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/shapes/VoxelShape;)Z
+        14: ireturn
+
+#### world.entity.player.Player.mayInteract
+#### client.multiplayer.MultiPlayerGameMode.useItem
+  public net.minecraft.world.InteractionResult useItem(net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    Code:
+         0: aload_0
+         1: getfield      #85                 // Field localPlayerMode:Lnet/minecraft/world/level/GameType;
+         4: getstatic     #498                // Field net/minecraft/world/level/GameType.SPECTATOR:Lnet/minecraft/world/level/GameType;
+         7: if_acmpne     14
+        10: getstatic     #548                // Field net/minecraft/world/InteractionResult.PASS:Lnet/minecraft/world/InteractionResult$Pass;
+        13: areturn
+        14: aload_0
+        15: invokevirtual #345                // Method ensureHasSentCarriedItem:()V
+        18: new           #472                // class org/apache/commons/lang3/mutable/MutableObject
+        21: dup
+        22: invokespecial #473                // Method org/apache/commons/lang3/mutable/MutableObject."<init>":()V
+        25: astore_3
+        26: aload_0
+        27: aload_0
+        28: getfield      #87                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        31: getfield      #149                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        34: aload_0
+        35: aload_2
+        36: aload_1
+        37: aload_3
+        38: invokedynamic #611,  0            // InvokeDynamic #6:predict:(Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/entity/player/Player;Lorg/apache/commons/lang3/mutable/MutableObject;)Lnet/minecraft/client/multiplayer/prediction/PredictiveAction;
+        43: invokevirtual #286                // Method startPrediction:(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/multiplayer/prediction/PredictiveAction;)V
+        46: aload_3
+        47: invokevirtual #485                // Method org/apache/commons/lang3/mutable/MutableObject.get:()Ljava/lang/Object;
+        50: checkcast     #14                 // class net/minecraft/world/InteractionResult
+        53: areturn
+
