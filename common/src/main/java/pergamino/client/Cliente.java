@@ -132,19 +132,22 @@ public final class Cliente {
     }
     /** El primer bloque del plano que cruza la mirada antes de chocar con algo de verdad. */
     private static Blanco buscar(Minecraft m) {
-        LocalPlayer j = m.player; Vec3 o = j.getEyePosition(), d = j.getViewVector(1); double alcance = j.blockInteractionRange(); Vec3 fin = o.add(d.scale(alcance)); BlockHitResult h = m.level.clip(new ClipContext(o, fin, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, j)); double tope = h.getType() == HitResult.Type.MISS ? alcance : h.getLocation().distanceTo(o); BlockPos l = obra.lugar(); double mejor = 1e9; int[] forma = null, entero = null;
+        LocalPlayer j = m.player; Vec3 o = j.getEyePosition(), d = j.getViewVector(1); double alcance = j.blockInteractionRange(); Vec3 fin = o.add(d.scale(alcance)); BlockHitResult h = m.level.clip(new ClipContext(o, fin, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, j)); double tope = h.getType() == HitResult.Type.MISS ? alcance : h.getLocation().distanceTo(o); BlockPos l = obra.lugar(); double mejor = 1e9; int[] forma = null, entero = null, detras = null; boolean atraviesa = h.getType() != HitResult.Type.MISS && puesto(m, h.getBlockPos());
         // recorre las casillas que atraviesa la linea
         int x = (int) Math.floor(o.x), y = (int) Math.floor(o.y), z = (int) Math.floor(o.z), ex = d.x > 0 ? 1 : -1, ey = d.y > 0 ? 1 : -1, ez = d.z > 0 ? 1 : -1; double ix = d.x == 0 ? 1e9 : Math.abs(1 / d.x), iy = d.y == 0 ? 1e9 : Math.abs(1 / d.y), iz = d.z == 0 ? 1e9 : Math.abs(1 / d.z), tx = (ex > 0 ? x + 1 - o.x : o.x - x) * ix, ty = (ey > 0 ? y + 1 - o.y : o.y - y) * iy, tz = (ez > 0 ? z + 1 - o.z : o.z - z) * iz, t = 0;
-        while (t <= tope + 1e-3) {
+        while (t <= (atraviesa ? alcance : tope + 1e-3)) {
             int a = x - l.getX(), b = y - l.getY(), c = z - l.getZ();
-            if (pendiente(a, b, c)) { if (entero == null) entero = new int[]{a, b, c}; BlockPos p = new BlockPos(x, y, z); VoxelShape v; try { v = obra.bloque(a, b, c).getShape(m.level, p); } catch (RuntimeException e) { v = net.minecraft.world.phys.shapes.Shapes.block(); } if (v.isEmpty()) v = net.minecraft.world.phys.shapes.Shapes.block(); BlockHitResult r = v.clip(o, fin, p); double k = r == null ? 1e9 : r.getLocation().distanceTo(o); if (k < mejor && k <= tope + .02) { mejor = k; forma = new int[]{a, b, c}; } }
+            if (t > tope + 1e-3) { if (forma != null || entero != null) break; if (pendiente(a, b, c)) { detras = new int[]{a, b, c}; break; } }
+            else if (pendiente(a, b, c)) { if (entero == null) entero = new int[]{a, b, c}; BlockPos p = new BlockPos(x, y, z); VoxelShape v; try { v = obra.bloque(a, b, c).getShape(m.level, p); } catch (RuntimeException e) { v = net.minecraft.world.phys.shapes.Shapes.block(); } if (v.isEmpty()) v = net.minecraft.world.phys.shapes.Shapes.block(); BlockHitResult r = v.clip(o, fin, p); double k = r == null ? 1e9 : r.getLocation().distanceTo(o); if (k < mejor && k <= tope + .02) { mejor = k; forma = new int[]{a, b, c}; } }
             if (forma != null && t > mejor) break; if (tx < ty && tx < tz) { x += ex; t = tx; tx += ix; } else if (ty < tz) { y += ey; t = ty; ty += iy; } else { z += ez; t = tz; tz += iz; }
         }
         if (forma != null) return hacer(forma[0], forma[1], forma[2]);
         // si no, donde iria un bloque puesto a mano
         if (h.getType() != HitResult.Type.MISS) { BlockPos p = h.getBlockPos(); if (!m.level.getBlockState(p).canBeReplaced()) p = p.relative(h.getDirection()); int a = p.getX() - l.getX(), b = p.getY() - l.getY(), c = p.getZ() - l.getZ(); if (pendiente(a, b, c)) return hacer(a, b, c); }
-        return entero == null ? null : hacer(entero[0], entero[1], entero[2]);
+        if (entero == null) entero = detras; return entero == null ? null : hacer(entero[0], entero[1], entero[2]);
     }
+    /** Un bloque del plano ya bien puesto, que no se abre ni guarda nada: se puede mirar a traves para llenar lo que quedo tapado. */
+    private static boolean puesto(Minecraft m, BlockPos p) { BlockPos l = obra.lugar(); int a = p.getX() - l.getX(), b = p.getY() - l.getY(), c = p.getZ() - l.getZ(); return obra.adentro(a, b, c) && obra.estado(a, b, c) == Obra.BIEN && !(m.level.getBlockState(p).getBlock() instanceof net.minecraft.world.level.block.EntityBlock) && !m.level.getBlockState(p).hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN); }
     /** El clic de usar. Verdadero si fue para el pergamino y el juego no tiene que hacer nada mas. */
     public static boolean usar(Minecraft m) {
         if (m.player == null || m.level == null) return false; if (marca != null) { BlockPos p = apuntado(m); if (p != null) marca.b = p; return true; }
