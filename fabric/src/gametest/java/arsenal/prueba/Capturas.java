@@ -38,7 +38,12 @@ public final class Capturas implements FabricClientGameTest {
     private void receta() {
         for (String i : IDS) ok("la receta existe: " + i, s(v -> v.getRecipeManager().getRecipes().stream().anyMatch(r -> r.id().identifier().equals(Arsenal.id(i)))));
         cmd("/give @p arsenal_vivo:ak12"); cmd("/give @p arsenal_vivo:escopeta"); espera(10); c.getInput().pressKey(o -> o.keyInventory); espera(8); foto("00-inventario"); c.getInput().pressKey(o -> o.keyInventory); espera(4);
-        ir(20, 0); cmd("/setblock 20 -60 2 crafting_table"); mirar(0, 40); espera(10); tecla(o -> o.keyUse, 1); espera(8); ok("con el arma en la mano se abre la mesa", c.computeOnClient(m -> m.gui.screen() != null)); foto("00-mesa"); c.runOnClient(m -> m.player.closeContainer()); espera(5); cmd("/clear @p"); espera(5);
+        ir(20, 0); cmd("/setblock 20 -60 2 crafting_table"); mirar(0, 40); espera(10); tecla(o -> o.keyUse, 1); espera(8); ok("con el arma en la mano se abre la mesa", c.computeOnClient(m -> m.gui.screen() != null)); foto("00-mesa"); c.runOnClient(m -> m.player.closeContainer()); espera(5); cmd("/clear @p"); espera(5); String h = "iron_ingot", p = "gunpowder", t = "oak_planks"; fabricar("ak12", new String[]{h, h, "iron_block", "redstone", p, h, "", "", h}, 16); fabricar("escopeta", new String[]{h, h, "", t, p, h, "", t, t}, 24);
+    }
+    private void fabricar(String que, String[] cosas, int x) {
+        StringBuilder b = new StringBuilder(); for (int i = 0; i < 9; i++) if (!cosas[i].isEmpty()) b.append(b.isEmpty() ? "" : ",").append("{Slot:").append(i).append("b,id:\"minecraft:").append(cosas[i]).append("\",count:1}");
+        cmd("/setblock " + x + " -60 20 crafter[orientation=north_up]{Items:[" + b + "]}"); espera(4); cmd("/setblock " + (x + 1) + " -60 20 redstone_block"); espera(12);
+        ok("se fabrica de verdad: " + que, s(v -> { for (Entity e : v.overworld().getAllEntities()) if (e instanceof net.minecraft.world.entity.item.ItemEntity i && Arsenal.de(i.getItem()) != null && Arsenal.de(i.getItem()).id.equals(que)) return true; return false; })); cmd("/kill @e[type=item]"); espera(3);
     }
     // ---- la pantalla
     private void pantalla() {
@@ -52,7 +57,7 @@ public final class Capturas implements FabricClientGameTest {
         }
         // rafaga, de noche y en movimiento
         mano("ak12"); espera(40); cmd("/time set 18000"); espera(10); mantener(o -> o.keyAttack); espera(4); for (int k = 0; k < 6; k++) { espera(1); foto("09-noche-" + k); } soltar(o -> o.keyAttack); espera(10); mano("escopeta"); espera(40); tecla(o -> o.keyAttack, 0); espera(1); foto("09-noche-escopeta"); cmd("/time set 2500"); espera(20);
-        c.runOnClient(m -> m.options.mainHand().set(HumanoidArm.LEFT)); mano("ak12"); espera(40); foto("10-zurdo"); tecla(o -> o.keyAttack, 0); espera(1); foto("10-zurdo-tira"); mantener(o -> o.keyUse); espera(14); foto("10-zurdo-apunta"); soltar(o -> o.keyUse); vista(CameraType.THIRD_PERSON_BACK); espera(30); orbita(-40, 8, "10-zurdo-afuera"); c.runOnClient(m -> m.options.mainHand().set(HumanoidArm.RIGHT)); vista(CameraType.FIRST_PERSON); espera(20);
+        c.runOnClient(m -> { m.options.mainHand().set(HumanoidArm.LEFT); m.options.broadcastOptions(); }); mano("ak12"); espera(40); ok("es zurdo", c.computeOnClient(m -> m.player.getMainArm() == HumanoidArm.LEFT)); foto("10-zurdo"); tecla(o -> o.keyAttack, 0); espera(1); foto("10-zurdo-tira"); mantener(o -> o.keyUse); espera(14); foto("10-zurdo-apunta"); soltar(o -> o.keyUse); vista(CameraType.THIRD_PERSON_BACK); espera(30); orbita(-40, 8, "10-zurdo-afuera"); c.runOnClient(m -> { m.options.mainHand().set(HumanoidArm.RIGHT); m.options.broadcastOptions(); }); vista(CameraType.FIRST_PERSON); espera(20);
     }
     // ---- no gasta municion y tira parejo; no pica bloques
     private void cadencia() {
@@ -96,9 +101,9 @@ public final class Capturas implements FabricClientGameTest {
         vista(CameraType.FIRST_PERSON); cmd("/clear @p"); cmd("/gamemode spectator @p"); c.runOnClient(m -> m.gui.hud.toggle());
         for (String i : IDS) for (int k = 0; k < 3; k++) {
             int x = 200 + k * 10; cmd("/summon mannequin " + x + ".5 -60 40.5 {Rotation:[0f," + (k == 2 ? "-30f" : "0f") + "]}"); espera(4); cmd("/item replace entity @e[type=mannequin] weapon.mainhand with arsenal_vivo:" + i); espera(8); int id = s(v -> { for (var e : v.overworld().getAllEntities()) if (e.getType().toString().contains("mannequin")) return e.getId(); return -1; }); String n = "25-" + i + (k == 0 ? "-listo-" : k == 1 ? "-apunta-" : "-arriba-");
-            for (int a : new int[]{35, 90, 180, 270, 325}) { if (k > 0) { c.runOnClient(m -> { Cliente.recibir(new Eco(id, Pide.APUNTA, 1)); }); } double r = Math.toRadians(a); cmd(String.format(java.util.Locale.ROOT, "/tp @p %.2f -59.8 %.2f facing %d.5 -58.9 40.5", x + .5 - Math.sin(r) * 2.5, 40.5 + Math.cos(r) * 2.5, x)); espera(12); foto(n + a); }
+            for (int a : new int[]{35, 90, 180, 270, 325}) { if (k > 0) { c.runOnClient(m -> { Cliente.recibir(new Eco(id, Pide.APUNTA, 1)); }); } double r = Math.toRadians(a); cmd(String.format(java.util.Locale.ROOT, "/tp @p %.2f -60.6 %.2f facing %d.5 -60.6 40.5", x + .5 - Math.sin(r) * 2.5, 40.5 + Math.cos(r) * 2.5, x)); espera(14); foto(n + a); }
             if (k == 1) { int g = i.equals("ak12") ? 0 : 1; c.runOnClient(m -> Cliente.recibir(new Eco(id, Pide.TIRO, g, new float[]{0, -.5F, 20}, new byte[]{0}))); foto(n + "tira"); espera(12); foto(n + "bomba"); c.runOnClient(m -> Cliente.recibir(new Eco(id, Pide.RECARGA, 0))); espera(22); foto(n + "carga"); }
-            cmd("/kill @e[type=mannequin]"); espera(3);
+            cmd("/kill @e[type=mannequin]"); espera(25);
         }
         c.runOnClient(m -> m.gui.hud.toggle()); cmd("/gamemode survival @p"); espera(5);
     }

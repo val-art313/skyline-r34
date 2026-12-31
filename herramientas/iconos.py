@@ -32,7 +32,7 @@ I.convert('RGB').save(A+'/icon.png')
 # fogonazo: a la izquierda la estrella de frente, a la derecha la llama de costado
 rng=np.random.default_rng(4);S=64;o=np.zeros((S,S*2,4))
 y,x=(np.mgrid[0:S,0:S]+.5)/S*2-1;r=np.hypot(x,y);a=np.arctan2(y,x);p=.42+.30*np.abs(np.cos(a*2.5+.4))**3+.16*np.abs(np.cos(a*4+1.3))**5;v=np.clip(1-r/p,0,1)**.8;nu=np.exp(-(r/.22)**2)
-def color(v,n):return np.dstack([255*np.clip(v*1.6+n,0,1),255*np.clip(v*.95+n*.95,0,1),255*np.clip(v*.38+n*.75,0,1),255*np.clip(v*1.4+n,0,1)])
+def color(v,n):return np.dstack([255*np.ones_like(v),255*np.clip(.50+v*.45+n*.5,0,1),255*np.clip(.08+v*.35+n*.75,0,1),255*np.clip(v*1.5+n,0,1)]) # claro en los bordes: lo que se apaga es la transparencia
 o[:,:S]=color(v,nu)
 X=(np.mgrid[0:S,0:S][1]+.5)/S*2-1;Y=(np.mgrid[0:S,0:S][0]+.5)/S # arriba = lejos del cano
 w=.62*np.sin(np.clip((1-Y),0,1)**.65*np.pi*.92+.08)*(1+.18*np.sin(Y*21));v=np.clip(1-np.abs(X)/np.maximum(w,1e-3),0,1)*np.clip(Y*1.5,0,1)**.7*np.clip((1-Y)*9,0,1);o[:,S:]=color(v*.95,np.exp(-(X/.16)**2)*np.clip(Y-.35,0,1)*np.clip((1-Y)*9,0,1))

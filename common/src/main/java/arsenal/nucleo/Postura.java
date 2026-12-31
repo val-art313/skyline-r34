@@ -29,7 +29,7 @@ public final class Postura {
         float alza = suave(d.alza), corre = suave(d.corre) * (1 - alza), gira = d.zurdo ? -d.gira : d.gira, listo = 1 - alza;
         gira = limitar(gira, -1.2F, 1.2F);
         // el torso se pone de perfil
-        Giro nuevo = new Giro().por(torso, new Giro().euler(0, d.arma.perfil * RAD * (d.ojos ? .42F : .45F + .55F * alza - .2F * corre) + gira * .45F, 0)), inv = new Giro().inverso(torso); float[] p = new float[3];
+        Giro nuevo = new Giro().por(torso, new Giro().euler(0, d.arma.perfil * RAD * (d.ojos ? .42F - .20F * corre : .45F + .55F * alza - .2F * corre) + gira * .45F, 0)), inv = new Giro().inverso(torso); float[] p = new float[3];
         for (float[] h : new float[][]{hombroD, hombroI}) { inv.girar(h[0] - cuello[0], h[1] - cuello[1], h[2] - cuello[2], p); nuevo.girar(p[0], p[1], p[2], p); for (int i = 0; i < 3; i++) h[i] = cuello[i] + p[i]; }
         // hacia donde apunta
         float baja = d.baja; if (d.ojos) baja = Math.min(baja * mezcla(.42F, .60F, alza), .85F);

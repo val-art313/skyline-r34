@@ -50,7 +50,7 @@ public final class Dibujo {
 
     // ---- fogonazo y traza. "arma" lleva del arma a donde se dibuja
     private static void fuego(PoseStack p, SubmitNodeCollector out, Arma a, Tr arma, boolean espejo, float edad, int semilla, float tam) {
-        float dura = a == Arma.AK12 ? 1.9F : 2.8F; if (edad >= dura) return; float w = (float) Math.sqrt(1 - edad / dura), r = (a == Arma.AK12 ? .52F : 1.15F) * (.75F + .5F * edad / dura) * tam, l = r * 2.3F, g = semilla * 2.4F, px = espejo ? -a.punta[0] : a.punta[0], py = a.punta[1], pz = a.punta[2]; int c = (int) (255 * w), color = c << 24 | c << 16 | c << 8 | c, luz = LightCoordsUtil.FULL_BRIGHT;
+        float dura = a == Arma.AK12 ? 1.9F : 2.8F; if (edad >= dura) return; float w = (float) Math.sqrt(1 - edad / dura), r = (a == Arma.AK12 ? .52F : 1.15F) * (.75F + .5F * edad / dura) * tam, l = r * 2.3F, g = semilla * 2.4F, px = espejo ? -a.punta[0] : a.punta[0], py = a.punta[1], pz = a.punta[2]; int c = (int) (255 * w), color = c << 24 | 0xFFFFFF, luz = LightCoordsUtil.FULL_BRIGHT;
         out.order(2).submitCustomGeometry(p, RenderTypes.eyes(FUEGO), (q, v) -> {
             float s = Giro.sin(g) * r, k = Giro.cos(g) * r, z = pz - .10F; cuadro(q, v, arma.punto(px - k - s, py + k - s, z), arma.punto(px + k - s, py + k + s, z), arma.punto(px + k + s, py - k + s, z), arma.punto(px - k + s, py - k - s, z), 0, 0, .5F, 1, color, luz);
             for (int i = 0; i < 2; i++) { float x = i == 0 ? r * .55F : 0, y = i == 0 ? 0 : r * .55F; cuadro(q, v, arma.punto(px - x, py - y, pz + .05F), arma.punto(px + x, py + y, pz + .05F), arma.punto(px + x, py + y, pz - l), arma.punto(px - x, py - y, pz - l), .5F, 0, 1, 1, color, luz); }
@@ -59,7 +59,7 @@ public final class Dibujo {
     /** La bala que pasa: una raya corta que viaja del cano al blanco. */
     private static void traza(PoseStack p, SubmitNodeCollector out, float[] de, float[] a, float edad, float bloque, float grosor) {
         float dx = a[0] - de[0], dy = a[1] - de[1], dz = a[2] - de[2], l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz), va = (1 + edad * 34) * bloque; if (l < bloque * 3 || va - 9 * bloque > l) return; float h = Math.min(l, va) / l, c = Math.max(0, va - 9 * bloque) / l;
-        float nx = -dz, nz = dx, n = (float) Math.sqrt(nx * nx + nz * nz); if (n < 1e-4F) { nx = 1; nz = 0; n = 1; } nx *= grosor / n; nz *= grosor / n; float ax = nx, az = nz; int color = 0xB0B07838, luz = LightCoordsUtil.FULL_BRIGHT;
+        float nx = -dz, nz = dx, n = (float) Math.sqrt(nx * nx + nz * nz); if (n < 1e-4F) { nx = 1; nz = 0; n = 1; } nx *= grosor / n; nz *= grosor / n; float ax = nx, az = nz; int color = 0xB4FFDC96, luz = LightCoordsUtil.FULL_BRIGHT;
         float[] i = {de[0] + dx * c, de[1] + dy * c, de[2] + dz * c}, f = {de[0] + dx * h, de[1] + dy * h, de[2] + dz * h};
         out.order(2).submitCustomGeometry(p, RenderTypes.eyes(BLANCO), (q, v) -> { cuadro(q, v, new float[]{i[0] - ax, i[1], i[2] - az}, new float[]{i[0] + ax, i[1], i[2] + az}, new float[]{f[0] + ax, f[1], f[2] + az}, new float[]{f[0] - ax, f[1], f[2] - az}, 0, 0, 1, 1, color, luz);
             cuadro(q, v, new float[]{i[0], i[1] - grosor, i[2]}, new float[]{i[0], i[1] + grosor, i[2]}, new float[]{f[0], f[1] + grosor, f[2]}, new float[]{f[0], f[1] - grosor, f[2]}, 0, 0, 1, 1, color, luz); });
