@@ -113,7 +113,7 @@ public class Companera extends PathfinderMob {
     // ---- cada tick
     @Override public void tick() {
         super.tick(); if (isRemoved()) return; if (!level().isClientSide()) entityData.set(PEGADA, beso != 0); setBoundingBox(makeBoundingBox(position())); if (level().isClientSide()) { verse(); return; }
-        ServerPlayer p = duenio(); if (p == null) { discard(); return; } if (!p.isAlive() || p.isSpectator()) { despedir(); return; }
+        ServerPlayer p = duenio(); if (p == null) { discard(); return; } if (!p.isAlive() || p.isSpectator()) { despedir(); return; } empujon(p);
         if (tickCount % 10 == 0) { sinCascabel = CascabelItem.lleva(p) ? 0 : sinCascabel + 1; if (sinCascabel > 6) despedir(); }
     }
     @Override protected void customServerAiStep(ServerLevel n) {
@@ -259,7 +259,13 @@ public class Companera extends PathfinderMob {
     @Override public boolean isPushable() { return isAlive() && !entityData.get(PEGADA) && modo() != Animo.BORDE && modo() != Animo.ESTIRADA; }
     /** Del lado del jugador, ella tambien lo frena un poco. */
     @Override protected void pushEntities() { if (level().isClientSide() && isPushable()) super.pushEntities(); }
-    @Override public void push(Entity e) { super.push(e); if (level().isClientSide() || !(e instanceof Player) || !isPushable()) return; double x = getX() - e.getX(), z = getZ() - e.getZ(), l = Math.sqrt(x * x + z * z); if (l < .01) return; Vec3 m = e.getKnownMovement(); double f = Math.clamp((m.x * x + m.z * z) / l, 0, .3) * .42; /* solo si camina contra ella: cuando el frena, ella tambien */ push(x / l * f, 0, z / l * f); }
+    private Vec3 pisada = Vec3.ZERO;
+    /** El jugador camina contra ella: la lleva por delante a su mismo paso, sin atravesarla. Cuando el frena, ella tambien. */
+    private void empujon(ServerPlayer p) {
+        Vec3 m = p.position().subtract(pisada); pisada = p.position(); if (!isPushable() || p.isPassenger() || p.isSpectator() || m.horizontalDistanceSqr() > 1 || Math.abs(p.getY() - getY()) > 1.5) return;
+        double x = getX() - p.getX(), z = getZ() - p.getZ(), l = Math.sqrt(x * x + z * z), g = getBoundingBox().getXsize() / 2 + .65; if (l > g) return; if (l < .05) { x = m.x; z = m.z; l = Math.sqrt(x * x + z * z); if (l < .02) return; }
+        double f = (m.x * x + m.z * z) / l; if (f < .02) return; f = Math.min(.45, f + (g - l) * .4); move(MoverType.SELF, new Vec3(x / l * f, 0, z / l * f));
+    }
 
     // ---- nada la lastima
     @Override public boolean hurtServer(ServerLevel n, DamageSource s, float a) { if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) despedir(); else if (esDe(s.getEntity()) && s.getDirectEntity() == s.getEntity()) toque(n); return false; }
