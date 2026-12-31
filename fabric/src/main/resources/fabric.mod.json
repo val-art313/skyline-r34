@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 1,
+ "id": "parlante_portatil",
+ "version": "${version}",
+ "name": "Parlante Portatil",
+ "description": "Parlante portatil: pega un link de YouTube, Kick, Twitch o lo que sea y se escucha en 100 bloques, con pantalla flotante.",
+ "authors": [
+  "val_313"
+ ],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/parlante_portatil/icon.png",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "parlante.fabric.ParlanteFabric"
+  ],
+  "client": [
+   "parlante.fabric.ParlanteFabricClient"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.20.1",
+  "minecraft": "~26.4.1",
+  "java": ">=25",
+  "fabric-api": "*"
+ }
+}

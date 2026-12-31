@@ -1,0 +1,25 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Parlante Portatil"
+iconFile="assets/parlante_portatil/icon.png"
+authors="val_313"
+description='''
+Parlante portatil: pega un link de YouTube, Kick, Twitch o lo que sea y se escucha en 100 bloques, con pantalla flotante.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_minimo},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

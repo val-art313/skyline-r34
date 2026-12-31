@@ -1,0 +1,22 @@
+name: arsenal-firmas
+on: { push: { branches: [arsenal-firmas] } }
+permissions: { contents: write }
+jobs:
+  firmas:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          set +e; chmod +x gradlew; mkdir -p salida
+          l=fabric; ./gradlew -p $l rutas --no-configuration-cache > salida/registro.txt 2>&1; F="$(cat fabric/rutas.txt)"
+          ver() { echo "#### $1.$2"; javap -c -p -cp "$F" "net.minecraft.$1" | awk -v m=" $2(" '/^  [a-z].*\(/{p=index($0,m)>0} p'; }
+          for c in $(cat clases.txt); do echo "#### $c"; javap -p -cp "$F" "net.minecraft.$c"; done > salida/firmas.txt 2>&1
+          { ver client.renderer.FirstPersonHandsAndItemsRenderer submitHandsWithItems; ver client.renderer.FirstPersonHandsAndItemsRenderer submitPlayerArm; ver client.player.AbstractClientPlayer getFieldOfViewModifier; ver client.gui.Hud extractCrosshair; ver world.entity.LivingEntity hurtServer; ver client.renderer.entity.LivingEntityRenderer submit; ver client.KeyMapping click; ver client.KeyMapping set; ver client.Minecraft handleKeybinds; ver client.Minecraft startAttack; ver client.Minecraft continueAttack; ver client.Minecraft startUseItem; ver client.renderer.GameRenderer renderLevel; ver client.player.LocalPlayer getViewXRot; ver world.entity.Entity turn; ver server.level.ServerPlayer hurtServer; ver world.entity.player.Player hurtServer; ver client.renderer.GameRenderer submitItemInHand; ver client.renderer.GameRenderer renderItemInHand; ver client.renderer.GameRenderer bobView; ver world.entity.LivingEntity knockback; } > salida/llamadas.txt 2>&1
+          J=$(echo "$F" | tr ':' '\n' | grep -i minecraft | xargs -n1 sh -c 'unzip -l "$0" 2>/dev/null | grep -q dimension_type/overworld.json && echo "$0"' | head -1); echo "$J" >> salida/registro.txt; unzip -l "$J" | awk '{print $4}' | grep -E '^(data|assets)' | grep -vE 'advancement|\.nbt|textures|lang' > salida/recursos.txt
+          mkdir d; cd d; unzip -q "$J" version.json 'data/minecraft/damage_type/*' 'data/minecraft/tags/damage_type/*' 'data/minecraft/recipe/crossbow.json' 'data/minecraft/recipe/bow.json' 'data/minecraft/recipe/shield.json' 'data/minecraft/advancement/recipes/combat/bow.json' 'assets/minecraft/items/spyglass.json' 'data/minecraft/tags/item/planks.json'; for f in $(find . -name '*.json'); do echo "#### $f"; cat $f; echo; done > ../salida/datos.txt; cd ..
+          cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm firmas
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:arsenal-firmas-salida
