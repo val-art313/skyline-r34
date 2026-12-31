@@ -51,7 +51,7 @@ public final class Cliente {
     private Cliente() { }
 
     static { vista.suena = n -> { LocalPlayer p = Minecraft.getInstance().player; if (p == null || vista.arma == null) return; if (n.equals("sacar")) n = vista.arma.id + "_sacar"; p.level().playLocalSound(p.getX(), p.getEyeY() - .2, p.getZ(), Arsenal.sonido(n), SoundSource.PLAYERS, .55F, .97F + p.getRandom().nextFloat() * .06F, false); }; }
-    public static KeyMapping[] teclas(KeyMapping.Category c) { recargar = new KeyMapping("key.arsenal_vivo.recargar", InputConstants.KEY_R, c); mirar = new KeyMapping("key.arsenal_vivo.mirar", InputConstants.KEY_O, c); return new KeyMapping[]{recargar, mirar}; }
+    public static KeyMapping[] teclas(KeyMapping.Category c) { recargar = new KeyMapping("key.arsenal_vivo.recargar", InputConstants.KEY_R, c); mirar = new KeyMapping("key.arsenal_vivo.mirar", InputConstants.KEY_M, c); return new KeyMapping[]{recargar, mirar}; }
     public static Ficha de(Entity e) { return FICHAS.computeIfAbsent(e, k -> new Ficha()); }
 
     /** El arma que tiene lista para usar, o null. */
@@ -97,7 +97,7 @@ public final class Cliente {
     }
     private static void sonarTiro(Level l, Entity p, Arma a, float v) { l.playLocalSound(p.getX(), p.getEyeY(), p.getZ(), Arsenal.sonido(a.id + "_tiro"), SoundSource.PLAYERS, (a == Arma.AK12 ? 1.0F : 1.3F) * v, .95F + l.getRandom().nextFloat() * .1F, false); }
     private static void humo(LivingEntity p, Arma a) {
-        Level l = p.level(); RandomSource z = l.getRandom(); if (a == Arma.AK12 && z.nextInt(3) != 0) return; Vec3 f = p.getLookAngle(), o = p.getEyePosition().add(f.scale(a == Arma.AK12 ? 1.6 : 1.7)).add(new Vec3(-f.z, -.18, f.x).scale(.22)); for (int i = 0; i < (a == Arma.AK12 ? 1 : 5); i++) l.addParticle(ParticleTypes.SMOKE, o.x, o.y - .12, o.z, f.x * .05 + z.nextGaussian() * .012, .012 + z.nextFloat() * .015, f.z * .05 + z.nextGaussian() * .012);
+        Level l = p.level(); RandomSource z = l.getRandom(); if (a == Arma.AK12 && z.nextInt(3) != 0) return; Vec3 f = p.getLookAngle(), o = p.getEyePosition().add(f.scale(a == Arma.AK12 ? 1.6 : 1.7)).add(new Vec3(-f.z, -.18, f.x).scale(p == Minecraft.getInstance().player && apunta ? 0 : .22)); for (int i = 0; i < (a == Arma.AK12 ? 1 : 3); i++) l.addParticle(ParticleTypes.WHITE_SMOKE, o.x, o.y - .12, o.z, f.x * .05 + z.nextGaussian() * .012, .012 + z.nextFloat() * .015, f.z * .05 + z.nextGaussian() * .012);
     }
 
     // ---- lo que cuenta el servidor
@@ -118,7 +118,7 @@ public final class Cliente {
     private static void impacto(Level l, Vec3 q, Direction c, Arma a, boolean suena) {
         BlockPos b = BlockPos.containing(q.x - c.getStepX() * .01, q.y - c.getStepY() * .01, q.z - c.getStepZ() * .01); BlockState s = l.getBlockState(b); if (s.isAir()) return; RandomSource z = l.getRandom(); double x = q.x + c.getStepX() * .04, y = q.y + c.getStepY() * .04, w = q.z + c.getStepZ() * .04;
         for (int i = 0; i < (a == Arma.AK12 ? 7 : 4); i++) l.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, s), x, y, w, c.getStepX() * .12 + z.nextGaussian() * .05, c.getStepY() * .12 + .06 + z.nextGaussian() * .05, c.getStepZ() * .12 + z.nextGaussian() * .05);
-        l.addParticle(ParticleTypes.SMOKE, x, y, w, c.getStepX() * .02, .01, c.getStepZ() * .02); if (suena) s.getSounds(l).hitSound().ifPresent(h -> l.playLocalSound(q.x, q.y, q.z, h.value(), SoundSource.BLOCKS, .9F, 1.25F, false));
+        if (suena) l.addParticle(ParticleTypes.WHITE_SMOKE, x, y, w, c.getStepX() * .02, .01, c.getStepZ() * .02); if (suena) s.getSounds(l).hitSound().ifPresent(h -> l.playLocalSound(q.x, q.y, q.z, h.value(), SoundSource.BLOCKS, .9F, 1.25F, false));
     }
 
     // ---- en cada cuadro
@@ -128,24 +128,24 @@ public final class Cliente {
         float k = 1 - (float) Math.pow(.42, dt), x = patadaX * k, y = patadaY * k; patadaX -= x; patadaY -= y; vuelve += x * .5F; if (desdeTiro > 3) { float b = vuelve * (1 - (float) Math.pow(.80, dt)); vuelve -= b; x -= b; }
         if (Math.abs(x) > 1e-4F || Math.abs(y) > 1e-4F) { float q = Giro.limitar(p.getXRot() - x, -90, 90) - p.getXRot(); p.setXRot(p.getXRot() + q); p.xRotO += q; p.setYRot(p.getYRot() + y); p.yRotO += y; }
         if (vista.arma == null) return; double vx = p.getX() - p.xo, vz = p.getZ() - p.zo; float v = (float) Math.min(.5, Math.sqrt(vx * vx + vz * vz)); if (p.isPassenger()) v = 0; paso += v * .6F * dt;
-        entrada.apunta = apunta; entrada.corre = p.isSprinting() && v > .05F; entrada.piso = p.onGround() || p.isPassenger() || p.getAbilities().flying; entrada.miraX = p.getYRot(); entrada.miraY = p.getXRot(); entrada.vy = (float) (p.getY() - p.yo); entrada.vel = v; entrada.paso = paso; vista.avanzar(entrada, dt);
+        entrada.apunta = apunta; entrada.corre = p.isSprinting() && v > .05F || Convive.ocupado(); entrada.piso = p.onGround() || p.isPassenger() || p.getAbilities().flying; entrada.miraX = p.getYRot(); entrada.miraY = p.getXRot(); entrada.vy = (float) (p.getY() - p.yo); entrada.vel = v; entrada.paso = paso; vista.avanzar(entrada, dt);
     }
 
     public static void extraer(Avatar a, AvatarRenderState s, float pt) {
-        Lleva l = (Lleva) s; l.arsenal$porte(null); Minecraft m = Minecraft.getInstance(); float ahora = a.tickCount + pt; if (Prueba.fijar != null && a == m.player) { s.yRot = net.minecraft.util.Mth.wrapDegrees(Prueba.fijar[0] - s.bodyRot); s.xRot = Prueba.fijar[1]; } if (a == m.player) cuadro(m.player, ahora, pt);
+        Lleva l = (Lleva) s; l.arsenal$porte(null); Minecraft m = Minecraft.getInstance(); float ahora = a.tickCount + pt; if (a == m.player) cuadro(m.player, ahora, pt);
         Arma g = Arsenal.de(a.getMainHandItem()), o = Arsenal.de(a.getOffhandItem()); if (g == null && o == null || a.isSpectator()) return; Porte q = new Porte(); l.arsenal$porte(q); boolean zurdo = s.mainArm == HumanoidArm.LEFT;
         if (g == null) { q.arma = o; q.colgada = true; q.izquierda = !zurdo; return; }
         Ficha f = de(a); boolean yo = a == m.player; float dt = f.antes < 0 || ahora < f.antes ? 0 : Math.min(10, ahora - f.antes); if (ahora < f.antes) f.tiro = f.recarga = -999; f.antes = ahora; q.arma = g; float t = ahora - f.tiro; q.fogonazo = t; q.traza = t; q.lejos = f.lejos;
-        q.colgada = s.isFallFlying || s.isVisuallySwimming || s.swimAmount > .1F || s.isAutoSpinAttack || s.deathTime > 0 || s.hasPose(net.minecraft.world.entity.Pose.SLEEPING) || a.onClimbable() && !a.onGround() || Convive.brazosTomados(a, s); q.izquierda = zurdo;
+        q.espalda = s.isVisuallySwimming || s.swimAmount > .1F || a.onClimbable() && !a.onGround() || Convive.brazosTomados(a, s); q.colgada = !q.espalda && (s.isFallFlying || s.isAutoSpinAttack || s.deathTime > 0 || s.hasPose(net.minecraft.world.entity.Pose.SLEEPING)); q.izquierda = zurdo;
         boolean ap = yo ? apunta : f.apuntando && Math.abs(a.tickCount - f.apunta) < 60; f.alza = Giro.seguir(f.alza, ap || t < 34 ? 1 : 0, t < 34 ? .6F : .3F, dt); f.corre = Giro.seguir(f.corre, a.isSprinting() ? 1 : 0, .3F, dt);
         q.d.zurdo = zurdo; q.d.alza = f.alza; q.d.corre = f.corre; q.d.recula = t < 5 ? (1 - t / 5) * (g == Arma.AK12 ? .7F : 1.4F) : 0; float b = t - 7; q.d.bomba = g == Arma.ESCOPETA && b > 0 && b < 10 ? Giro.suave(b < 5 ? b / 4 : (10 - b) / 4) : 0; float c = (ahora - f.recarga) / (g == Arma.AK12 ? 58 : 80); q.d.recarga = c >= 0 && c < 1 ? c : 0;
-        if (!q.colgada) { s.leftHandItemState.clear(); s.rightHandItemState.clear(); } // las dos manos estan en el arma
+        if (!q.colgada && !q.espalda) { s.leftHandItemState.clear(); s.rightHandItemState.clear(); } // las dos manos estan en el arma
     }
 
     // ---- la pantalla
     /** Dibuja el arma y las manos. true: el juego no dibuja nada mas. */
     public static boolean manos(PoseStack p, SubmitNodeCollector out, AvatarRenderState s) {
-        Minecraft m = Minecraft.getInstance(); if (s == null || vista.arma == null || enMano(m) != vista.arma || m.player.isScoping() || Convive.hayCuerpo() && Convive.ocupado()) return false;
+        Minecraft m = Minecraft.getInstance(); if (s == null || vista.arma == null || enMano(m) != vista.arma || m.player.isScoping() || Convive.colgado(m.player)) return false;
         if (Convive.brazosEnCuerpo()) return true; Dibujo.primera(p, out, s, vista, Convive.guardada(), lejos); return true;
     }
     public static float acercar(float f) { return vista.arma == null ? f : f * (1 - (vista.arma == Arma.AK12 ? .24F : .14F) * vista.apuntando()); }

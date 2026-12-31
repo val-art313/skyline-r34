@@ -30,7 +30,7 @@ public final class Capturas implements FabricClientGameTest {
             for (String s : new String[]{"/gamerule spawn_mobs false", "/gamerule show_advancement_messages false", "/gamerule send_command_feedback false", "/difficulty normal", "/time set 2500", "/weather clear 1000000", "/gamemode survival @p"}) cmd(s);
             var f = c.computeOnClient(m -> { m.options.renderDistance().set(8); m.options.languageCode = "es_ar"; m.getLanguageManager().setSelected("es_ar"); return m.reloadResourcePacks(); }); hasta(90, f::isDone); espera(40);
             System.err.println("[Arsenal] Cuerpo Vivo: " + cuerpo + ", el mod lo encuentra: " + Convive.hayCuerpo()); ok("encuentra a Cuerpo Vivo si esta", Convive.hayCuerpo() == cuerpo);
-            receta(); pantalla(); cadencia(); danio(); clicDerecho(); abajo(); afuera(); varios();
+            receta(); pantalla(); cadencia(); danio(); clicDerecho(); abajo(); posar(); afuera(); varios();
             System.err.println("[Arsenal] TERMINO con " + mal + " fallas"); if (mal > 0) throw new AssertionError("fallaron " + mal + " controles");
         }
     }
@@ -38,7 +38,7 @@ public final class Capturas implements FabricClientGameTest {
     private void receta() {
         for (String i : IDS) ok("la receta existe: " + i, s(v -> v.getRecipeManager().getRecipes().stream().anyMatch(r -> r.id().identifier().equals(Arsenal.id(i)))));
         cmd("/give @p arsenal_vivo:ak12"); cmd("/give @p arsenal_vivo:escopeta"); espera(10); c.getInput().pressKey(o -> o.keyInventory); espera(8); foto("00-inventario"); c.getInput().pressKey(o -> o.keyInventory); espera(4);
-        ir(-20, 0); cmd("/setblock -20 -60 2 crafting_table"); mirar(0, 40); espera(10); tecla(o -> o.keyUse, 1); espera(8); ok("con el arma en la mano se abre la mesa", c.computeOnClient(m -> m.gui.screen() != null)); foto("00-mesa"); c.runOnClient(m -> m.player.closeContainer()); espera(5); cmd("/clear @p"); espera(5);
+        ir(20, 0); cmd("/setblock 20 -60 2 crafting_table"); mirar(0, 40); espera(10); tecla(o -> o.keyUse, 1); espera(8); ok("con el arma en la mano se abre la mesa", c.computeOnClient(m -> m.gui.screen() != null)); foto("00-mesa"); c.runOnClient(m -> m.player.closeContainer()); espera(5); cmd("/clear @p"); espera(5);
     }
     // ---- la pantalla
     private void pantalla() {
@@ -91,6 +91,17 @@ public final class Capturas implements FabricClientGameTest {
         }
         equipo(true); espera(10); mirar(0, 65); espera(10); foto(t + "armadura"); equipo(false); mirar(0, 0); espera(12); ok("al levantar la vista vuelve a la pantalla", !Convive.brazosEnCuerpo());
     }
+    // ---- otro jugador, quieto: la camara le da la vuelta
+    private void posar() {
+        vista(CameraType.FIRST_PERSON); cmd("/clear @p"); cmd("/gamemode spectator @p"); c.runOnClient(m -> m.gui.hud.toggle());
+        for (String i : IDS) for (int k = 0; k < 3; k++) {
+            int x = 200 + k * 10; cmd("/summon mannequin " + x + ".5 -60 40.5 {Rotation:[0f," + (k == 2 ? "-30f" : "0f") + "]}"); espera(4); cmd("/item replace entity @e[type=mannequin] weapon.mainhand with arsenal_vivo:" + i); espera(8); int id = s(v -> { for (var e : v.overworld().getAllEntities()) if (e.getType().toString().contains("mannequin")) return e.getId(); return -1; }); String n = "25-" + i + (k == 0 ? "-listo-" : k == 1 ? "-apunta-" : "-arriba-");
+            for (int a : new int[]{35, 90, 180, 270, 325}) { if (k > 0) { c.runOnClient(m -> { Cliente.recibir(new Eco(id, Pide.APUNTA, 1)); }); } double r = Math.toRadians(a); cmd(String.format(java.util.Locale.ROOT, "/tp @p %.2f -59.8 %.2f facing %d.5 -58.9 40.5", x + .5 - Math.sin(r) * 2.5, 40.5 + Math.cos(r) * 2.5, x)); espera(12); foto(n + a); }
+            if (k == 1) { int g = i.equals("ak12") ? 0 : 1; c.runOnClient(m -> Cliente.recibir(new Eco(id, Pide.TIRO, g, new float[]{0, -.5F, 20}, new byte[]{0}))); foto(n + "tira"); espera(12); foto(n + "bomba"); c.runOnClient(m -> Cliente.recibir(new Eco(id, Pide.RECARGA, 0))); espera(22); foto(n + "carga"); }
+            cmd("/kill @e[type=mannequin]"); espera(3);
+        }
+        c.runOnClient(m -> m.gui.hud.toggle()); cmd("/gamemode survival @p"); espera(5);
+    }
     // ---- de afuera
     private void afuera() {
         for (String i : IDS) {
@@ -127,8 +138,8 @@ public final class Capturas implements FabricClientGameTest {
     /** Foto alrededor del jugador (0 de frente, 180 de atras): mueve solo la camara, sin que pase el tiempo. El cuerpo y la cabeza quedan como estaban. */
     private void orbita(float desde, float alto, String n) {
         float[] v = new float[6]; double[] lejos = new double[1];
-        c.runOnClient(m -> { var p = m.player; v[0] = p.getYRot(); v[1] = p.getXRot(); v[2] = p.yRotO; v[3] = p.xRotO; Prueba.fijar = new float[]{v[0], v[1]}; float g = p.yBodyRot + desde + 180; p.setYRot(g); p.yRotO = g; p.setXRot(alto); p.xRotO = alto; m.options.setCameraType(CameraType.THIRD_PERSON_BACK); m.gui.hud.toggle(); var a = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE); lejos[0] = a.getBaseValue(); a.setBaseValue(2.4); });
-        foto(n); c.runOnClient(m -> { Prueba.fijar = null; var p = m.player; p.setYRot(v[0]); p.setXRot(v[1]); p.yRotO = v[2]; p.xRotO = v[3]; m.gui.hud.toggle(); p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE).setBaseValue(lejos[0]); });
+        c.runOnClient(m -> { var p = m.player; v[0] = p.getYRot(); v[1] = p.getXRot(); v[2] = p.yRotO; v[3] = p.xRotO; float g = p.yBodyRot + desde + 180; p.setYRot(g); p.yRotO = g; p.setXRot(alto); p.xRotO = alto; m.options.setCameraType(CameraType.THIRD_PERSON_BACK); m.gui.hud.toggle(); var a = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE); lejos[0] = a.getBaseValue(); a.setBaseValue(2.4); });
+        foto(n); c.runOnClient(m -> { var p = m.player; p.setYRot(v[0]); p.setXRot(v[1]); p.yRotO = v[2]; p.xRotO = v[3]; m.gui.hud.toggle(); p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.CAMERA_DISTANCE).setBaseValue(lejos[0]); });
     }
     private void espera(int t) { c.waitTicks(t); }
     private ServerPlayer j(MinecraftServer v) { return v.getPlayerList().getPlayers().get(0); }

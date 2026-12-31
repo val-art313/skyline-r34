@@ -23,6 +23,8 @@ public final class Convive {
     /** Mirando para abajo Cuerpo Vivo muestra los brazos en el cuerpo: en la pantalla no tiene que quedar nada. */
     public static boolean brazosEnCuerpo() { buscar(); return Boolean.TRUE.equals(llamar(brazos, null)); }
     public static float guardada() { buscar(); return llamar(guardada, null) instanceof Float f ? f : 0; }
+    /** Colgado de un borde: ahi se ve la mano que se agarra, y no el arma. */
+    public static boolean colgado(Entity e) { buscar(); return ficha != null && campo(campo(llamar(ficha, null, e), "d"), "borde") instanceof Integer b && b != 0; }
     /** Ese jugador se cubre o esta colgado: los brazos los mueve Cuerpo Vivo. */
     public static boolean brazosTomados(Entity e, AvatarRenderState s) {
         buscar(); if (ficha != null) { Object d = campo(llamar(ficha, null, e), "d"); if (Boolean.TRUE.equals(campo(d, "cubre")) || campo(d, "borde") instanceof Integer b && b != 0) return true; }

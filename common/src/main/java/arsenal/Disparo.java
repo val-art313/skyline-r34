@@ -5,8 +5,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.WeakHashMap;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -60,7 +62,7 @@ public final class Disparo {
             if (mejor != null) {
                 boolean cabeza = mejor instanceof LivingEntity && mejor.getBbHeight() > 1.2F && punto.y > mejor.getY() + mejor.getBbHeight() * .80; double lejos = Math.sqrt(cerca);
                 float danio = a.danio * (cabeza ? a.balas > 1 ? 1.3F : 1.75F : 1); if (a.balas > 1) danio *= 1 - .7F * (float) Math.clamp((lejos - 7) / 22, 0, 1); else danio *= 1 - .4F * (float) Math.clamp((lejos - 60) / 60, 0, 1);
-                mejor.hurtServer(n, n.damageSources().source(Arsenal.BALA, p), danio); fin = punto; que = Eco.marca(cabeza ? Eco.CABEZA : Eco.CUERPO, 0);
+                mejor.hurtServer(n, new DamageSource(n.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(Arsenal.BALA), p), danio); fin = punto; que = Eco.marca(cabeza ? Eco.CABEZA : Eco.CUERPO, 0);
                 if (a.balas > 1 && lejos < 9 && mejor instanceof LivingEntity l && l.isAlive()) l.push(v.x * .055, .012, v.z * .055); // de cerca la escopeta empuja
             }
             donde[i * 3] = (float) (fin.x - ojo.x); donde[i * 3 + 1] = (float) (fin.y - ojo.y); donde[i * 3 + 2] = (float) (fin.z - ojo.z); toco[i] = que;

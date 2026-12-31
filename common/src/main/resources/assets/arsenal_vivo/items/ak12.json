@@ -7,8 +7,7 @@
     "when": [
      "thirdperson_righthand",
      "thirdperson_lefthand",
-     "firstperson_righthand",
-     "firstperson_lefthand"
+     "firstperson_righthand"
     ],
     "model": {
      "type": "minecraft:empty"

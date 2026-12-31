@@ -29,14 +29,14 @@ public final class Postura {
         float alza = suave(d.alza), corre = suave(d.corre) * (1 - alza), gira = d.zurdo ? -d.gira : d.gira, listo = 1 - alza;
         gira = limitar(gira, -1.2F, 1.2F);
         // el torso se pone de perfil
-        Giro nuevo = new Giro().por(torso, new Giro().euler(0, d.arma.perfil * RAD * (.45F + .55F * alza - .2F * corre) + gira * .45F, 0)), inv = new Giro().inverso(torso); float[] p = new float[3];
+        Giro nuevo = new Giro().por(torso, new Giro().euler(0, d.arma.perfil * RAD * (d.ojos ? .42F : .45F + .55F * alza - .2F * corre) + gira * .45F, 0)), inv = new Giro().inverso(torso); float[] p = new float[3];
         for (float[] h : new float[][]{hombroD, hombroI}) { inv.girar(h[0] - cuello[0], h[1] - cuello[1], h[2] - cuello[2], p); nuevo.girar(p[0], p[1], p[2], p); for (int i = 0; i < 3; i++) h[i] = cuello[i] + p[i]; }
         // hacia donde apunta
         float baja = d.baja; if (d.ojos) baja = Math.min(baja * mezcla(.42F, .60F, alza), .85F);
         float ab = mezcla(baja, baja * .55F + .40F, listo), ag = mezcla(gira, gira * .6F - .42F, listo); ab = mezcla(ab, .62F, corre); ag = mezcla(ag, -.95F, corre);
         Giro a = new Giro().euler(ab, ag, 0); float atras = d.recula * 1.3F;
         if (d.ojos) a.girar(3.4F, 3.6F, -8.6F + atras, p); else a.girar(2.4F, 2.6F + .4F * listo, -8.2F + atras, p); float gx = hombroD[0] + p[0], gy = hombroD[1] + p[1], gz = hombroD[2] + p[2];
-        Giro r = new Giro().por(a, new Giro().euler(-d.recula * .06F, 0, (float) Math.PI)); float k = d.arma.px; float[] q = d.arma.agarreD; r.girar(q[0] * k, q[1] * k, q[2] * k, p);
+        Giro r = new Giro().por(a, new Giro().euler(d.recula * .06F, 0, (float) Math.PI)); float k = d.arma.px; float[] q = d.arma.agarreD; r.girar(q[0] * k, q[1] * k, q[2] * k, p);
         arma = new Tr(gx - p[0], gy - p[1], gz - p[2], r, k);
         // las manos
         estiraD = brazo(torso, nuevo, hombroD, gx, gy, gz, brazoD);
@@ -52,8 +52,12 @@ public final class Postura {
         float[] b = new float[3]; torso.girar(0, 1, 0, b); float cx = b[1] * dz - b[2] * dy, cy = b[2] * dx - b[0] * dz, cz = b[0] * dy - b[1] * dx, w = 1 + b[0] * dx + b[1] * dy + b[2] * dz, n = (float) Math.sqrt(cx * cx + cy * cy + cz * cz + w * w);
         Giro g = n < 1e-3F ? new Giro() : new Giro().poner(cx / n, cy / n, cz / n, w / n); o.por(g, torso); return limitar((l + 1) / 10, .8F, 1.32F);
     }
-    /** Colgando de una sola mano: nadando, trepando, cubriendose... El brazo lo mueve otro; el arma lo sigue. */
+    /** Con las manos ocupadas (trepando, nadando, cubriendose) el arma va cruzada en la espalda, con el cano para abajo. */
+    public static Tr espalda(Arma a, Tr torso) {
+        float s = sin(.62F), c = cos(.62F), k = a.px * .92F; Giro g = new Giro().ejes(0, 0, 1, -c, s, 0, -s, -c, 0); return torso.por(new Tr(-.6F, 8.4F, 3.1F, g, k)).por(Tr.en(0, -.22F, a == Arma.AK12 ? .45F : .95F));
+    }
+    /** Colgando de una sola mano. El brazo lo mueve otro; el arma lo sigue. */
     public static Tr colgada(Arma a, Tr brazo, boolean zurdo) {
-        float k = a.px; float[] q = a.agarreD; Tr g = brazo.por(Tr.en(zurdo ? 1 : -1, 9, -.5F)).por(new Tr(0, 0, 0, new Giro().euler(.95F, 0, (float) Math.PI), k)); return g.por(Tr.en(-q[0], -q[1], -q[2]));
+        float k = a.px; float[] q = a.agarreD; Tr g = brazo.por(Tr.en(zurdo ? 1 : -1, 9, -.5F)).por(new Tr(0, 0, 0, new Giro().por(new Giro().euler(.95F, 0, 0), new Giro().euler(0, 0, (float) Math.PI)), k)); return g.por(Tr.en(-q[0], -q[1], -q[2]));
     }
 }

@@ -50,7 +50,7 @@ public final class Dibujo {
 
     // ---- fogonazo y traza. "arma" lleva del arma a donde se dibuja
     private static void fuego(PoseStack p, SubmitNodeCollector out, Arma a, Tr arma, boolean espejo, float edad, int semilla, float tam) {
-        float dura = a == Arma.AK12 ? 1.25F : 2.2F; if (edad >= dura) return; float w = 1 - edad / dura, r = (a == Arma.AK12 ? .52F : 1.15F) * (.75F + .5F * edad / dura) * tam, l = r * 2.3F, g = semilla * 2.4F, px = espejo ? -a.punta[0] : a.punta[0], py = a.punta[1], pz = a.punta[2]; int c = (int) (255 * w), color = c << 24 | c << 16 | c << 8 | c, luz = LightCoordsUtil.FULL_BRIGHT;
+        float dura = a == Arma.AK12 ? 1.9F : 2.8F; if (edad >= dura) return; float w = (float) Math.sqrt(1 - edad / dura), r = (a == Arma.AK12 ? .52F : 1.15F) * (.75F + .5F * edad / dura) * tam, l = r * 2.3F, g = semilla * 2.4F, px = espejo ? -a.punta[0] : a.punta[0], py = a.punta[1], pz = a.punta[2]; int c = (int) (255 * w), color = c << 24 | c << 16 | c << 8 | c, luz = LightCoordsUtil.FULL_BRIGHT;
         out.order(2).submitCustomGeometry(p, RenderTypes.eyes(FUEGO), (q, v) -> {
             float s = Giro.sin(g) * r, k = Giro.cos(g) * r, z = pz - .10F; cuadro(q, v, arma.punto(px - k - s, py + k - s, z), arma.punto(px + k - s, py + k + s, z), arma.punto(px + k + s, py - k + s, z), arma.punto(px - k + s, py - k - s, z), 0, 0, .5F, 1, color, luz);
             for (int i = 0; i < 2; i++) { float x = i == 0 ? r * .55F : 0, y = i == 0 ? 0 : r * .55F; cuadro(q, v, arma.punto(px - x, py - y, pz + .05F), arma.punto(px + x, py + y, pz + .05F), arma.punto(px + x, py + y, pz - l), arma.punto(px - x, py - y, pz - l), .5F, 0, 1, 1, color, luz); }
@@ -93,8 +93,9 @@ public final class Dibujo {
     /** Acomoda el torso y los brazos alrededor del arma, a partir de como los haya dejado el juego (o Cuerpo Vivo). */
     public static void posar(HumanoidModel<?> m, Porte q, AvatarRenderState s) {
         q.visible = m.rightArm.xScale > .01F && m.leftArm.xScale > .01F; if (!q.visible) return; ModelPart d = m.rightArm, i = m.leftArm, t = m.body; q.perfil = 0;
+        if (q.espalda) { q.donde = Postura.espalda(q.arma, new Tr(t.x, t.y, t.z, new Giro().euler(t.xRot, t.yRot, t.zRot), 1)); return; }
         if (q.colgada) { ModelPart b = q.izquierda ? i : d; q.donde = Postura.colgada(q.arma, new Tr(b.x, b.y, b.z, new Giro().euler(b.xRot, b.yRot, b.zRot), 1), q.izquierda); return; }
-        Postura o = new Postura(); o.torso.euler(t.xRot, t.yRot, t.zRot); poner(o.cuello, t); poner(o.hombroD, d); poner(o.hombroI, i); q.d.arma = q.arma; q.d.ojos = m.head.xScale < .01F; if (!q.d.ojos) { q.d.baja = m.head.xRot; q.d.gira = m.head.yRot - 0; }
+        Postura o = new Postura(); o.torso.euler(t.xRot, t.yRot, t.zRot); poner(o.cuello, t); poner(o.hombroD, d); poner(o.hombroI, i); q.d.arma = q.arma; q.d.ojos = m.head.xScale < .01F; if (!q.d.ojos) { q.d.baja = m.head.xRot; q.d.gira = m.head.yRot; }
         else { q.d.baja = s.xRot * Giro.RAD; q.d.gira = s.yRot * Giro.RAD; } Giro antes = new Giro().poner(o.torso); o.calcular(q.d); float[] a = new float[3];
         o.torso.angulos(a); t.xRot = a[0]; t.yRot = a[1]; t.zRot = a[2]; Giro dif = new Giro().por(new Giro().inverso(antes), o.torso); q.perfil = 2 * (float) Math.atan2(dif.y, dif.w);
         sacar(d, o.hombroD, o.brazoD, o.estiraD, a); sacar(i, o.hombroI, o.brazoI, o.estiraI, a); q.donde = o.arma;
@@ -105,7 +106,7 @@ public final class Dibujo {
     public static void enCuerpo(PoseStack p, SubmitNodeCollector out, Porte q, AvatarRenderState s, int luz) {
         if (q.donde == null || !q.visible) return; enCuerpo++; boolean z = q.colgada ? q.izquierda : q.d.zurdo; Modelo m = q.arma.modelo(); int n = m.piezas.length; Tr a = Tr.tam(1 / 16F).por(q.donde); Tr[] t = new Tr[n]; boolean[] ve = new boolean[n];
         for (int i = 0; i < n; i++) { ve[i] = !m.piezas[i].equals("cartucho2"); t[i] = m.piezas[i].equals("bomba") ? a.por(Tr.en(0, 0, q.d.bomba * .62F)) : m.piezas[i].equals("cerrojo") && q.fogonazo < 1.7F ? a.por(Tr.en(0, 0, .36F * (1 - q.fogonazo / 1.7F))) : a; }
-        arma(p, out, q.arma, t, ve, z, q.fogonazo < 1.2F ? LightCoordsUtil.FULL_BRIGHT : luz); if (q.colgada) return; fuego(p, out, q.arma, a, z, q.fogonazo, (int) (s.ageInTicks * .5F), 1.25F);
+        arma(p, out, q.arma, t, ve, z, q.fogonazo < 1.2F ? LightCoordsUtil.FULL_BRIGHT : luz); if (q.colgada || q.espalda) return; fuego(p, out, q.arma, a, z, q.fogonazo, (int) (s.ageInTicks * .5F), 1.25F);
         float x = z ? -q.arma.punta[0] : q.arma.punta[0], l = q.lejos / a.s * 1.0667F; traza(p, out, a.punto(x, q.arma.punta[1], q.arma.punta[2]), a.punto(x, q.arma.punta[1], q.arma.punta[2] - l), q.traza, 1.0667F, .02F);
     }
 }
