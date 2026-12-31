@@ -88,7 +88,10 @@ public final class Trepar {
             if (tics >= SUBIDA) sube = Math.min(.2, falta + .02);
             p.setDeltaMovement(pared.getStepX() * h, sube, pared.getStepZ() * h); if (tics == 5) polvo(p, 4);
         } else if (p.onGround() && apoyado(p, 0) && (apoyado(p, -.3) || !apoyado(p, .3) || p.horizontalCollision)) { p.setDeltaMovement(0, -.05, 0); frenaW = o.keyUp.isDown(); frenaSalto = o.keyJump.isDown(); soltar(5); } // quieto en el bloque
-        else p.setDeltaMovement(pared.getStepX() * .2, p.onGround() ? -.02 : 0, pared.getStepZ() * .2);
+        else { // baja apenas para apoyar los pies: si queda flotando nunca toca el piso y sigue de largo
+            boolean sobre = !p.level().noBlockCollision(p, p.getBoundingBox().deflate(.01, 0, .01).move(0, -.06, 0));
+            p.setDeltaMovement(pared.getStepX() * .16, sobre ? -.06 : 0, pared.getStepZ() * .16);
+        }
     }
 
     private static void soltar(int pausa) { if (!agarrado()) return; estado = Datos.LIBRE; costado = 0; tics = 0; descanso = pausa; avisar(); }
