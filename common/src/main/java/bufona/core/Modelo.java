@@ -25,7 +25,7 @@ public final class Modelo {
         new Modelo("alex", 1.9F, .0151F, 53.9F, 11, 26.7F, 31.8F, 77.7F, -92, 136, 36, .9F, false, true,
             57.2F, -1.3F, 61.5F, 0, 74, 0, 87, 1.65F, 17.6F, 19, 53.9F, 0, 27.2F, 1.1F, 8.8F, 1.1F, 4, 7, 93.6F, 1.7F, 97, 16.8F, 18.6F),
         new Modelo("tech", 1.94F, 1.94F / 126.1F, 55.5F, 9.5F, 25, 35.1F, 70, -88, 128, 32, 1, false, true,
-            57, -.2F, 61, -.2F, 73.7F, -.5F, 86.3F, -2, 17, 14.8F, 55.5F, .1F, 30.5F, 0, 7, -1.5F, 6.5F, 7.5F, 91, -1, 95.2F, 10.8F, 8.3F)};
+            57, -.2F, 61, -.2F, 73.7F, -.5F, 86.3F, -2, 17, 14.8F, 55.5F, .1F, 30.5F, 0, 7, -1.5F, 11, 4.5F, 91, -1, 95.2F, 10.8F, 8.3F)};
     /** Donde esta la boca con la cabeza derecha: alto y fondo. */ public float[] boca() { return new float[]{patas[20], patas[21]}; }
     /** Usa las animaciones que trae en su archivo. */ public boolean propia() { return id.equals("alex"); }
     /** Con cual de las tres voces habla: 0, 1 o 2. */ public int cualVoz() { return id.equals("alex") || id.equals("fredbear") ? 2 : id.equals("nami") || id.equals("tech") ? 1 : 0; }
