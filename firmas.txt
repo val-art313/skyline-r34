@@ -1,0 +1,1563 @@
+#### net.minecraft.client.renderer.pipeline.RenderPipelines
+Compiled from "RenderPipelines.java"
+public class net.minecraft.client.renderer.pipeline.RenderPipelines {
+  private static final java.util.Set<com.mojang.blaze3d.pipeline.PipelineCache$Key> STATIC_PIPELINES_TO_PRECOMPILE;
+  private static java.util.Set<com.mojang.blaze3d.pipeline.PipelineCache$Key> STATIC_PIPELINES_TO_PRECOMPILE_INIT;
+  private static final java.util.Map<net.minecraft.client.renderer.pipeline.RenderPipelines$DynamicPipelineKey<?>, com.mojang.blaze3d.pipeline.RenderPipeline> DYNAMIC_PIPELINES_CACHE;
+  public static final float ALPHA_CUTOUT_THRESHOLD_DEFAULT = 0.1f;
+  public static final float ALPHA_CUTOUT_THRESHOLD_CUTOUT_TERRAIN = 0.5f;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet GLOBALS_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet MATRICES_FOG_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet OIT_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet OIT_DEPTH_BOUNDS_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet OIT_TRANSMITTANCE_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet OIT_ACCUMULATE_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet GLINT_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet IMPROVED_FOG_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet CLOUDS_IN_FOG_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet OUTLINE_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline LEASH;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline GLINT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline SCREEN_EFFECT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline ENTITY_OUTLINE_BLIT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline TRACY_BLIT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline PANORAMA;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline OUTLINE_CULL;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline OUTLINE_NO_CULL;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline LIGHTMAP;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline$Snippet ANIMATE_SPRITE_SNIPPET;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline ANIMATE_SPRITE_BLIT;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline ANIMATE_SPRITE_INTERPOLATE;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline BLIT_DEPTH_BOUNDS;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline OIT_DEPTH_BOUNDS_CULL;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline BLIT_SKY;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline OIT_COMPOSITE;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline INTEGRATE_DEPTH;
+  public static final com.mojang.blaze3d.pipeline.RenderPipeline WATER_MASK;
+  public net.minecraft.client.renderer.pipeline.RenderPipelines();
+  public static com.mojang.blaze3d.pipeline.RenderPipeline precompiled(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.renderpearl.api.pipeline.RenderPassLayout, com.mojang.renderpearl.api.pipeline.RenderPassLayout...);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline precompiled(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass...);
+  public static void precompiledDynamic(java.util.List<com.mojang.blaze3d.pipeline.PipelineCache$Key>, com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.renderpearl.api.pipeline.RenderPassLayout, com.mojang.renderpearl.api.pipeline.RenderPassLayout...);
+  public static void precompiledVariant(java.util.List<com.mojang.blaze3d.pipeline.PipelineCache$Key>, net.minecraft.client.renderer.pipeline.variant.RenderPipelineVariant, java.util.function.Function<net.minecraft.client.renderer.oit.OitStage, com.mojang.blaze3d.pipeline.RenderPipeline>, boolean);
+  public static java.util.stream.Stream<com.mojang.blaze3d.pipeline.PipelineCache$Key> dynamicPipelinesToPrecompile(net.minecraft.client.renderer.ShaderManager$PipelineCompilationContext);
+  public static void precompiledOitPipelines(java.util.List<com.mojang.blaze3d.pipeline.PipelineCache$Key>, java.util.function.Function<net.minecraft.client.renderer.oit.OitStage, com.mojang.blaze3d.pipeline.RenderPipeline>, boolean);
+  public static java.util.stream.Stream<com.mojang.blaze3d.pipeline.PipelineCache$Key> staticPipelinesToPrecompile();
+  public static <P> com.mojang.blaze3d.pipeline.RenderPipeline dynamicPipeline(P, java.lang.String, java.util.function.Function<P, com.mojang.blaze3d.pipeline.RenderPipeline>);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline finishDynamicPipeline(com.mojang.blaze3d.pipeline.RenderPipeline$Builder, java.lang.String, boolean, net.minecraft.client.renderer.oit.OitStage, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>, java.lang.String);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline finishDynamicPipeline(com.mojang.blaze3d.pipeline.RenderPipeline$Builder, java.lang.String, boolean, net.minecraft.client.renderer.oit.OitStage, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>, java.lang.String);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline finishDynamicPipeline(com.mojang.blaze3d.pipeline.RenderPipeline$Builder, java.lang.String, boolean, net.minecraft.client.renderer.oit.OitStage, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>, java.lang.String);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline finishDynamicPipeline(com.mojang.blaze3d.pipeline.RenderPipeline$Builder, java.lang.String, boolean, net.minecraft.client.renderer.oit.OitStage, java.util.function.Consumer<com.mojang.blaze3d.pipeline.RenderPipeline$Builder>);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline terrain(net.minecraft.client.renderer.pipeline.RenderPipelines$TerrainParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline block(net.minecraft.client.renderer.pipeline.RenderPipelines$BlockParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline entity(net.minecraft.client.renderer.pipeline.RenderPipelines$EntityParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline entityShadow(net.minecraft.client.renderer.oit.OitStage);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline item(net.minecraft.client.renderer.pipeline.RenderPipelines$ItemParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline beaconBeam(net.minecraft.client.renderer.pipeline.RenderPipelines$BeaconBeamParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline crumbling(net.minecraft.client.renderer.oit.OitStage);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline text(net.minecraft.client.renderer.pipeline.RenderPipelines$TextParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline additiveVisualEffect(net.minecraft.client.renderer.pipeline.RenderPipelines$AdditiveVisualEffectParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline endPortal(net.minecraft.client.renderer.pipeline.RenderPipelines$EndPortalParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline clouds(net.minecraft.client.renderer.pipeline.RenderPipelines$CloudParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline lines(net.minecraft.client.renderer.pipeline.RenderPipelines$LinesParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline debugPrimitive(net.minecraft.client.renderer.pipeline.RenderPipelines$DebugPrimitiveParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline worldBorder(net.minecraft.client.renderer.oit.OitStage);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline particle(net.minecraft.client.renderer.pipeline.RenderPipelines$ParticleParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline sky(net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline blitClouds(net.minecraft.client.renderer.oit.OitStage);
+  public static com.mojang.blaze3d.pipeline.RenderPipeline gui(net.minecraft.client.renderer.pipeline.RenderPipelines$GuiParameters);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$gui$0(net.minecraft.client.renderer.pipeline.RenderPipelines$GuiParameters);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$blitClouds$0(net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$sky$0(net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$particle$0(net.minecraft.client.renderer.pipeline.RenderPipelines$ParticleParameters);
+  private static void lambda$particle$2(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static void lambda$particle$1(net.minecraft.client.renderer.pipeline.RenderPipelines$ParticleParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$worldBorder$0(net.minecraft.client.renderer.oit.OitStage);
+  private static void lambda$worldBorder$2(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static void lambda$worldBorder$1(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$debugPrimitive$0(net.minecraft.client.renderer.pipeline.RenderPipelines$DebugPrimitiveParameters);
+  private static void lambda$debugPrimitive$1(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$lines$0(net.minecraft.client.renderer.pipeline.RenderPipelines$LinesParameters);
+  private static void lambda$lines$1(net.minecraft.client.renderer.pipeline.RenderPipelines$LinesParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$clouds$0(net.minecraft.client.renderer.pipeline.RenderPipelines$CloudParameters);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$endPortal$0(net.minecraft.client.renderer.pipeline.RenderPipelines$EndPortalParameters);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$additiveVisualEffect$0(net.minecraft.client.renderer.pipeline.RenderPipelines$AdditiveVisualEffectParameters);
+  private static void lambda$additiveVisualEffect$2(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static void lambda$additiveVisualEffect$1(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$text$0(net.minecraft.client.renderer.pipeline.RenderPipelines$TextParameters);
+  private static void lambda$text$1(net.minecraft.client.renderer.pipeline.RenderPipelines$TextParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$crumbling$0(net.minecraft.client.renderer.oit.OitStage);
+  private static void lambda$crumbling$1(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$beaconBeam$0(net.minecraft.client.renderer.pipeline.RenderPipelines$BeaconBeamParameters);
+  private static void lambda$beaconBeam$1(net.minecraft.client.renderer.pipeline.RenderPipelines$BeaconBeamParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$item$0(net.minecraft.client.renderer.pipeline.RenderPipelines$ItemParameters);
+  private static void lambda$item$2(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static void lambda$item$1(net.minecraft.client.renderer.pipeline.RenderPipelines$ItemParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$entityShadow$0(net.minecraft.client.renderer.oit.OitStage);
+  private static void lambda$entityShadow$1(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$entity$0(net.minecraft.client.renderer.pipeline.RenderPipelines$EntityParameters);
+  private static void lambda$entity$3(net.minecraft.client.renderer.pipeline.RenderPipelines$EntityParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static void lambda$entity$2(net.minecraft.client.renderer.pipeline.RenderPipelines$EntityParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static void lambda$entity$1(net.minecraft.client.renderer.pipeline.RenderPipelines$EntityParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$block$0(net.minecraft.client.renderer.pipeline.RenderPipelines$BlockParameters);
+  private static void lambda$block$2(com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static void lambda$block$1(net.minecraft.client.renderer.pipeline.RenderPipelines$BlockParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$terrain$0(net.minecraft.client.renderer.pipeline.RenderPipelines$TerrainParameters, net.minecraft.client.renderer.pipeline.RenderPipelines$TerrainParameters);
+  private static void lambda$terrain$2(net.minecraft.client.renderer.pipeline.RenderPipelines$TerrainParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static void lambda$terrain$1(net.minecraft.client.renderer.pipeline.RenderPipelines$TerrainParameters, com.mojang.blaze3d.pipeline.RenderPipeline$Builder);
+  private static com.mojang.renderpearl.api.pipeline.ColorTargetState lambda$static$0();
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipeline$0(java.util.function.Function, java.lang.Object, net.minecraft.client.renderer.pipeline.RenderPipelines$DynamicPipelineKey);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$11(net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$10(net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$9(net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$8(net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant, net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$7(net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant, net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$6(net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant, net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$5(net.minecraft.client.renderer.pipeline.variant.ItemRenderPipelineVariant, net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$4(net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant, net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$3(net.minecraft.client.renderer.pipeline.variant.LineRenderPipelineVariant, net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$2(net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant, net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$1(net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant, net.minecraft.client.renderer.ShaderManager$PipelineCompilationContext, boolean, net.minecraft.client.renderer.oit.OitStage);
+  private static com.mojang.blaze3d.pipeline.RenderPipeline lambda$dynamicPipelinesToPrecompile$0(net.minecraft.client.renderer.pipeline.variant.TerrainRenderPipelineVariant, net.minecraft.client.renderer.ShaderManager$PipelineCompilationContext, boolean, net.minecraft.client.renderer.oit.OitStage);
+  static {};
+}
+#### net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters
+Compiled from "RenderPipelines.java"
+public final class net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters extends java.lang.Record {
+  private final net.minecraft.client.renderer.SkyRenderer$SkyElement element;
+  public net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters(net.minecraft.client.renderer.SkyRenderer$SkyElement);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.client.renderer.SkyRenderer$SkyElement element();
+}
+#### net.minecraft.client.renderer.pipeline.RenderPipelines$AdditiveVisualEffectParameters
+Compiled from "RenderPipelines.java"
+public final class net.minecraft.client.renderer.pipeline.RenderPipelines$AdditiveVisualEffectParameters extends java.lang.Record {
+  private final com.mojang.renderpearl.api.pipeline.PrimitiveTopology primitiveTopology;
+  private final net.minecraft.client.renderer.oit.OitStage oitStage;
+  public net.minecraft.client.renderer.pipeline.RenderPipelines$AdditiveVisualEffectParameters(com.mojang.renderpearl.api.pipeline.PrimitiveTopology, net.minecraft.client.renderer.oit.OitStage);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.pipeline.PrimitiveTopology primitiveTopology();
+  public net.minecraft.client.renderer.oit.OitStage oitStage();
+}
+#### net.minecraft.client.renderer.SkyRenderer$SkyElement
+Compiled from "SkyRenderer.java"
+public final class net.minecraft.client.renderer.SkyRenderer$SkyElement extends java.lang.Enum<net.minecraft.client.renderer.SkyRenderer$SkyElement> {
+  public static final net.minecraft.client.renderer.SkyRenderer$SkyElement SKY_DISC;
+  public static final net.minecraft.client.renderer.SkyRenderer$SkyElement SKY_OCCLUDER;
+  public static final net.minecraft.client.renderer.SkyRenderer$SkyElement SUNRISE_SUNSET;
+  public static final net.minecraft.client.renderer.SkyRenderer$SkyElement CELESTIAL;
+  public static final net.minecraft.client.renderer.SkyRenderer$SkyElement STARS;
+  public static final net.minecraft.client.renderer.SkyRenderer$SkyElement END_SKY;
+  private static final net.minecraft.client.renderer.SkyRenderer$SkyElement[] $VALUES;
+  public static net.minecraft.client.renderer.SkyRenderer$SkyElement[] values();
+  public static net.minecraft.client.renderer.SkyRenderer$SkyElement valueOf(java.lang.String);
+  private net.minecraft.client.renderer.SkyRenderer$SkyElement();
+  private static net.minecraft.client.renderer.SkyRenderer$SkyElement[] $values();
+  static {};
+}
+#### net.minecraft.client.renderer.DynamicGpuData
+Compiled from "DynamicGpuData.java"
+public class net.minecraft.client.renderer.DynamicGpuData implements java.lang.AutoCloseable {
+  private static final org.joml.Vector4fc WHITE;
+  private static final org.joml.Vector3fc NO_OFFSET;
+  private static final org.joml.Matrix4fc IDENTITY_TEXTURE_TRANSFORM;
+  public static final int TRANSFORM_UBO_SIZE;
+  public static final int TERRAIN_TRANSFORM_UBO_SIZE;
+  public static final int CHUNK_SECTION_UBO_SIZE;
+  private static final int INITIAL_CAPACITY = 2;
+  private final net.minecraft.client.renderer.DynamicGpuDataStorageMapped<net.minecraft.client.renderer.DynamicGpuData$Transform> transforms;
+  private final net.minecraft.client.renderer.DynamicGpuDataStorageMapped<net.minecraft.client.renderer.DynamicGpuData$TerrainTransform> terrain;
+  private net.minecraft.client.renderer.DynamicGpuDataStorage<net.minecraft.client.renderer.DynamicGpuData$ChunkSectionInfo> chunkSections;
+  private net.minecraft.client.renderer.DynamicGpuDataStorageMapped<net.minecraft.client.renderer.DynamicGpuData$IndexedDraw> chunkSectionsCommandBuffer;
+  public net.minecraft.client.renderer.DynamicGpuData();
+  public void reset();
+  public void close();
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice writeTransform(org.joml.Matrix4f);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice writeTransform(org.joml.Matrix4f, org.joml.Vector4f);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice writeTransform(org.joml.Matrix4f, org.joml.Matrix4f);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice writeTransform(org.joml.Matrix4f, org.joml.Vector4f, org.joml.Vector3f, org.joml.Matrix4f);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice writeTransform(net.minecraft.client.renderer.DynamicGpuData$Transform);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice[] writeTransforms(net.minecraft.client.renderer.DynamicGpuData$Transform...);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice writeTerrainTransform(org.joml.Matrix4fc, int, int);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice[] writeChunkSections(net.minecraft.client.renderer.DynamicGpuData$ChunkSectionInfo...);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice writeChunkSectionsInstanced(java.util.List<net.minecraft.client.renderer.DynamicGpuData$ChunkSectionInfo>);
+  public com.mojang.renderpearl.api.buffers.GpuBufferSlice[] writeChunkSectionCommands(java.util.List<java.util.List<net.minecraft.client.renderer.DynamicGpuData$IndexedDraw>>);
+  static {};
+}
+#### net.minecraft.client.renderer.BindGroupLayouts
+Compiled from "BindGroupLayouts.java"
+public class net.minecraft.client.renderer.BindGroupLayouts {
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout DYNAMIC_TRANSFORMS;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout PROJECTION;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout CHUNK_SECTION;
+  public static final com.mojang.renderpearl.api.GpuFormat TERRAIN_VERTEX_TEXEL_FORMAT;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout TERRAIN_INFO;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout FOG;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout GLOBALS;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout LIGHTING;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SAMPLER0;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SAMPLER1;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SAMPLER2;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SKY_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout CLOUDS_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SAMPLER0_SAMPLER2;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SAMPLER0_SAMPLER1;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SAMPLER0_SAMPLER1_SAMPLER2;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout CLOUD_INFO;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout DISSOLVE_MASK_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout IN_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout IN_SAMPLER_IN_DEPTH_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SKY_OCCLUDER_INFO;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout LIGHTMAP_INFO;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SPRITE_ANIMATION_INFO;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout SPRITE;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout CURRENT_SPRITE_NEXT_SPRITE;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout GLINT_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout DEPTH_BOUNDS_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout WATER_MASK_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout OIT_COEFFS_DEPTH_BOUNDS_SAMPLER;
+  public static final com.mojang.renderpearl.api.pipeline.BindGroupLayout ACCUMULATE_OIT_COEFFS_DEPTH_BOUNDS_SAMPLER;
+  private net.minecraft.client.renderer.BindGroupLayouts();
+  static {};
+}
+#### net.minecraft.client.renderer.ShaderManager
+Compiled from "ShaderManager.java"
+public class net.minecraft.client.renderer.ShaderManager implements net.minecraft.server.packs.resources.PreparableReloadListener,java.lang.AutoCloseable {
+  private static final org.slf4j.Logger LOGGER;
+  public static final java.lang.String SHADER_PATH = "shaders";
+  private static final com.mojang.renderpearl.api.pipeline.ShaderType[] SHADER_TYPES;
+  public static final java.lang.String SHADER_INCLUDE_PATH = "shaders/include/";
+  public static final java.lang.String SHADER_INCLUDE_EXTENSION = ".glsl";
+  public static final net.minecraft.resources.FileToIdConverter SHADER_INCLUDE_CONVERTER;
+  private static final net.minecraft.resources.FileToIdConverter POST_CHAIN_ID_CONVERTER;
+  private final net.minecraft.client.renderer.texture.TextureManager textureManager;
+  private final java.util.function.Consumer<java.lang.Exception> recoveryHandler;
+  private net.minecraft.client.renderer.ShaderManager$PostChainCache postChains;
+  private final net.minecraft.client.renderer.Projection postChainProjection;
+  private final net.minecraft.client.renderer.ProjectionMatrixBuffer postChainProjectionMatrixBuffer;
+  public net.minecraft.client.renderer.ShaderManager(net.minecraft.client.renderer.texture.TextureManager, java.util.function.Consumer<java.lang.Exception>);
+  public final java.util.concurrent.CompletableFuture<java.lang.Void> reload(net.minecraft.server.packs.resources.PreparableReloadListener$SharedState, java.util.concurrent.Executor, net.minecraft.server.packs.resources.PreparableReloadListener$PreparationBarrier, java.util.concurrent.Executor);
+  private static net.minecraft.client.renderer.ShaderManager$PipelineCompilationContext preparePipelineCompilationContext();
+  private static java.util.concurrent.CompletableFuture<java.util.List<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline>> compilePipelines(com.mojang.blaze3d.pipeline.PipelineBuilder, com.mojang.blaze3d.pipeline.ShaderSource, java.util.List<com.mojang.blaze3d.pipeline.PipelineCache$Key>, java.util.concurrent.Executor, java.util.concurrent.Executor);
+  private static net.minecraft.client.renderer.ShaderManager$Configs loadConfigs(net.minecraft.server.packs.resources.ResourceManager);
+  private static void loadShader(net.minecraft.resources.Identifier, net.minecraft.server.packs.resources.Resource, com.mojang.renderpearl.api.pipeline.ShaderType, com.google.common.collect.ImmutableMap$Builder<net.minecraft.client.renderer.ShaderManager$ShaderSourceKey, java.lang.String>);
+  private static void loadInclude(net.minecraft.resources.Identifier, net.minecraft.server.packs.resources.Resource, com.google.common.collect.ImmutableMap$Builder<net.minecraft.resources.Identifier, com.mojang.blaze3d.pipeline.ShaderSource$CachedIncludeSource>);
+  private static void loadPostChain(net.minecraft.resources.Identifier, net.minecraft.server.packs.resources.Resource, com.google.common.collect.ImmutableMap$Builder<net.minecraft.resources.Identifier, net.minecraft.client.renderer.PostChainConfig>);
+  public static java.util.Map<net.minecraft.resources.Identifier, com.mojang.blaze3d.pipeline.ShaderSource$CachedIncludeSource> listAllIncludes(net.minecraft.server.packs.resources.ResourceManager);
+  private static net.minecraft.resources.Identifier includeShaderLocationToId(net.minecraft.resources.Identifier);
+  private static com.mojang.renderpearl.api.pipeline.ShaderType shaderTypeByLocation(net.minecraft.resources.Identifier);
+  private void apply(com.mojang.blaze3d.pipeline.PipelineBuilder, net.minecraft.client.renderer.ShaderManager$PendingResults);
+  public java.lang.String getName();
+  private void tryTriggerRecovery(java.lang.Exception);
+  public boolean isPostEffectValid(net.minecraft.resources.Identifier, java.util.Set<net.minecraft.resources.Identifier>);
+  public net.minecraft.client.renderer.PostChain getPostChain(net.minecraft.resources.Identifier, java.util.Set<net.minecraft.resources.Identifier>);
+  public void close();
+  public java.util.stream.Stream<net.minecraft.resources.Identifier> getAvailablePostEffects();
+  private static java.lang.String lambda$apply$0(net.minecraft.resources.Identifier);
+  private static void lambda$listAllIncludes$0(java.util.Map, net.minecraft.resources.Identifier, net.minecraft.server.packs.resources.Resource);
+  private static boolean lambda$loadConfigs$0(net.minecraft.resources.Identifier);
+  private static java.util.concurrent.CompletableFuture lambda$compilePipelines$0(com.mojang.blaze3d.pipeline.PipelineBuilder, com.mojang.blaze3d.pipeline.ShaderSource, java.util.concurrent.Executor, java.util.concurrent.Executor, com.mojang.blaze3d.pipeline.PipelineCache$Key);
+  private void lambda$reload$3(com.mojang.blaze3d.pipeline.PipelineBuilder, net.minecraft.client.renderer.ShaderManager$PendingResults);
+  private static java.util.concurrent.CompletionStage lambda$reload$1(net.minecraft.client.renderer.ShaderManager$PipelineCompilationContext, com.mojang.blaze3d.pipeline.PipelineBuilder, java.util.concurrent.Executor, java.util.concurrent.Executor, net.minecraft.client.renderer.ShaderManager$Configs);
+  private static net.minecraft.client.renderer.ShaderManager$PendingResults lambda$reload$2(net.minecraft.client.renderer.ShaderManager$Configs, java.util.List, java.util.List);
+  private static net.minecraft.client.renderer.ShaderManager$Configs lambda$reload$0(net.minecraft.server.packs.resources.ResourceManager);
+  static {};
+}
+#### com.mojang.blaze3d.pipeline.PipelineCache
+Compiled from "PipelineCache.java"
+public class com.mojang.blaze3d.pipeline.PipelineCache implements java.lang.AutoCloseable {
+  private final com.mojang.blaze3d.pipeline.PipelineBuilder pipelineBuilder;
+  private final com.mojang.blaze3d.pipeline.ShaderSource shaderSource;
+  private final java.util.Map<com.mojang.blaze3d.pipeline.PipelineCache$Key, com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline> cache;
+  public com.mojang.blaze3d.pipeline.PipelineCache(com.mojang.blaze3d.pipeline.PipelineBuilder, com.mojang.blaze3d.pipeline.ShaderSource);
+  public void insert(com.mojang.blaze3d.pipeline.PipelineCache$Key, com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline);
+  public com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline get(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass);
+  public com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline get(com.mojang.blaze3d.pipeline.PipelineCache$Key);
+  public void clear();
+  public void close();
+}
+#### com.mojang.blaze3d.pipeline.PipelineBuilder
+Compiled from "PipelineBuilder.java"
+public class com.mojang.blaze3d.pipeline.PipelineBuilder implements com.mojang.renderpearl.util.UncheckedAutoCloseable {
+  private static final org.slf4j.Logger LOGGER;
+  private final com.mojang.renderpearl.api.device.GpuDevice device;
+  private final com.mojang.blaze3d.pipeline.GlslCompiler compiler;
+  public com.mojang.blaze3d.pipeline.PipelineBuilder(com.mojang.renderpearl.api.device.GpuDevice);
+  public void close();
+  private com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo generateBackendCreateInfo(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass, com.mojang.blaze3d.pipeline.ShaderSource);
+  public java.util.concurrent.CompletableFuture<com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$Pending> compilePipeline(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass, com.mojang.blaze3d.pipeline.ShaderSource, java.util.concurrent.Executor);
+  public com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$Pending compilePipeline(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass, com.mojang.blaze3d.pipeline.ShaderSource);
+  private static java.lang.String loadShaderSource(net.minecraft.resources.Identifier, com.mojang.renderpearl.api.pipeline.ShaderType, com.mojang.blaze3d.pipeline.ShaderSource);
+  private com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$Pending lambda$compilePipeline$0(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass, com.mojang.blaze3d.pipeline.ShaderSource);
+  private static int lambda$generateBackendCreateInfo$0(it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap, java.lang.Object);
+  static {};
+}
+#### com.mojang.renderpearl.api.pipeline.BlendFunction
+Compiled from "BlendFunction.java"
+public final class com.mojang.renderpearl.api.pipeline.BlendFunction extends java.lang.Record {
+  private final com.mojang.renderpearl.api.pipeline.BlendEquation color;
+  private final com.mojang.renderpearl.api.pipeline.BlendEquation alpha;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction LIGHTNING;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction GLINT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction OVERLAY;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction TRANSLUCENT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction TRANSLUCENT_PREMULTIPLIED_ALPHA;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction ADDITIVE;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction ENTITY_OUTLINE_BLIT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction INVERT;
+  public static final com.mojang.renderpearl.api.pipeline.BlendFunction MAX;
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendOp, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendOp);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendEquation);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendOp);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendFactor, com.mojang.renderpearl.api.pipeline.BlendFactor);
+  public com.mojang.renderpearl.api.pipeline.BlendFunction(com.mojang.renderpearl.api.pipeline.BlendEquation, com.mojang.renderpearl.api.pipeline.BlendEquation);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.pipeline.BlendEquation color();
+  public com.mojang.renderpearl.api.pipeline.BlendEquation alpha();
+  static {};
+}
+#### com.mojang.renderpearl.api.pipeline.ColorTargetState
+Compiled from "ColorTargetState.java"
+public final class com.mojang.renderpearl.api.pipeline.ColorTargetState extends java.lang.Record {
+  private final java.util.Optional<com.mojang.renderpearl.api.pipeline.BlendFunction> blendFunction;
+  private final int writeMask;
+  public static final int WRITE_RED = 1;
+  public static final int WRITE_GREEN = 2;
+  public static final int WRITE_BLUE = 4;
+  public static final int WRITE_ALPHA = 8;
+  public static final int WRITE_COLOR = 7;
+  public static final int WRITE_ALL = 15;
+  public static final int WRITE_NONE = 0;
+  public static final com.mojang.renderpearl.api.pipeline.ColorTargetState DEFAULT;
+  public static final int MAX_COLOR_TARGETS = 8;
+  public com.mojang.renderpearl.api.pipeline.ColorTargetState(com.mojang.renderpearl.api.pipeline.BlendFunction);
+  public com.mojang.renderpearl.api.pipeline.ColorTargetState(java.util.Optional<com.mojang.renderpearl.api.pipeline.BlendFunction>, int);
+  public boolean writeRed();
+  public boolean writeGreen();
+  public boolean writeBlue();
+  public boolean writeAlpha();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.Optional<com.mojang.renderpearl.api.pipeline.BlendFunction> blendFunction();
+  public int writeMask();
+  static {};
+}
+#### com.mojang.renderpearl.api.pipeline.DepthStencilState
+Compiled from "DepthStencilState.java"
+public final class com.mojang.renderpearl.api.pipeline.DepthStencilState extends java.lang.Record {
+  private final com.mojang.renderpearl.api.pipeline.CompareOp depthTest;
+  private final boolean writeDepth;
+  private final float depthBiasScaleFactor;
+  private final float depthBiasConstant;
+  private final com.mojang.renderpearl.api.pipeline.StencilTest stencilTest;
+  public static final com.mojang.renderpearl.api.pipeline.DepthStencilState DEFAULT;
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.StencilTest);
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp, boolean);
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp, boolean, float, float);
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp, boolean, com.mojang.renderpearl.api.pipeline.StencilTest);
+  public com.mojang.renderpearl.api.pipeline.DepthStencilState(com.mojang.renderpearl.api.pipeline.CompareOp, boolean, float, float, com.mojang.renderpearl.api.pipeline.StencilTest);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.renderpearl.api.pipeline.CompareOp depthTest();
+  public boolean writeDepth();
+  public float depthBiasScaleFactor();
+  public float depthBiasConstant();
+  public com.mojang.renderpearl.api.pipeline.StencilTest stencilTest();
+  static {};
+}
+#### com.mojang.renderpearl.api.pipeline.BindGroupLayout
+Compiled from "BindGroupLayout.java"
+public final class com.mojang.renderpearl.api.pipeline.BindGroupLayout extends java.lang.Record {
+  private final java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription> uniforms;
+  public com.mojang.renderpearl.api.pipeline.BindGroupLayout(java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription>);
+  public static com.mojang.renderpearl.api.pipeline.BindGroupLayout$Builder builder();
+  public static java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription> flattenUniforms(java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout>);
+  public static void ensureCompatible(java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.List<com.mojang.renderpearl.api.pipeline.BindGroupLayout$UniformDescription> uniforms();
+}
+#### com.mojang.renderpearl.api.pipeline.PrimitiveTopology
+Compiled from "PrimitiveTopology.java"
+public final class com.mojang.renderpearl.api.pipeline.PrimitiveTopology extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.PrimitiveTopology> {
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology LINES;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology DEBUG_LINES;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology DEBUG_LINE_STRIP;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology POINTS;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology TRIANGLES;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology TRIANGLE_STRIP;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology TRIANGLE_FAN;
+  public static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology QUADS;
+  public final int primitiveLength;
+  public final int primitiveStride;
+  public final boolean connectedPrimitives;
+  private static final com.mojang.renderpearl.api.pipeline.PrimitiveTopology[] $VALUES;
+  public static com.mojang.renderpearl.api.pipeline.PrimitiveTopology[] values();
+  public static com.mojang.renderpearl.api.pipeline.PrimitiveTopology valueOf(java.lang.String);
+  private com.mojang.renderpearl.api.pipeline.PrimitiveTopology(int, int, boolean);
+  public int indexCount(int);
+  private static com.mojang.renderpearl.api.pipeline.PrimitiveTopology[] $values();
+  static {};
+}
+#### com.mojang.renderpearl.api.pipeline.IndexType
+Compiled from "IndexType.java"
+public final class com.mojang.renderpearl.api.pipeline.IndexType extends java.lang.Enum<com.mojang.renderpearl.api.pipeline.IndexType> {
+  public static final com.mojang.renderpearl.api.pipeline.IndexType SHORT;
+  public static final com.mojang.renderpearl.api.pipeline.IndexType INT;
+  public final int bytes;
+  private static final com.mojang.renderpearl.api.pipeline.IndexType[] $VALUES;
+  public static com.mojang.renderpearl.api.pipeline.IndexType[] values();
+  public static com.mojang.renderpearl.api.pipeline.IndexType valueOf(java.lang.String);
+  private com.mojang.renderpearl.api.pipeline.IndexType(int);
+  public static com.mojang.renderpearl.api.pipeline.IndexType least(int);
+  private static com.mojang.renderpearl.api.pipeline.IndexType[] $values();
+  static {};
+}
+#### com.mojang.renderpearl.api.commands.RenderPass
+Compiled from "RenderPass.java"
+public interface com.mojang.renderpearl.api.commands.RenderPass extends com.mojang.renderpearl.util.UncheckedAutoCloseable {
+  public static final int INDIRECT_DRAW_SIZE = 16;
+  public static final int INDIRECT_INDEXED_DRAW_SIZE = 20;
+  public abstract com.mojang.renderpearl.api.pipeline.RenderPassLayout layout();
+  public abstract com.mojang.renderpearl.api.pipeline.RenderPassLayout$Subpass activeSubpass();
+  public abstract void nextSubpass();
+  public abstract void pushDebugGroup(java.util.function.Supplier<java.lang.String>);
+  public abstract void popDebugGroup();
+  public abstract void writeTimestamp(com.mojang.renderpearl.api.commands.GpuQueryPool, int);
+  public abstract void setPipeline(com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline);
+  public abstract void setUniform(java.lang.String, com.mojang.renderpearl.api.textures.GpuTextureView);
+  public abstract void setUniform(java.lang.String, com.mojang.renderpearl.api.textures.GpuTextureView, com.mojang.renderpearl.api.textures.GpuSampler);
+  public abstract void setUniform(java.lang.String, com.mojang.renderpearl.api.buffers.GpuBuffer);
+  public abstract void setUniform(java.lang.String, com.mojang.renderpearl.api.buffers.GpuBufferSlice);
+  public abstract void pushConstants(java.nio.ByteBuffer);
+  public abstract void setViewport(int, int, int, int);
+  public abstract void enableScissor(int, int, int, int);
+  public abstract void disableScissor();
+  public abstract void setVertexBuffer(int, com.mojang.renderpearl.api.buffers.GpuBufferSlice);
+  public abstract void setIndexBuffer(com.mojang.renderpearl.api.buffers.GpuBuffer, com.mojang.renderpearl.api.pipeline.IndexType);
+  public abstract void drawIndexed(int, int, int, int, int);
+  public abstract void multiDrawIndexed(java.nio.IntBuffer, int, int, int);
+  public abstract void multiDrawIndexed(org.lwjgl.PointerBuffer, java.nio.IntBuffer, java.nio.IntBuffer, int);
+  public abstract void drawIndexedIndirect(com.mojang.renderpearl.api.buffers.GpuBufferSlice, int);
+  public abstract <T> void drawMultipleIndexed(java.util.Collection<com.mojang.renderpearl.api.commands.RenderPass$Draw<T>>, java.util.Collection<java.lang.String>, T);
+  public abstract void draw(int, int, int, int);
+  public abstract void multiDraw(java.nio.IntBuffer, int, int, int);
+  public abstract void multiDraw(java.nio.IntBuffer, java.nio.IntBuffer, int);
+  public abstract void drawIndirect(com.mojang.renderpearl.api.buffers.GpuBufferSlice, int);
+}
+#### com.mojang.renderpearl.api.device.GpuDevice
+Compiled from "GpuDevice.java"
+public interface com.mojang.renderpearl.api.device.GpuDevice {
+  public abstract com.mojang.renderpearl.api.device.GpuSurface createSurface(long, java.util.function.BooleanSupplier, boolean);
+  public abstract com.mojang.renderpearl.api.commands.CommandEncoder createCommandEncoder();
+  public abstract com.mojang.renderpearl.api.textures.GpuSampler createSampler(com.mojang.renderpearl.api.textures.AddressMode, com.mojang.renderpearl.api.textures.AddressMode, com.mojang.renderpearl.api.textures.FilterMode, com.mojang.renderpearl.api.textures.FilterMode, int, java.util.OptionalDouble);
+  public abstract com.mojang.renderpearl.api.textures.GpuTexture createTexture(java.util.function.Supplier<java.lang.String>, int, com.mojang.renderpearl.api.GpuFormat, int, int, int, int);
+  public abstract com.mojang.renderpearl.api.textures.GpuTexture createTexture(java.lang.String, int, com.mojang.renderpearl.api.GpuFormat, int, int, int, int);
+  public abstract com.mojang.renderpearl.api.textures.GpuTextureView createTextureView(com.mojang.renderpearl.api.textures.GpuTexture);
+  public abstract com.mojang.renderpearl.api.textures.GpuTextureView createTextureView(com.mojang.renderpearl.api.textures.GpuTexture, int, int);
+  public abstract com.mojang.renderpearl.api.buffers.GpuBuffer createBuffer(java.util.function.Supplier<java.lang.String>, int, long);
+  public abstract com.mojang.renderpearl.api.buffers.GpuBuffer createBuffer(java.util.function.Supplier<java.lang.String>, int, java.nio.ByteBuffer);
+  public abstract java.util.List<java.lang.String> getLastDebugMessages();
+  public abstract boolean isDebuggingEnabled();
+  public abstract com.mojang.renderpearl.api.pipeline.SpvModule createSpvModule(java.lang.String, java.nio.ByteBuffer, com.mojang.renderpearl.api.pipeline.ShaderType, java.lang.String) throws com.mojang.renderpearl.util.ShaderCompileException;
+  public abstract com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$Pending compilePipeline(com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo);
+  public abstract void close();
+  public abstract com.mojang.renderpearl.api.commands.GpuQueryPool createTimestampQueryPool(int);
+  public abstract com.mojang.renderpearl.api.device.DeviceInfo getDeviceInfo();
+}
+#### com.mojang.renderpearl.api.buffers.GpuBuffer
+Compiled from "GpuBuffer.java"
+public interface com.mojang.renderpearl.api.buffers.GpuBuffer extends com.mojang.renderpearl.util.UncheckedAutoCloseable {
+  public static final int USAGE_MAP_READ = 1;
+  public static final int USAGE_MAP_WRITE = 2;
+  public static final int USAGE_HINT_CLIENT_STORAGE = 4;
+  public static final int USAGE_COPY_DST = 8;
+  public static final int USAGE_COPY_SRC = 16;
+  public static final int USAGE_VERTEX = 32;
+  public static final int USAGE_INDEX = 64;
+  public static final int USAGE_UNIFORM = 128;
+  public static final int USAGE_UNIFORM_TEXEL_BUFFER = 256;
+  public static final int USAGE_INDIRECT_PARAMETERS = 512;
+  public abstract long size();
+  public abstract int usage();
+  public abstract boolean isClosed();
+  public default com.mojang.renderpearl.api.buffers.GpuBufferSlice slice(long, long);
+  public default com.mojang.renderpearl.api.buffers.GpuBufferSlice slice();
+  public default com.mojang.renderpearl.api.buffers.GpuBufferSlice$MappedView map(boolean, boolean);
+  public abstract com.mojang.renderpearl.api.buffers.GpuBufferSlice$MappedView map(long, long, boolean, boolean);
+}
+#### com.mojang.blaze3d.vertex.BufferBuilder
+Compiled from "BufferBuilder.java"
+public class com.mojang.blaze3d.vertex.BufferBuilder implements com.mojang.blaze3d.vertex.VertexConsumer {
+  private static final int MAX_VERTEX_COUNT = 16777215;
+  private static final long NOT_BUILDING = -1l;
+  private static final long UNKNOWN_ELEMENT = -1l;
+  private static final boolean IS_LITTLE_ENDIAN;
+  private final com.mojang.blaze3d.vertex.ByteBufferBuilder buffer;
+  private long vertexPointer;
+  private int vertices;
+  private final com.mojang.blaze3d.vertex.VertexFormat format;
+  private final com.mojang.renderpearl.api.pipeline.PrimitiveTopology primitiveTopology;
+  private final boolean blockFormat;
+  private final boolean entityFormat;
+  private final int vertexSize;
+  private final int initialElementsToFill;
+  private int elementsToFill;
+  private boolean building;
+  private static final int POSITION_SEMANTIC_ID = 0;
+  private static final int COLOR_SEMANTIC_ID = 1;
+  private static final int UV0_SEMANTIC_ID = 2;
+  private static final int UV1_SEMANTIC_ID = 3;
+  private static final int UV2_SEMANTIC_ID = 4;
+  private static final int UV3_SEMANTIC_ID = 5;
+  private static final int NORMAL_SEMANTIC_ID = 6;
+  private static final int LINE_WIDTH_SEMANTIC_ID = 7;
+  private static final java.lang.String[] elementNames;
+  private final com.mojang.blaze3d.vertex.VertexFormatElement[] elements;
+  public com.mojang.blaze3d.vertex.BufferBuilder(com.mojang.blaze3d.vertex.ByteBufferBuilder, com.mojang.renderpearl.api.pipeline.PrimitiveTopology, com.mojang.blaze3d.vertex.VertexFormat);
+  public com.mojang.blaze3d.vertex.MeshData build();
+  public com.mojang.blaze3d.vertex.MeshData buildOrThrow();
+  private void ensureBuilding();
+  private com.mojang.blaze3d.vertex.MeshData storeMesh();
+  private long beginVertex();
+  private long beginElement(int);
+  private void endLastVertex();
+  private static void putRgba(long, int);
+  private static void putPackedUv(long, int);
+  public com.mojang.blaze3d.vertex.VertexConsumer addVertex(float, float, float);
+  public com.mojang.blaze3d.vertex.VertexConsumer setColor(int, int, int, int);
+  public com.mojang.blaze3d.vertex.VertexConsumer setColor(int);
+  public com.mojang.blaze3d.vertex.VertexConsumer setUv(float, float);
+  public com.mojang.blaze3d.vertex.VertexConsumer setUv1(int, int);
+  public com.mojang.blaze3d.vertex.VertexConsumer setOverlay(int);
+  public com.mojang.blaze3d.vertex.VertexConsumer setUv2(int, int);
+  public com.mojang.blaze3d.vertex.VertexConsumer setUv3(float, float);
+  public com.mojang.blaze3d.vertex.VertexConsumer setLight(int);
+  private com.mojang.blaze3d.vertex.VertexConsumer uvShort(short, short, int);
+  public com.mojang.blaze3d.vertex.VertexConsumer setNormal(float, float, float);
+  public com.mojang.blaze3d.vertex.VertexConsumer setLineWidth(float);
+  private static byte normalIntValue(float);
+  private static void putVec3f(long, float, float, float);
+  private static void putNormals(long, float, float, float);
+  public void addVertex(float, float, float, int, float, float, int, int, float, float, float);
+  private static java.lang.String lambda$endLastVertex$1(int);
+  private boolean lambda$endLastVertex$0(int);
+  static {};
+}
+#### com.mojang.blaze3d.vertex.ByteBufferBuilder
+Compiled from "ByteBufferBuilder.java"
+public class com.mojang.blaze3d.vertex.ByteBufferBuilder implements java.lang.AutoCloseable {
+  private static final com.mojang.jtracy.MemoryPool MEMORY_POOL;
+  private static final org.slf4j.Logger LOGGER;
+  private static final org.lwjgl.system.MemoryUtil$MemoryAllocator ALLOCATOR;
+  private static final long DEFAULT_MAX_CAPACITY = 4294967295l;
+  private static final int MAX_GROWTH_SIZE = 2097152;
+  private static final int BUFFER_FREED_GENERATION = -1;
+  private long pointer;
+  private long capacity;
+  private final long maxCapacity;
+  private long writeOffset;
+  private long nextResultOffset;
+  private int resultCount;
+  private int generation;
+  public com.mojang.blaze3d.vertex.ByteBufferBuilder(int, long);
+  public com.mojang.blaze3d.vertex.ByteBufferBuilder(int);
+  public static com.mojang.blaze3d.vertex.ByteBufferBuilder exactlySized(int);
+  public long reserve(int);
+  private void ensureCapacity(long);
+  private void resize(long);
+  public com.mojang.blaze3d.vertex.ByteBufferBuilder$Result build();
+  public void clear();
+  public void discard();
+  private boolean isValid(int);
+  private void freeResult();
+  private void discardResults();
+  public void close();
+  private void checkOpen();
+  static {};
+}
+#### com.mojang.blaze3d.vertex.MeshData
+Compiled from "MeshData.java"
+public class com.mojang.blaze3d.vertex.MeshData implements java.lang.AutoCloseable {
+  private final com.mojang.blaze3d.vertex.ByteBufferBuilder$Result vertexBuffer;
+  private com.mojang.blaze3d.vertex.ByteBufferBuilder$Result indexBuffer;
+  private final com.mojang.blaze3d.vertex.MeshData$DrawState drawState;
+  public com.mojang.blaze3d.vertex.MeshData(com.mojang.blaze3d.vertex.ByteBufferBuilder$Result, com.mojang.blaze3d.vertex.MeshData$DrawState);
+  public static void decodeQuadCentroids(java.nio.ByteBuffer, int, com.mojang.blaze3d.vertex.VertexFormat, com.mojang.blaze3d.vertex.CompactVectorArray, int);
+  public static void decodeQuadCentroidsFromPerFaceData(java.nio.ByteBuffer, int, net.minecraft.client.renderer.chunk.ChunkSectionLayer, com.mojang.blaze3d.vertex.CompactVectorArray, int);
+  public java.nio.ByteBuffer vertexBuffer();
+  public java.nio.ByteBuffer indexBuffer();
+  public com.mojang.blaze3d.vertex.ByteBufferBuilder$Result vertexBufferSlice();
+  public com.mojang.blaze3d.vertex.MeshData$DrawState drawState();
+  public com.mojang.blaze3d.vertex.MeshData$SortState sortQuads(com.mojang.blaze3d.vertex.ByteBufferBuilder, com.mojang.blaze3d.vertex.VertexSorting, net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+  public void close();
+}
+#### com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer
+Compiled from "RenderSystem.java"
+public final class com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer implements java.lang.AutoCloseable {
+  private final int vertexStride;
+  private final int indexStride;
+  private final com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer$IndexGenerator generator;
+  private com.mojang.renderpearl.api.buffers.GpuBuffer buffer;
+  private com.mojang.renderpearl.api.pipeline.IndexType type;
+  private int indexCount;
+  private int maxRequestedIndexCount;
+  private com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer(int, int, com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer$IndexGenerator);
+  public void close();
+  public boolean hasStorage(int);
+  public void requestIndexCount(int);
+  public void resizeToRequestedIndexCount();
+  public com.mojang.renderpearl.api.buffers.GpuBuffer getBuffer(int);
+  public com.mojang.renderpearl.api.buffers.GpuBuffer getBuffer();
+  private void ensureStorage(int);
+  private it.unimi.dsi.fastutil.ints.IntConsumer intConsumer(java.nio.ByteBuffer);
+  public com.mojang.renderpearl.api.pipeline.IndexType type();
+  private static void lambda$intConsumer$0(java.nio.ByteBuffer, int);
+  private static java.lang.String lambda$ensureStorage$0();
+}
+#### com.mojang.math.Axis
+Compiled from "Axis.java"
+public interface com.mojang.math.Axis {
+  public static final com.mojang.math.Axis XN;
+  public static final com.mojang.math.Axis XP;
+  public static final com.mojang.math.Axis YN;
+  public static final com.mojang.math.Axis YP;
+  public static final com.mojang.math.Axis ZN;
+  public static final com.mojang.math.Axis ZP;
+  public static com.mojang.math.Axis of(org.joml.Vector3fc);
+  public abstract org.joml.Quaternionf rotation(float);
+  public default org.joml.Quaternionf rotationDegrees(float);
+  public abstract org.joml.Matrix3f rotate(org.joml.Matrix3f, float);
+  public default org.joml.Matrix3f rotateDegrees(org.joml.Matrix3f, float);
+  public abstract org.joml.Matrix4f rotate(org.joml.Matrix4f, float);
+  public default org.joml.Matrix4f rotateDegrees(org.joml.Matrix4f, float);
+  static {};
+}
+#### net.minecraft.world.entity.ExperienceOrb
+Compiled from "ExperienceOrb.java"
+public class net.minecraft.world.entity.ExperienceOrb extends net.minecraft.world.entity.Entity {
+  protected static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Integer> DATA_VALUE;
+  private static final int LIFETIME = 6000;
+  private static final int ENTITY_SCAN_PERIOD = 20;
+  private static final int MAX_FOLLOW_DIST = 8;
+  private static final int ORB_GROUPS_PER_AREA = 40;
+  private static final double ORB_MERGE_DISTANCE = 0.5d;
+  private static final short DEFAULT_HEALTH = 5;
+  private static final short DEFAULT_AGE = 0;
+  private static final short DEFAULT_VALUE = 0;
+  private static final int DEFAULT_COUNT = 1;
+  private int age;
+  private int health;
+  private int count;
+  private net.minecraft.world.entity.player.Player followingPlayer;
+  private final net.minecraft.util.RandomSource synchronizedRandom;
+  public net.minecraft.world.entity.ExperienceOrb(net.minecraft.world.level.Level, double, double, double, int);
+  public net.minecraft.world.entity.ExperienceOrb(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, int);
+  public net.minecraft.world.entity.ExperienceOrb(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.ExperienceOrb>, net.minecraft.world.level.Level);
+  protected void unstuckIfPossible(double);
+  protected net.minecraft.world.entity.Entity$MovementEmission getMovementEmission();
+  protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData$Builder);
+  protected double getDefaultGravity();
+  public void tick();
+  protected float getAirDrag();
+  private void followNearbyPlayer();
+  public net.minecraft.core.BlockPos getBlockPosBelowThatAffectsMyMovement();
+  private void scanForMerges();
+  public static void award(net.minecraft.server.level.ServerLevel, net.minecraft.world.phys.Vec3, int);
+  public static void awardWithDirection(net.minecraft.server.level.ServerLevel, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, int);
+  private static boolean tryMergeToExisting(net.minecraft.server.level.ServerLevel, net.minecraft.world.phys.Vec3, int);
+  private boolean canMerge(net.minecraft.world.entity.ExperienceOrb);
+  private static boolean canMerge(net.minecraft.world.entity.ExperienceOrb, int, int);
+  private void merge(net.minecraft.world.entity.ExperienceOrb);
+  private void setUnderwaterMovement();
+  protected void onEnterFluid(net.minecraft.core.Holder<net.minecraft.world.level.material.Fluid>);
+  public final boolean hurtClient(net.minecraft.world.damagesource.DamageSource);
+  public final boolean hurtServer(net.minecraft.server.level.ServerLevel, net.minecraft.world.damagesource.DamageSource, float);
+  protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput);
+  protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput);
+  public void playerTouch(net.minecraft.world.entity.player.Player);
+  private int repairPlayerItems(net.minecraft.server.level.ServerPlayer, int);
+  public int getValue();
+  private void setValue(int);
+  public int getIcon();
+  public static int getExperienceValue(int);
+  public boolean isAttackable();
+  public net.minecraft.sounds.SoundSource getSoundSource();
+  protected net.minecraft.world.entity.InterpolationHandler createInterpolationHandler();
+  public net.minecraft.world.entity.MoveSimulationType getMoveSimulationType();
+  private static boolean lambda$tryMergeToExisting$0(int, int, net.minecraft.world.entity.ExperienceOrb);
+  private void lambda$unstuckIfPossible$0(net.minecraft.world.phys.Vec3);
+  static {};
+}
+#### net.minecraft.world.level.ServerExplosion
+Compiled from "ServerExplosion.java"
+public class net.minecraft.world.level.ServerExplosion implements net.minecraft.world.level.Explosion {
+  private static final net.minecraft.world.level.ExplosionDamageCalculator EXPLOSION_DAMAGE_CALCULATOR;
+  private static final int MAX_DROPS_PER_COMBINED_STACK = 16;
+  private static final float LARGE_EXPLOSION_RADIUS = 2.0f;
+  private final boolean fire;
+  private final net.minecraft.world.level.Explosion$BlockInteraction blockInteraction;
+  private final net.minecraft.server.level.ServerLevel level;
+  private final net.minecraft.world.phys.Vec3 center;
+  private final net.minecraft.world.entity.Entity source;
+  private final float radius;
+  private final net.minecraft.world.damagesource.DamageSource damageSource;
+  private final net.minecraft.world.level.ExplosionDamageCalculator damageCalculator;
+  public net.minecraft.world.level.ServerExplosion(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.Entity, net.minecraft.world.damagesource.DamageSource, net.minecraft.world.level.ExplosionDamageCalculator, net.minecraft.world.phys.Vec3, float, boolean, net.minecraft.world.level.Explosion$BlockInteraction);
+  private net.minecraft.world.level.ExplosionDamageCalculator makeDamageCalculator(net.minecraft.world.entity.Entity);
+  public static float getSeenPercent(net.minecraft.world.phys.Vec3, net.minecraft.world.entity.Entity);
+  public float radius();
+  public net.minecraft.world.phys.Vec3 center();
+  private java.util.List<net.minecraft.core.BlockPos> calculateExplodedPositions();
+  private void hurtEntities();
+  private void interactWithBlocks(java.util.List<net.minecraft.core.BlockPos>);
+  private void createFire(java.util.List<net.minecraft.core.BlockPos>);
+  public int explode();
+  private static void addOrAppendStack(java.util.List<net.minecraft.world.level.ServerExplosion$StackCollector>, net.minecraft.world.item.ItemStack, net.minecraft.core.BlockPos);
+  private boolean interactsWithBlocks();
+  public net.minecraft.server.level.ServerLevel level();
+  public net.minecraft.world.entity.LivingEntity getIndirectSourceEntity();
+  public net.minecraft.world.entity.Entity getDirectSourceEntity();
+  public net.minecraft.world.damagesource.DamageSource getDamageSource();
+  public net.minecraft.world.level.Explosion$BlockInteraction getBlockInteraction();
+  public boolean canTriggerBlocks();
+  public boolean shouldAffectBlocklikeEntities();
+  public boolean isSmall();
+  private static void lambda$interactWithBlocks$0(java.util.List, net.minecraft.world.item.ItemStack, net.minecraft.core.BlockPos);
+  static {};
+}
+#### net.minecraft.world.level.ExplosionDamageCalculator
+Compiled from "ExplosionDamageCalculator.java"
+public class net.minecraft.world.level.ExplosionDamageCalculator {
+  public net.minecraft.world.level.ExplosionDamageCalculator();
+  public java.util.Optional<java.lang.Float> getBlockExplosionResistance(net.minecraft.world.level.Explosion, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.material.FluidState);
+  public boolean shouldBlockExplode(net.minecraft.world.level.Explosion, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, float);
+  public boolean shouldDamageEntity(net.minecraft.world.level.Explosion, net.minecraft.world.entity.Entity);
+  public float getKnockbackMultiplier(net.minecraft.world.entity.Entity);
+  public float getEntityDamageAmount(net.minecraft.world.level.Explosion, net.minecraft.world.entity.Entity, float);
+}
+#### net.minecraft.core.particles.ParticleLimit
+Compiled from "ParticleLimit.java"
+public class net.minecraft.core.particles.ParticleLimit {
+  public static final net.minecraft.core.particles.ParticleLimit SPORE_BLOSSOM;
+  private final int limit;
+  public net.minecraft.core.particles.ParticleLimit(int);
+  public int limit();
+  static {};
+}
+#### net.minecraft.client.gui.components.toasts.SystemToast
+Compiled from "SystemToast.java"
+public class net.minecraft.client.gui.components.toasts.SystemToast implements net.minecraft.client.gui.components.toasts.Toast {
+  private static final net.minecraft.resources.Identifier BACKGROUND_SPRITE;
+  private static final int MAX_LINE_SIZE = 200;
+  private static final int LINE_SPACING = 12;
+  private static final int MARGIN = 10;
+  private static final int TEXT_X_START = 18;
+  private final net.minecraft.client.gui.components.toasts.SystemToast$SystemToastId id;
+  private java.util.List<net.minecraft.util.FormattedCharSequence> titleLines;
+  private java.util.List<net.minecraft.util.FormattedCharSequence> messageLines;
+  private long lastChanged;
+  private boolean changed;
+  private int width;
+  private boolean forceHide;
+  private net.minecraft.client.gui.components.toasts.Toast$Visibility wantedVisibility;
+  public net.minecraft.client.gui.components.toasts.SystemToast(net.minecraft.client.gui.components.toasts.SystemToast$SystemToastId, net.minecraft.network.chat.Component, net.minecraft.network.chat.Component);
+  private static java.util.List<net.minecraft.util.FormattedCharSequence> nullToEmpty(net.minecraft.network.chat.Component);
+  private static java.util.List<net.minecraft.util.FormattedCharSequence> splitToLength(net.minecraft.network.chat.Component);
+  public int width();
+  public int height();
+  public void forceHide();
+  public net.minecraft.client.gui.components.toasts.Toast$Visibility getWantedVisibility();
+  public void update(net.minecraft.client.gui.components.toasts.ToastManager, long);
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.client.gui.Font, long);
+  private void extractTextLines(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, int, int);
+  public void reset(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component);
+  private void update(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component);
+  public void recalculateWidth();
+  public net.minecraft.client.gui.components.toasts.SystemToast$SystemToastId getToken();
+  public static void add(net.minecraft.client.gui.components.toasts.ToastManager, net.minecraft.client.gui.components.toasts.SystemToast$SystemToastId, net.minecraft.network.chat.Component, net.minecraft.network.chat.Component);
+  public static void addOrUpdate(net.minecraft.client.gui.components.toasts.ToastManager, net.minecraft.client.gui.components.toasts.SystemToast$SystemToastId, net.minecraft.network.chat.Component, net.minecraft.network.chat.Component);
+  public static void forceHide(net.minecraft.client.gui.components.toasts.ToastManager, net.minecraft.client.gui.components.toasts.SystemToast$SystemToastId);
+  public static void onWorldAccessFailure(net.minecraft.client.Minecraft, java.lang.String);
+  public static void onWorldDeleteFailure(net.minecraft.client.Minecraft, java.lang.String);
+  public static void onPackCopyFailure(net.minecraft.client.Minecraft, java.lang.String);
+  public static void onFileDropFailure(net.minecraft.client.Minecraft, int);
+  public static void onLowDiskSpace(net.minecraft.client.Minecraft);
+  public static void onChunkLoadFailure(net.minecraft.client.Minecraft, net.minecraft.world.level.ChunkPos);
+  public static void onChunkSaveFailure(net.minecraft.client.Minecraft, net.minecraft.world.level.ChunkPos);
+  public java.lang.Object getToken();
+  static {};
+}
+#### net.minecraft.world.level.chunk.storage.SectionStorage
+Compiled from "SectionStorage.java"
+public class net.minecraft.world.level.chunk.storage.SectionStorage<R, P> implements java.lang.AutoCloseable {
+  private static final org.slf4j.Logger LOGGER;
+  private static final java.lang.String SECTIONS_TAG = "Sections";
+  private final net.minecraft.world.level.chunk.storage.SimpleRegionStorage simpleRegionStorage;
+  private final it.unimi.dsi.fastutil.longs.Long2ObjectMap<java.util.Optional<R>> storage;
+  private final it.unimi.dsi.fastutil.longs.LongLinkedOpenHashSet dirtyChunks;
+  private final com.mojang.serialization.Codec<P> codec;
+  private final java.util.function.Function<R, P> packer;
+  private final java.util.function.BiFunction<P, java.lang.Runnable, R> unpacker;
+  private final java.util.function.Function<java.lang.Runnable, R> factory;
+  private final net.minecraft.core.HolderGetter$Provider registryAccess;
+  private final net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter errorReporter;
+  protected final net.minecraft.world.level.LevelHeightAccessor levelHeightAccessor;
+  private final it.unimi.dsi.fastutil.longs.LongSet loadedChunks;
+  private final it.unimi.dsi.fastutil.longs.Long2ObjectMap<java.util.concurrent.CompletableFuture<java.util.Optional<net.minecraft.world.level.chunk.storage.SectionStorage$PackedChunk<P>>>> pendingLoads;
+  private final java.lang.Object loadLock;
+  public net.minecraft.world.level.chunk.storage.SectionStorage(net.minecraft.world.level.chunk.storage.SimpleRegionStorage, com.mojang.serialization.Codec<P>, java.util.function.Function<R, P>, java.util.function.BiFunction<P, java.lang.Runnable, R>, java.util.function.Function<java.lang.Runnable, R>, net.minecraft.core.HolderGetter$Provider, net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter, net.minecraft.world.level.LevelHeightAccessor);
+  protected void tick(java.util.function.BooleanSupplier);
+  private void unpackPendingLoads();
+  public void flushAll();
+  public boolean hasWork();
+  protected java.util.Optional<R> get(long);
+  protected java.util.Optional<R> getOrLoad(long);
+  protected boolean outsideStoredRange(long);
+  protected R getOrCreate(long);
+  public java.util.concurrent.CompletableFuture<?> prefetch(int, int);
+  private void unpackChunk(net.minecraft.world.level.ChunkPos);
+  private java.util.concurrent.CompletableFuture<java.util.Optional<net.minecraft.world.level.chunk.storage.SectionStorage$PackedChunk<P>>> tryRead(net.minecraft.world.level.ChunkPos);
+  private void unpackChunk(net.minecraft.world.level.ChunkPos, net.minecraft.world.level.chunk.storage.SectionStorage$PackedChunk<P>);
+  private void writeChunk(net.minecraft.world.level.ChunkPos);
+  private <T> com.mojang.serialization.Dynamic<T> writeChunk(net.minecraft.world.level.ChunkPos, com.mojang.serialization.DynamicOps<T>);
+  private static long getKey(net.minecraft.world.level.ChunkPos, int);
+  protected void onSectionLoad(R, long);
+  protected void setDirty(long);
+  public void flush(net.minecraft.world.level.ChunkPos);
+  public void close() throws java.io.IOException;
+  private static void lambda$writeChunk$1(java.util.Map, com.mojang.serialization.DynamicOps, java.lang.String, java.lang.Object);
+  private java.lang.Void lambda$writeChunk$0(net.minecraft.world.level.ChunkPos, java.lang.Throwable);
+  private void lambda$unpackChunk$3(long, boolean, java.lang.Object);
+  private java.lang.Object lambda$unpackChunk$1(long, java.lang.Object);
+  private void lambda$unpackChunk$2(long);
+  private java.util.Optional lambda$tryRead$2(net.minecraft.world.level.ChunkPos, java.lang.Throwable);
+  private java.util.Optional lambda$tryRead$0(net.minecraft.resources.RegistryOps, java.util.Optional);
+  private net.minecraft.world.level.chunk.storage.SectionStorage$PackedChunk lambda$tryRead$1(net.minecraft.resources.RegistryOps, net.minecraft.nbt.CompoundTag);
+  private java.util.concurrent.CompletableFuture lambda$unpackChunk$0(net.minecraft.world.level.ChunkPos, long);
+  private java.util.concurrent.CompletableFuture lambda$prefetch$0(int, int, long);
+  private void lambda$getOrCreate$0(long);
+  private void lambda$flushAll$0(long);
+  static {};
+}
+#### net.minecraft.world.level.levelgen.structure.BoundingBox
+Compiled from "BoundingBox.java"
+public class net.minecraft.world.level.levelgen.structure.BoundingBox {
+  private static final org.slf4j.Logger LOGGER;
+  public static final com.mojang.serialization.Codec<net.minecraft.world.level.levelgen.structure.BoundingBox> CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<io.netty.buffer.ByteBuf, net.minecraft.world.level.levelgen.structure.BoundingBox> STREAM_CODEC;
+  private int minX;
+  private int minY;
+  private int minZ;
+  private int maxX;
+  private int maxY;
+  private int maxZ;
+  public net.minecraft.world.level.levelgen.structure.BoundingBox(net.minecraft.core.BlockPos);
+  public net.minecraft.world.level.levelgen.structure.BoundingBox(int, int, int, int, int, int);
+  public static net.minecraft.world.level.levelgen.structure.BoundingBox fromCorners(net.minecraft.core.Vec3i, net.minecraft.core.Vec3i);
+  public static net.minecraft.world.level.levelgen.structure.BoundingBox infinite();
+  public static net.minecraft.world.level.levelgen.structure.BoundingBox orientBox(int, int, int, int, int, int, int, int, int, net.minecraft.core.Direction);
+  public java.util.stream.Stream<net.minecraft.world.level.ChunkPos> intersectingChunks();
+  public boolean intersects(net.minecraft.world.level.levelgen.structure.BoundingBox);
+  public boolean intersects(int, int, int, int, int, int);
+  public boolean intersects(int, int, int, int);
+  public static java.util.Optional<net.minecraft.world.level.levelgen.structure.BoundingBox> encapsulatingPositions(java.lang.Iterable<net.minecraft.core.BlockPos>);
+  public static java.util.Optional<net.minecraft.world.level.levelgen.structure.BoundingBox> encapsulatingBoxes(java.lang.Iterable<net.minecraft.world.level.levelgen.structure.BoundingBox>);
+  public net.minecraft.world.level.levelgen.structure.BoundingBox encapsulate(net.minecraft.world.level.levelgen.structure.BoundingBox);
+  public static net.minecraft.world.level.levelgen.structure.BoundingBox encapsulating(net.minecraft.world.level.levelgen.structure.BoundingBox, net.minecraft.world.level.levelgen.structure.BoundingBox);
+  public net.minecraft.world.level.levelgen.structure.BoundingBox encapsulate(net.minecraft.core.BlockPos);
+  public net.minecraft.world.level.levelgen.structure.BoundingBox move(int, int, int);
+  public net.minecraft.world.level.levelgen.structure.BoundingBox move(net.minecraft.core.Vec3i);
+  public net.minecraft.world.level.levelgen.structure.BoundingBox moved(int, int, int);
+  public net.minecraft.world.level.levelgen.structure.BoundingBox inflatedBy(int);
+  public net.minecraft.world.level.levelgen.structure.BoundingBox inflatedBy(int, int, int);
+  public boolean isInside(net.minecraft.core.Vec3i);
+  public boolean isInside(int, int, int);
+  public net.minecraft.core.Vec3i getLength();
+  public int getXSpan();
+  public int getYSpan();
+  public int getZSpan();
+  public net.minecraft.core.BlockPos getCenter();
+  public void forAllCorners(java.util.function.Consumer<net.minecraft.core.BlockPos>);
+  public void forAllTopCorners(java.util.function.Consumer<net.minecraft.core.BlockPos>);
+  public void forAllBottomCorners(java.util.function.Consumer<net.minecraft.core.BlockPos>);
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public int minX();
+  public int minY();
+  public int minZ();
+  public int maxX();
+  public int maxY();
+  public int maxZ();
+  private static net.minecraft.world.level.levelgen.structure.BoundingBox lambda$static$5(net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+  private static net.minecraft.core.BlockPos lambda$static$4(net.minecraft.world.level.levelgen.structure.BoundingBox);
+  private static net.minecraft.core.BlockPos lambda$static$3(net.minecraft.world.level.levelgen.structure.BoundingBox);
+  private static java.util.stream.IntStream lambda$static$2(net.minecraft.world.level.levelgen.structure.BoundingBox);
+  private static com.mojang.serialization.DataResult lambda$static$0(java.util.stream.IntStream);
+  private static net.minecraft.world.level.levelgen.structure.BoundingBox lambda$static$1(int[]);
+  static {};
+}
+#### net.minecraft.server.level.TicketType
+Compiled from "TicketType.java"
+public final class net.minecraft.server.level.TicketType extends java.lang.Record {
+  private final long timeout;
+  private final int flags;
+  public static final long NO_TIMEOUT = 0l;
+  public static final int FLAG_PERSIST = 1;
+  public static final int FLAG_LOADING = 2;
+  public static final int FLAG_SIMULATION = 4;
+  public static final int FLAG_KEEP_DIMENSION_ACTIVE = 8;
+  public static final int FLAG_CAN_EXPIRE_IF_UNLOADED = 16;
+  public static final net.minecraft.server.level.TicketType PLAYER_SPAWN;
+  public static final net.minecraft.server.level.TicketType SPAWN_SEARCH;
+  public static final net.minecraft.server.level.TicketType DRAGON;
+  public static final net.minecraft.server.level.TicketType PLAYER_LOADING;
+  public static final net.minecraft.server.level.TicketType PLAYER_SIMULATION;
+  public static final net.minecraft.server.level.TicketType FORCED;
+  public static final net.minecraft.server.level.TicketType PORTAL;
+  public static final net.minecraft.server.level.TicketType ENDER_PEARL;
+  public static final net.minecraft.server.level.TicketType UNKNOWN;
+  public net.minecraft.server.level.TicketType(long, int);
+  private static net.minecraft.server.level.TicketType register(java.lang.String, long, int);
+  public boolean persist();
+  public boolean doesLoad();
+  public boolean doesSimulate();
+  public boolean shouldKeepDimensionActive();
+  public boolean canExpireIfUnloaded();
+  public boolean hasTimeout();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public long timeout();
+  public int flags();
+  static {};
+}
+#### net.minecraft.world.level.entity.EntityTypeTest
+Compiled from "EntityTypeTest.java"
+public interface net.minecraft.world.level.entity.EntityTypeTest<B, T extends B> {
+  public static <B, T extends B> net.minecraft.world.level.entity.EntityTypeTest<B, T> forClass(java.lang.Class<T>);
+  public static <B, T extends B> net.minecraft.world.level.entity.EntityTypeTest<B, T> forExactClass(java.lang.Class<T>);
+  public abstract T tryCast(B);
+  public abstract java.lang.Class<? extends B> getBaseClass();
+}
+#### net.minecraft.world.level.block.ChestBlock
+Compiled from "ChestBlock.java"
+public class net.minecraft.world.level.block.ChestBlock extends net.minecraft.world.level.block.AbstractChestBlock<net.minecraft.world.level.block.entity.ChestBlockEntity> implements net.minecraft.world.level.block.SimpleWaterloggedBlock {
+  public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING;
+  public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.world.level.block.state.properties.ChestType> TYPE;
+  public static final net.minecraft.world.level.block.state.properties.BooleanProperty WATERLOGGED;
+  public static final int EVENT_SET_OPEN_COUNT = 1;
+  private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE;
+  private static final java.util.Map<net.minecraft.core.Direction, net.minecraft.world.phys.shapes.VoxelShape> HALF_SHAPES;
+  private final net.minecraft.sounds.SoundEvent openSound;
+  private final net.minecraft.sounds.SoundEvent closeSound;
+  private static final net.minecraft.world.level.block.DoubleBlockCombiner$Combiner<net.minecraft.world.level.block.entity.ChestBlockEntity, java.util.Optional<net.minecraft.world.Container>> CHEST_COMBINER;
+  private static final net.minecraft.world.level.block.DoubleBlockCombiner$Combiner<net.minecraft.world.level.block.entity.ChestBlockEntity, java.util.Optional<net.minecraft.world.MenuProvider>> MENU_PROVIDER_COMBINER;
+  public net.minecraft.world.level.block.ChestBlock(java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<? extends net.minecraft.world.level.block.entity.ChestBlockEntity>>, net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent, net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+  public static net.minecraft.world.level.block.DoubleBlockCombiner$BlockType getBlockType(net.minecraft.world.level.block.state.BlockState);
+  protected net.minecraft.world.level.block.state.BlockState updateShape(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.LevelReader, net.minecraft.world.level.ScheduledTickAccess, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource);
+  public boolean chestCanConnectTo(net.minecraft.world.level.block.state.BlockState);
+  protected net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+  public static net.minecraft.core.Direction getConnectedDirection(net.minecraft.world.level.block.state.BlockState);
+  public static net.minecraft.core.BlockPos getConnectedBlockPos(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext);
+  protected net.minecraft.world.level.block.state.properties.ChestType getChestType(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+  protected net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.world.level.block.state.BlockState);
+  private net.minecraft.core.Direction candidatePartnerFacing(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+  protected void affectNeighborsAfterRemoval(net.minecraft.world.level.block.state.BlockState, net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, boolean);
+  protected net.minecraft.world.InteractionResult useWithoutItem(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.phys.BlockHitResult);
+  protected net.minecraft.stats.Stat<net.minecraft.resources.Identifier> getOpenChestStat();
+  public net.minecraft.world.level.block.entity.BlockEntityType<? extends net.minecraft.world.level.block.entity.ChestBlockEntity> blockEntityType();
+  public static net.minecraft.world.Container getContainer(net.minecraft.world.level.block.ChestBlock, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, boolean);
+  public net.minecraft.world.level.block.DoubleBlockCombiner$NeighborCombineResult<? extends net.minecraft.world.level.block.entity.ChestBlockEntity> combine(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, boolean);
+  protected net.minecraft.world.MenuProvider getMenuProvider(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+  public static net.minecraft.world.level.block.DoubleBlockCombiner$Combiner<net.minecraft.world.level.block.entity.ChestBlockEntity, it.unimi.dsi.fastutil.floats.Float2FloatFunction> opennessCombiner(net.minecraft.world.level.block.entity.LidBlockEntity);
+  public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.entity.BlockEntityType<T>);
+  public static boolean isChestBlockedAt(net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos);
+  private static boolean isBlockedChestByBlock(net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos);
+  private static boolean isCatSittingOnChest(net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos);
+  protected boolean hasAnalogOutputSignal(net.minecraft.world.level.block.state.BlockState);
+  protected int getAnalogOutputSignal(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+  protected net.minecraft.world.level.block.state.BlockState rotate(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.Rotation);
+  protected net.minecraft.world.level.block.state.BlockState mirror(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.Mirror);
+  protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>);
+  protected boolean isPathfindable(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.pathfinder.PathComputationType);
+  protected void tick(net.minecraft.world.level.block.state.BlockState, net.minecraft.server.level.ServerLevel, net.minecraft.core.BlockPos, net.minecraft.util.RandomSource);
+  public net.minecraft.sounds.SoundEvent getOpenChestSound();
+  public net.minecraft.sounds.SoundEvent getCloseChestSound();
+  private static boolean lambda$combine$0(net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos);
+  static {};
+}
+#### net.minecraft.world.level.Explosion
+Compiled from "Explosion.java"
+public interface net.minecraft.world.level.Explosion {
+  public static net.minecraft.world.damagesource.DamageSource getDefaultDamageSource(net.minecraft.world.level.Level, net.minecraft.world.entity.Entity);
+  public static net.minecraft.world.entity.LivingEntity getIndirectSourceEntity(net.minecraft.world.entity.Entity);
+  public abstract net.minecraft.server.level.ServerLevel level();
+  public abstract net.minecraft.world.level.Explosion$BlockInteraction getBlockInteraction();
+  public abstract net.minecraft.world.entity.LivingEntity getIndirectSourceEntity();
+  public abstract net.minecraft.world.entity.Entity getDirectSourceEntity();
+  public abstract float radius();
+  public abstract net.minecraft.world.phys.Vec3 center();
+  public abstract boolean canTriggerBlocks();
+  public abstract boolean shouldAffectBlocklikeEntities();
+}
+#### net.minecraft.world.entity.monster.zombie.Zombie
+Compiled from "Zombie.java"
+public class net.minecraft.world.entity.monster.zombie.Zombie extends net.minecraft.world.entity.monster.Monster {
+  private static final net.minecraft.resources.Identifier SPEED_MODIFIER_BABY_ID;
+  private static final net.minecraft.world.entity.ai.attributes.AttributeModifier SPEED_MODIFIER_BABY;
+  private static final net.minecraft.resources.Identifier REINFORCEMENT_CALLER_CHARGE_ID;
+  private static final net.minecraft.world.entity.ai.attributes.AttributeModifier ZOMBIE_REINFORCEMENT_CALLEE_CHARGE;
+  private static final net.minecraft.resources.Identifier LEADER_ZOMBIE_BONUS_ID;
+  private static final net.minecraft.resources.Identifier ZOMBIE_RANDOM_SPAWN_BONUS_ID;
+  private static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Boolean> DATA_BABY_ID;
+  private static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Integer> DATA_SPECIAL_TYPE_ID;
+  private static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Boolean> DATA_DROWNED_CONVERSION_ID;
+  private static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Boolean> DATA_FROSTBITE_CONVERSION_ID;
+  public static final int DROWNING_AFFLICTION_TICKS = 600;
+  public static final int DROWNING_CONVERSION_TICKS = 300;
+  public static final int FREEZING_CONVERSION_TICKS = 300;
+  public static final float ZOMBIE_LEADER_CHANCE = 0.05f;
+  public static final int REINFORCEMENT_ATTEMPTS = 50;
+  public static final int REINFORCEMENT_RANGE_MAX = 40;
+  public static final int REINFORCEMENT_RANGE_MIN = 7;
+  private static final net.minecraft.world.entity.EntityDimensions BABY_DIMENSIONS;
+  private static final float BREAK_DOOR_CHANCE = 0.1f;
+  private static final java.util.function.Predicate<net.minecraft.world.Difficulty> DOOR_BREAKING_PREDICATE;
+  private static final boolean DEFAULT_BABY = false;
+  private static final boolean DEFAULT_CAN_BREAK_DOORS = false;
+  private final net.minecraft.world.entity.ai.goal.BreakDoorGoal breakDoorGoal;
+  private boolean canBreakDoors;
+  private final net.minecraft.world.entity.ConversionTracker<net.minecraft.world.entity.monster.zombie.Zombie> drowningTracker;
+  private final net.minecraft.world.entity.ConversionTracker<net.minecraft.world.entity.monster.zombie.Zombie> freezingTracker;
+  public net.minecraft.world.entity.monster.zombie.Zombie(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.zombie.Zombie>, net.minecraft.world.level.Level);
+  public net.minecraft.world.entity.monster.zombie.Zombie(net.minecraft.world.level.Level);
+  protected void registerGoals();
+  protected void addBehaviourGoals();
+  public static net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder createAttributes();
+  protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData$Builder);
+  public boolean isUnderWaterConverting();
+  public boolean isFreezingConverting();
+  public boolean canBreakDoors();
+  public void setCanBreakDoors(boolean);
+  public boolean isBaby();
+  protected int getBaseExperienceReward(net.minecraft.server.level.ServerLevel);
+  public void setBaby(boolean);
+  public void onSyncedDataUpdated(net.minecraft.network.syncher.EntityDataAccessor<?>);
+  protected boolean convertsInWater();
+  protected boolean convertsWhenFreezing();
+  public void tick();
+  public boolean convertVillagerToZombieVillager(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.npc.villager.Villager);
+  protected boolean isSunSensitive();
+  public boolean hurtServer(net.minecraft.server.level.ServerLevel, net.minecraft.world.damagesource.DamageSource, float);
+  public boolean doHurtTarget(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.Entity);
+  protected net.minecraft.sounds.SoundEvent getAmbientSound();
+  protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource);
+  protected net.minecraft.sounds.SoundEvent getDeathSound();
+  protected net.minecraft.sounds.SoundEvent getStepSound();
+  protected int getConversionSound();
+  protected net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.zombie.Zombie> convertsToWhenDrowning();
+  protected net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.zombie.Zombie> convertsToWhenFreezing();
+  protected int getFreezingConversionSound();
+  protected void playStepSound(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  public net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.monster.zombie.Zombie> getType();
+  protected boolean canSpawnInLiquids();
+  protected void populateDefaultEquipmentSlots(net.minecraft.util.RandomSource, net.minecraft.world.DifficultyInstance);
+  protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput);
+  protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput);
+  public boolean killedEntity(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.damagesource.DamageSource);
+  public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose);
+  public boolean canHoldItem(net.minecraft.world.item.ItemStack);
+  public boolean wantsToPickUp(net.minecraft.server.level.ServerLevel, net.minecraft.world.item.ItemStack);
+  public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor, net.minecraft.world.DifficultyInstance, net.minecraft.world.entity.EntitySpawnReason, net.minecraft.world.entity.SpawnGroupData);
+  protected void onOffspringSpawnedFromEgg(net.minecraft.world.entity.player.Player, net.minecraft.world.entity.Mob);
+  public void setInWaterTime(int);
+  public void setConversionTime(int);
+  public static boolean getSpawnAsBabyOdds(net.minecraft.util.RandomSource);
+  protected void handleAttributes(float, net.minecraft.world.entity.EntitySpawnReason);
+  protected void randomizeReinforcementsChance();
+  static net.minecraft.util.RandomSource access$000(net.minecraft.world.entity.monster.zombie.Zombie);
+  private void lambda$convertVillagerToZombieVillager$0(net.minecraft.world.entity.npc.villager.Villager, net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.monster.zombie.ZombieVillager);
+  private static void lambda$new$3(net.minecraft.world.entity.monster.zombie.Zombie, net.minecraft.server.level.ServerLevel);
+  private boolean lambda$new$2();
+  private static void lambda$new$1(net.minecraft.world.entity.monster.zombie.Zombie, net.minecraft.server.level.ServerLevel);
+  private boolean lambda$new$0();
+  private static boolean lambda$static$0(net.minecraft.world.Difficulty);
+  static {};
+}
+#### net.minecraft.world.entity.SpawnPlacements
+Compiled from "SpawnPlacements.java"
+public class net.minecraft.world.entity.SpawnPlacements {
+  private static final java.util.Map<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.SpawnPlacements$Data> DATA_BY_TYPE;
+  public net.minecraft.world.entity.SpawnPlacements();
+  public static <T extends net.minecraft.world.entity.Mob> void register(net.minecraft.world.entity.EntityType<T>, net.minecraft.world.entity.SpawnPlacementType, net.minecraft.world.level.levelgen.Heightmap$Types, net.minecraft.world.entity.SpawnPlacements$SpawnPredicate<T>);
+  public static net.minecraft.world.entity.SpawnPlacementType getPlacementType(net.minecraft.world.entity.EntityType<?>);
+  public static boolean isSpawnPositionOk(net.minecraft.world.entity.EntityType<?>, net.minecraft.world.level.LevelReader, net.minecraft.core.BlockPos);
+  public static net.minecraft.world.level.levelgen.Heightmap$Types getHeightmapType(net.minecraft.world.entity.EntityType<?>);
+  public static <T extends net.minecraft.world.entity.Entity> boolean checkSpawnRules(net.minecraft.world.entity.EntityType<T>, net.minecraft.world.level.ServerLevelAccessor, net.minecraft.world.entity.EntitySpawnReason, net.minecraft.core.BlockPos, net.minecraft.util.RandomSource);
+  static {};
+}
+#### net.minecraft.world.clock.ClockInstance
+Compiled from "ClockInstance.java"
+public interface net.minecraft.world.clock.ClockInstance {
+  public abstract long totalTicks();
+  public abstract float partialTick();
+  public abstract float rate();
+  public abstract boolean isPaused();
+}
+#### net.minecraft.world.clock.PackedClockStates
+Compiled from "PackedClockStates.java"
+public final class net.minecraft.world.clock.PackedClockStates extends java.lang.Record {
+  private final java.util.Map<net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, net.minecraft.world.clock.ClockState> clocks;
+  public static final net.minecraft.world.clock.PackedClockStates EMPTY;
+  public static final com.mojang.serialization.Codec<net.minecraft.world.clock.PackedClockStates> CODEC;
+  public net.minecraft.world.clock.PackedClockStates(java.util.Map<net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, net.minecraft.world.clock.ClockState>);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.Map<net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, net.minecraft.world.clock.ClockState> clocks();
+  static {};
+}
+#### net.minecraft.world.attribute.EnvironmentAttributeProbe$ValueProbe
+Compiled from "EnvironmentAttributeProbe.java"
+class net.minecraft.world.attribute.EnvironmentAttributeProbe$ValueProbe<Value> {
+  private Value lastValue;
+  private Value newValue;
+  final net.minecraft.world.attribute.EnvironmentAttributeProbe this$0;
+  public net.minecraft.world.attribute.EnvironmentAttributeProbe$ValueProbe(net.minecraft.world.attribute.EnvironmentAttribute<Value>);
+  private Value getValueFromLevel(net.minecraft.world.attribute.EnvironmentAttribute<Value>);
+  public boolean tick();
+  public Value get(net.minecraft.world.attribute.EnvironmentAttribute<Value>, float);
+}
+#### net.minecraft.world.level.biome.BiomeManager
+Compiled from "BiomeManager.java"
+public class net.minecraft.world.level.biome.BiomeManager implements net.minecraft.world.level.biome.BiomeResolver,net.minecraft.world.level.biome.NoiseBiomeResolver {
+  public static final int HALF_QUART = 2;
+  private final net.minecraft.world.level.biome.NoiseBiomeResolver noiseBiomeSource;
+  private final long biomeZoomSeed;
+  public net.minecraft.world.level.biome.BiomeManager(net.minecraft.world.level.biome.NoiseBiomeResolver, long);
+  public static long obfuscateSeed(long);
+  public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getBiome(int, int, int);
+  public net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getNoiseBiome(int, int, int);
+  private static double getFiddledDistance(long, int, int, int, double, double, double);
+  protected static long prepareFiddleSeed(long, int, int, int);
+  protected static long nextFiddleSeed(long, long);
+  protected static double getFiddle(long);
+}
+#### net.minecraft.world.level.biome.BiomeResolver
+Compiled from "BiomeResolver.java"
+public interface net.minecraft.world.level.biome.BiomeResolver {
+  public abstract net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getBiome(int, int, int);
+  public default net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getBiome(net.minecraft.core.BlockPos);
+  public default net.minecraft.world.level.chunk.PalettedContainer<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> fillSection(net.minecraft.world.level.chunk.PalettedContainerRO<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>, int, int, int);
+}
+#### net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator
+Compiled from "NoiseBasedChunkGenerator.java"
+public final class net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator extends net.minecraft.world.level.chunk.ChunkGenerator {
+  public static final com.mojang.serialization.MapCodec<net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator> CODEC;
+  private static final java.text.DecimalFormat DEBUG_DENSITY_FORMAT;
+  private final net.minecraft.core.Holder<net.minecraft.world.level.levelgen.NoiseGeneratorSettings> settings;
+  private final java.util.function.Supplier<net.minecraft.world.level.levelgen.Aquifer$FluidPicker> globalFluidPicker;
+  public net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(net.minecraft.world.level.biome.BiomeSource, net.minecraft.core.Holder<net.minecraft.world.level.levelgen.NoiseGeneratorSettings>);
+  private static net.minecraft.world.level.levelgen.Aquifer$FluidPicker createFluidPicker(net.minecraft.world.level.levelgen.NoiseGeneratorSettings);
+  protected net.minecraft.world.level.biome.NoiseBiomeResolver decorateBiomeResolver(net.minecraft.world.level.levelgen.blending.Blender, net.minecraft.world.level.chunk.ProtoChunk, net.minecraft.world.level.biome.NoiseBiomeResolver);
+  private net.minecraft.world.level.levelgen.NoiseChunk createNoiseChunk(net.minecraft.world.level.levelgen.RandomState, net.minecraft.world.level.levelgen.densityfunction.DensityVolume, net.minecraft.util.context.ContextMap);
+  private static net.minecraft.world.level.levelgen.densityfunction.DensityVolume chunkVolume(net.minecraft.world.level.chunk.ChunkAccess, net.minecraft.world.level.levelgen.NoiseSettings);
+  private static net.minecraft.util.context.ContextMap chunkSamplerFields(net.minecraft.world.level.chunk.ChunkAccess, net.minecraft.world.level.levelgen.blending.Blender, net.minecraft.world.level.StructureManager, net.minecraft.world.level.levelgen.densityfunction.DensityVolume);
+  public net.minecraft.world.level.ChunkPos getOrigin(net.minecraft.world.level.levelgen.RandomState);
+  protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.chunk.ChunkGenerator> codec();
+  public net.minecraft.core.Holder<net.minecraft.world.level.levelgen.NoiseGeneratorSettings> generatorSettings();
+  public boolean stable(net.minecraft.resources.ResourceKey<net.minecraft.world.level.levelgen.NoiseGeneratorSettings>);
+  public void addDebugScreenInfo(java.util.function.BiConsumer<java.lang.String, java.lang.String>, net.minecraft.world.level.levelgen.RandomState, net.minecraft.core.BlockPos, net.minecraft.world.level.levelgen.densityfunction.SamplerContext);
+  public net.minecraft.world.level.levelgen.NoiseColumn getBaseColumn(int, int, net.minecraft.world.level.LevelHeightAccessor, net.minecraft.world.level.levelgen.RandomState);
+  private net.minecraft.world.level.chunk.CarvingMask generateCarvingMask(net.minecraft.world.level.chunk.ChunkAccess, net.minecraft.world.level.levelgen.blending.Blender, net.minecraft.world.level.levelgen.RandomState, net.minecraft.server.level.WorldGenRegion, net.minecraft.world.level.biome.NoiseBiomeResolver, net.minecraft.world.level.LevelHeightAccessor, net.minecraft.world.level.levelgen.VerticalAnchor$Context);
+  private net.minecraft.world.level.biome.BiomeGenerationSettings getBiomeGenerationSettingsForCarver(net.minecraft.world.level.biome.NoiseBiomeResolver, net.minecraft.world.level.ChunkPos);
+  public java.util.concurrent.CompletableFuture<net.minecraft.world.level.chunk.ChunkAccess> buildTerrain(net.minecraft.world.level.chunk.ChunkAccess, net.minecraft.world.level.levelgen.blending.Blender, net.minecraft.world.level.levelgen.RandomState, net.minecraft.world.level.StructureManager, net.minecraft.server.level.WorldGenRegion, java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>);
+  private net.minecraft.world.level.chunk.ChunkAccess buildTerrain(net.minecraft.world.level.chunk.ChunkAccess, net.minecraft.world.level.levelgen.blending.Blender, net.minecraft.world.level.levelgen.RandomState, net.minecraft.world.level.StructureManager, net.minecraft.server.level.WorldGenRegion, java.util.Set<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>>, net.minecraft.world.level.levelgen.NoiseSettings);
+  public int getGenDepth();
+  public int getSeaLevel();
+  public int getMinY();
+  public void spawnOriginalMobs(net.minecraft.server.level.WorldGenRegion);
+  private net.minecraft.world.level.chunk.ChunkAccess lambda$buildTerrain$0(net.minecraft.world.level.chunk.ChunkAccess, net.minecraft.world.level.levelgen.blending.Blender, net.minecraft.world.level.levelgen.RandomState, net.minecraft.world.level.StructureManager, net.minecraft.server.level.WorldGenRegion, java.util.Set, net.minecraft.world.level.levelgen.NoiseSettings);
+  private net.minecraft.world.level.biome.BiomeGenerationSettings lambda$generateCarvingMask$0(net.minecraft.world.level.biome.NoiseBiomeResolver, net.minecraft.world.level.ChunkPos);
+  private static net.minecraft.world.level.levelgen.Aquifer$FluidStatus lambda$createFluidPicker$0(net.minecraft.world.level.levelgen.Aquifer$FluidStatus, int, net.minecraft.world.level.levelgen.Aquifer$FluidStatus, net.minecraft.world.level.levelgen.Aquifer$FluidStatus, int, int, int);
+  private static net.minecraft.world.level.levelgen.Aquifer$FluidPicker lambda$new$0(net.minecraft.core.Holder);
+  private static com.mojang.datafixers.kinds.App lambda$static$0(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+  private static net.minecraft.core.Holder lambda$static$2(net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator);
+  private static net.minecraft.world.level.biome.BiomeSource lambda$static$1(net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator);
+  static {};
+}
+#### net.minecraft.server.packs.resources.ResourceManager
+Compiled from "ResourceManager.java"
+public interface net.minecraft.server.packs.resources.ResourceManager extends net.minecraft.server.packs.resources.ResourceProvider {
+  public abstract java.util.Set<java.lang.String> getNamespaces();
+  public abstract java.util.List<net.minecraft.server.packs.resources.Resource> getResourceStack(net.minecraft.resources.Identifier);
+  public abstract java.util.Map<net.minecraft.resources.Identifier, net.minecraft.server.packs.resources.Resource> listResources(java.lang.String, net.minecraft.server.packs.resources.ResourceManager$Selector);
+  public abstract java.util.Map<net.minecraft.resources.Identifier, java.util.List<net.minecraft.server.packs.resources.Resource>> listResourceStacks(java.lang.String, net.minecraft.server.packs.resources.ResourceManager$Selector);
+  public abstract java.util.stream.Stream<net.minecraft.server.packs.PackResources> listPacks();
+}
+#### net.minecraft.client.particle.ParticleEngine
+Compiled from "ParticleEngine.java"
+public class net.minecraft.client.particle.ParticleEngine {
+  private static final java.util.List<net.minecraft.client.particle.ParticleRenderType> RENDER_ORDER;
+  protected net.minecraft.client.multiplayer.ClientLevel level;
+  private final java.util.Map<net.minecraft.client.particle.ParticleRenderType, net.minecraft.client.particle.ParticleGroup<?>> particles;
+  private final java.util.Queue<net.minecraft.client.particle.TrackingEmitter> trackingEmitters;
+  private final java.util.Queue<net.minecraft.client.particle.Particle> particlesToAdd;
+  private final it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap<net.minecraft.core.particles.ParticleLimit> trackedParticleCounts;
+  private final net.minecraft.client.particle.ParticleResources resourceManager;
+  private final net.minecraft.util.RandomSource random;
+  public net.minecraft.client.particle.ParticleEngine(net.minecraft.client.multiplayer.ClientLevel, net.minecraft.client.particle.ParticleResources);
+  public void createTrackingEmitter(net.minecraft.world.entity.Entity, net.minecraft.core.particles.ParticleOptions);
+  public void createTrackingEmitter(net.minecraft.world.entity.Entity, net.minecraft.core.particles.ParticleOptions, int);
+  public net.minecraft.client.particle.Particle createParticle(net.minecraft.core.particles.ParticleOptions, double, double, double, double, double, double);
+  private <T extends net.minecraft.core.particles.ParticleOptions> net.minecraft.client.particle.Particle makeParticle(T, double, double, double, double, double, double);
+  public void add(net.minecraft.client.particle.Particle);
+  public void tick();
+  private net.minecraft.client.particle.ParticleGroup<?> createParticleGroup(net.minecraft.client.particle.ParticleRenderType);
+  protected void updateCount(net.minecraft.core.particles.ParticleLimit, int);
+  public void extract(net.minecraft.client.renderer.state.level.ParticlesRenderState, net.minecraft.client.renderer.culling.Frustum, net.minecraft.client.Camera, float);
+  public void setLevel(net.minecraft.client.multiplayer.ClientLevel);
+  public java.lang.String countParticles();
+  private boolean hasSpaceInParticleLimit(net.minecraft.core.particles.ParticleLimit);
+  public void clearParticles();
+  public net.minecraft.util.RandomSource getRandom();
+  private void lambda$tick$1(net.minecraft.core.particles.ParticleLimit);
+  private static void lambda$tick$0(net.minecraft.client.particle.ParticleRenderType, net.minecraft.client.particle.ParticleGroup);
+  static {};
+}
+#### net.minecraft.client.renderer.item.ItemModelResolver
+Compiled from "ItemModelResolver.java"
+public class net.minecraft.client.renderer.item.ItemModelResolver {
+  private final net.minecraft.client.resources.model.ModelManager modelManager;
+  public net.minecraft.client.renderer.item.ItemModelResolver(net.minecraft.client.resources.model.ModelManager);
+  private net.minecraft.client.renderer.item.ClientItem$Properties getItemProperties(net.minecraft.resources.Identifier);
+  private net.minecraft.client.renderer.item.ItemModel getItemModel(net.minecraft.resources.Identifier);
+  public void updateForLiving(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, net.minecraft.world.entity.LivingEntity);
+  public void updateForNonLiving(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, net.minecraft.world.entity.Entity);
+  public void updateForTopItem(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, net.minecraft.world.level.Level, net.minecraft.world.entity.ItemOwner, int);
+  public void appendItemLayers(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, net.minecraft.world.level.Level, net.minecraft.world.entity.ItemOwner, int);
+  public boolean shouldPlaySwapAnimation(net.minecraft.world.item.ItemStack);
+  public float swapAnimationScale(net.minecraft.world.item.ItemStack);
+}
+#### net.minecraft.client.renderer.entity.ItemEntityRenderer
+Compiled from "ItemEntityRenderer.java"
+public class net.minecraft.client.renderer.entity.ItemEntityRenderer extends net.minecraft.client.renderer.entity.EntityRenderer<net.minecraft.world.entity.item.ItemEntity, net.minecraft.client.renderer.entity.state.ItemEntityRenderState> {
+  private static final float ITEM_MIN_HOVER_HEIGHT = 0.0625f;
+  private static final float ITEM_BUNDLE_OFFSET_SCALE = 0.15f;
+  private static final float FLAT_ITEM_DEPTH_THRESHOLD = 0.0625f;
+  private final net.minecraft.client.renderer.item.ItemModelResolver itemModelResolver;
+  private final net.minecraft.util.RandomSource random;
+  public net.minecraft.client.renderer.entity.ItemEntityRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider$Context);
+  public net.minecraft.client.renderer.entity.state.ItemEntityRenderState createRenderState();
+  public void extractRenderState(net.minecraft.world.entity.item.ItemEntity, net.minecraft.client.renderer.entity.state.ItemEntityRenderState, float);
+  public void submit(net.minecraft.client.renderer.entity.state.ItemEntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+  public static void submitMultipleFromCount(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.ItemClusterRenderState, net.minecraft.util.RandomSource);
+  public static void submitMultipleFromCount(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.ItemClusterRenderState, net.minecraft.util.RandomSource, net.minecraft.world.phys.AABB);
+  public static void renderMultipleFromCount(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.ItemClusterRenderState, net.minecraft.util.RandomSource);
+  public void extractRenderState(net.minecraft.world.entity.Entity, net.minecraft.client.renderer.entity.state.EntityRenderState, float);
+  public net.minecraft.client.renderer.entity.state.EntityRenderState createRenderState();
+  public void submit(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+}
+#### net.minecraft.client.renderer.block.BlockRenderDispatcher
+Error: class not found: net.minecraft.client.renderer.block.BlockRenderDispatcher
+#### net.minecraft.world.level.GameRules
+Error: class not found: net.minecraft.world.level.GameRules
+#### net.minecraft.world.level.levelgen.structure.structures.BuriedTreasurePieces$BuriedTreasurePiece
+Compiled from "BuriedTreasurePieces.java"
+public class net.minecraft.world.level.levelgen.structure.structures.BuriedTreasurePieces$BuriedTreasurePiece extends net.minecraft.world.level.levelgen.structure.StructurePiece {
+  public net.minecraft.world.level.levelgen.structure.structures.BuriedTreasurePieces$BuriedTreasurePiece(net.minecraft.core.BlockPos);
+  public net.minecraft.world.level.levelgen.structure.structures.BuriedTreasurePieces$BuriedTreasurePiece(net.minecraft.nbt.CompoundTag);
+  protected void addAdditionalSaveData(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext, net.minecraft.nbt.CompoundTag);
+  public void postProcess(net.minecraft.world.level.WorldGenLevel, net.minecraft.world.level.StructureManager, net.minecraft.world.level.chunk.ChunkGenerator, net.minecraft.util.RandomSource, net.minecraft.world.level.levelgen.structure.BoundingBox, net.minecraft.world.level.ChunkPos, net.minecraft.core.BlockPos);
+  private static boolean isLiquid(net.minecraft.world.level.block.state.BlockState);
+}
+#### net.minecraft.world.entity.player.Abilities
+Compiled from "Abilities.java"
+public class net.minecraft.world.entity.player.Abilities {
+  private static final boolean DEFAULT_INVULNERABLE = false;
+  private static final boolean DEFAULY_FLYING = false;
+  private static final boolean DEFAULT_MAY_FLY = false;
+  private static final boolean DEFAULT_INSTABUILD = false;
+  private static final boolean DEFAULT_MAY_BUILD = true;
+  private static final float DEFAULT_FLYING_SPEED = 0.05f;
+  private static final float DEFAULT_WALKING_SPEED = 0.1f;
+  public boolean invulnerable;
+  public boolean flying;
+  public boolean mayfly;
+  public boolean instabuild;
+  public boolean mayBuild;
+  private float flyingSpeed;
+  private float walkingSpeed;
+  public net.minecraft.world.entity.player.Abilities();
+  public float getFlyingSpeed();
+  public void setFlyingSpeed(float);
+  public float getWalkingSpeed();
+  public void setWalkingSpeed(float);
+  public net.minecraft.world.entity.player.Abilities$Packed pack();
+  public void apply(net.minecraft.world.entity.player.Abilities$Packed);
+}
+#### net.minecraft.world.effect.MobEffectInstance
+Compiled from "MobEffectInstance.java"
+public class net.minecraft.world.effect.MobEffectInstance implements java.lang.Comparable<net.minecraft.world.effect.MobEffectInstance> {
+  private static final org.slf4j.Logger LOGGER;
+  public static final int INFINITE_DURATION = -1;
+  public static final int MIN_AMPLIFIER = 0;
+  public static final int MAX_AMPLIFIER = 255;
+  public static final com.mojang.serialization.Codec<net.minecraft.world.effect.MobEffectInstance> CODEC;
+  public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, net.minecraft.world.effect.MobEffectInstance> STREAM_CODEC;
+  private final net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect;
+  private int duration;
+  private int amplifier;
+  private boolean ambient;
+  private boolean visible;
+  private boolean showIcon;
+  private net.minecraft.world.effect.MobEffectInstance hiddenEffect;
+  private final net.minecraft.world.effect.MobEffectInstance$BlendState blendState;
+  public net.minecraft.world.effect.MobEffectInstance(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>);
+  public net.minecraft.world.effect.MobEffectInstance(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, int);
+  public net.minecraft.world.effect.MobEffectInstance(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, int, int);
+  public net.minecraft.world.effect.MobEffectInstance(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, int, int, boolean, boolean);
+  public net.minecraft.world.effect.MobEffectInstance(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, int, int, boolean, boolean, boolean);
+  public net.minecraft.world.effect.MobEffectInstance(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, int, int, boolean, boolean, boolean, net.minecraft.world.effect.MobEffectInstance);
+  public net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffectInstance);
+  private net.minecraft.world.effect.MobEffectInstance(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>, net.minecraft.world.effect.MobEffectInstance$Details);
+  private net.minecraft.world.effect.MobEffectInstance$Details asDetails();
+  public float getBlendFactor(net.minecraft.world.entity.LivingEntity, float);
+  public net.minecraft.core.particles.ParticleOptions getParticleOptions();
+  private void setDetailsFrom(net.minecraft.world.effect.MobEffectInstance);
+  public boolean update(net.minecraft.world.effect.MobEffectInstance);
+  private boolean isShorterDurationThan(net.minecraft.world.effect.MobEffectInstance);
+  public boolean isInfiniteDuration();
+  public boolean endsWithin(int);
+  public net.minecraft.world.effect.MobEffectInstance withScaledDuration(float);
+  public int mapDuration(it.unimi.dsi.fastutil.ints.Int2IntFunction);
+  public net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> getEffect();
+  public int getDuration();
+  public int getAmplifier();
+  public boolean isAmbient();
+  public boolean isVisible();
+  public boolean showIcon();
+  public boolean tickServer(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, java.lang.Runnable);
+  public void tickClient();
+  private boolean hasRemainingDuration();
+  private void tickDownDuration();
+  private boolean downgradeToHiddenEffect();
+  public void onEffectStarted(net.minecraft.world.entity.LivingEntity);
+  public void onMobRemoved(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.Entity$RemovalReason);
+  public void onMobHurt(net.minecraft.server.level.ServerLevel, net.minecraft.world.entity.LivingEntity, net.minecraft.world.damagesource.DamageSource, float);
+  public java.lang.String getDescriptionId();
+  public java.lang.String toString();
+  private java.lang.String describeDuration();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public int compareTo(net.minecraft.world.effect.MobEffectInstance);
+  public void onEffectAdded(net.minecraft.world.entity.LivingEntity);
+  public boolean is(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>);
+  public void copyBlendState(net.minecraft.world.effect.MobEffectInstance);
+  public void skipBlending();
+  public int compareTo(java.lang.Object);
+  private static int lambda$tickDownDuration$0(int);
+  private static int lambda$withScaledDuration$0(float, int);
+  private static net.minecraft.world.effect.MobEffectInstance lambda$new$0(net.minecraft.core.Holder, net.minecraft.world.effect.MobEffectInstance$Details);
+  private static com.mojang.datafixers.kinds.App lambda$static$0(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+  static {};
+}
+#### net.minecraft.world.entity.ai.attributes.DefaultAttributes
+Compiled from "DefaultAttributes.java"
+public class net.minecraft.world.entity.ai.attributes.DefaultAttributes {
+  private static final org.slf4j.Logger LOGGER;
+  private static final java.util.Map<net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.LivingEntity>, net.minecraft.world.entity.ai.attributes.AttributeSupplier> SUPPLIERS;
+  public net.minecraft.world.entity.ai.attributes.DefaultAttributes();
+  public static net.minecraft.world.entity.ai.attributes.AttributeSupplier getSupplier(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.LivingEntity>);
+  public static boolean hasSupplier(net.minecraft.world.entity.EntityType<?>);
+  public static void validate();
+  private static void lambda$validate$2(net.minecraft.resources.Identifier);
+  private static boolean lambda$validate$1(net.minecraft.world.entity.EntityType);
+  private static boolean lambda$validate$0(net.minecraft.world.entity.EntityType);
+  static {};
+}
+#### net.minecraft.world.level.LevelReader
+Compiled from "LevelReader.java"
+public interface net.minecraft.world.level.LevelReader extends net.minecraft.world.level.BlockAndLightGetter,net.minecraft.world.level.CollisionGetter,net.minecraft.world.level.SignalGetter,net.minecraft.world.level.biome.BiomeResolver {
+  public abstract net.minecraft.world.level.chunk.ChunkAccess getChunk(int, int, net.minecraft.world.level.chunk.status.ChunkStatus, boolean);
+  public abstract boolean hasChunk(int, int);
+  public abstract int getHeight(net.minecraft.world.level.levelgen.Heightmap$Types, int, int);
+  public default int getHeight(net.minecraft.world.level.levelgen.Heightmap$Types, net.minecraft.core.BlockPos);
+  public default boolean anyHeightMatches(net.minecraft.world.level.levelgen.Heightmap$Types, int, int, int, int, int, int);
+  public abstract int getSkyDarken();
+  public default java.util.stream.Stream<net.minecraft.world.level.block.state.BlockState> getBlockStatesIfLoaded(net.minecraft.world.phys.AABB);
+  public default net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getBiome(int, int, int);
+  public abstract net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> getUncachedBiome(int, int, int);
+  public abstract boolean isClientSide();
+  public abstract int getSeaLevel();
+  public abstract net.minecraft.world.level.dimension.DimensionType dimensionType();
+  public default int getMinY();
+  public default int getHeight();
+  public default net.minecraft.core.BlockPos getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap$Types, net.minecraft.core.BlockPos);
+  public default boolean isEmptyBlock(net.minecraft.core.BlockPos);
+  public default boolean canSeeSkyFromBelowWater(net.minecraft.core.BlockPos);
+  public default float getPathfindingCostFromLightLevels(net.minecraft.core.BlockPos);
+  public default float getLightLevelDependentMagicValue(net.minecraft.core.BlockPos);
+  public default net.minecraft.world.level.chunk.ChunkAccess getChunk(net.minecraft.core.BlockPos);
+  public default net.minecraft.world.level.chunk.ChunkAccess getChunk(int, int);
+  public default net.minecraft.world.level.chunk.ChunkAccess getChunk(int, int, net.minecraft.world.level.chunk.status.ChunkStatus);
+  public default net.minecraft.world.level.BlockGetter getChunkForCollisions(int, int);
+  public default boolean isWaterAt(net.minecraft.core.BlockPos);
+  public default boolean containsAnyLiquid(net.minecraft.world.phys.AABB);
+  public default int getMaxLocalRawBrightness(net.minecraft.core.BlockPos);
+  public default int getMaxLocalRawBrightness(net.minecraft.core.BlockPos, int);
+  public default int getEffectiveSkyBrightness(net.minecraft.core.BlockPos);
+  public default net.minecraft.world.level.blockscan.BlockMatcher findBlocksIn(net.minecraft.world.phys.AABB);
+  public default net.minecraft.world.level.blockscan.BlockMatcher findBlocksIn(net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+  public default net.minecraft.world.level.blockscan.OrderedBlockMatcher findBlocksIn(java.lang.Iterable<net.minecraft.core.BlockPos>);
+  public default net.minecraft.world.level.blockscan.OrderedBlockMatcher findBlocksInBoxByManhattanDistance(net.minecraft.core.BlockPos, int);
+  public default net.minecraft.world.level.blockscan.OrderedBlockMatcher findBlocksInBoxByManhattanDistance(net.minecraft.core.BlockPos, int, int);
+  public default net.minecraft.world.level.blockscan.OrderedBlockMatcher findBlocksInManhattan(net.minecraft.core.BlockPos, int);
+  public default boolean hasChunkAt(int, int);
+  public default boolean hasChunkAt(net.minecraft.core.BlockPos);
+  public default boolean hasChunksAt(net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+  public default boolean hasChunksAt(int, int, int, int, int, int);
+  public default boolean hasChunksAt(int, int, int, int);
+  public abstract net.minecraft.core.RegistryAccess registryAccess();
+  public abstract net.minecraft.world.flag.FeatureFlagSet enabledFeatures();
+  public default <T> net.minecraft.core.HolderLookup<T> holderLookup(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<? extends T>>);
+  public abstract net.minecraft.world.attribute.EnvironmentAttributeReader environmentAttributes();
+  private static boolean lambda$containsAnyLiquid$0(net.minecraft.world.level.block.state.BlockState);
+}
+#### net.minecraft.world.level.CommonLevelAccessor
+Compiled from "CommonLevelAccessor.java"
+public interface net.minecraft.world.level.CommonLevelAccessor extends net.minecraft.world.level.LevelReader,net.minecraft.world.level.LevelSimulatedRW,net.minecraft.world.level.EntityGetter {
+  public default <T extends net.minecraft.world.level.block.entity.BlockEntity> java.util.Optional<T> getBlockEntity(net.minecraft.core.BlockPos, net.minecraft.world.level.block.entity.BlockEntityType<T>);
+  public default java.util.List<net.minecraft.world.phys.shapes.VoxelShape> getEntityCollisions(net.minecraft.world.entity.Entity, net.minecraft.world.phys.AABB);
+  public default boolean isUnobstructed(net.minecraft.world.entity.Entity, net.minecraft.world.phys.shapes.VoxelShape);
+  public default net.minecraft.core.BlockPos getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap$Types, net.minecraft.core.BlockPos);
+}
+#### net.minecraft.world.level.EntityGetter
+Compiled from "EntityGetter.java"
+public interface net.minecraft.world.level.EntityGetter {
+  public abstract java.util.List<net.minecraft.world.entity.Entity> getEntities(net.minecraft.world.entity.Entity, net.minecraft.world.phys.AABB, java.util.function.Predicate<? super net.minecraft.world.entity.Entity>);
+  public abstract <T extends net.minecraft.world.entity.Entity> java.util.List<T> getEntities(net.minecraft.world.level.entity.EntityTypeTest<net.minecraft.world.entity.Entity, T>, net.minecraft.world.phys.AABB, java.util.function.Predicate<? super T>);
+  public default <T extends net.minecraft.world.entity.Entity> java.util.List<T> getEntitiesOfClass(java.lang.Class<T>, net.minecraft.world.phys.AABB, java.util.function.Predicate<? super T>);
+  public abstract java.util.List<? extends net.minecraft.world.entity.player.Player> players();
+  public default java.util.List<net.minecraft.world.entity.Entity> getEntities(net.minecraft.world.entity.Entity, net.minecraft.world.phys.AABB);
+  public default boolean isUnobstructed(net.minecraft.world.entity.Entity, net.minecraft.world.phys.shapes.VoxelShape);
+  public default <T extends net.minecraft.world.entity.Entity> java.util.List<T> getEntitiesOfClass(java.lang.Class<T>, net.minecraft.world.phys.AABB);
+  public default java.util.List<net.minecraft.world.phys.shapes.VoxelShape> getEntityCollisions(net.minecraft.world.entity.Entity, net.minecraft.world.phys.AABB);
+  public default net.minecraft.world.entity.player.Player getNearestPlayer(double, double, double, double, java.util.function.Predicate<net.minecraft.world.entity.Entity>);
+  public default net.minecraft.world.entity.player.Player getNearestPlayer(net.minecraft.world.entity.Entity, double);
+  public default net.minecraft.world.entity.player.Player getNearestPlayer(double, double, double, double, boolean);
+  public default boolean hasNearbyAlivePlayer(double, double, double, double);
+  public default net.minecraft.world.entity.player.Player getPlayerByUUID(java.util.UUID);
+}
+#### net.minecraft.server.level.ServerEntityGetter
+Compiled from "ServerEntityGetter.java"
+public interface net.minecraft.server.level.ServerEntityGetter extends net.minecraft.world.level.EntityGetter {
+  public abstract net.minecraft.server.level.ServerLevel getLevel();
+  public default net.minecraft.world.entity.player.Player getNearestPlayer(net.minecraft.world.entity.ai.targeting.TargetingConditions, net.minecraft.world.entity.LivingEntity);
+  public default net.minecraft.world.entity.player.Player getNearestPlayer(net.minecraft.world.entity.ai.targeting.TargetingConditions, net.minecraft.world.entity.LivingEntity, double, double, double);
+  public default net.minecraft.world.entity.player.Player getNearestPlayer(net.minecraft.world.entity.ai.targeting.TargetingConditions, double, double, double);
+  public default <T extends net.minecraft.world.entity.LivingEntity> T getNearestEntity(java.lang.Class<? extends T>, net.minecraft.world.entity.ai.targeting.TargetingConditions, net.minecraft.world.entity.LivingEntity, double, double, double, net.minecraft.world.phys.AABB);
+  public default net.minecraft.world.entity.LivingEntity getNearestEntity(net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>>, net.minecraft.world.entity.ai.targeting.TargetingConditions, net.minecraft.world.entity.LivingEntity, double, double, double, net.minecraft.world.phys.AABB);
+  public default <T extends net.minecraft.world.entity.Entity> T getNearestEntity(java.util.List<? extends T>, double, double, double);
+  public default <T extends net.minecraft.world.entity.LivingEntity> T getNearestEntity(java.util.List<? extends T>, net.minecraft.world.entity.ai.targeting.TargetingConditions, net.minecraft.world.entity.LivingEntity, double, double, double);
+  public default java.util.List<net.minecraft.world.entity.player.Player> getNearbyPlayers(net.minecraft.world.entity.ai.targeting.TargetingConditions, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.AABB);
+  public default <T extends net.minecraft.world.entity.LivingEntity> java.util.List<T> getNearbyEntities(java.lang.Class<T>, net.minecraft.world.entity.ai.targeting.TargetingConditions, net.minecraft.world.entity.LivingEntity, net.minecraft.world.phys.AABB);
+  private static boolean lambda$getNearbyEntities$0(net.minecraft.world.entity.LivingEntity);
+  private static boolean lambda$getNearestEntity$1(net.minecraft.tags.TagKey, net.minecraft.world.entity.LivingEntity);
+  private static boolean lambda$getNearestEntity$0(net.minecraft.world.entity.LivingEntity);
+}
+#### net.minecraft.world.entity.Leashable
+Compiled from "Leashable.java"
+public interface net.minecraft.world.entity.Leashable {
+  public static final java.lang.String LEASH_TAG = "leash";
+  public static final double LEASH_TOO_FAR_DIST = 12.0d;
+  public static final double LEASH_ELASTIC_DIST = 6.0d;
+  public static final double MAXIMUM_ALLOWED_LEASHED_DIST = 16.0d;
+  public static final net.minecraft.world.phys.Vec3 AXIS_SPECIFIC_ELASTICITY;
+  public static final float SPRING_DAMPENING = 0.7f;
+  public static final double TORSIONAL_ELASTICITY = 10.0d;
+  public static final double STIFFNESS = 0.11d;
+  public static final java.util.List<net.minecraft.world.phys.Vec3> ENTITY_ATTACHMENT_POINT;
+  public static final java.util.List<net.minecraft.world.phys.Vec3> LEASHER_ATTACHMENT_POINT;
+  public static final java.util.List<net.minecraft.world.phys.Vec3> SHARED_QUAD_ATTACHMENT_POINTS;
+  public abstract net.minecraft.world.entity.Leashable$LeashData getLeashData();
+  public abstract void setLeashData(net.minecraft.world.entity.Leashable$LeashData);
+  public default boolean isLeashed();
+  public default boolean mayBeLeashed();
+  public default boolean canHaveALeashAttachedTo(net.minecraft.world.entity.Entity);
+  public default double leashDistanceTo(net.minecraft.world.entity.Entity);
+  public default boolean canBeLeashed();
+  public default void setDelayedLeashHolderId(int);
+  public default void readLeashData(net.minecraft.world.level.storage.ValueInput);
+  public default void writeLeashData(net.minecraft.world.level.storage.ValueOutput, net.minecraft.world.entity.Leashable$LeashData);
+  private static <E extends net.minecraft.world.entity.Entity & net.minecraft.world.entity.Leashable> void restoreLeashFromSave(E, net.minecraft.world.entity.Leashable$LeashData);
+  public default void dropLeash();
+  public default void removeLeash();
+  public default void onLeashRemoved();
+  private static <E extends net.minecraft.world.entity.Entity & net.minecraft.world.entity.Leashable> void dropLeash(E, boolean, boolean);
+  public static <E extends net.minecraft.world.entity.Entity & net.minecraft.world.entity.Leashable> void tickLeash(net.minecraft.server.level.ServerLevel, E);
+  public default void onElasticLeashPull();
+  public default double leashSnapDistance();
+  public default double leashElasticDistance();
+  public static <E extends net.minecraft.world.entity.Entity & net.minecraft.world.entity.Leashable> float angularFriction(E);
+  public default void whenLeashedTo(net.minecraft.world.entity.Entity);
+  public default void leashTooFarBehaviour();
+  public default void closeRangeLeashBehaviour(net.minecraft.world.entity.Entity);
+  public default boolean checkElasticInteractions(net.minecraft.world.entity.Entity, net.minecraft.world.entity.Leashable$LeashData);
+  private static net.minecraft.world.phys.Vec3 getHolderMovement(net.minecraft.world.entity.Entity);
+  private static <E extends net.minecraft.world.entity.Entity & net.minecraft.world.entity.Leashable> java.util.List<net.minecraft.world.entity.Leashable$Wrench> computeElasticInteraction(E, net.minecraft.world.entity.Entity, java.util.List<net.minecraft.world.phys.Vec3>, java.util.List<net.minecraft.world.phys.Vec3>);
+  private static java.util.Optional<net.minecraft.world.entity.Leashable$Wrench> computeDampenedSpringInteraction(net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3, double, net.minecraft.world.phys.Vec3, net.minecraft.world.phys.Vec3);
+  public default boolean supportQuadLeash();
+  public default net.minecraft.world.phys.Vec3[] getQuadLeashOffsets();
+  public static net.minecraft.world.phys.Vec3[] createQuadLeashOffsets(net.minecraft.world.entity.Entity, double, double, double, double);
+  public default net.minecraft.world.phys.Vec3 getLeashOffset(float);
+  public default net.minecraft.world.phys.Vec3 getLeashOffset();
+  public default void setLeashedTo(net.minecraft.world.entity.Entity, boolean);
+  private static <E extends net.minecraft.world.entity.Entity & net.minecraft.world.entity.Leashable> void setLeashedTo(E, net.minecraft.world.entity.Entity, boolean);
+  public default net.minecraft.world.entity.Entity getLeashHolder();
+  private static <E extends net.minecraft.world.entity.Entity & net.minecraft.world.entity.Leashable> net.minecraft.world.entity.Entity getLeashHolder(E);
+  public static java.util.List<net.minecraft.world.entity.Leashable> leashableLeashedTo(net.minecraft.world.entity.Entity);
+  public static java.util.List<net.minecraft.world.entity.Leashable> leashableInArea(net.minecraft.world.entity.Entity, java.util.function.Predicate<net.minecraft.world.entity.Leashable>);
+  public static java.util.List<net.minecraft.world.entity.Leashable> leashableInArea(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3, java.util.function.Predicate<net.minecraft.world.entity.Leashable>);
+  private static boolean lambda$leashableInArea$0(java.util.function.Predicate, net.minecraft.world.entity.Entity);
+  private static boolean lambda$leashableLeashedTo$0(net.minecraft.world.entity.Entity, net.minecraft.world.entity.Leashable);
+  static {};
+}
+#### net.minecraft.world.item.context.BlockPlaceContext
+Compiled from "BlockPlaceContext.java"
+public class net.minecraft.world.item.context.BlockPlaceContext extends net.minecraft.world.item.context.UseOnContext {
+  private final net.minecraft.core.BlockPos relativePos;
+  protected boolean replaceClicked;
+  public net.minecraft.world.item.context.BlockPlaceContext(net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.BlockHitResult);
+  public net.minecraft.world.item.context.BlockPlaceContext(net.minecraft.world.item.context.UseOnContext);
+  public net.minecraft.world.item.context.BlockPlaceContext(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.BlockHitResult);
+  public static net.minecraft.world.item.context.BlockPlaceContext at(net.minecraft.world.item.context.BlockPlaceContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+  public net.minecraft.core.BlockPos getClickedPos();
+  public boolean canPlace();
+  public boolean replacingClickedOnBlock();
+  public net.minecraft.core.Direction getNearestLookingDirection();
+  public net.minecraft.core.Direction getNearestLookingVerticalDirection();
+  public net.minecraft.core.Direction[] getNearestLookingDirections();
+}
+#### net.minecraft.world.level.block.HorizontalDirectionalBlock
+Compiled from "HorizontalDirectionalBlock.java"
+public abstract class net.minecraft.world.level.block.HorizontalDirectionalBlock extends net.minecraft.world.level.block.Block {
+  public static final net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.core.Direction> FACING;
+  protected net.minecraft.world.level.block.HorizontalDirectionalBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+  protected net.minecraft.world.level.block.state.BlockState rotate(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.Rotation);
+  protected net.minecraft.world.level.block.state.BlockState mirror(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.Mirror);
+  static {};
+}
