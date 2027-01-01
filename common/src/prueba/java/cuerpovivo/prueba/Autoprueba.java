@@ -22,7 +22,6 @@ public final class Autoprueba {
         if (!acepto && m.level == null && m.gui.screen() != null) for (var k : java.util.List.copyOf(m.gui.screen().children())) if (k instanceof net.minecraft.client.gui.components.AbstractButton q && q.getMessage().getString().startsWith("I Know")) { acepto = true; q.onPress(null); return; }
         if (m.player == null || m.level == null || m.getSingleplayerServer() == null) return;
         t++; if (Trepar.estado == Datos.CUELGA) colgo = true; if (m.player.onGround()) alto = Math.max(alto, m.player.getY());
-        if (t >= 196 && t < 232) System.out.println("[Sube] " + t + " e" + Trepar.estado + " y" + m.player.getY() + " z" + m.player.getZ() + " piso " + m.player.onGround() + " v" + m.player.getDeltaMovement() + " w" + Trepar.frenaW);
         switch (t) {
             case 60 -> { for (String s : new String[]{"difficulty normal", "gamemode survival @a", "tp @p 0.5 -60 0.5 0 5", "time set 2500", "fill -2 -60 12 2 -58 16 stone_bricks"}) cmd(m, s); m.options.setCameraType(CameraType.THIRD_PERSON_FRONT); }
             case 100 -> { ok("anima el cuerpo", Dibujo.veces > 0); m.options.keyUp.setDown(true); m.options.keySprint.setDown(true); }
@@ -31,7 +30,8 @@ public final class Autoprueba {
             case 194 -> { ok("se queda colgado y no sube solo", Trepar.estado == Datos.CUELGA && alto < -57.5); m.options.keyJump.setDown(false); }
             case 197 -> m.options.keyJump.setDown(true);
             case 199 -> m.options.keyJump.setDown(false);
-            case 230 -> { ok("arriba se queda en el bloque, z " + m.player.getZ(), m.player.onGround() && m.player.getZ() < 13);  m.options.keyUp.setDown(false); m.options.keySprint.setDown(false); m.options.keyJump.setDown(false); ok("se colgo del borde", colgo); ok("trepo", alto > -57.1); golpe(m); }
+            case 219 -> { ok("arriba camina de una, z " + m.player.getZ(), m.player.onGround() && m.player.getZ() > 12.6); m.options.keyUp.setDown(false); m.options.keySprint.setDown(false); }
+            case 230 -> { ok("arriba se queda en el bloque, z " + m.player.getZ(), m.player.onGround() && m.player.getZ() < 15.8);  m.options.keyUp.setDown(false); m.options.keySprint.setDown(false); m.options.keyJump.setDown(false); ok("se colgo del borde", colgo); ok("trepo", alto > -57.1); golpe(m); }
             case 236 -> ok("sin cubrirse duele " + quito, quito > 5);
             case 270 -> Cliente.cubrirse.setDown(true);
             case 290 -> { ok("se cubre", Cliente.cubierto()); golpe(m); }

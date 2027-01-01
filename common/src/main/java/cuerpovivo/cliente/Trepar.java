@@ -29,18 +29,18 @@ public final class Trepar {
     private static int tics, descanso, enAire, aviso;
     private static double desde;
     private static boolean espacioAntes;
-    /** Recien subido: la tecla que venia apretada no cuenta hasta soltarla, asi se queda parado en el bloque. */
-    public static boolean frenaW, frenaSalto;
+    /** Recien subido: el espacio que venia apretado no hace saltar hasta soltarlo. Caminar se puede enseguida. */
+    public static boolean frenaSalto;
     private Trepar() { }
 
     /** Mientras esta agarrado las teclas de caminar no mueven los pies. */
     public static boolean agarrado() { return estado != Datos.LIBRE; }
-    static void olvidar() { estado = Datos.LIBRE; costado = 0; tics = 0; frenaW = frenaSalto = false; }
+    static void olvidar() { estado = Datos.LIBRE; costado = 0; tics = 0; frenaSalto = false; }
 
     static void tick(Minecraft m) {
         LocalPlayer p = m.player; Options o = m.options;
         boolean teclas = m.gui.screen() == null, espacio = teclas && o.keyJump.isDown(), toca = espacio && !espacioAntes; espacioAntes = espacio;
-        if (!o.keyUp.isDown()) frenaW = false; if (!o.keyJump.isDown()) frenaSalto = false;
+        if (!o.keyJump.isDown()) frenaSalto = false;
         if (descanso > 0) descanso--;
         boolean puede = Config.trepar && p.isAlive() && !p.isSpectator() && !p.isPassenger() && !p.getAbilities().flying && !p.isFallFlying() && !p.isInWater() && !p.isInLava() && !p.isSleeping() && !p.isSwimming() && !Convive.garras(p) && !Convive.sinPeso(p) && !(p.onClimbable() && !agarrado());
         if (!puede) { soltar(0); enAire = 0; return; }
@@ -84,8 +84,9 @@ public final class Trepar {
         double falta = borde - p.getY(); p.resetFallDistance();
         if (tics > 32 || falta > 2.3 || baja && falta > 1) { soltar(10); return; }
         boolean pisa = p.onGround() && falta < .01; // apenas pisa el borde ya no se lo levanta mas
-        if (pisa && apoyado(p, 0) && (apoyado(p, -.3) || !apoyado(p, .3) || p.horizontalCollision)) { // quieto en el bloque
-            p.setDeltaMovement(0, -.05, 0); frenaW = o.keyUp.isDown(); frenaSalto = o.keyJump.isDown(); soltar(5);
+        boolean camina = o.keyUp.isDown() || o.keyDown.isDown() || o.keyLeft.isDown() || o.keyRight.isDown();
+        if (pisa && apoyado(p, 0) && (camina || apoyado(p, -.3) || !apoyado(p, .3) || p.horizontalCollision)) { // sin teclas se queda quieto en el bloque; con W ya sale caminando
+            double v = o.keyUp.isDown() ? .1 : 0; p.setDeltaMovement(pared.getStepX() * v, -.05, pared.getStepZ() * v); frenaSalto = o.keyJump.isDown(); soltar(5);
         } else if (!pisa && falta > -.004) {
             double meta = desde + (borde + .02 - desde) * Giro.suave(Math.min(1, tics / (float) SUBIDA)), sube = Math.clamp(meta - p.getY(), .015, .34), h = falta < .4 ? .12 : .02;
             if (tics >= SUBIDA) sube = Math.min(.2, falta + .02);
