@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "agujero_negro_prueba", "version": "1.0.0", "name": "Prueba de Agujero Negro", "environment": "*", "entrypoints": { "fabric-client-gametest": ["agujero.prueba.Capturas"] } }

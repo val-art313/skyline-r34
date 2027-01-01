@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "agujero_negro:singularita"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "agujero_negro:singularita"
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="agujero_negro"
+version="${version}"
+displayName="Agujero Negro"
+logoFile="assets/agujero_negro/icon.png"
+authors="val_313"
+description='''Un dia la luna tapa al sol y en vez de un eclipse se abre un agujero negro. Al despertar, un cofre cae del cielo con un mapa que lleva a una lluvia de meteoritos.'''
+
+[[mixins]]
+config="agujero_negro.mixins.json"
+
+[[dependencies.agujero_negro]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.agujero_negro]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

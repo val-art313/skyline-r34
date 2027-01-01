@@ -1,0 +1,9 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "agujero_negro:plantilla_singularita",
+ "base": "minecraft:netherite_boots",
+ "addition": "agujero_negro:singularita",
+ "result": {
+  "id": "agujero_negro:botas_horizonte"
+ }
+}

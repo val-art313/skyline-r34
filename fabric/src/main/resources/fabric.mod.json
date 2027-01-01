@@ -1,0 +1,14 @@
+{
+ "schemaVersion": 1,
+ "id": "agujero_negro",
+ "version": "${version}",
+ "name": "Agujero Negro",
+ "description": "Un dia la luna tapa al sol y en vez de un eclipse se abre un agujero negro. Al despertar, un cofre cae del cielo con un mapa que lleva a una lluvia de meteoritos.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/agujero_negro/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["agujero.fabric.AgujeroFabric"], "client": ["agujero.fabric.AgujeroFabricClient"] },
+ "mixins": ["agujero_negro.mixins.json"],
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "agujero.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["BloqueMixin", "UsaMixin", "SerMixin", "VidaMixin", "JugadorMixin", "MuerteMixin", "MundoMixin", "ItemMixin"],
+  "client": ["AmbienteMixin", "CieloMixin", "CamaraMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

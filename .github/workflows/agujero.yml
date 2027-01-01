@@ -1,0 +1,90 @@
+# Compila el mod Agujero Negro y lo prueba dentro del juego. Los .jar y las fotos quedan en la rama "agujero-descargas".
+name: agujero
+on: { push: { branches: [agujero] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: agujero, cancel-in-progress: true }
+jobs:
+  jar:
+    strategy: { fail-fast: false, matrix: { loader: [fabric, neoforge, forge] } }
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - shell: bash
+        run: |
+          set -o pipefail
+          chmod +x gradlew; for i in $(seq 1 12); do timeout 300 ./gradlew -p ${{ matrix.loader }} help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
+          ./gradlew -p ${{ matrix.loader }} build --stacktrace 2>&1 | tee registro-${{ matrix.loader }}.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: jar-${{ matrix.loader }}
+          path: |
+            registro-${{ matrix.loader }}.txt
+            ${{ matrix.loader }}/build/libs/*.jar
+            !${{ matrix.loader }}/build/libs/*-sources.jar
+  # NeoForge y Forge: un servidor crea un mundo plano y despues el juego lo abre y usa el mod
+  otros:
+    strategy: { fail-fast: false, matrix: { loader: [neoforge, forge], con: [solo] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libgl1-mesa-dri xvfb ffmpeg
+      - shell: bash
+        env: { L: "${{ matrix.loader }}" }
+        run: |
+          printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null
+          chmod +x gradlew; for i in $(seq 1 12); do timeout 300 ./gradlew -p $L help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
+          mkdir -p $L/run/mods salida; if [ ${{ matrix.con }} = todos ]; then mkdir -p otros-mods; for b in cuerpo ajedrez alas apagon calabaza clown-rat companera garras parlante portales tabla taladradora; do git clone -q --depth 1 -b $b-descargas https://github.com/${GITHUB_REPOSITORY} /tmp/m/$b; cp /tmp/m/$b/*-$L-*.jar otros-mods/; done; git clone -q --depth 1 -b descargas https://github.com/${GITHUB_REPOSITORY} /tmp/m/autos; cp /tmp/m/autos/*-$L-*.jar otros-mods/ || true; ls otros-mods; cp otros-mods/*.jar $L/run/mods/; fi; echo eula=true > $L/run/eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\nspawn-monsters=false\ndifficulty=peaceful\n' > $L/run/server.properties
+          printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\n' > $L/run/options.txt
+          set +e; timeout 600 ./gradlew -p $L runServer --console=plain > salida/servidor-$L.txt 2>&1 < /dev/null &
+          for i in $(seq 1 280); do grep -q 'Done (' salida/servidor-$L.txt && break; jobs %1 | grep -q Running || break; sleep 2; done; sleep 5; pkill -TERM -f 'nogui'; sleep 8; pkill java; sleep 2
+          # solo en esta copia: la prueba se cuelga del tick del mod
+          sed -i 's/Cliente.tick(Minecraft.getInstance());/& agujero.prueba.Autoprueba.tick(Minecraft.getInstance());/' $L/src/main/java/agujero/$L/*Client.java
+          mkdir -p $L/run/saves; cp -r $L/run/world $L/run/saves/prueba
+          Xvfb :99 -screen 0 1280x720x24 & export DISPLAY=:99; (timeout 600 ./gradlew -p $L -Pprueba runClient --console=plain > salida/juego-$L.txt 2>&1; echo fin >> salida/juego-$L.txt) &
+          for n in FOTO FOTO2 FOTO3; do for i in $(seq 1 280); do grep -qE "$n\$" salida/juego-$L.txt && break; grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; [ $n != FOTO3 ] || sleep 1; ffmpeg -loglevel error -y -f x11grab -video_size 1280x720 -i :99 -frames:v 1 salida/$L-$n.png; done
+          for i in $(seq 1 40); do grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null
+          for f in salida/*; do mv $f salida/${{ matrix.con }}-$(basename $f); done; grep -q 'TERMINO con 0 fallas' salida/${{ matrix.con }}-juego-$L.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: "otros-${{ matrix.loader }}-${{ matrix.con }}", path: salida }
+  fotos:
+    strategy: { fail-fast: false, matrix: { parte: [solo] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 25 }
+      - run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers xvfb ffmpeg
+      - shell: bash
+        run: |
+          set -o pipefail; chmod +x gradlew; mkdir -p fotos; r=0
+          if [ ${{ matrix.parte }} = cuerpo ]; then mkdir -p otros-mods; git clone -q --depth 1 -b cuerpo-descargas https://github.com/${GITHUB_REPOSITORY} /tmp/m; cp /tmp/m/*-fabric-*.jar otros-mods/; fi
+          printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null
+          timeout -k 20 2400 ./gradlew -p fabric capturas --stacktrace > fotos/registro-juego.txt 2>&1 || r=1; pkill java || true; tail -30 fotos/registro-juego.txt
+          find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
+          find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
+          exit $r
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: 'fotos-${{ matrix.parte }}', path: fotos }
+  guardar:
+    needs: [jar, fotos, otros]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { path: todo }
+      - shell: bash
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir salida; find todo -name '*.jar' -exec cp {} salida/ \;; find todo -name 'registro-*.txt' -exec cp {} salida/ \;; mkdir -p salida/otros; cp todo/otros-*/* salida/otros/; for p in solo; do [ -d todo/fotos-$p ] && cp -r todo/fotos-$p salida/$p; done; [ -d todo/juntos ] && cp -r todo/juntos salida/juntos
+          cd salida; git init -q -b s; git add -A; git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Agujero Negro: jars y fotos de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" s:agujero-descargas

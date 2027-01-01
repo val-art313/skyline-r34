@@ -1,0 +1,109 @@
+{
+ "zumbido": {
+  "sounds": [
+   {
+    "name": "agujero_negro:zumbido",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "apertura": {
+  "sounds": [
+   {
+    "name": "agujero_negro:apertura",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.apertura"
+ },
+ "aviso": {
+  "sounds": [
+   {
+    "name": "agujero_negro:aviso",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.aviso"
+ },
+ "pulso": {
+  "sounds": [
+   {
+    "name": "agujero_negro:pulso",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.pulso"
+ },
+ "colapso": {
+  "sounds": [
+   {
+    "name": "agujero_negro:colapso",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.colapso"
+ },
+ "despertar": {
+  "sounds": [
+   {
+    "name": "agujero_negro:despertar",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.despertar"
+ },
+ "meteorito": {
+  "sounds": [
+   {
+    "name": "agujero_negro:meteorito",
+    "attenuation_distance": 70
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.meteorito"
+ },
+ "impacto": {
+  "sounds": [
+   {
+    "name": "agujero_negro:impacto",
+    "attenuation_distance": 48
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.impacto"
+ },
+ "cofre_cae": {
+  "sounds": [
+   {
+    "name": "agujero_negro:cofre_cae",
+    "attenuation_distance": 50
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.cofre_cae"
+ },
+ "cofre_llega": {
+  "sounds": [
+   {
+    "name": "agujero_negro:cofre_llega",
+    "attenuation_distance": 32
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.cofre_llega"
+ },
+ "devorado": {
+  "sounds": [
+   {
+    "name": "agujero_negro:devorado",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.devorado"
+ },
+ "devorado_muere": {
+  "sounds": [
+   {
+    "name": "agujero_negro:devorado_muere",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.devorado_muere"
+ }
+}
