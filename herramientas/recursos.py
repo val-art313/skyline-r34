@@ -231,8 +231,7 @@ def plano(legs):
     # solo la malla oscura de abajo: las placas van en 3D (armadura.py)
     if not legs: caja(0,0,8,8,8,0,8); caja(16,16,8,12,4); caja(40,16,4,12,4,0,9); caja(0,16,4,12,4,7,12,False)
     else: caja(16,16,8,12,4,6,12,False); caja(0,16,4,12,4,0,10)
-    a[...,:3]*=.62; a[1::2,:,:3]*=.8
-    return a
+    return a*0 # vacia: la armadura entera se dibuja con armadura.bin, para que nada tape el disenio
 img('entity/equipment/humanoid/singularita',plano(0)); img('entity/equipment/humanoid_leggings/singularita',plano(1))
 # bebes (zombis chiquitos): el juego pide otra imagen; se usa la misma
 js(A+'equipment/singularita.json',{'layers':{'humanoid':[{'texture':I+'singularita'}],'humanoid_leggings':[{'texture':I+'singularita'}]}})
