@@ -10,9 +10,11 @@ Un día la luna tapa al sol y, en vez de un eclipse, se abre un agujero negro. D
 
 Para probarlo, con los trucos prendidos: `/agujero empezar`, `/agujero abrir`, `/agujero despertar`, `/agujero cofre`, `/agujero cuando`.
 
-El código común está en `common`. - La tecla X prende y apaga las habilidades de la armadura.
+El código común está en `common`.
+
+- La tecla X prende y apaga las habilidades de la armadura.
 - Durante el evento aparecen Devorados, Aulladores, Cuchillas y Tejedoras.
 
-Las texturas y los sonidos se generan con `herramientas/recursos.py` y `herramientas/sonidos.py`.
+Las texturas y los sonidos se generan con `herramientas/recursos.py`, después `herramientas/objetos.py` (objetos, bloques e íconos) y `herramientas/sonidos.py`.
 
 Las formas de Aullador, Cuchillas y Tejedora salen de modelos que aportó val_313 (`air-screamer`, `blade-monster`, `spider-monster`); sus derechos son de sus autores. Se convierten con `herramientas/criaturas.py`.

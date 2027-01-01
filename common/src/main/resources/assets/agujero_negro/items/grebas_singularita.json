@@ -1,6 +1,1 @@
-{
- "model": {
-  "type": "minecraft:model",
-  "model": "agujero_negro:item/grebas_singularita"
- }
-}
+{"model":{"type":"minecraft:model","model":"agujero_negro:item/grebas_singularita"}}

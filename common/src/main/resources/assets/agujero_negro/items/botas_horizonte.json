@@ -1,6 +1,1 @@
-{
- "model": {
-  "type": "minecraft:model",
-  "model": "agujero_negro:item/botas_horizonte"
- }
-}
+{"model":{"type":"minecraft:model","model":"agujero_negro:item/botas_horizonte"}}
