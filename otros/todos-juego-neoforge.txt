@@ -1,0 +1,214 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava
+> Task :generateModMetadata UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :downloadAssets UP-TO-DATE
+> Task :prepareClientRun
+
+> Task :runClient
+2027-01-01T22:33:25.199974601Z main WARN Advanced terminal features are not available in this environment
+[22:33:25] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 75ms
+[22:33:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 13.0.5 (CLIENT in DEV)
+[22:33:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /home/runner/work/skyline-r34/skyline-r34/neoforge/run
+[22:33:25] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 114) in 14ms
+[22:33:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[22:33:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/13.0.5/2653a729f2e6ffb52978a9ba0269f049ec73a2ff/earlydisplay-13.0.5.jar
+[22:33:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/13.0.5/ea0313ce73218e7f6e5027b3b93e04152aeb0daf/loader-13.0.5.jar
+[22:33:25] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[22:33:25] [main/INFO] [EARLYDISPLAY/]: Detected CI environment, disabling ELS
+[22:33:25] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider fmlearlywindow cannot run in the current environment, disabling
+[22:33:25] [ForkJoinPool.commonPool-worker-1/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[22:33:25] [ForkJoinPool.commonPool-worker-1/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates agujero_negro%%/home/runner/work/skyline-r34/skyline-r34/neoforge/build/classes/java/main:agujero_negro%%/home/runner/work/skyline-r34/skyline-r34/neoforge/build/resources/main from env
+[22:33:25] [ForkJoinPool.commonPool-worker-1/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[22:33:25] [ForkJoinPool.commonPool-worker-1/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Agujero Negro 1.2.0 (agujero_negro)
+		Ajedrez de Pelusa 1.2.0 (ajedrez_pelusa)
+		Alas de Angel 1.0.0 (alas_de_angel)
+		Amiga Bufona 1.5.0 (amiga_bufona)
+		Apagon 1.0.0 (apagon)
+		Arenas Vivas 1.3.0 (arenas_vivas)
+		Arsenal Vivo 1.0.0 (arsenal_vivo)
+		Clown Rat Stand 1.0.0 (clown_stand)
+		Cuerpo Vivo 2.2.1 (cuerpo_vivo)
+		Garras Mecanicas 1.0.1 (garras_mecanicas)
+		Minecraft 26.4.1 (minecraft)
+		NeoForge 26.4.1.5-beta (neoforge)
+		Parlante Portatil 1.1.0 (parlante_portatil)
+		Pergamino Constructor 1.0.0 (pergamino_constructor)
+		Portales Arcanos 1.1.0 (portales_arcanos)
+		Skyline R34, Acura NSX y tractor 1.5.2 (skyline_r34)
+		Tabla Cometa 1.0.2 (tabla_cometa)
+		Taladradora 1.3.0 (taladradora)
+[22:33:25] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=FML Env=CLIENT
+[22:33:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[22:33:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-beta/da3d95780c415c2d2ef78568086d9983c105c950/neoforge-26.4.1.5-beta-universal.jar > net.neoforged.neoforge-coremods-26.4.1.5-beta.jar
+[22:33:26] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - agujero_negro (composite(folder(/home/runner/work/skyline-r34/skyline-r34/neoforge/build/classes/java/main), folder(/home/runner/work/skyline-r34/skyline-r34/neoforge/build/resources/main)))
+ - ajedrez_pelusa (jar(mods/ajedrez-de-pelusa-neoforge-26.4.1-1.2.0.jar))
+ - alas_de_angel (jar(mods/alas-de-angel-neoforge-26.4.1-1.0.0.jar))
+ - amiga_bufona (jar(mods/amiga-bufona-neoforge-26.4.1-1.5.0.jar))
+ - apagon (jar(mods/apagon-neoforge-26.4.1-1.0.0.jar))
+ - arenas_vivas (jar(mods/arenas-vivas-neoforge-26.4.1-1.3.0.jar))
+ - arsenal_vivo (jar(mods/arsenal-vivo-neoforge-26.4.1-1.0.0.jar))
+ - clown_stand (jar(mods/clown-rat-stand-neoforge-26.4.1-1.0.0.jar))
+ - cuerpo_vivo (jar(mods/cuerpo-vivo-neoforge-26.4.1-2.2.1.jar))
+ - garras_mecanicas (jar(mods/garras-mecanicas-neoforge-26.4.1-1.0.1.jar))
+ - minecraft (composite(filtered(jar(/home/runner/work/skyline-r34/skyline-r34/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.5-beta.jar)), filtered(jar(/home/runner/work/skyline-r34/skyline-r34/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.5-beta.jar))))
+ - mixinextras.neoforge (jar(/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-beta/da3d95780c415c2d2ef78568086d9983c105c950/neoforge-26.4.1.5-beta-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (composite(filtered(jar(/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-beta/da3d95780c415c2d2ef78568086d9983c105c950/neoforge-26.4.1.5-beta-universal.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - parlante_portatil (jar(mods/parlante-portatil-neoforge-26.4.1-1.1.0.jar))
+ - pergamino_constructor (jar(mods/pergamino-constructor-neoforge-26.4.1-1.0.0.jar))
+ - portales_arcanos (jar(mods/portales-arcanos-neoforge-26.4.1-1.1.0.jar))
+ - skyline_r34 (jar(mods/skyline-r34-neoforge-26.4.1-1.5.2.jar))
+ - tabla_cometa (jar(mods/tabla-cometa-neoforge-26.4.1-1.0.2.jar))
+ - taladradora (jar(mods/taladradora-neoforge-26.4.1-1.3.0.jar))
+[22:33:26] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 48ms
+[22:33:27] [Datafixer Bootstrap #0/INFO] [mojang/DataFixerBuilder]: 316 Datafixer optimizations took 348 milliseconds
+[22:33:28] [pool-6-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498, @e[type=creeper]]
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [time, set, time] and [time, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [time, set, timemarker] and [time, set, time] with inputs: [012]
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [time, of, clock, set, time] and [time, of, clock, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[22:33:31] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [time, of, clock, set, timemarker] and [time, of, clock, set, time] with inputs: [012]
+[22:33:31] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.4.1.5-beta, for MC 26.4.1
+[22:33:32] [Render thread/INFO] [mojang/MinecraftServicesDiscoveryService]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[22:33:32] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[22:33:32] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.4.3+4
+[22:33:32] [Render thread/INFO] [mojang/SdlDebug]: SDL [SYSTEM]: App name: Minecraft
+[22:33:32] [Render thread/INFO] [mojang/SdlDebug]: SDL [SYSTEM]: App version: 26.4.1
+[22:33:32] [Render thread/INFO] [mojang/SdlDebug]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[22:33:32] [Render thread/INFO] [mojang/SdlDebug]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[22:33:37] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [EXT MultiDraw]
+[22:33:37] [Render thread/INFO] [mojang/VulkanBackend]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[22:33:37] [Render thread/INFO] [mojang/VulkanBackend]: Optional FeatureSet [DXGI Surface] not supported
+[22:33:37] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [Wireframe]
+[22:33:37] [Render thread/INFO] [mojang/VulkanBackend]: Enabling optional FeatureSet [Calibrated Timestamps]
+[22:33:37] [Render thread/INFO] [mojang/VulkanBackend]: Optional FeatureSet [AMD Buffer Marker] not supported
+[22:33:38] [Render thread/INFO] [minecraft/Minecraft]: Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
+[22:33:38] [Render thread/INFO] [minecraft/Minecraft]: Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
+[22:33:38] [Render thread/INFO] [minecraft/Minecraft]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I)
+[22:33:38] [Render thread/INFO] [mojang/Window]: Created window using SDL video driver: x11
+[22:33:39] [Render thread/WARN] [mixin/]: @Redirect conflict. Skipping arenas_vivas.mixins.json:VermeMixin from mod arenas_vivas->@Redirect::arena$verme(Lnet/minecraft/client/Camera;)Lnet/minecraft/world/entity/Entity; with priority 1000, already redirected by clown_stand.mixins.json:VermeMixin from mod clown_stand->@Redirect::clown$verme(Lnet/minecraft/client/Camera;)Lnet/minecraft/world/entity/Entity; with priority 1000
+[22:33:39] [modloading-worker-3/INFO] [ne.ne.ne.co.VersionChecker/]: No mods enabled for version check
+[22:33:39] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, vanilla, mod_resources, mod/amiga_bufona, mod/tabla_cometa, mod/pergamino_constructor, mod/ajedrez_pelusa, mod/taladradora, mod/parlante_portatil, mod/arsenal_vivo, mod/apagon, mod/skyline_r34, mod/clown_stand, mod/portales_arcanos, mod/cuerpo_vivo, mod/arenas_vivas, mod/garras_mecanicas, mod/agujero_negro, mod/alas_de_angel, mod/neoforge
+[22:33:39] [resourceLoad/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-17.0.01.hex, loading
+[22:33:39] [resourceLoad/INFO] [minecraft/UnihexProvider]: Found unifont_pua-17.0.01.hex, loading
+[22:33:40] [resourceLoad/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-17.0.01.hex, loading
+[ALSOFT] (EE) Could not query RTKit: No such file or directory (2)
+[22:33:41] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device No Output
+[22:33:41] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x0 minecraft:textures/atlas/items.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[22:33:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[22:33:41] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[22:33:43] [Worker-Main-3/INFO] [minecraft/AdvancementTree]: Loaded 1956 advancements
+[22:33:43] [Render thread/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[22:33:44] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 26.4.1
+[22:33:44] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[22:33:44] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[22:33:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:33:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/apagon:cuarto
+[22:33:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[22:33:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[22:33:44] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[22:33:45] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 48 chunks for player spawn...
+[22:33:45] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[22:33:45] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[22:33:45] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 29%
+[22:33:46] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 1805 ms
+[22:33:46] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:88a7f3c2] logged in with entity id 1 at (-1.5, -60.0, 5.5)
+[22:33:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev joined the game
+[22:33:46] [Render thread/WARN] [minecraft/ClientPacketListener]: Ignoring chat session from Dev due to missing Services public key
+[22:33:46] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[22:33:46] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 8, from 10
+[22:33:46] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[22:33:46] [Render thread/WARN] [minecraft/ShaderManager]: Requested post effect does not exist: minecraft:end_of_frame
+[22:33:46] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[22:33:47] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[22:33:47] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[22:33:47] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[22:33:47] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[22:33:48] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[22:33:48] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[22:33:48] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[22:33:48] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[22:33:48] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[22:33:48] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[22:33:49] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[22:33:49] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[22:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The difficulty has been set to Normal
+[22:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to 2500 tick(s)
+[22:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -60, 4
+[22:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -60, 3
+[22:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set spawn point to 0, -60, 4 [0.0, 0.0] in Overworld for Dev
+[22:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[22:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has made the advancement [Diamonds!]
+[22:33:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Gave 4 [Diamond] to Dev
+[22:33:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Diamonds!]
+[22:33:49] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 25 advancements
+[22:33:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The moon starts moving toward the sun
+[Agujero] BIEN  esta soniando
+[Agujero] BIEN  se dibujan los monstruos
+[Agujero] BIEN  se dibuja
+[Agujero] BIEN  el cielo cambia
+[Agujero] FOTO
+[22:33:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Removed 4 item(s) from player Dev
+[22:33:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -60, 4
+[22:33:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Dev
+[Agujero] BIEN  se despierta
+[Agujero] BIEN  recupera los diamantes: 4
+[Agujero] BIEN  sigue vivo
+[Agujero] FOTO2
+[22:34:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] It was a dream... but something is falling from the sky.
+[Agujero] BIEN  llego el cofre con el mapa
+[22:34:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[22:34:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Singularite Chestplate]
+[Agujero] BIEN  la tecla apaga
+[22:34:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Singularite Helmet]
+[22:34:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Singularite Leggings]
+[22:34:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Horizon Boots]
+[Agujero] BIEN  la tecla prende y se dibuja
+[Agujero] FOTO3
+[22:34:20] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Player Dev standing on air - force-sending blocks below
+[Agujero] TERMINO con 0 fallas
+[22:34:21] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[22:34:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:34:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:34:21] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[22:34:21] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev left the game
+[22:34:21] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[22:34:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:34:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:34:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/apagon:cuarto
+[22:34:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[22:34:22] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[22:34:22] [Render thread/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 3718f26a
+[22:34:22] [Render thread/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+
+BUILD SUCCESSFUL in 1m 4s
+7 actionable tasks: 3 executed, 4 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
+fin
