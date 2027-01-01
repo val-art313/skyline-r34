@@ -1,9 +1,0 @@
-{
- "type": "minecraft:smithing_transform",
- "template": "agujero_negro:plantilla_singularita",
- "base": "minecraft:netherite_sword",
- "addition": "agujero_negro:singularita",
- "result": {
-  "id": "agujero_negro:espada_singularita"
- }
-}

@@ -1,9 +1,0 @@
-{
- "type": "minecraft:smithing_transform",
- "template": "agujero_negro:plantilla_singularita",
- "base": "minecraft:netherite_pickaxe",
- "addition": "agujero_negro:singularita",
- "result": {
-  "id": "agujero_negro:pico_singularita"
- }
-}

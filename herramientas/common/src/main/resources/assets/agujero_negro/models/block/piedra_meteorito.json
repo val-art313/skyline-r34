@@ -1,6 +1,0 @@
-{
- "parent": "minecraft:block/cube_all",
- "textures": {
-  "all": "agujero_negro:block/piedra_meteorito"
- }
-}
