@@ -203,7 +203,7 @@ for _ in range(26):
     x,y,a=r.random()*n,r.random()*n,r.random()*6.28
     for _ in range(int(r.integers(8,26))): g[int(y)%n,int(x)%n]=1; a+=r.normal(0,.55); x+=np.cos(a); y+=np.sin(a)*1.1
 b=np.array(Image.fromarray((r.random((n,n))*255).astype('uint8')).filter(ImageFilter.BoxBlur(1)),float)/255; b=(b-b.min())/(b.max()-b.min()); piel=np.dstack([9+17*b,7+13*b,11+17*b,np.full((n,n),255.)]); hal=np.maximum.reduce([np.roll(g,s,(0,1)) for s in((0,1),(1,0),(0,-1),(-1,0))])*(1-g); piel[hal>0,:3]+=[34,8,3]; piel[g>0,:3]=[150,48,14]; img('entity/devorado',piel)
-def negro(rgb): return np.dstack([rgb,np.full(rgb.shape[:2],255.)])
+def negro(rgb): a=np.clip(rgb.max(2),0,255); return np.dstack([rgb*255/np.maximum(a,1)[...,None],a]) # la luz va en la transparencia
 img('entity/devorado_brillo',negro(g[...,None]*np.array([235,92,22.])*(.55+.45*b[...,None])+hal[...,None]*np.array([46,9,2.])))
 yy,xx=(np.mgrid[:32,:32]-15.5)/15.5; d=np.hypot(xx,yy); an=np.exp(-((d-.55)*7)**2); img('entity/pecho',negro(np.dstack([255*an,(150*an+70*an**4),60*an**2])))
 yy,xx=(np.mgrid[:64,:64]-31.5)/31.5; d=np.clip(1-np.hypot(xx,yy),0,1); img('entity/brillo',negro(np.repeat((255*d**2.2)[...,None],3,2)))

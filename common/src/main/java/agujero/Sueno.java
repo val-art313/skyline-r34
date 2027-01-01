@@ -45,7 +45,7 @@ public final class Sueno {
         if (e.proximo < 0) { e.proximo = dia + 2 + n.getRandom().nextInt(5); e.setDirty(); } else if (e.proximo - dia > CADA + MAS + 2) { e.proximo = elegir(dia, n.getRandom()); e.setDirty(); } // el mundo volvio atras en el tiempo
         if (e.sueno()) soniar(s, n, e); else if (e.levanta >= 0) levantar(n, e); else {
             if (e.premios >= 0) { if (--e.premios < 0) Premios.repartir(n, e); e.setDirty(); }
-            if (!e.duermen.isEmpty()) for (ServerPlayer p : List.copyOf(s.getPlayerList().getPlayers())) if (e.duermen.containsKey(p.getUUID())) { despertar(n, e, p); e.levanta = 70; } // se habia ido en la mitad
+            if (!e.duermen.isEmpty()) for (ServerPlayer p : List.copyOf(s.getPlayerList().getPlayers())) if (e.duermen.containsKey(p.getUUID())) { despertar(n, e, p); e.levanta = 50; } // se habia ido en la mitad
             if (e.premios < 0 && e.levanta < 0 && dia >= e.proximo && h >= 1500 && h <= 3500 && n.players().stream().anyMatch(p -> p.isAlive() && !p.isSpectator())) empezar(s);
         }
         Premios.tick(n, e);
@@ -92,7 +92,7 @@ public final class Sueno {
 
     // ---- despertar
     private static void despertarTodos(ServerLevel n, Estado e) {
-        e.hora = -1; e.levanta = 70; e.proximo = elegir(e.dia, n.getRandom()); pesar(n); Diario.volver(n, e); Diario.cerrar(); reloj(n, e.dia > 0 ? e.dia * 24000 - 1000 : 23000); e.centro = null;
+        e.hora = -1; e.levanta = 50; e.proximo = elegir(e.dia, n.getRandom()); pesar(n); Diario.volver(n, e); Diario.cerrar(); reloj(n, e.dia > 0 ? e.dia * 24000 - 1000 : 23000); e.centro = null;
         for (ServerPlayer p : List.copyOf(n.getServer().getPlayerList().getPlayers())) { if (!e.duermen.containsKey(p.getUUID())) continue; despertar(n, e, p); if (e.centro == null) e.centro = p.blockPosition(); } if (e.centro == null) e.centro = n.getRespawnData().pos(); e.setDirty();
     }
     private static void despertar(ServerLevel n, Estado e, ServerPlayer p) {
