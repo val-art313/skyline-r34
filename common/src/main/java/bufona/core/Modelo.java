@@ -26,7 +26,7 @@ public final class Modelo {
             57.2F, -1.3F, 61.5F, 0, 74, 0, 87, 1.65F, 17.6F, 19, 53.9F, 0, 27.2F, 1.1F, 8.8F, 1.1F, 4, 7, 93.6F, 1.7F, 97, 16.8F, 18.6F),
         new Modelo("tech", 1.94F, 1.94F / 126.1F, 55.5F, 9.5F, 25, 35.1F, 70, -88, 128, 32, 1, false, true,
             57, -.2F, 61, -.2F, 73.7F, -.5F, 86.3F, -2, 17, 14.8F, 55.5F, .1F, 30.5F, 0, 7, -1.5F, 11, 4.5F, 91, -1, 95.2F, 10.8F, 8.3F),
-        new Modelo("chunli", 1.73F, 1.73F / 126.1F, 67, 10.5F, 30, 41.6F, 72, -88, 128, 32, 1, false, true,
+        new Modelo("chunli", 3, GRANDE, 67, 10.5F, 30, 41.6F, 72, -88, 128, 32, 1, false, false,
             69.2F, 1.5F, 72.8F, 1.5F, 83.7F, .5F, 97.6F, -2.2F, 18, 16.2F, 67, 2.3F, 37, 2.3F, 3.2F, 2.3F, 13, 6, 104.1F, -.7F, 107.4F, 7.2F, 9)};
     /** Donde esta la boca con la cabeza derecha: alto y fondo. */ public float[] boca() { return new float[]{patas[20], patas[21]}; }
     /** Usa las animaciones que trae en su archivo. */ public boolean propia() { return id.equals("alex"); }

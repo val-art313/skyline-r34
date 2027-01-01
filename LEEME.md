@@ -14,7 +14,7 @@ Mod para Fabric, NeoForge y Forge: una amiga que te acompaña a todos lados, te 
 - **Alex:** usa las animaciones de su propio modelo: su caminata y, cuando esta quieta, cada tanto se inclina curiosa con las manos atras.
 - **Hitbox:** ocupa lo que se ve (se ve con F3 + B) y la podes empujar caminando contra ella. Si le pedis que espere (clic derecho), la empujas a donde quieras y se queda ahi. Sentada en la cama no se mueve.
 - Las tres teclas se cambian en Opciones > Controles.
-- Nicole mide 2,5 bloques; las demas, 3 (la primera Pomni, Alex y Chica Tech, 1,9; Chun-Li, 1,73). Se agacha para pasar por puertas y pasillos de 2.
+- Nicole mide 2,5 bloques; las demas, 3 (la primera Pomni, Alex y Chica Tech, 1,9). Se agacha para pasar por puertas y pasillos de 2.
 - Te defiende y no puede morir. Va con vos al Nether y al End mientras lleves el cascabel prendido (brilla).
 
 Modelos de los personajes que piden credito:

@@ -34,7 +34,7 @@ public final class Animo {
 
     public static Pose pose(Datos d) {
         Pose p = new Pose(); parada(p, d); if (d.m.propia()) propia(p, d); amortigua(p, d); if (d.agacha > 0) agachada(p, d); float be = besa(d); float ga = suave(d.gatea) * (1 - suave(d.sentada)) * (1 - be); if (ga > 0) { p.hacia(gata(d), ga); p.y += ga * (1 - ga) * 14; } if (d.sentada > 0) { Pose s = new Pose(); sentada(s, d); p.hacia(s, suave(d.sentada)); float arco = d.sentada * (1 - d.sentada) * 4; p.y += arco * 5; }
-        golpe(p, d, ga); saludo(p, d, ga); if (be > 0) { if (d.vuela) besoVolador(p, d); else p.hacia(beso(d, p), inclina(d)); } cabeza(p, d, ga, d.vuela ? 0 : inclina(d)); cuelga(p, d); return p;
+        golpe(p, d, ga); saludo(p, d, ga); if (be > 0) { if (d.vuela) besoVolador(p, d); else { Pose b = beso(d, p); float i = inclina(d); p.hacia(b, i); p.y += Math.max(0, -b.y) * i * (1 - i); /* a mitad de camino las piernas quedan mas largas: que no se hundan los pies */ } } cabeza(p, d, ga, d.vuela ? 0 : inclina(d)); cuelga(p, d); return p;
     }
 
     // ---- las que Alex trae en su archivo
