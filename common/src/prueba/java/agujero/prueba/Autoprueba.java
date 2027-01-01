@@ -22,9 +22,9 @@ public final class Autoprueba {
         switch (t) {
             case 60 -> { for (String s : new String[]{"gamemode survival @a", "difficulty normal", "time set 2500", "setblock 0 -60 4 white_bed[part=head,facing=south]", "setblock 0 -60 3 white_bed[part=foot,facing=south]", "spawnpoint @p 0 -60 4", "tp @p 0.5 -60 0.5 -90 -40", "give @p diamond 4"}) cmd(m, s); }
             case 90 -> { cmd(m, "agujero empezar"); en(m, v -> Sueno.saltar(v, Fases.ABRE + 300)); } case 150 -> { medir(m); m.player.setYRot(-90); m.player.setXRot(-35); } case 156 -> { ok("esta soniando", suenia); ok("se dibuja", Cielo.agujeros > 0 && !Cielo.roto()); ok("el cielo cambia", Cliente.ahora(1) > 0); System.out.println("[Agujero] FOTO"); }
-            case 190 -> { cmd(m, "clear @p"); cmd(m, "setblock 0 -60 4 air"); } case 200 -> cmd(m, "kill @p"); case 215 -> medir(m); case 218 -> { ok("se despierta", !suenia && duerme); ok("recupera los diamantes: " + diamantes, diamantes == 4); ok("sigue vivo", m.player.isAlive()); } case 300 -> System.out.println("[Agujero] FOTO2");
+            case 190 -> { cmd(m, "clear @p"); cmd(m, "setblock 0 -60 4 air"); } case 200 -> cmd(m, "kill @p"); case 215 -> medir(m); case 219 -> { ok("se despierta", !suenia && duerme); ok("recupera los diamantes: " + diamantes, diamantes == 4); ok("sigue vivo", m.player.isAlive()); } case 300 -> System.out.println("[Agujero] FOTO2");
             case 580 -> medir(m); case 590 -> { ok("llego el cofre con el mapa", cofre); cmd(m, "tp @p 0.5 -60 -6.5 0 5"); cmd(m, "item replace entity @p armor.chest with agujero_negro:pechera_singularita"); } case 620 -> System.out.println("[Agujero] FOTO3");
-            case 660 -> { System.out.println("[Agujero] TERMINO con " + mal + " fallas"); m.stop(); } default -> { }
+            case 700 -> { System.out.println("[Agujero] TERMINO con " + mal + " fallas"); m.stop(); } default -> { }
         }
     }
 }

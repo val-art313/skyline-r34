@@ -27,7 +27,7 @@ public final class Escombro extends FallingBlockEntity {
     public static int cuantos() { VUELAN.removeIf(e -> e.isRemoved() || e.level() != Minecraft.getInstance().level); return VUELAN.size(); }
     static void tick(Minecraft m, float f) {
         RandomSource r = m.level.getRandom(); if (r.nextFloat() < .35F * f && cuantos() < 46) soltar(m); Vec3 p = m.player.position();
-        for (int i = 0; i < 3; i++) { double x = p.x + (r.nextDouble() - .5) * 44, z = p.z + (r.nextDouble() - .5) * 44; int y = m.level.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(x), (int) Math.floor(z)); if (Math.abs(y - p.y) < 24) m.level.addParticle(POLVO, x, y + r.nextDouble() * 5, z, (r.nextDouble() - .5) * .1, .25 + r.nextDouble() * .5, (r.nextDouble() - .5) * .1); }
+        for (int i = 0; i < 3; i++) { double x = p.x + (r.nextDouble() - .5) * 44, z = p.z + (r.nextDouble() - .5) * 44; int y = m.level.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(x), (int) Math.floor(z)); if (Math.abs(y - p.y) < 24 && Math.hypot(x - p.x, z - p.z) > 5) m.level.addParticle(POLVO, x, y + r.nextDouble() * 5, z, (r.nextDouble() - .5) * .1, .25 + r.nextDouble() * .5, (r.nextDouble() - .5) * .1); }
     }
     static void rafaga(Minecraft m, int n) { if (Cliente.ahora(1) >= Fases.ABRE) for (int i = 0; i < n && cuantos() < 80; i++) soltar(m); }
     private static void soltar(Minecraft m) {

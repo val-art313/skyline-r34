@@ -23,7 +23,7 @@ public final class Cliente {
 
     public static void recibir(Aviso a) {
         Minecraft m = Minecraft.getInstance(); switch (a.que()) {
-            case Aviso.HORA -> { if (a.valor() < 0 || Math.abs(a.valor() - hora) > 6) hora = a.valor(); if (hora < 0) { pulso = -1; atento = 0; } }
+            case Aviso.HORA -> { if (a.valor() < 0 || hora < 0 || Math.abs(a.valor() - hora) > 6) hora = a.valor(); if (hora < 0) { pulso = -1; atento = 0; } }
             case Aviso.OJO -> { atento = a.valor(); sonar(m, "aviso", .9F, 1); } case Aviso.PULSO -> { pulso = 0; atento = 0; tiembla = Math.max(tiembla, 1.5F); sonar(m, "pulso", 1, .95F + m.level.getRandom().nextFloat() * .1F); Escombro.rafaga(m, 26); }
             case Aviso.DESPIERTA -> { abre = 0; tiembla = 0; if (m.gui.screen() != null) m.gui.setScreen(null); sonar(m, "despertar", 1, 1); } case Aviso.TIEMBLA -> tiembla = Math.max(tiembla, a.valor() / 100F * 3.2F); default -> lluvia = 110;
         }
