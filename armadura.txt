@@ -1,0 +1,1984 @@
+Compiled from "ArmorMaterials.java"
+public interface net.minecraft.world.item.equipment.ArmorMaterials {
+  public static final net.minecraft.world.item.equipment.ArmorMaterial LEATHER;
+
+  public static final net.minecraft.world.item.equipment.ArmorMaterial COPPER;
+
+  public static final net.minecraft.world.item.equipment.ArmorMaterial CHAINMAIL;
+
+  public static final net.minecraft.world.item.equipment.ArmorMaterial IRON;
+
+  public static final net.minecraft.world.item.equipment.ArmorMaterial GOLD;
+
+  public static final net.minecraft.world.item.equipment.ArmorMaterial DIAMOND;
+
+  public static final net.minecraft.world.item.equipment.ArmorMaterial TURTLE_SCUTE;
+
+  public static final net.minecraft.world.item.equipment.ArmorMaterial NETHERITE;
+
+  public static final net.minecraft.world.item.equipment.ArmorMaterial ARMADILLO_SCUTE;
+
+  public static java.util.Map<net.minecraft.world.item.equipment.ArmorType, java.lang.Integer> makeDefense(int, int, int, int, int);
+    Code:
+         0: new           #25                 // class java/util/EnumMap
+         3: dup
+         4: getstatic     #31                 // Field net/minecraft/world/item/equipment/ArmorType.BOOTS:Lnet/minecraft/world/item/equipment/ArmorType;
+         7: iload_0
+         8: invokestatic  #37                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        11: getstatic     #40                 // Field net/minecraft/world/item/equipment/ArmorType.LEGGINGS:Lnet/minecraft/world/item/equipment/ArmorType;
+        14: iload_1
+        15: invokestatic  #37                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        18: getstatic     #43                 // Field net/minecraft/world/item/equipment/ArmorType.CHESTPLATE:Lnet/minecraft/world/item/equipment/ArmorType;
+        21: iload_2
+        22: invokestatic  #37                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        25: getstatic     #46                 // Field net/minecraft/world/item/equipment/ArmorType.HELMET:Lnet/minecraft/world/item/equipment/ArmorType;
+        28: iload_3
+        29: invokestatic  #37                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        32: getstatic     #49                 // Field net/minecraft/world/item/equipment/ArmorType.BODY:Lnet/minecraft/world/item/equipment/ArmorType;
+        35: iload         4
+        37: invokestatic  #37                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        40: invokestatic  #55                 // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+        43: invokespecial #59                 // Method java/util/EnumMap."<init>":(Ljava/util/Map;)V
+        46: areturn
+
+  static {};
+    Code:
+         0: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+         3: dup
+         4: iconst_5
+         5: iconst_1
+         6: iconst_2
+         7: iconst_3
+         8: iconst_1
+         9: iconst_3
+        10: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+        13: bipush        15
+        15: getstatic     #72                 // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_LEATHER:Lnet/minecraft/core/Holder;
+        18: fconst_0
+        19: fconst_0
+        20: getstatic     #78                 // Field net/minecraft/tags/ItemTags.REPAIRS_LEATHER_ARMOR:Lnet/minecraft/tags/TagKey;
+        23: getstatic     #83                 // Field net/minecraft/world/item/equipment/EquipmentAssets.LEATHER:Lnet/minecraft/resources/ResourceKey;
+        26: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+        29: putstatic     #88                 // Field LEATHER:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+        32: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+        35: dup
+        36: bipush        11
+        38: iconst_1
+        39: iconst_3
+        40: iconst_4
+        41: iconst_2
+        42: iconst_4
+        43: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+        46: bipush        8
+        48: getstatic     #91                 // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_COPPER:Lnet/minecraft/core/Holder;
+        51: fconst_0
+        52: fconst_0
+        53: getstatic     #94                 // Field net/minecraft/tags/ItemTags.REPAIRS_COPPER_ARMOR:Lnet/minecraft/tags/TagKey;
+        56: getstatic     #96                 // Field net/minecraft/world/item/equipment/EquipmentAssets.COPPER:Lnet/minecraft/resources/ResourceKey;
+        59: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+        62: putstatic     #98                 // Field COPPER:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+        65: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+        68: dup
+        69: bipush        15
+        71: iconst_1
+        72: iconst_4
+        73: iconst_5
+        74: iconst_2
+        75: iconst_4
+        76: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+        79: bipush        12
+        81: getstatic     #101                // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_CHAIN:Lnet/minecraft/core/Holder;
+        84: fconst_0
+        85: fconst_0
+        86: getstatic     #104                // Field net/minecraft/tags/ItemTags.REPAIRS_CHAIN_ARMOR:Lnet/minecraft/tags/TagKey;
+        89: getstatic     #106                // Field net/minecraft/world/item/equipment/EquipmentAssets.CHAINMAIL:Lnet/minecraft/resources/ResourceKey;
+        92: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+        95: putstatic     #108                // Field CHAINMAIL:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+        98: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+       101: dup
+       102: bipush        15
+       104: iconst_2
+       105: iconst_5
+       106: bipush        6
+       108: iconst_2
+       109: iconst_5
+       110: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+       113: bipush        9
+       115: getstatic     #111                // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_IRON:Lnet/minecraft/core/Holder;
+       118: fconst_0
+       119: fconst_0
+       120: getstatic     #114                // Field net/minecraft/tags/ItemTags.REPAIRS_IRON_ARMOR:Lnet/minecraft/tags/TagKey;
+       123: getstatic     #116                // Field net/minecraft/world/item/equipment/EquipmentAssets.IRON:Lnet/minecraft/resources/ResourceKey;
+       126: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+       129: putstatic     #118                // Field IRON:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+       132: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+       135: dup
+       136: bipush        7
+       138: iconst_1
+       139: iconst_3
+       140: iconst_5
+       141: iconst_2
+       142: bipush        7
+       144: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+       147: bipush        25
+       149: getstatic     #121                // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_GOLD:Lnet/minecraft/core/Holder;
+       152: fconst_0
+       153: fconst_0
+       154: getstatic     #124                // Field net/minecraft/tags/ItemTags.REPAIRS_GOLD_ARMOR:Lnet/minecraft/tags/TagKey;
+       157: getstatic     #126                // Field net/minecraft/world/item/equipment/EquipmentAssets.GOLD:Lnet/minecraft/resources/ResourceKey;
+       160: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+       163: putstatic     #128                // Field GOLD:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+       166: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+       169: dup
+       170: bipush        33
+       172: iconst_3
+       173: bipush        6
+       175: bipush        8
+       177: iconst_3
+       178: bipush        11
+       180: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+       183: bipush        10
+       185: getstatic     #131                // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_DIAMOND:Lnet/minecraft/core/Holder;
+       188: fconst_2
+       189: fconst_0
+       190: getstatic     #134                // Field net/minecraft/tags/ItemTags.REPAIRS_DIAMOND_ARMOR:Lnet/minecraft/tags/TagKey;
+       193: getstatic     #136                // Field net/minecraft/world/item/equipment/EquipmentAssets.DIAMOND:Lnet/minecraft/resources/ResourceKey;
+       196: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+       199: putstatic     #138                // Field DIAMOND:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+       202: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+       205: dup
+       206: bipush        25
+       208: iconst_2
+       209: iconst_5
+       210: bipush        6
+       212: iconst_2
+       213: iconst_5
+       214: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+       217: bipush        9
+       219: getstatic     #141                // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_TURTLE:Lnet/minecraft/core/Holder;
+       222: fconst_0
+       223: fconst_0
+       224: getstatic     #144                // Field net/minecraft/tags/ItemTags.REPAIRS_TURTLE_HELMET:Lnet/minecraft/tags/TagKey;
+       227: getstatic     #146                // Field net/minecraft/world/item/equipment/EquipmentAssets.TURTLE_SCUTE:Lnet/minecraft/resources/ResourceKey;
+       230: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+       233: putstatic     #148                // Field TURTLE_SCUTE:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+       236: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+       239: dup
+       240: bipush        37
+       242: iconst_3
+       243: bipush        6
+       245: bipush        8
+       247: iconst_3
+       248: bipush        19
+       250: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+       253: bipush        15
+       255: getstatic     #151                // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_NETHERITE:Lnet/minecraft/core/Holder;
+       258: ldc           #152                // float 3.0f
+       260: ldc           #153                // float 0.1f
+       262: getstatic     #156                // Field net/minecraft/tags/ItemTags.REPAIRS_NETHERITE_ARMOR:Lnet/minecraft/tags/TagKey;
+       265: getstatic     #158                // Field net/minecraft/world/item/equipment/EquipmentAssets.NETHERITE:Lnet/minecraft/resources/ResourceKey;
+       268: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+       271: putstatic     #160                // Field NETHERITE:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+       274: new           #64                 // class net/minecraft/world/item/equipment/ArmorMaterial
+       277: dup
+       278: iconst_4
+       279: iconst_3
+       280: bipush        6
+       282: bipush        8
+       284: iconst_3
+       285: bipush        11
+       287: invokestatic  #66                 // InterfaceMethod makeDefense:(IIIII)Ljava/util/Map;
+       290: bipush        10
+       292: getstatic     #163                // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_WOLF:Lnet/minecraft/core/Holder;
+       295: fconst_0
+       296: fconst_0
+       297: getstatic     #166                // Field net/minecraft/tags/ItemTags.REPAIRS_WOLF_ARMOR:Lnet/minecraft/tags/TagKey;
+       300: getstatic     #168                // Field net/minecraft/world/item/equipment/EquipmentAssets.ARMADILLO_SCUTE:Lnet/minecraft/resources/ResourceKey;
+       303: invokespecial #86                 // Method net/minecraft/world/item/equipment/ArmorMaterial."<init>":(ILjava/util/Map;ILnet/minecraft/core/Holder;FFLnet/minecraft/tags/TagKey;Lnet/minecraft/resources/ResourceKey;)V
+       306: putstatic     #170                // Field ARMADILLO_SCUTE:Lnet/minecraft/world/item/equipment/ArmorMaterial;
+       309: return
+}
+Compiled from "ToolMaterial.java"
+public final class net.minecraft.world.item.ToolMaterial extends java.lang.Record {
+  private final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> incorrectBlocksForDrops;
+
+  private final int durability;
+
+  private final float speed;
+
+  private final float attackDamageBonus;
+
+  private final int enchantmentValue;
+
+  private final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> repairItems;
+
+  public static final net.minecraft.world.item.ToolMaterial WOOD;
+
+  public static final net.minecraft.world.item.ToolMaterial STONE;
+
+  public static final net.minecraft.world.item.ToolMaterial COPPER;
+
+  public static final net.minecraft.world.item.ToolMaterial IRON;
+
+  public static final net.minecraft.world.item.ToolMaterial DIAMOND;
+
+  public static final net.minecraft.world.item.ToolMaterial GOLD;
+
+  public static final net.minecraft.world.item.ToolMaterial NETHERITE;
+
+  public net.minecraft.world.item.ToolMaterial(net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block>, int, float, float, int, net.minecraft.tags.TagKey<net.minecraft.world.item.Item>);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #7                  // Field incorrectBlocksForDrops:Lnet/minecraft/tags/TagKey;
+         9: aload_0
+        10: iload_2
+        11: putfield      #13                 // Field durability:I
+        14: aload_0
+        15: fload_3
+        16: putfield      #17                 // Field speed:F
+        19: aload_0
+        20: fload         4
+        22: putfield      #21                 // Field attackDamageBonus:F
+        25: aload_0
+        26: iload         5
+        28: putfield      #24                 // Field enchantmentValue:I
+        31: aload_0
+        32: aload         6
+        34: putfield      #27                 // Field repairItems:Lnet/minecraft/tags/TagKey;
+        37: return
+
+  private net.minecraft.world.item.Item$Properties applyCommonProperties(net.minecraft.world.item.Item$Properties);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #13                 // Field durability:I
+         5: invokevirtual #30                 // Method net/minecraft/world/item/Item$Properties.durability:(I)Lnet/minecraft/world/item/Item$Properties;
+         8: aload_0
+         9: getfield      #27                 // Field repairItems:Lnet/minecraft/tags/TagKey;
+        12: invokevirtual #35                 // Method net/minecraft/world/item/Item$Properties.repairable:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/world/item/Item$Properties;
+        15: aload_0
+        16: getfield      #24                 // Field enchantmentValue:I
+        19: invokevirtual #39                 // Method net/minecraft/world/item/Item$Properties.enchantable:(I)Lnet/minecraft/world/item/Item$Properties;
+        22: areturn
+
+  public net.minecraft.world.item.Item$Properties applyToolProperties(net.minecraft.world.item.Item$Properties, net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block>, float, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #42                 // Method applyCommonProperties:(Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item$Properties;
+         5: getstatic     #46                 // Field net/minecraft/core/component/DataComponents.TOOL:Lnet/minecraft/core/component/DataComponentType;
+         8: aload_0
+         9: aload_2
+        10: invokedynamic #52,  0             // InvokeDynamic #0:create:(Lnet/minecraft/world/item/ToolMaterial;Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        15: invokevirtual #56                 // Method net/minecraft/world/item/Item$Properties.delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        18: aload_0
+        19: fload_3
+        20: fload         4
+        22: invokevirtual #60                 // Method createToolAttributes:(FF)Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+        25: invokevirtual #64                 // Method net/minecraft/world/item/Item$Properties.attributes:(Lnet/minecraft/world/item/component/ItemAttributeModifiers;)Lnet/minecraft/world/item/Item$Properties;
+        28: getstatic     #68                 // Field net/minecraft/core/component/DataComponents.WEAPON:Lnet/minecraft/core/component/DataComponentType;
+        31: new           #71                 // class net/minecraft/world/item/component/Weapon
+        34: dup
+        35: iconst_2
+        36: fload         5
+        38: invokespecial #73                 // Method net/minecraft/world/item/component/Weapon."<init>":(IF)V
+        41: invokevirtual #76                 // Method net/minecraft/world/item/Item$Properties.component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        44: areturn
+
+  private net.minecraft.world.item.component.ItemAttributeModifiers createToolAttributes(float, float);
+    Code:
+         0: invokestatic  #80                 // Method net/minecraft/world/item/component/ItemAttributeModifiers.builder:()Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+         3: getstatic     #86                 // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+         6: new           #92                 // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+         9: dup
+        10: getstatic     #94                 // Field net/minecraft/world/item/Item.BASE_ATTACK_DAMAGE_ID:Lnet/minecraft/resources/Identifier;
+        13: fload_1
+        14: aload_0
+        15: getfield      #21                 // Field attackDamageBonus:F
+        18: fadd
+        19: f2d
+        20: getstatic     #100                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+        23: invokespecial #106                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/Identifier;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+        26: getstatic     #109                // Field net/minecraft/world/entity/EquipmentSlotGroup.MAINHAND:Lnet/minecraft/world/entity/EquipmentSlotGroup;
+        29: invokevirtual #115                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+        32: getstatic     #121                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_SPEED:Lnet/minecraft/core/Holder;
+        35: new           #92                 // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+        38: dup
+        39: getstatic     #124                // Field net/minecraft/world/item/Item.BASE_ATTACK_SPEED_ID:Lnet/minecraft/resources/Identifier;
+        42: fload_2
+        43: f2d
+        44: getstatic     #100                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+        47: invokespecial #106                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/Identifier;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+        50: getstatic     #109                // Field net/minecraft/world/entity/EquipmentSlotGroup.MAINHAND:Lnet/minecraft/world/entity/EquipmentSlotGroup;
+        53: invokevirtual #115                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+        56: invokevirtual #127                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.build:()Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+        59: areturn
+
+  public net.minecraft.world.item.Item$Properties applySwordProperties(net.minecraft.world.item.Item$Properties, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #42                 // Method applyCommonProperties:(Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item$Properties;
+         5: getstatic     #46                 // Field net/minecraft/core/component/DataComponents.TOOL:Lnet/minecraft/core/component/DataComponentType;
+         8: invokedynamic #131,  0            // InvokeDynamic #1:create:()Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        13: invokevirtual #56                 // Method net/minecraft/world/item/Item$Properties.delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        16: aload_0
+        17: fload_2
+        18: fload_3
+        19: invokevirtual #134                // Method createSwordAttributes:(FF)Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+        22: invokevirtual #64                 // Method net/minecraft/world/item/Item$Properties.attributes:(Lnet/minecraft/world/item/component/ItemAttributeModifiers;)Lnet/minecraft/world/item/Item$Properties;
+        25: getstatic     #68                 // Field net/minecraft/core/component/DataComponents.WEAPON:Lnet/minecraft/core/component/DataComponentType;
+        28: new           #71                 // class net/minecraft/world/item/component/Weapon
+        31: dup
+        32: iconst_1
+        33: invokespecial #137                // Method net/minecraft/world/item/component/Weapon."<init>":(I)V
+        36: invokevirtual #76                 // Method net/minecraft/world/item/Item$Properties.component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        39: areturn
+
+  private net.minecraft.world.item.component.ItemAttributeModifiers createSwordAttributes(float, float);
+    Code:
+         0: invokestatic  #80                 // Method net/minecraft/world/item/component/ItemAttributeModifiers.builder:()Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+         3: getstatic     #86                 // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+         6: new           #92                 // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+         9: dup
+        10: getstatic     #94                 // Field net/minecraft/world/item/Item.BASE_ATTACK_DAMAGE_ID:Lnet/minecraft/resources/Identifier;
+        13: fload_1
+        14: aload_0
+        15: getfield      #21                 // Field attackDamageBonus:F
+        18: fadd
+        19: f2d
+        20: getstatic     #100                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+        23: invokespecial #106                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/Identifier;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+        26: getstatic     #109                // Field net/minecraft/world/entity/EquipmentSlotGroup.MAINHAND:Lnet/minecraft/world/entity/EquipmentSlotGroup;
+        29: invokevirtual #115                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+        32: getstatic     #121                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_SPEED:Lnet/minecraft/core/Holder;
+        35: new           #92                 // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+        38: dup
+        39: getstatic     #124                // Field net/minecraft/world/item/Item.BASE_ATTACK_SPEED_ID:Lnet/minecraft/resources/Identifier;
+        42: fload_2
+        43: f2d
+        44: getstatic     #100                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+        47: invokespecial #106                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/Identifier;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+        50: getstatic     #109                // Field net/minecraft/world/entity/EquipmentSlotGroup.MAINHAND:Lnet/minecraft/world/entity/EquipmentSlotGroup;
+        53: invokevirtual #115                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+        56: invokevirtual #127                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.build:()Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+        59: areturn
+
+  public final java.lang.String toString();
+    Code:
+         0: aload_0
+         1: invokedynamic #140,  0            // InvokeDynamic #2:toString:(Lnet/minecraft/world/item/ToolMaterial;)Ljava/lang/String;
+         6: areturn
+
+  public final int hashCode();
+    Code:
+         0: aload_0
+         1: invokedynamic #144,  0            // InvokeDynamic #2:hashCode:(Lnet/minecraft/world/item/ToolMaterial;)I
+         6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokedynamic #148,  0            // InvokeDynamic #2:equals:(Lnet/minecraft/world/item/ToolMaterial;Ljava/lang/Object;)Z
+         7: ireturn
+
+  public net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> incorrectBlocksForDrops();
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field incorrectBlocksForDrops:Lnet/minecraft/tags/TagKey;
+         4: areturn
+
+  public int durability();
+    Code:
+         0: aload_0
+         1: getfield      #13                 // Field durability:I
+         4: ireturn
+
+  public float speed();
+    Code:
+         0: aload_0
+         1: getfield      #17                 // Field speed:F
+         4: freturn
+
+  public float attackDamageBonus();
+    Code:
+         0: aload_0
+         1: getfield      #21                 // Field attackDamageBonus:F
+         4: freturn
+
+  public int enchantmentValue();
+    Code:
+         0: aload_0
+         1: getfield      #24                 // Field enchantmentValue:I
+         4: ireturn
+
+  public net.minecraft.tags.TagKey<net.minecraft.world.item.Item> repairItems();
+    Code:
+         0: aload_0
+         1: getfield      #27                 // Field repairItems:Lnet/minecraft/tags/TagKey;
+         4: areturn
+
+  private static net.minecraft.world.item.component.Tool lambda$applySwordProperties$0(net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: new           #152                // class net/minecraft/world/item/component/Tool
+         3: dup
+         4: iconst_1
+         5: anewarray     #154                // class net/minecraft/core/Holder
+         8: dup
+         9: iconst_0
+        10: aload_0
+        11: getstatic     #156                // Field net/minecraft/references/BlockItemIds.COBWEB:Lnet/minecraft/references/BlockItemId;
+        14: invokevirtual #162                // Method net/minecraft/references/BlockItemId.block:()Lnet/minecraft/resources/ResourceKey;
+        17: invokeinterface #168,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+        22: aastore
+        23: invokestatic  #174                // InterfaceMethod net/minecraft/core/HolderSet.direct:([Lnet/minecraft/core/Holder;)Lnet/minecraft/core/HolderSet$Direct;
+        26: ldc           #180                // float 15.0f
+        28: invokestatic  #181                // Method net/minecraft/world/item/component/Tool$Rule.minesAndDrops:(Lnet/minecraft/core/HolderSet;F)Lnet/minecraft/world/item/component/Tool$Rule;
+        31: aload_0
+        32: getstatic     #187                // Field net/minecraft/tags/BlockTags.SWORD_INSTANTLY_MINES:Lnet/minecraft/tags/TagKey;
+        35: invokeinterface #192,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/HolderSet$Named;
+        40: ldc           #197                // float 3.4028235E38f
+        42: invokestatic  #198                // Method net/minecraft/world/item/component/Tool$Rule.overrideSpeed:(Lnet/minecraft/core/HolderSet;F)Lnet/minecraft/world/item/component/Tool$Rule;
+        45: aload_0
+        46: getstatic     #201                // Field net/minecraft/tags/BlockTags.SWORD_EFFICIENT:Lnet/minecraft/tags/TagKey;
+        49: invokeinterface #192,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/HolderSet$Named;
+        54: ldc           #204                // float 1.5f
+        56: invokestatic  #198                // Method net/minecraft/world/item/component/Tool$Rule.overrideSpeed:(Lnet/minecraft/core/HolderSet;F)Lnet/minecraft/world/item/component/Tool$Rule;
+        59: invokestatic  #205                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+        62: fconst_1
+        63: iconst_2
+        64: iconst_0
+        65: invokespecial #211                // Method net/minecraft/world/item/component/Tool."<init>":(Ljava/util/List;FIZ)V
+        68: areturn
+
+  private net.minecraft.world.item.component.Tool lambda$applyToolProperties$0(net.minecraft.tags.TagKey, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: new           #152                // class net/minecraft/world/item/component/Tool
+         3: dup
+         4: aload_2
+         5: aload_0
+         6: getfield      #7                  // Field incorrectBlocksForDrops:Lnet/minecraft/tags/TagKey;
+         9: invokeinterface #192,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/HolderSet$Named;
+        14: invokestatic  #214                // Method net/minecraft/world/item/component/Tool$Rule.deniesDrops:(Lnet/minecraft/core/HolderSet;)Lnet/minecraft/world/item/component/Tool$Rule;
+        17: aload_2
+        18: aload_1
+        19: invokeinterface #192,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/HolderSet$Named;
+        24: aload_0
+        25: getfield      #17                 // Field speed:F
+        28: invokestatic  #181                // Method net/minecraft/world/item/component/Tool$Rule.minesAndDrops:(Lnet/minecraft/core/HolderSet;F)Lnet/minecraft/world/item/component/Tool$Rule;
+        31: invokestatic  #218                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+        34: fconst_1
+        35: iconst_1
+        36: iconst_1
+        37: invokespecial #211                // Method net/minecraft/world/item/component/Tool."<init>":(Ljava/util/List;FIZ)V
+        40: areturn
+
+  static {};
+    Code:
+         0: new           #8                  // class net/minecraft/world/item/ToolMaterial
+         3: dup
+         4: getstatic     #221                // Field net/minecraft/tags/BlockTags.INCORRECT_FOR_WOODEN_TOOL:Lnet/minecraft/tags/TagKey;
+         7: bipush        59
+         9: fconst_2
+        10: fconst_0
+        11: bipush        15
+        13: getstatic     #224                // Field net/minecraft/tags/ItemTags.WOODEN_TOOL_MATERIALS:Lnet/minecraft/tags/TagKey;
+        16: invokespecial #229                // Method "<init>":(Lnet/minecraft/tags/TagKey;IFFILnet/minecraft/tags/TagKey;)V
+        19: putstatic     #232                // Field WOOD:Lnet/minecraft/world/item/ToolMaterial;
+        22: new           #8                  // class net/minecraft/world/item/ToolMaterial
+        25: dup
+        26: getstatic     #236                // Field net/minecraft/tags/BlockTags.INCORRECT_FOR_STONE_TOOL:Lnet/minecraft/tags/TagKey;
+        29: sipush        131
+        32: ldc           #239                // float 4.0f
+        34: fconst_1
+        35: iconst_5
+        36: getstatic     #240                // Field net/minecraft/tags/ItemTags.STONE_TOOL_MATERIALS:Lnet/minecraft/tags/TagKey;
+        39: invokespecial #229                // Method "<init>":(Lnet/minecraft/tags/TagKey;IFFILnet/minecraft/tags/TagKey;)V
+        42: putstatic     #243                // Field STONE:Lnet/minecraft/world/item/ToolMaterial;
+        45: new           #8                  // class net/minecraft/world/item/ToolMaterial
+        48: dup
+        49: getstatic     #246                // Field net/minecraft/tags/BlockTags.INCORRECT_FOR_COPPER_TOOL:Lnet/minecraft/tags/TagKey;
+        52: sipush        190
+        55: ldc           #249                // float 5.0f
+        57: fconst_1
+        58: bipush        13
+        60: getstatic     #250                // Field net/minecraft/tags/ItemTags.COPPER_TOOL_MATERIALS:Lnet/minecraft/tags/TagKey;
+        63: invokespecial #229                // Method "<init>":(Lnet/minecraft/tags/TagKey;IFFILnet/minecraft/tags/TagKey;)V
+        66: putstatic     #253                // Field COPPER:Lnet/minecraft/world/item/ToolMaterial;
+        69: new           #8                  // class net/minecraft/world/item/ToolMaterial
+        72: dup
+        73: getstatic     #256                // Field net/minecraft/tags/BlockTags.INCORRECT_FOR_IRON_TOOL:Lnet/minecraft/tags/TagKey;
+        76: sipush        250
+        79: ldc_w         #259                // float 6.0f
+        82: fconst_2
+        83: bipush        14
+        85: getstatic     #260                // Field net/minecraft/tags/ItemTags.IRON_TOOL_MATERIALS:Lnet/minecraft/tags/TagKey;
+        88: invokespecial #229                // Method "<init>":(Lnet/minecraft/tags/TagKey;IFFILnet/minecraft/tags/TagKey;)V
+        91: putstatic     #263                // Field IRON:Lnet/minecraft/world/item/ToolMaterial;
+        94: new           #8                  // class net/minecraft/world/item/ToolMaterial
+        97: dup
+        98: getstatic     #266                // Field net/minecraft/tags/BlockTags.INCORRECT_FOR_DIAMOND_TOOL:Lnet/minecraft/tags/TagKey;
+       101: sipush        1561
+       104: ldc_w         #269                // float 8.0f
+       107: ldc_w         #270                // float 3.0f
+       110: bipush        10
+       112: getstatic     #271                // Field net/minecraft/tags/ItemTags.DIAMOND_TOOL_MATERIALS:Lnet/minecraft/tags/TagKey;
+       115: invokespecial #229                // Method "<init>":(Lnet/minecraft/tags/TagKey;IFFILnet/minecraft/tags/TagKey;)V
+       118: putstatic     #274                // Field DIAMOND:Lnet/minecraft/world/item/ToolMaterial;
+       121: new           #8                  // class net/minecraft/world/item/ToolMaterial
+       124: dup
+       125: getstatic     #277                // Field net/minecraft/tags/BlockTags.INCORRECT_FOR_GOLD_TOOL:Lnet/minecraft/tags/TagKey;
+       128: bipush        32
+       130: ldc_w         #280                // float 12.0f
+       133: fconst_0
+       134: bipush        22
+       136: getstatic     #281                // Field net/minecraft/tags/ItemTags.GOLD_TOOL_MATERIALS:Lnet/minecraft/tags/TagKey;
+       139: invokespecial #229                // Method "<init>":(Lnet/minecraft/tags/TagKey;IFFILnet/minecraft/tags/TagKey;)V
+       142: putstatic     #284                // Field GOLD:Lnet/minecraft/world/item/ToolMaterial;
+       145: new           #8                  // class net/minecraft/world/item/ToolMaterial
+       148: dup
+       149: getstatic     #287                // Field net/minecraft/tags/BlockTags.INCORRECT_FOR_NETHERITE_TOOL:Lnet/minecraft/tags/TagKey;
+       152: sipush        2031
+       155: ldc_w         #290                // float 9.0f
+       158: ldc           #239                // float 4.0f
+       160: bipush        15
+       162: getstatic     #291                // Field net/minecraft/tags/ItemTags.NETHERITE_TOOL_MATERIALS:Lnet/minecraft/tags/TagKey;
+       165: invokespecial #229                // Method "<init>":(Lnet/minecraft/tags/TagKey;IFFILnet/minecraft/tags/TagKey;)V
+       168: putstatic     #294                // Field NETHERITE:Lnet/minecraft/world/item/ToolMaterial;
+       171: return
+}
+Compiled from "Item.java"
+public class net.minecraft.world.item.Item$Properties implements net.fabricmc.fabric.api.item.v1.FabricItem$Properties {
+  private static final net.minecraft.resources.DependantName<net.minecraft.world.item.Item, java.lang.String> BLOCK_DESCRIPTION_ID;
+
+  private static final net.minecraft.resources.DependantName<net.minecraft.world.item.Item, java.lang.String> ITEM_DESCRIPTION_ID;
+
+  private net.minecraft.core.component.DataComponentInitializers$Initializer<net.minecraft.world.item.Item> componentInitializer;
+
+  private net.minecraft.world.item.ItemStackTemplate craftingRemainingItem;
+
+  private net.minecraft.world.flag.FeatureFlagSet requiredFeatures;
+
+  private net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item> id;
+
+  private net.minecraft.resources.DependantName<net.minecraft.world.item.Item, java.lang.String> descriptionId;
+
+  private final net.minecraft.resources.DependantName<net.minecraft.world.item.Item, net.minecraft.resources.Identifier> model;
+
+  public net.minecraft.world.item.Item$Properties();
+    Code:
+         0: aload_0
+         1: invokespecial #89                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: invokedynamic #106,  0            // InvokeDynamic #0:run:()Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        10: putfield      #108                // Field componentInitializer:Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        13: aload_0
+        14: getstatic     #113                // Field net/minecraft/world/flag/FeatureFlags.VANILLA_SET:Lnet/minecraft/world/flag/FeatureFlagSet;
+        17: putfield      #115                // Field requiredFeatures:Lnet/minecraft/world/flag/FeatureFlagSet;
+        20: aload_0
+        21: getstatic     #117                // Field ITEM_DESCRIPTION_ID:Lnet/minecraft/resources/DependantName;
+        24: putfield      #119                // Field descriptionId:Lnet/minecraft/resources/DependantName;
+        27: aload_0
+        28: invokedynamic #134,  0            // InvokeDynamic #1:get:()Lnet/minecraft/resources/DependantName;
+        33: putfield      #136                // Field model:Lnet/minecraft/resources/DependantName;
+        36: return
+
+  private static void initDefault(net.minecraft.core.component.DataComponentMap$Builder, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: aload_0
+         1: getstatic     #148                // Field net/minecraft/core/component/DataComponents.COMMON_ITEM_COMPONENTS:Lnet/minecraft/core/component/DataComponentMap;
+         4: invokevirtual #152                // Method net/minecraft/core/component/DataComponentMap$Builder.addAll:(Lnet/minecraft/core/component/DataComponentMap;)Lnet/minecraft/core/component/DataComponentMap$Builder;
+         7: pop
+         8: aload_0
+         9: getstatic     #156                // Field net/minecraft/core/component/DataComponents.DISPENSE_BEHAVIOR:Lnet/minecraft/core/component/DataComponentType;
+        12: aload_1
+        13: getstatic     #161                // Field net/minecraft/core/dispenser/DispenseBehaviorIds.DEFAULT:Lnet/minecraft/resources/ResourceKey;
+        16: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+        21: invokevirtual #169                // Method net/minecraft/core/component/DataComponentMap$Builder.set:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/core/component/DataComponentMap$Builder;
+        24: pop
+        25: return
+
+  public net.minecraft.world.item.Item$Properties food(net.minecraft.world.food.FoodProperties);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #180                // Field net/minecraft/world/item/component/Consumables.DEFAULT_FOOD:Lnet/minecraft/world/item/component/Consumable;
+         5: invokevirtual #183                // Method food:(Lnet/minecraft/world/food/FoodProperties;Lnet/minecraft/world/item/component/Consumable;)Lnet/minecraft/world/item/Item$Properties;
+         8: areturn
+
+  public net.minecraft.world.item.Item$Properties food(net.minecraft.world.food.FoodProperties, net.minecraft.world.item.component.Consumable);
+    Code:
+         0: aload_0
+         1: getstatic     #188                // Field net/minecraft/core/component/DataComponents.FOOD:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+         8: getstatic     #195                // Field net/minecraft/core/component/DataComponents.CONSUMABLE:Lnet/minecraft/core/component/DataComponentType;
+        11: aload_2
+        12: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        15: areturn
+
+  public net.minecraft.world.item.Item$Properties villagerFood(int);
+    Code:
+         0: aload_0
+         1: getstatic     #201                // Field net/minecraft/core/component/DataComponents.VILLAGER_FOOD:Lnet/minecraft/core/component/DataComponentType;
+         4: new           #203                // class net/minecraft/world/food/VillagerFood
+         7: dup
+         8: iload_1
+         9: invokespecial #206                // Method net/minecraft/world/food/VillagerFood."<init>":(I)V
+        12: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        15: areturn
+
+  public net.minecraft.world.item.Item$Properties usingConvertsTo(net.minecraft.world.item.Item);
+    Code:
+         0: aload_0
+         1: getstatic     #213                // Field net/minecraft/core/component/DataComponents.USE_REMAINDER:Lnet/minecraft/core/component/DataComponentType;
+         4: new           #215                // class net/minecraft/world/item/component/UseRemainder
+         7: dup
+         8: new           #217                // class net/minecraft/world/item/ItemStackTemplate
+        11: dup
+        12: aload_1
+        13: invokespecial #220                // Method net/minecraft/world/item/ItemStackTemplate."<init>":(Lnet/minecraft/world/item/Item;)V
+        16: invokespecial #223                // Method net/minecraft/world/item/component/UseRemainder."<init>":(Lnet/minecraft/world/item/ItemStackTemplate;)V
+        19: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        22: areturn
+
+  public net.minecraft.world.item.Item$Properties useCooldown(float);
+    Code:
+         0: aload_0
+         1: getstatic     #230                // Field net/minecraft/core/component/DataComponents.USE_COOLDOWN:Lnet/minecraft/core/component/DataComponentType;
+         4: new           #232                // class net/minecraft/world/item/component/UseCooldown
+         7: dup
+         8: fload_1
+         9: invokespecial #235                // Method net/minecraft/world/item/component/UseCooldown."<init>":(F)V
+        12: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        15: areturn
+
+  public net.minecraft.world.item.Item$Properties stacksTo(int);
+    Code:
+         0: aload_0
+         1: getstatic     #241                // Field net/minecraft/core/component/DataComponents.MAX_STACK_SIZE:Lnet/minecraft/core/component/DataComponentType;
+         4: iload_1
+         5: invokestatic  #247                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+         8: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        11: areturn
+
+  public net.minecraft.world.item.Item$Properties durability(int);
+    Code:
+         0: aload_0
+         1: getstatic     #252                // Field net/minecraft/core/component/DataComponents.MAX_DAMAGE:Lnet/minecraft/core/component/DataComponentType;
+         4: iload_1
+         5: invokestatic  #247                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+         8: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        11: pop
+        12: aload_0
+        13: getstatic     #241                // Field net/minecraft/core/component/DataComponents.MAX_STACK_SIZE:Lnet/minecraft/core/component/DataComponentType;
+        16: iconst_1
+        17: invokestatic  #247                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        20: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        23: pop
+        24: aload_0
+        25: getstatic     #255                // Field net/minecraft/core/component/DataComponents.DAMAGE:Lnet/minecraft/core/component/DataComponentType;
+        28: iconst_0
+        29: invokestatic  #247                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        32: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        35: pop
+        36: aload_0
+        37: areturn
+
+  public net.minecraft.world.item.Item$Properties craftRemainder(net.minecraft.world.item.Item);
+    Code:
+         0: aload_0
+         1: new           #217                // class net/minecraft/world/item/ItemStackTemplate
+         4: dup
+         5: aload_1
+         6: invokespecial #220                // Method net/minecraft/world/item/ItemStackTemplate."<init>":(Lnet/minecraft/world/item/Item;)V
+         9: invokevirtual #259                // Method craftRemainder:(Lnet/minecraft/world/item/ItemStackTemplate;)Lnet/minecraft/world/item/Item$Properties;
+        12: areturn
+
+  public net.minecraft.world.item.Item$Properties craftRemainder(net.minecraft.world.item.ItemStackTemplate);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #261                // Field craftingRemainingItem:Lnet/minecraft/world/item/ItemStackTemplate;
+         5: aload_0
+         6: areturn
+
+  public net.minecraft.world.item.Item$Properties rarity(net.minecraft.world.item.Rarity);
+    Code:
+         0: aload_0
+         1: getstatic     #266                // Field net/minecraft/core/component/DataComponents.RARITY:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+         8: areturn
+
+  public net.minecraft.world.item.Item$Properties fireResistant();
+    Code:
+         0: aload_0
+         1: getstatic     #272                // Field net/minecraft/core/component/DataComponents.DAMAGE_RESISTANT:Lnet/minecraft/core/component/DataComponentType;
+         4: invokedynamic #284,  0            // InvokeDynamic #2:create:()Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+         9: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        12: areturn
+
+  public net.minecraft.world.item.Item$Properties jukeboxPlayable(net.minecraft.resources.ResourceKey<net.minecraft.world.item.JukeboxSong>);
+    Code:
+         0: aload_0
+         1: getstatic     #295                // Field net/minecraft/core/component/DataComponents.JUKEBOX_PLAYABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokedynamic #305,  0            // InvokeDynamic #3:create:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        10: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        13: areturn
+
+  public net.minecraft.world.item.Item$Properties enchantable(int);
+    Code:
+         0: aload_0
+         1: getstatic     #311                // Field net/minecraft/core/component/DataComponents.ENCHANTABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: new           #313                // class net/minecraft/world/item/enchantment/Enchantable
+         7: dup
+         8: iload_1
+         9: invokespecial #314                // Method net/minecraft/world/item/enchantment/Enchantable."<init>":(I)V
+        12: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        15: areturn
+
+  public net.minecraft.world.item.Item$Properties potPattern(net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.entity.DecoratedPotPattern>);
+    Code:
+         0: aload_0
+         1: getstatic     #320                // Field net/minecraft/core/component/DataComponents.PROVIDES_POTTERY_PATTERN:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokedynamic #328,  0            // InvokeDynamic #4:create:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        10: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        13: areturn
+
+  public net.minecraft.world.item.Item$Properties repairable(net.minecraft.world.item.Item);
+    Code:
+         0: aload_0
+         1: getstatic     #334                // Field net/minecraft/core/component/DataComponents.REPAIRABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: new           #336                // class net/minecraft/world/item/enchantment/Repairable
+         7: dup
+         8: iconst_1
+         9: anewarray     #29                 // class net/minecraft/core/Holder
+        12: dup
+        13: iconst_0
+        14: aload_1
+        15: invokevirtual #340                // Method net/minecraft/world/item/Item.builtInRegistryHolder:()Lnet/minecraft/core/Holder$Reference;
+        18: aastore
+        19: invokestatic  #344                // InterfaceMethod net/minecraft/core/HolderSet.direct:([Lnet/minecraft/core/Holder;)Lnet/minecraft/core/HolderSet$Direct;
+        22: invokespecial #347                // Method net/minecraft/world/item/enchantment/Repairable."<init>":(Lnet/minecraft/core/HolderSet;)V
+        25: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        28: areturn
+
+  public net.minecraft.world.item.Item$Properties repairable(net.minecraft.tags.TagKey<net.minecraft.world.item.Item>);
+    Code:
+         0: aload_0
+         1: getstatic     #334                // Field net/minecraft/core/component/DataComponents.REPAIRABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokedynamic #360,  0            // InvokeDynamic #5:create:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        10: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        13: areturn
+
+  public net.minecraft.world.item.Item$Properties equippable(net.minecraft.world.entity.EquipmentSlot);
+    Code:
+         0: aload_0
+         1: getstatic     #368                // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokestatic  #371                // Method net/minecraft/world/item/equipment/Equippable.builder:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+         8: invokevirtual #375                // Method net/minecraft/world/item/equipment/Equippable$Builder.build:()Lnet/minecraft/world/item/equipment/Equippable;
+        11: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        14: areturn
+
+  public net.minecraft.world.item.Item$Properties equippableUnswappable(net.minecraft.world.entity.EquipmentSlot);
+    Code:
+         0: aload_0
+         1: getstatic     #368                // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokestatic  #371                // Method net/minecraft/world/item/equipment/Equippable.builder:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+         8: iconst_0
+         9: invokevirtual #381                // Method net/minecraft/world/item/equipment/Equippable$Builder.setSwappable:(Z)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        12: invokevirtual #375                // Method net/minecraft/world/item/equipment/Equippable$Builder.build:()Lnet/minecraft/world/item/equipment/Equippable;
+        15: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        18: areturn
+
+  public net.minecraft.world.item.Item$Properties tool(net.minecraft.world.item.ToolMaterial, net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block>, float, float, float);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: aload_2
+         3: fload_3
+         4: fload         4
+         6: fload         5
+         8: invokevirtual #395                // Method net/minecraft/world/item/ToolMaterial.applyToolProperties:(Lnet/minecraft/world/item/Item$Properties;Lnet/minecraft/tags/TagKey;FFF)Lnet/minecraft/world/item/Item$Properties;
+        11: areturn
+
+  public net.minecraft.world.item.Item$Properties pickaxe(net.minecraft.world.item.ToolMaterial, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #404                // Field net/minecraft/tags/BlockTags.MINEABLE_WITH_PICKAXE:Lnet/minecraft/tags/TagKey;
+         5: fload_2
+         6: fload_3
+         7: fconst_0
+         8: invokevirtual #406                // Method tool:(Lnet/minecraft/world/item/ToolMaterial;Lnet/minecraft/tags/TagKey;FFF)Lnet/minecraft/world/item/Item$Properties;
+        11: areturn
+
+  public net.minecraft.world.item.Item$Properties axe(net.minecraft.world.item.ToolMaterial, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #410                // Field net/minecraft/tags/BlockTags.MINEABLE_WITH_AXE:Lnet/minecraft/tags/TagKey;
+         5: fload_2
+         6: fload_3
+         7: ldc_w         #411                // float 5.0f
+        10: invokevirtual #406                // Method tool:(Lnet/minecraft/world/item/ToolMaterial;Lnet/minecraft/tags/TagKey;FFF)Lnet/minecraft/world/item/Item$Properties;
+        13: getstatic     #414                // Field net/minecraft/core/component/DataComponents.BLOCK_TRANSFORMER:Lnet/minecraft/core/component/DataComponentType;
+        16: invokedynamic #419,  0            // InvokeDynamic #6:create:()Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        21: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        24: areturn
+
+  public net.minecraft.world.item.Item$Properties hoe(net.minecraft.world.item.ToolMaterial, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #423                // Field net/minecraft/tags/BlockTags.MINEABLE_WITH_HOE:Lnet/minecraft/tags/TagKey;
+         5: fload_2
+         6: fload_3
+         7: fconst_0
+         8: invokevirtual #406                // Method tool:(Lnet/minecraft/world/item/ToolMaterial;Lnet/minecraft/tags/TagKey;FFF)Lnet/minecraft/world/item/Item$Properties;
+        11: getstatic     #414                // Field net/minecraft/core/component/DataComponents.BLOCK_TRANSFORMER:Lnet/minecraft/core/component/DataComponentType;
+        14: invokedynamic #428,  0            // InvokeDynamic #7:create:()Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        19: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        22: areturn
+
+  public net.minecraft.world.item.Item$Properties shovel(net.minecraft.world.item.ToolMaterial, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #432                // Field net/minecraft/tags/BlockTags.MINEABLE_WITH_SHOVEL:Lnet/minecraft/tags/TagKey;
+         5: fload_2
+         6: fload_3
+         7: fconst_0
+         8: invokevirtual #406                // Method tool:(Lnet/minecraft/world/item/ToolMaterial;Lnet/minecraft/tags/TagKey;FFF)Lnet/minecraft/world/item/Item$Properties;
+        11: getstatic     #414                // Field net/minecraft/core/component/DataComponents.BLOCK_TRANSFORMER:Lnet/minecraft/core/component/DataComponentType;
+        14: invokedynamic #437,  0            // InvokeDynamic #8:create:()Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        19: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        22: areturn
+
+  public net.minecraft.world.item.Item$Properties sword(net.minecraft.world.item.ToolMaterial, float, float);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: fload_2
+         3: fload_3
+         4: invokevirtual #442                // Method net/minecraft/world/item/ToolMaterial.applySwordProperties:(Lnet/minecraft/world/item/Item$Properties;FF)Lnet/minecraft/world/item/Item$Properties;
+         7: areturn
+
+  public net.minecraft.world.item.Item$Properties spear(net.minecraft.world.item.ToolMaterial, float, float, float, float, float, float, float, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #456                // Method net/minecraft/world/item/ToolMaterial.durability:()I
+         5: invokevirtual #458                // Method durability:(I)Lnet/minecraft/world/item/Item$Properties;
+         8: aload_1
+         9: invokevirtual #461                // Method net/minecraft/world/item/ToolMaterial.repairItems:()Lnet/minecraft/tags/TagKey;
+        12: invokevirtual #463                // Method repairable:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/world/item/Item$Properties;
+        15: aload_1
+        16: invokevirtual #466                // Method net/minecraft/world/item/ToolMaterial.enchantmentValue:()I
+        19: invokevirtual #468                // Method enchantable:(I)Lnet/minecraft/world/item/Item$Properties;
+        22: getstatic     #471                // Field net/minecraft/core/component/DataComponents.DAMAGE_TYPE:Lnet/minecraft/core/component/DataComponentType;
+        25: getstatic     #476                // Field net/minecraft/world/damagesource/DamageTypes.SPEAR:Lnet/minecraft/resources/ResourceKey;
+        28: invokevirtual #480                // Method delayedHolderComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item$Properties;
+        31: getstatic     #483                // Field net/minecraft/core/component/DataComponents.KINETIC_WEAPON:Lnet/minecraft/core/component/DataComponentType;
+        34: new           #46                 // class net/minecraft/world/item/component/KineticWeapon
+        37: dup
+        38: bipush        10
+        40: fload         4
+        42: ldc_w         #484                // float 20.0f
+        45: fmul
+        46: f2i
+        47: fload         5
+        49: ldc_w         #484                // float 20.0f
+        52: fmul
+        53: f2i
+        54: fload         6
+        56: invokestatic  #488                // Method net/minecraft/world/item/component/KineticWeapon$Condition.ofAttackerSpeed:(IF)Ljava/util/Optional;
+        59: fload         7
+        61: ldc_w         #484                // float 20.0f
+        64: fmul
+        65: f2i
+        66: fload         8
+        68: invokestatic  #488                // Method net/minecraft/world/item/component/KineticWeapon$Condition.ofAttackerSpeed:(IF)Ljava/util/Optional;
+        71: fload         9
+        73: ldc_w         #484                // float 20.0f
+        76: fmul
+        77: f2i
+        78: fload         10
+        80: invokestatic  #491                // Method net/minecraft/world/item/component/KineticWeapon$Condition.ofRelativeSpeed:(IF)Ljava/util/Optional;
+        83: ldc_w         #492                // float 0.38f
+        86: fload_3
+        87: aload_1
+        88: getstatic     #495                // Field net/minecraft/world/item/ToolMaterial.WOOD:Lnet/minecraft/world/item/ToolMaterial;
+        91: if_acmpne     100
+        94: getstatic     #501                // Field net/minecraft/sounds/SoundEvents.SPEAR_WOOD_USE:Lnet/minecraft/core/Holder;
+        97: goto          103
+       100: getstatic     #508                // Field net/minecraft/sounds/SoundEvents.SPEAR_USE:Lnet/minecraft/core/Holder;
+       103: invokestatic  #512                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       106: aload_1
+       107: getstatic     #495                // Field net/minecraft/world/item/ToolMaterial.WOOD:Lnet/minecraft/world/item/ToolMaterial;
+       110: if_acmpne     119
+       113: getstatic     #515                // Field net/minecraft/sounds/SoundEvents.SPEAR_WOOD_HIT:Lnet/minecraft/core/Holder;
+       116: goto          122
+       119: getstatic     #518                // Field net/minecraft/sounds/SoundEvents.SPEAR_HIT:Lnet/minecraft/core/Holder;
+       122: invokestatic  #512                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       125: invokespecial #521                // Method net/minecraft/world/item/component/KineticWeapon."<init>":(IILjava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;FFLjava/util/Optional;Ljava/util/Optional;)V
+       128: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+       131: getstatic     #524                // Field net/minecraft/core/component/DataComponents.PIERCING_WEAPON:Lnet/minecraft/core/component/DataComponentType;
+       134: new           #526                // class net/minecraft/world/item/component/PiercingWeapon
+       137: dup
+       138: iconst_1
+       139: iconst_0
+       140: aload_1
+       141: getstatic     #495                // Field net/minecraft/world/item/ToolMaterial.WOOD:Lnet/minecraft/world/item/ToolMaterial;
+       144: if_acmpne     153
+       147: getstatic     #529                // Field net/minecraft/sounds/SoundEvents.SPEAR_WOOD_ATTACK:Lnet/minecraft/core/Holder;
+       150: goto          156
+       153: getstatic     #532                // Field net/minecraft/sounds/SoundEvents.SPEAR_ATTACK:Lnet/minecraft/core/Holder;
+       156: invokestatic  #512                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       159: aload_1
+       160: getstatic     #495                // Field net/minecraft/world/item/ToolMaterial.WOOD:Lnet/minecraft/world/item/ToolMaterial;
+       163: if_acmpne     172
+       166: getstatic     #515                // Field net/minecraft/sounds/SoundEvents.SPEAR_WOOD_HIT:Lnet/minecraft/core/Holder;
+       169: goto          175
+       172: getstatic     #518                // Field net/minecraft/sounds/SoundEvents.SPEAR_HIT:Lnet/minecraft/core/Holder;
+       175: invokestatic  #512                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+       178: invokespecial #535                // Method net/minecraft/world/item/component/PiercingWeapon."<init>":(ZZLjava/util/Optional;Ljava/util/Optional;)V
+       181: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+       184: getstatic     #538                // Field net/minecraft/core/component/DataComponents.ATTACK_RANGE:Lnet/minecraft/core/component/DataComponentType;
+       187: new           #540                // class net/minecraft/world/item/component/AttackRange
+       190: dup
+       191: fconst_2
+       192: ldc_w         #541                // float 4.5f
+       195: fconst_2
+       196: ldc_w         #542                // float 6.5f
+       199: ldc_w         #543                // float 0.125f
+       202: ldc_w         #544                // float 0.5f
+       205: invokespecial #547                // Method net/minecraft/world/item/component/AttackRange."<init>":(FFFFFF)V
+       208: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+       211: getstatic     #550                // Field net/minecraft/core/component/DataComponents.MINIMUM_ATTACK_CHARGE:Lnet/minecraft/core/component/DataComponentType;
+       214: fconst_1
+       215: invokestatic  #555                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+       218: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+       221: getstatic     #558                // Field net/minecraft/core/component/DataComponents.ATTACK_ANIMATION:Lnet/minecraft/core/component/DataComponentType;
+       224: new           #560                // class net/minecraft/world/item/component/SwingAnimation
+       227: dup
+       228: getstatic     #566                // Field net/minecraft/world/item/SwingAnimationType.STAB:Lnet/minecraft/world/item/SwingAnimationType;
+       231: fload_2
+       232: ldc_w         #484                // float 20.0f
+       235: fmul
+       236: f2i
+       237: invokespecial #569                // Method net/minecraft/world/item/component/SwingAnimation."<init>":(Lnet/minecraft/world/item/SwingAnimationType;I)V
+       240: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+       243: invokestatic  #572                // Method net/minecraft/world/item/component/ItemAttributeModifiers.builder:()Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+       246: getstatic     #577                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_DAMAGE:Lnet/minecraft/core/Holder;
+       249: new           #55                 // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+       252: dup
+       253: getstatic     #581                // Field net/minecraft/world/item/Item.BASE_ATTACK_DAMAGE_ID:Lnet/minecraft/resources/Identifier;
+       256: fconst_0
+       257: aload_1
+       258: invokevirtual #585                // Method net/minecraft/world/item/ToolMaterial.attackDamageBonus:()F
+       261: fadd
+       262: f2d
+       263: getstatic     #589                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+       266: invokespecial #592                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/Identifier;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+       269: getstatic     #598                // Field net/minecraft/world/entity/EquipmentSlotGroup.MAINHAND:Lnet/minecraft/world/entity/EquipmentSlotGroup;
+       272: invokevirtual #602                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+       275: getstatic     #605                // Field net/minecraft/world/entity/ai/attributes/Attributes.ATTACK_SPEED:Lnet/minecraft/core/Holder;
+       278: new           #55                 // class net/minecraft/world/entity/ai/attributes/AttributeModifier
+       281: dup
+       282: getstatic     #608                // Field net/minecraft/world/item/Item.BASE_ATTACK_SPEED_ID:Lnet/minecraft/resources/Identifier;
+       285: fconst_1
+       286: fload_2
+       287: fdiv
+       288: f2d
+       289: ldc2_w        #609                // double 4.0d
+       292: dsub
+       293: getstatic     #589                // Field net/minecraft/world/entity/ai/attributes/AttributeModifier$Operation.ADD_VALUE:Lnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;
+       296: invokespecial #592                // Method net/minecraft/world/entity/ai/attributes/AttributeModifier."<init>":(Lnet/minecraft/resources/Identifier;DLnet/minecraft/world/entity/ai/attributes/AttributeModifier$Operation;)V
+       299: getstatic     #598                // Field net/minecraft/world/entity/EquipmentSlotGroup.MAINHAND:Lnet/minecraft/world/entity/EquipmentSlotGroup;
+       302: invokevirtual #602                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.add:(Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;Lnet/minecraft/world/entity/EquipmentSlotGroup;)Lnet/minecraft/world/item/component/ItemAttributeModifiers$Builder;
+       305: invokevirtual #613                // Method net/minecraft/world/item/component/ItemAttributeModifiers$Builder.build:()Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+       308: invokevirtual #617                // Method attributes:(Lnet/minecraft/world/item/component/ItemAttributeModifiers;)Lnet/minecraft/world/item/Item$Properties;
+       311: getstatic     #620                // Field net/minecraft/core/component/DataComponents.USE_EFFECTS:Lnet/minecraft/core/component/DataComponentType;
+       314: new           #622                // class net/minecraft/world/item/component/UseEffects
+       317: dup
+       318: iconst_1
+       319: iconst_0
+       320: fconst_1
+       321: invokespecial #625                // Method net/minecraft/world/item/component/UseEffects."<init>":(ZZF)V
+       324: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+       327: getstatic     #628                // Field net/minecraft/core/component/DataComponents.WEAPON:Lnet/minecraft/core/component/DataComponentType;
+       330: new           #630                // class net/minecraft/world/item/component/Weapon
+       333: dup
+       334: iconst_1
+       335: invokespecial #631                // Method net/minecraft/world/item/component/Weapon."<init>":(I)V
+       338: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+       341: areturn
+
+  public net.minecraft.world.item.Item$Properties spawns(net.minecraft.world.entity.EntityType<?>);
+    Code:
+         0: aload_0
+         1: getstatic     #638                // Field net/minecraft/core/component/DataComponents.ENTITY_DATA:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: new           #640                // class net/minecraft/nbt/CompoundTag
+         8: dup
+         9: invokespecial #641                // Method net/minecraft/nbt/CompoundTag."<init>":()V
+        12: invokestatic  #646                // Method net/minecraft/world/item/component/TypedEntityData.of:(Ljava/lang/Object;Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/item/component/TypedEntityData;
+        15: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        18: aload_1
+        19: invokevirtual #651                // Method net/minecraft/world/entity/EntityType.requiredFeatures:()Lnet/minecraft/world/flag/FeatureFlagSet;
+        22: invokevirtual #654                // Method requiredFeatures:(Lnet/minecraft/world/flag/FeatureFlagSet;)Lnet/minecraft/world/item/Item$Properties;
+        25: areturn
+
+  public net.minecraft.world.item.Item$Properties humanoidArmor(net.minecraft.world.item.equipment.ArmorMaterial, net.minecraft.world.item.equipment.ArmorType);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: aload_1
+         3: invokevirtual #661                // Method net/minecraft/world/item/equipment/ArmorMaterial.durability:()I
+         6: invokevirtual #667                // Method net/minecraft/world/item/equipment/ArmorType.getDurability:(I)I
+         9: invokevirtual #458                // Method durability:(I)Lnet/minecraft/world/item/Item$Properties;
+        12: aload_1
+        13: aload_2
+        14: invokevirtual #671                // Method net/minecraft/world/item/equipment/ArmorMaterial.createAttributes:(Lnet/minecraft/world/item/equipment/ArmorType;)Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+        17: invokevirtual #617                // Method attributes:(Lnet/minecraft/world/item/component/ItemAttributeModifiers;)Lnet/minecraft/world/item/Item$Properties;
+        20: aload_1
+        21: invokevirtual #672                // Method net/minecraft/world/item/equipment/ArmorMaterial.enchantmentValue:()I
+        24: invokevirtual #468                // Method enchantable:(I)Lnet/minecraft/world/item/Item$Properties;
+        27: getstatic     #368                // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+        30: aload_2
+        31: invokevirtual #676                // Method net/minecraft/world/item/equipment/ArmorType.getSlot:()Lnet/minecraft/world/entity/EquipmentSlot;
+        34: invokestatic  #371                // Method net/minecraft/world/item/equipment/Equippable.builder:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        37: aload_1
+        38: invokevirtual #680                // Method net/minecraft/world/item/equipment/ArmorMaterial.equipSound:()Lnet/minecraft/core/Holder;
+        41: invokevirtual #684                // Method net/minecraft/world/item/equipment/Equippable$Builder.setEquipSound:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        44: aload_1
+        45: invokevirtual #688                // Method net/minecraft/world/item/equipment/ArmorMaterial.assetId:()Lnet/minecraft/resources/ResourceKey;
+        48: invokevirtual #692                // Method net/minecraft/world/item/equipment/Equippable$Builder.setAsset:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        51: invokevirtual #375                // Method net/minecraft/world/item/equipment/Equippable$Builder.build:()Lnet/minecraft/world/item/equipment/Equippable;
+        54: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        57: getstatic     #695                // Field net/minecraft/core/dispenser/DispenseBehaviorIds.EQUIPMENT:Lnet/minecraft/resources/ResourceKey;
+        60: invokevirtual #698                // Method dispensed:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item$Properties;
+        63: aload_1
+        64: invokevirtual #701                // Method net/minecraft/world/item/equipment/ArmorMaterial.repairIngredient:()Lnet/minecraft/tags/TagKey;
+        67: invokevirtual #463                // Method repairable:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/world/item/Item$Properties;
+        70: areturn
+
+  public net.minecraft.world.item.Item$Properties wolfArmor(net.minecraft.world.item.equipment.ArmorMaterial);
+    Code:
+         0: aload_0
+         1: getstatic     #708                // Field net/minecraft/world/item/equipment/ArmorType.BODY:Lnet/minecraft/world/item/equipment/ArmorType;
+         4: aload_1
+         5: invokevirtual #661                // Method net/minecraft/world/item/equipment/ArmorMaterial.durability:()I
+         8: invokevirtual #667                // Method net/minecraft/world/item/equipment/ArmorType.getDurability:(I)I
+        11: invokevirtual #458                // Method durability:(I)Lnet/minecraft/world/item/Item$Properties;
+        14: aload_1
+        15: getstatic     #708                // Field net/minecraft/world/item/equipment/ArmorType.BODY:Lnet/minecraft/world/item/equipment/ArmorType;
+        18: invokevirtual #671                // Method net/minecraft/world/item/equipment/ArmorMaterial.createAttributes:(Lnet/minecraft/world/item/equipment/ArmorType;)Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+        21: invokevirtual #617                // Method attributes:(Lnet/minecraft/world/item/component/ItemAttributeModifiers;)Lnet/minecraft/world/item/Item$Properties;
+        24: aload_1
+        25: invokevirtual #701                // Method net/minecraft/world/item/equipment/ArmorMaterial.repairIngredient:()Lnet/minecraft/tags/TagKey;
+        28: invokevirtual #463                // Method repairable:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/world/item/Item$Properties;
+        31: getstatic     #368                // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+        34: aload_1
+        35: invokedynamic #718,  0            // InvokeDynamic #9:create:(Lnet/minecraft/world/item/equipment/ArmorMaterial;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        40: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        43: getstatic     #695                // Field net/minecraft/core/dispenser/DispenseBehaviorIds.EQUIPMENT:Lnet/minecraft/resources/ResourceKey;
+        46: invokevirtual #698                // Method dispensed:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item$Properties;
+        49: getstatic     #721                // Field net/minecraft/core/component/DataComponents.BREAK_SOUND:Lnet/minecraft/core/component/DataComponentType;
+        52: getstatic     #724                // Field net/minecraft/sounds/SoundEvents.WOLF_ARMOR_BREAK:Lnet/minecraft/core/Holder;
+        55: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        58: iconst_1
+        59: invokevirtual #726                // Method stacksTo:(I)Lnet/minecraft/world/item/Item$Properties;
+        62: areturn
+
+  public net.minecraft.world.item.Item$Properties horseArmor(net.minecraft.world.item.equipment.ArmorMaterial);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #708                // Field net/minecraft/world/item/equipment/ArmorType.BODY:Lnet/minecraft/world/item/equipment/ArmorType;
+         5: invokevirtual #671                // Method net/minecraft/world/item/equipment/ArmorMaterial.createAttributes:(Lnet/minecraft/world/item/equipment/ArmorType;)Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+         8: invokevirtual #617                // Method attributes:(Lnet/minecraft/world/item/component/ItemAttributeModifiers;)Lnet/minecraft/world/item/Item$Properties;
+        11: getstatic     #368                // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+        14: aload_1
+        15: invokedynamic #732,  0            // InvokeDynamic #10:create:(Lnet/minecraft/world/item/equipment/ArmorMaterial;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        20: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        23: getstatic     #695                // Field net/minecraft/core/dispenser/DispenseBehaviorIds.EQUIPMENT:Lnet/minecraft/resources/ResourceKey;
+        26: invokevirtual #698                // Method dispensed:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item$Properties;
+        29: iconst_1
+        30: invokevirtual #726                // Method stacksTo:(I)Lnet/minecraft/world/item/Item$Properties;
+        33: areturn
+
+  public net.minecraft.world.item.Item$Properties nautilusArmor(net.minecraft.world.item.equipment.ArmorMaterial);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: getstatic     #708                // Field net/minecraft/world/item/equipment/ArmorType.BODY:Lnet/minecraft/world/item/equipment/ArmorType;
+         5: invokevirtual #671                // Method net/minecraft/world/item/equipment/ArmorMaterial.createAttributes:(Lnet/minecraft/world/item/equipment/ArmorType;)Lnet/minecraft/world/item/component/ItemAttributeModifiers;
+         8: invokevirtual #617                // Method attributes:(Lnet/minecraft/world/item/component/ItemAttributeModifiers;)Lnet/minecraft/world/item/Item$Properties;
+        11: getstatic     #368                // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+        14: aload_1
+        15: invokedynamic #738,  0            // InvokeDynamic #11:create:(Lnet/minecraft/world/item/equipment/ArmorMaterial;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        20: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        23: getstatic     #695                // Field net/minecraft/core/dispenser/DispenseBehaviorIds.EQUIPMENT:Lnet/minecraft/resources/ResourceKey;
+        26: invokevirtual #698                // Method dispensed:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item$Properties;
+        29: iconst_1
+        30: invokevirtual #726                // Method stacksTo:(I)Lnet/minecraft/world/item/Item$Properties;
+        33: areturn
+
+  public net.minecraft.world.item.Item$Properties trimMaterial(net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.trim.TrimMaterial>);
+    Code:
+         0: aload_0
+         1: getstatic     #743                // Field net/minecraft/core/component/DataComponents.PROVIDES_TRIM_MATERIAL:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokevirtual #480                // Method delayedHolderComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/Item$Properties;
+         8: areturn
+
+  public net.minecraft.world.item.Item$Properties signText();
+    Code:
+         0: aload_0
+         1: getstatic     #748                // Field net/minecraft/core/component/DataComponents.SIGN_TEXT_BACK:Lnet/minecraft/core/component/DataComponentType;
+         4: getstatic     #754                // Field net/minecraft/world/level/block/entity/SignText.EMPTY:Lnet/minecraft/world/level/block/entity/SignText;
+         7: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        10: getstatic     #757                // Field net/minecraft/core/component/DataComponents.SIGN_TEXT_FRONT:Lnet/minecraft/core/component/DataComponentType;
+        13: getstatic     #754                // Field net/minecraft/world/level/block/entity/SignText.EMPTY:Lnet/minecraft/world/level/block/entity/SignText;
+        16: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        19: areturn
+
+  public net.minecraft.world.item.Item$Properties cookingFuel(net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider>);
+    Code:
+         0: aload_0
+         1: getstatic     #763                // Field net/minecraft/core/component/DataComponents.COOKING_FUEL:Lnet/minecraft/core/component/DataComponentType;
+         4: new           #765                // class net/minecraft/world/item/component/CookingFuel
+         7: dup
+         8: aload_1
+         9: getstatic     #770                // Field net/minecraft/world/level/storage/loot/providers/number/floats/ContextFloatProviders.COOKING_DEFAULT_SPEED_MULTIPLIER:Lnet/minecraft/resources/ResourceKey;
+        12: invokespecial #773                // Method net/minecraft/world/item/component/CookingFuel."<init>":(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;)V
+        15: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        18: areturn
+
+  public net.minecraft.world.item.Item$Properties brewingFuel(net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider>);
+    Code:
+         0: aload_0
+         1: getstatic     #779                // Field net/minecraft/core/component/DataComponents.BREWING_FUEL:Lnet/minecraft/core/component/DataComponentType;
+         4: new           #781                // class net/minecraft/world/item/component/BrewingFuel
+         7: dup
+         8: aload_1
+         9: getstatic     #784                // Field net/minecraft/world/level/storage/loot/providers/number/floats/ContextFloatProviders.BREWING_DEFAULT_SPEED_MULTIPLIER:Lnet/minecraft/resources/ResourceKey;
+        12: invokespecial #785                // Method net/minecraft/world/item/component/BrewingFuel."<init>":(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;)V
+        15: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        18: areturn
+
+  public net.minecraft.world.item.Item$Properties requiredFeatures(net.minecraft.world.flag.FeatureFlag...);
+    Code:
+         0: aload_0
+         1: getstatic     #791                // Field net/minecraft/world/flag/FeatureFlags.REGISTRY:Lnet/minecraft/world/flag/FeatureFlagRegistry;
+         4: aload_1
+         5: invokevirtual #797                // Method net/minecraft/world/flag/FeatureFlagRegistry.subset:([Lnet/minecraft/world/flag/FeatureFlag;)Lnet/minecraft/world/flag/FeatureFlagSet;
+         8: putfield      #115                // Field requiredFeatures:Lnet/minecraft/world/flag/FeatureFlagSet;
+        11: aload_0
+        12: areturn
+
+  public net.minecraft.world.item.Item$Properties requiredFeatures(net.minecraft.world.flag.FeatureFlagSet);
+    Code:
+         0: getstatic     #791                // Field net/minecraft/world/flag/FeatureFlags.REGISTRY:Lnet/minecraft/world/flag/FeatureFlagRegistry;
+         3: aload_1
+         4: invokevirtual #802                // Method net/minecraft/world/flag/FeatureFlagRegistry.isSubset:(Lnet/minecraft/world/flag/FeatureFlagSet;)Z
+         7: ifne          21
+        10: new           #804                // class java/lang/IllegalArgumentException
+        13: dup
+        14: ldc_w         #806                // String Mismatched flag sets
+        17: invokespecial #809                // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        20: athrow
+        21: aload_0
+        22: aload_1
+        23: putfield      #115                // Field requiredFeatures:Lnet/minecraft/world/flag/FeatureFlagSet;
+        26: aload_0
+        27: areturn
+
+  public net.minecraft.world.item.Item$Properties setId(net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #813                // Field id:Lnet/minecraft/resources/ResourceKey;
+         5: aload_0
+         6: areturn
+
+  public net.minecraft.world.item.Item$Properties overrideDescription(java.lang.String);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #821                // InterfaceMethod net/minecraft/resources/DependantName.fixed:(Ljava/lang/Object;)Lnet/minecraft/resources/DependantName;
+         5: putfield      #119                // Field descriptionId:Lnet/minecraft/resources/DependantName;
+         8: aload_0
+         9: areturn
+
+  public net.minecraft.world.item.Item$Properties useBlockDescriptionPrefix();
+    Code:
+         0: aload_0
+         1: getstatic     #825                // Field BLOCK_DESCRIPTION_ID:Lnet/minecraft/resources/DependantName;
+         4: putfield      #119                // Field descriptionId:Lnet/minecraft/resources/DependantName;
+         7: aload_0
+         8: areturn
+
+  public net.minecraft.world.item.Item$Properties useItemDescriptionPrefix();
+    Code:
+         0: aload_0
+         1: getstatic     #117                // Field ITEM_DESCRIPTION_ID:Lnet/minecraft/resources/DependantName;
+         4: putfield      #119                // Field descriptionId:Lnet/minecraft/resources/DependantName;
+         7: aload_0
+         8: areturn
+
+  public final net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item> itemIdOrThrow();
+    Code:
+         0: aload_0
+         1: getfield      #813                // Field id:Lnet/minecraft/resources/ResourceKey;
+         4: ldc_w         #831                // String Item id not set
+         7: invokestatic  #837                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+        10: checkcast     #123                // class net/minecraft/resources/ResourceKey
+        13: areturn
+
+  public <T> net.minecraft.world.item.Item$Properties component(net.minecraft.core.component.DataComponentType<T>, T);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #108                // Field componentInitializer:Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+         5: aload_1
+         6: aload_2
+         7: invokeinterface #841,  3          // InterfaceMethod net/minecraft/core/component/DataComponentInitializers$Initializer.add:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        12: putfield      #108                // Field componentInitializer:Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        15: aload_0
+        16: areturn
+
+  public <T> net.minecraft.world.item.Item$Properties delayedComponent(net.minecraft.core.component.DataComponentType<T>, net.minecraft.core.component.DataComponentInitializers$SingleComponentInitializer<T>);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #108                // Field componentInitializer:Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+         5: aload_2
+         6: aload_1
+         7: invokeinterface #850,  2          // InterfaceMethod net/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer.asInitializer:(Lnet/minecraft/core/component/DataComponentType;)Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        12: invokeinterface #854,  2          // InterfaceMethod net/minecraft/core/component/DataComponentInitializers$Initializer.andThen:(Lnet/minecraft/core/component/DataComponentInitializers$Initializer;)Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        17: putfield      #108                // Field componentInitializer:Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        20: aload_0
+        21: areturn
+
+  public <T> net.minecraft.world.item.Item$Properties delayedHolderComponent(net.minecraft.core.component.DataComponentType<net.minecraft.core.Holder<T>>, net.minecraft.resources.ResourceKey<T>);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: getfield      #108                // Field componentInitializer:Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+         5: aload_1
+         6: aload_2
+         7: invokedynamic #866,  0            // InvokeDynamic #12:run:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        12: invokeinterface #854,  2          // InterfaceMethod net/minecraft/core/component/DataComponentInitializers$Initializer.andThen:(Lnet/minecraft/core/component/DataComponentInitializers$Initializer;)Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        17: putfield      #108                // Field componentInitializer:Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        20: aload_0
+        21: areturn
+
+  public net.minecraft.world.item.Item$Properties attributes(net.minecraft.world.item.component.ItemAttributeModifiers);
+    Code:
+         0: aload_0
+         1: getstatic     #871                // Field net/minecraft/core/component/DataComponents.ATTRIBUTE_MODIFIERS:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+         8: areturn
+
+  public net.minecraft.world.item.Item$Properties compostable(net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider>);
+    Code:
+         0: aload_0
+         1: getstatic     #877                // Field net/minecraft/core/component/DataComponents.COMPOSTABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: new           #879                // class net/minecraft/world/item/component/Compostable
+         7: dup
+         8: aload_1
+         9: invokespecial #882                // Method net/minecraft/world/item/component/Compostable."<init>":(Lnet/minecraft/resources/ResourceKey;)V
+        12: invokevirtual #192                // Method component:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/world/item/Item$Properties;
+        15: areturn
+
+  public net.minecraft.world.item.Item$Properties dispensed(net.minecraft.resources.ResourceKey<java.util.List<net.minecraft.core.dispenser.DispenseBehavior>>);
+    Code:
+         0: aload_0
+         1: getstatic     #156                // Field net/minecraft/core/component/DataComponents.DISPENSE_BEHAVIOR:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokedynamic #889,  0            // InvokeDynamic #13:create:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        10: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        13: areturn
+
+  public final net.minecraft.world.item.Item$Properties loweredMobVisibility(net.minecraft.resources.ResourceKey<net.minecraft.world.entity.EntityType<?>>...);
+    Code:
+         0: aload_0
+         1: getstatic     #898                // Field net/minecraft/core/component/DataComponents.MOB_VISIBILITY:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_1
+         5: invokedynamic #908,  0            // InvokeDynamic #14:create:([Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;
+        10: invokevirtual #288                // Method delayedComponent:(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/core/component/DataComponentInitializers$SingleComponentInitializer;)Lnet/minecraft/world/item/Item$Properties;
+        13: areturn
+
+  private net.minecraft.core.component.DataComponentInitializers$Initializer<net.minecraft.world.item.Item> finalizeInitializer();
+    Code:
+         0: aload_0
+         1: getfield      #108                // Field componentInitializer:Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+         4: aload_0
+         5: invokedynamic #919,  0            // InvokeDynamic #15:run:(Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        10: invokeinterface #854,  2          // InterfaceMethod net/minecraft/core/component/DataComponentInitializers$Initializer.andThen:(Lnet/minecraft/core/component/DataComponentInitializers$Initializer;)Lnet/minecraft/core/component/DataComponentInitializers$Initializer;
+        15: areturn
+
+  private void lambda$finalizeInitializer$0(net.minecraft.core.component.DataComponentMap$Builder, net.minecraft.core.HolderLookup$Provider, net.minecraft.resources.ResourceKey);
+    Code:
+         0: aload_1
+         1: getstatic     #922                // Field net/minecraft/core/component/DataComponents.ITEM_NAME:Lnet/minecraft/core/component/DataComponentType;
+         4: aload_0
+         5: getfield      #119                // Field descriptionId:Lnet/minecraft/resources/DependantName;
+         8: aload_3
+         9: invokeinterface #924,  2          // InterfaceMethod net/minecraft/resources/DependantName.get:(Lnet/minecraft/resources/ResourceKey;)Ljava/lang/Object;
+        14: checkcast     #926                // class java/lang/String
+        17: invokestatic  #932                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        20: invokevirtual #169                // Method net/minecraft/core/component/DataComponentMap$Builder.set:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/core/component/DataComponentMap$Builder;
+        23: getstatic     #935                // Field net/minecraft/core/component/DataComponents.ITEM_MODEL:Lnet/minecraft/core/component/DataComponentType;
+        26: aload_0
+        27: getfield      #136                // Field model:Lnet/minecraft/resources/DependantName;
+        30: aload_3
+        31: invokeinterface #924,  2          // InterfaceMethod net/minecraft/resources/DependantName.get:(Lnet/minecraft/resources/ResourceKey;)Ljava/lang/Object;
+        36: checkcast     #937                // class net/minecraft/resources/Identifier
+        39: invokevirtual #169                // Method net/minecraft/core/component/DataComponentMap$Builder.set:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/core/component/DataComponentMap$Builder;
+        42: invokedynamic #949,  0            // InvokeDynamic #16:accept:()Ljava/util/function/Consumer;
+        47: invokevirtual #953                // Method net/minecraft/core/component/DataComponentMap$Builder.addValidator:(Ljava/util/function/Consumer;)Lnet/minecraft/core/component/DataComponentMap$Builder;
+        50: pop
+        51: return
+
+  private static void lambda$finalizeInitializer$1(net.minecraft.core.component.DataComponentMap);
+    Code:
+         0: aload_0
+         1: getstatic     #255                // Field net/minecraft/core/component/DataComponents.DAMAGE:Lnet/minecraft/core/component/DataComponentType;
+         4: invokeinterface #959,  2          // InterfaceMethod net/minecraft/core/component/DataComponentMap.has:(Lnet/minecraft/core/component/DataComponentType;)Z
+         9: ifeq          46
+        12: aload_0
+        13: getstatic     #241                // Field net/minecraft/core/component/DataComponents.MAX_STACK_SIZE:Lnet/minecraft/core/component/DataComponentType;
+        16: iconst_1
+        17: invokestatic  #247                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+        20: invokeinterface #963,  3          // InterfaceMethod net/minecraft/core/component/DataComponentMap.getOrDefault:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
+        25: checkcast     #243                // class java/lang/Integer
+        28: invokevirtual #966                // Method java/lang/Integer.intValue:()I
+        31: iconst_1
+        32: if_icmple     46
+        35: new           #968                // class java/lang/IllegalStateException
+        38: dup
+        39: ldc_w         #970                // String Item cannot have both durability and be stackable
+        42: invokespecial #971                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        45: athrow
+        46: return
+
+  private static net.minecraft.world.item.component.MobVisibility lambda$loweredMobVisibility$0(net.minecraft.resources.ResourceKey[], net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: aload_1
+         1: getstatic     #977                // Field net/minecraft/core/registries/Registries.ENTITY_TYPE:Lnet/minecraft/resources/ResourceKey;
+         4: invokeinterface #981,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.lookupOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/HolderLookup$RegistryLookup;
+         9: astore_2
+        10: aload_0
+        11: invokestatic  #987                // Method java/util/Arrays.stream:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+        14: aload_2
+        15: dup
+        16: invokestatic  #990                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+        19: pop
+        20: invokedynamic #1000,  0           // InvokeDynamic #17:apply:(Lnet/minecraft/core/HolderGetter;)Ljava/util/function/Function;
+        25: invokeinterface #1006,  2         // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        30: invokeinterface #1010,  1         // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+        35: astore_3
+        36: new           #1012               // class net/minecraft/world/item/component/MobVisibility
+        39: dup
+        40: aload_3
+        41: invokestatic  #1015               // InterfaceMethod net/minecraft/core/HolderSet.direct:(Ljava/util/List;)Lnet/minecraft/core/HolderSet$Direct;
+        44: ldc_w         #544                // float 0.5f
+        47: invokespecial #1018               // Method net/minecraft/world/item/component/MobVisibility."<init>":(Lnet/minecraft/core/HolderSet;F)V
+        50: areturn
+
+  private static net.minecraft.core.Holder lambda$dispensed$0(net.minecraft.resources.ResourceKey, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+         7: areturn
+
+  private static void lambda$delayedHolderComponent$0(net.minecraft.core.component.DataComponentType, net.minecraft.resources.ResourceKey, net.minecraft.core.component.DataComponentMap$Builder, net.minecraft.core.HolderLookup$Provider, net.minecraft.resources.ResourceKey);
+    Code:
+         0: aload_2
+         1: aload_0
+         2: aload_3
+         3: aload_1
+         4: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+         9: invokevirtual #169                // Method net/minecraft/core/component/DataComponentMap$Builder.set:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/core/component/DataComponentMap$Builder;
+        12: pop
+        13: return
+
+  private static net.minecraft.world.item.equipment.Equippable lambda$nautilusArmor$0(net.minecraft.world.item.equipment.ArmorMaterial, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: getstatic     #1028               // Field net/minecraft/world/entity/EquipmentSlot.BODY:Lnet/minecraft/world/entity/EquipmentSlot;
+         3: invokestatic  #371                // Method net/minecraft/world/item/equipment/Equippable.builder:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+         6: getstatic     #1031               // Field net/minecraft/sounds/SoundEvents.ARMOR_EQUIP_NAUTILUS:Lnet/minecraft/core/Holder;
+         9: invokevirtual #684                // Method net/minecraft/world/item/equipment/Equippable$Builder.setEquipSound:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        12: aload_0
+        13: invokevirtual #688                // Method net/minecraft/world/item/equipment/ArmorMaterial.assetId:()Lnet/minecraft/resources/ResourceKey;
+        16: invokevirtual #692                // Method net/minecraft/world/item/equipment/Equippable$Builder.setAsset:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        19: aload_1
+        20: getstatic     #1036               // Field net/minecraft/tags/EntityTypeTags.CAN_WEAR_NAUTILUS_ARMOR:Lnet/minecraft/tags/TagKey;
+        23: invokeinterface #1039,  2         // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/HolderSet$Named;
+        28: invokevirtual #1043               // Method net/minecraft/world/item/equipment/Equippable$Builder.setAllowedEntities:(Lnet/minecraft/core/HolderSet;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        31: iconst_0
+        32: invokevirtual #1046               // Method net/minecraft/world/item/equipment/Equippable$Builder.setDamageOnHurt:(Z)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        35: iconst_1
+        36: invokevirtual #1049               // Method net/minecraft/world/item/equipment/Equippable$Builder.setEquipOnInteract:(Z)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        39: iconst_1
+        40: invokevirtual #1052               // Method net/minecraft/world/item/equipment/Equippable$Builder.setCanBeSheared:(Z)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        43: getstatic     #1055               // Field net/minecraft/sounds/SoundEvents.ARMOR_UNEQUIP_NAUTILUS:Lnet/minecraft/core/Holder;
+        46: invokevirtual #1058               // Method net/minecraft/world/item/equipment/Equippable$Builder.setShearingSound:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        49: invokevirtual #375                // Method net/minecraft/world/item/equipment/Equippable$Builder.build:()Lnet/minecraft/world/item/equipment/Equippable;
+        52: areturn
+
+  private static net.minecraft.world.item.equipment.Equippable lambda$horseArmor$0(net.minecraft.world.item.equipment.ArmorMaterial, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: getstatic     #1028               // Field net/minecraft/world/entity/EquipmentSlot.BODY:Lnet/minecraft/world/entity/EquipmentSlot;
+         3: invokestatic  #371                // Method net/minecraft/world/item/equipment/Equippable.builder:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+         6: getstatic     #1061               // Field net/minecraft/sounds/SoundEvents.HORSE_ARMOR:Lnet/minecraft/core/Holder;
+         9: invokevirtual #684                // Method net/minecraft/world/item/equipment/Equippable$Builder.setEquipSound:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        12: aload_0
+        13: invokevirtual #688                // Method net/minecraft/world/item/equipment/ArmorMaterial.assetId:()Lnet/minecraft/resources/ResourceKey;
+        16: invokevirtual #692                // Method net/minecraft/world/item/equipment/Equippable$Builder.setAsset:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        19: aload_1
+        20: getstatic     #1064               // Field net/minecraft/tags/EntityTypeTags.CAN_WEAR_HORSE_ARMOR:Lnet/minecraft/tags/TagKey;
+        23: invokeinterface #1039,  2         // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/HolderSet$Named;
+        28: invokevirtual #1043               // Method net/minecraft/world/item/equipment/Equippable$Builder.setAllowedEntities:(Lnet/minecraft/core/HolderSet;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        31: iconst_0
+        32: invokevirtual #1046               // Method net/minecraft/world/item/equipment/Equippable$Builder.setDamageOnHurt:(Z)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        35: iconst_1
+        36: invokevirtual #1052               // Method net/minecraft/world/item/equipment/Equippable$Builder.setCanBeSheared:(Z)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        39: getstatic     #1067               // Field net/minecraft/sounds/SoundEvents.HORSE_ARMOR_UNEQUIP:Lnet/minecraft/core/Holder;
+        42: invokevirtual #1058               // Method net/minecraft/world/item/equipment/Equippable$Builder.setShearingSound:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        45: invokevirtual #375                // Method net/minecraft/world/item/equipment/Equippable$Builder.build:()Lnet/minecraft/world/item/equipment/Equippable;
+        48: areturn
+
+  private static net.minecraft.world.item.equipment.Equippable lambda$wolfArmor$0(net.minecraft.world.item.equipment.ArmorMaterial, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: getstatic     #1028               // Field net/minecraft/world/entity/EquipmentSlot.BODY:Lnet/minecraft/world/entity/EquipmentSlot;
+         3: invokestatic  #371                // Method net/minecraft/world/item/equipment/Equippable.builder:(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+         6: aload_0
+         7: invokevirtual #680                // Method net/minecraft/world/item/equipment/ArmorMaterial.equipSound:()Lnet/minecraft/core/Holder;
+        10: invokevirtual #684                // Method net/minecraft/world/item/equipment/Equippable$Builder.setEquipSound:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        13: aload_0
+        14: invokevirtual #688                // Method net/minecraft/world/item/equipment/ArmorMaterial.assetId:()Lnet/minecraft/resources/ResourceKey;
+        17: invokevirtual #692                // Method net/minecraft/world/item/equipment/Equippable$Builder.setAsset:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        20: iconst_1
+        21: anewarray     #29                 // class net/minecraft/core/Holder
+        24: dup
+        25: iconst_0
+        26: aload_1
+        27: getstatic     #1072               // Field net/minecraft/world/entity/EntityTypeIds.WOLF:Lnet/minecraft/resources/ResourceKey;
+        30: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+        35: aastore
+        36: invokestatic  #344                // InterfaceMethod net/minecraft/core/HolderSet.direct:([Lnet/minecraft/core/Holder;)Lnet/minecraft/core/HolderSet$Direct;
+        39: invokevirtual #1043               // Method net/minecraft/world/item/equipment/Equippable$Builder.setAllowedEntities:(Lnet/minecraft/core/HolderSet;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        42: iconst_1
+        43: invokevirtual #1052               // Method net/minecraft/world/item/equipment/Equippable$Builder.setCanBeSheared:(Z)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        46: getstatic     #1075               // Field net/minecraft/sounds/SoundEvents.ARMOR_UNEQUIP_WOLF:Lnet/minecraft/core/Holder;
+        49: invokevirtual #1058               // Method net/minecraft/world/item/equipment/Equippable$Builder.setShearingSound:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/item/equipment/Equippable$Builder;
+        52: invokevirtual #375                // Method net/minecraft/world/item/equipment/Equippable$Builder.build:()Lnet/minecraft/world/item/equipment/Equippable;
+        55: areturn
+
+  private static net.minecraft.core.Holder lambda$shovel$0(net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: aload_0
+         1: getstatic     #1080               // Field net/minecraft/world/item/component/BlockTransformers.SHOVEL:Lnet/minecraft/resources/ResourceKey;
+         4: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+         9: areturn
+
+  private static net.minecraft.core.Holder lambda$hoe$0(net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: aload_0
+         1: getstatic     #1083               // Field net/minecraft/world/item/component/BlockTransformers.HOE:Lnet/minecraft/resources/ResourceKey;
+         4: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+         9: areturn
+
+  private static net.minecraft.core.Holder lambda$axe$0(net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: aload_0
+         1: getstatic     #1086               // Field net/minecraft/world/item/component/BlockTransformers.AXE:Lnet/minecraft/resources/ResourceKey;
+         4: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+         9: areturn
+
+  private static net.minecraft.world.item.enchantment.Repairable lambda$repairable$0(net.minecraft.tags.TagKey, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: new           #336                // class net/minecraft/world/item/enchantment/Repairable
+         3: dup
+         4: aload_1
+         5: aload_0
+         6: invokeinterface #1039,  2         // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/HolderSet$Named;
+        11: invokespecial #347                // Method net/minecraft/world/item/enchantment/Repairable."<init>":(Lnet/minecraft/core/HolderSet;)V
+        14: areturn
+
+  private static net.minecraft.core.Holder lambda$potPattern$0(net.minecraft.resources.ResourceKey, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+         7: areturn
+
+  private static net.minecraft.world.item.JukeboxPlayable lambda$jukeboxPlayable$0(net.minecraft.resources.ResourceKey, net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: new           #1088               // class net/minecraft/world/item/JukeboxPlayable
+         3: dup
+         4: aload_1
+         5: aload_0
+         6: invokeinterface #165,  2          // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Holder$Reference;
+        11: invokespecial #1091               // Method net/minecraft/world/item/JukeboxPlayable."<init>":(Lnet/minecraft/core/Holder;)V
+        14: areturn
+
+  private static net.minecraft.world.item.component.DamageResistant lambda$fireResistant$0(net.minecraft.core.HolderLookup$Provider);
+    Code:
+         0: new           #1093               // class net/minecraft/world/item/component/DamageResistant
+         3: dup
+         4: aload_0
+         5: getstatic     #1098               // Field net/minecraft/tags/DamageTypeTags.IS_FIRE:Lnet/minecraft/tags/TagKey;
+         8: invokeinterface #1039,  2         // InterfaceMethod net/minecraft/core/HolderLookup$Provider.getOrThrow:(Lnet/minecraft/tags/TagKey;)Lnet/minecraft/core/HolderSet$Named;
+        13: invokespecial #1099               // Method net/minecraft/world/item/component/DamageResistant."<init>":(Lnet/minecraft/core/HolderSet;)V
+        16: areturn
+
+  private static void lambda$new$0(net.minecraft.core.component.DataComponentMap$Builder, net.minecraft.core.HolderLookup$Provider, net.minecraft.resources.ResourceKey);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #1101               // Method initDefault:(Lnet/minecraft/core/component/DataComponentMap$Builder;Lnet/minecraft/core/HolderLookup$Provider;)V
+         5: return
+
+  private static java.lang.String lambda$static$1(net.minecraft.resources.ResourceKey);
+    Code:
+         0: ldc_w         #1104               // String item
+         3: aload_0
+         4: invokevirtual #127                // Method net/minecraft/resources/ResourceKey.identifier:()Lnet/minecraft/resources/Identifier;
+         7: invokestatic  #1110               // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+        10: areturn
+
+  private static java.lang.String lambda$static$0(net.minecraft.resources.ResourceKey);
+    Code:
+         0: ldc_w         #1113               // String block
+         3: aload_0
+         4: invokevirtual #127                // Method net/minecraft/resources/ResourceKey.identifier:()Lnet/minecraft/resources/Identifier;
+         7: invokestatic  #1110               // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+        10: areturn
+
+  static {};
+    Code:
+         0: invokedynamic #1119,  0           // InvokeDynamic #18:get:()Lnet/minecraft/resources/DependantName;
+         5: putstatic     #825                // Field BLOCK_DESCRIPTION_ID:Lnet/minecraft/resources/DependantName;
+         8: invokedynamic #1123,  0           // InvokeDynamic #19:get:()Lnet/minecraft/resources/DependantName;
+        13: putstatic     #117                // Field ITEM_DESCRIPTION_ID:Lnet/minecraft/resources/DependantName;
+        16: return
+}
+Compiled from "SmithingTemplateItem.java"
+public class net.minecraft.world.item.SmithingTemplateItem extends net.minecraft.world.item.Item {
+  private static final net.minecraft.ChatFormatting TITLE_FORMAT;
+
+  private static final net.minecraft.ChatFormatting DESCRIPTION_FORMAT;
+
+  private static final net.minecraft.network.chat.Component INGREDIENTS_TITLE;
+
+  private static final net.minecraft.network.chat.Component APPLIES_TO_TITLE;
+
+  private static final net.minecraft.network.chat.Component SMITHING_TEMPLATE_SUFFIX;
+
+  private static final net.minecraft.network.chat.Component ARMOR_TRIM_APPLIES_TO;
+
+  private static final net.minecraft.network.chat.Component ARMOR_TRIM_INGREDIENTS;
+
+  private static final net.minecraft.network.chat.Component ARMOR_TRIM_BASE_SLOT_DESCRIPTION;
+
+  private static final net.minecraft.network.chat.Component ARMOR_TRIM_ADDITIONS_SLOT_DESCRIPTION;
+
+  private static final net.minecraft.network.chat.Component NETHERITE_UPGRADE_APPLIES_TO;
+
+  private static final net.minecraft.network.chat.Component NETHERITE_UPGRADE_INGREDIENTS;
+
+  private static final net.minecraft.network.chat.Component NETHERITE_UPGRADE_BASE_SLOT_DESCRIPTION;
+
+  private static final net.minecraft.network.chat.Component NETHERITE_UPGRADE_ADDITIONS_SLOT_DESCRIPTION;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_HELMET;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_CHESTPLATE;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_LEGGINGS;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_BOOTS;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_HOE;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_AXE;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_SWORD;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_SHOVEL;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_SPEAR;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_PICKAXE;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_INGOT;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_REDSTONE_DUST;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_QUARTZ;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_EMERALD;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_DIAMOND;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_LAPIS_LAZULI;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_AMETHYST_SHARD;
+
+  private static final net.minecraft.resources.Identifier EMPTY_SLOT_NAUTILUS_ARMOR;
+
+  private final net.minecraft.network.chat.Component appliesTo;
+
+  private final net.minecraft.network.chat.Component ingredients;
+
+  private final net.minecraft.network.chat.Component baseSlotDescription;
+
+  private final net.minecraft.network.chat.Component additionsSlotDescription;
+
+  private final java.util.List<net.minecraft.resources.Identifier> baseSlotEmptyIcons;
+
+  private final java.util.List<net.minecraft.resources.Identifier> additionalSlotEmptyIcons;
+
+  public net.minecraft.world.item.SmithingTemplateItem(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, java.util.List<net.minecraft.resources.Identifier>, java.util.List<net.minecraft.resources.Identifier>, net.minecraft.world.item.Item$Properties);
+    Code:
+         0: aload_0
+         1: aload         7
+         3: invokespecial #1                  // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+         6: aload_0
+         7: aload_1
+         8: putfield      #7                  // Field appliesTo:Lnet/minecraft/network/chat/Component;
+        11: aload_0
+        12: aload_2
+        13: putfield      #13                 // Field ingredients:Lnet/minecraft/network/chat/Component;
+        16: aload_0
+        17: aload_3
+        18: putfield      #16                 // Field baseSlotDescription:Lnet/minecraft/network/chat/Component;
+        21: aload_0
+        22: aload         4
+        24: putfield      #19                 // Field additionsSlotDescription:Lnet/minecraft/network/chat/Component;
+        27: aload_0
+        28: aload         5
+        30: putfield      #22                 // Field baseSlotEmptyIcons:Ljava/util/List;
+        33: aload_0
+        34: aload         6
+        36: putfield      #26                 // Field additionalSlotEmptyIcons:Ljava/util/List;
+        39: return
+
+  public static net.minecraft.world.item.SmithingTemplateItem createArmorTrimTemplate(net.minecraft.world.item.Item$Properties);
+    Code:
+         0: new           #8                  // class net/minecraft/world/item/SmithingTemplateItem
+         3: dup
+         4: getstatic     #29                 // Field ARMOR_TRIM_APPLIES_TO:Lnet/minecraft/network/chat/Component;
+         7: getstatic     #32                 // Field ARMOR_TRIM_INGREDIENTS:Lnet/minecraft/network/chat/Component;
+        10: getstatic     #35                 // Field ARMOR_TRIM_BASE_SLOT_DESCRIPTION:Lnet/minecraft/network/chat/Component;
+        13: getstatic     #38                 // Field ARMOR_TRIM_ADDITIONS_SLOT_DESCRIPTION:Lnet/minecraft/network/chat/Component;
+        16: invokestatic  #41                 // Method createTrimmableArmorIconList:()Ljava/util/List;
+        19: invokestatic  #45                 // Method createTrimmableMaterialIconList:()Ljava/util/List;
+        22: aload_0
+        23: invokespecial #48                 // Method "<init>":(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Ljava/util/List;Ljava/util/List;Lnet/minecraft/world/item/Item$Properties;)V
+        26: areturn
+
+  public static net.minecraft.world.item.SmithingTemplateItem createNetheriteUpgradeTemplate(net.minecraft.world.item.Item$Properties);
+    Code:
+         0: new           #8                  // class net/minecraft/world/item/SmithingTemplateItem
+         3: dup
+         4: getstatic     #51                 // Field NETHERITE_UPGRADE_APPLIES_TO:Lnet/minecraft/network/chat/Component;
+         7: getstatic     #54                 // Field NETHERITE_UPGRADE_INGREDIENTS:Lnet/minecraft/network/chat/Component;
+        10: getstatic     #57                 // Field NETHERITE_UPGRADE_BASE_SLOT_DESCRIPTION:Lnet/minecraft/network/chat/Component;
+        13: getstatic     #60                 // Field NETHERITE_UPGRADE_ADDITIONS_SLOT_DESCRIPTION:Lnet/minecraft/network/chat/Component;
+        16: invokestatic  #63                 // Method createNetheriteUpgradeIconList:()Ljava/util/List;
+        19: invokestatic  #66                 // Method createNetheriteUpgradeMaterialList:()Ljava/util/List;
+        22: aload_0
+        23: invokespecial #48                 // Method "<init>":(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Ljava/util/List;Ljava/util/List;Lnet/minecraft/world/item/Item$Properties;)V
+        26: areturn
+
+  private static java.util.List<net.minecraft.resources.Identifier> createTrimmableArmorIconList();
+    Code:
+         0: getstatic     #69                 // Field EMPTY_SLOT_HELMET:Lnet/minecraft/resources/Identifier;
+         3: getstatic     #73                 // Field EMPTY_SLOT_CHESTPLATE:Lnet/minecraft/resources/Identifier;
+         6: getstatic     #76                 // Field EMPTY_SLOT_LEGGINGS:Lnet/minecraft/resources/Identifier;
+         9: getstatic     #79                 // Field EMPTY_SLOT_BOOTS:Lnet/minecraft/resources/Identifier;
+        12: invokestatic  #82                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+        15: areturn
+
+  private static java.util.List<net.minecraft.resources.Identifier> createTrimmableMaterialIconList();
+    Code:
+         0: getstatic     #88                 // Field EMPTY_SLOT_INGOT:Lnet/minecraft/resources/Identifier;
+         3: getstatic     #91                 // Field EMPTY_SLOT_REDSTONE_DUST:Lnet/minecraft/resources/Identifier;
+         6: getstatic     #94                 // Field EMPTY_SLOT_LAPIS_LAZULI:Lnet/minecraft/resources/Identifier;
+         9: getstatic     #97                 // Field EMPTY_SLOT_QUARTZ:Lnet/minecraft/resources/Identifier;
+        12: getstatic     #100                // Field EMPTY_SLOT_DIAMOND:Lnet/minecraft/resources/Identifier;
+        15: getstatic     #103                // Field EMPTY_SLOT_EMERALD:Lnet/minecraft/resources/Identifier;
+        18: getstatic     #106                // Field EMPTY_SLOT_AMETHYST_SHARD:Lnet/minecraft/resources/Identifier;
+        21: invokestatic  #109                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+        24: areturn
+
+  private static java.util.List<net.minecraft.resources.Identifier> createNetheriteUpgradeIconList();
+    Code:
+         0: bipush        11
+         2: anewarray     #112                // class net/minecraft/resources/Identifier
+         5: dup
+         6: iconst_0
+         7: getstatic     #69                 // Field EMPTY_SLOT_HELMET:Lnet/minecraft/resources/Identifier;
+        10: aastore
+        11: dup
+        12: iconst_1
+        13: getstatic     #114                // Field EMPTY_SLOT_SWORD:Lnet/minecraft/resources/Identifier;
+        16: aastore
+        17: dup
+        18: iconst_2
+        19: getstatic     #73                 // Field EMPTY_SLOT_CHESTPLATE:Lnet/minecraft/resources/Identifier;
+        22: aastore
+        23: dup
+        24: iconst_3
+        25: getstatic     #117                // Field EMPTY_SLOT_PICKAXE:Lnet/minecraft/resources/Identifier;
+        28: aastore
+        29: dup
+        30: iconst_4
+        31: getstatic     #76                 // Field EMPTY_SLOT_LEGGINGS:Lnet/minecraft/resources/Identifier;
+        34: aastore
+        35: dup
+        36: iconst_5
+        37: getstatic     #120                // Field EMPTY_SLOT_AXE:Lnet/minecraft/resources/Identifier;
+        40: aastore
+        41: dup
+        42: bipush        6
+        44: getstatic     #79                 // Field EMPTY_SLOT_BOOTS:Lnet/minecraft/resources/Identifier;
+        47: aastore
+        48: dup
+        49: bipush        7
+        51: getstatic     #123                // Field EMPTY_SLOT_HOE:Lnet/minecraft/resources/Identifier;
+        54: aastore
+        55: dup
+        56: bipush        8
+        58: getstatic     #126                // Field EMPTY_SLOT_SHOVEL:Lnet/minecraft/resources/Identifier;
+        61: aastore
+        62: dup
+        63: bipush        9
+        65: getstatic     #129                // Field EMPTY_SLOT_NAUTILUS_ARMOR:Lnet/minecraft/resources/Identifier;
+        68: aastore
+        69: dup
+        70: bipush        10
+        72: getstatic     #132                // Field EMPTY_SLOT_SPEAR:Lnet/minecraft/resources/Identifier;
+        75: aastore
+        76: invokestatic  #135                // InterfaceMethod java/util/List.of:([Ljava/lang/Object;)Ljava/util/List;
+        79: areturn
+
+  private static java.util.List<net.minecraft.resources.Identifier> createNetheriteUpgradeMaterialList();
+    Code:
+         0: getstatic     #88                 // Field EMPTY_SLOT_INGOT:Lnet/minecraft/resources/Identifier;
+         3: invokestatic  #138                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+         6: areturn
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, net.minecraft.world.item.component.TooltipDisplay, java.util.function.Consumer<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+         0: aload         4
+         2: getstatic     #141                // Field SMITHING_TEMPLATE_SUFFIX:Lnet/minecraft/network/chat/Component;
+         5: invokeinterface #144,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        10: aload         4
+        12: getstatic     #150                // Field net/minecraft/network/chat/CommonComponents.EMPTY:Lnet/minecraft/network/chat/Component;
+        15: invokeinterface #144,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        20: aload         4
+        22: getstatic     #155                // Field APPLIES_TO_TITLE:Lnet/minecraft/network/chat/Component;
+        25: invokeinterface #144,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        30: aload         4
+        32: invokestatic  #158                // Method net/minecraft/network/chat/CommonComponents.space:()Lnet/minecraft/network/chat/MutableComponent;
+        35: aload_0
+        36: getfield      #7                  // Field appliesTo:Lnet/minecraft/network/chat/Component;
+        39: invokevirtual #162                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+        42: invokeinterface #144,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        47: aload         4
+        49: getstatic     #168                // Field INGREDIENTS_TITLE:Lnet/minecraft/network/chat/Component;
+        52: invokeinterface #144,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        57: aload         4
+        59: invokestatic  #158                // Method net/minecraft/network/chat/CommonComponents.space:()Lnet/minecraft/network/chat/MutableComponent;
+        62: aload_0
+        63: getfield      #13                 // Field ingredients:Lnet/minecraft/network/chat/Component;
+        66: invokevirtual #162                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+        69: invokeinterface #144,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        74: return
+
+  public net.minecraft.network.chat.Component getBaseSlotDescription();
+    Code:
+         0: aload_0
+         1: getfield      #16                 // Field baseSlotDescription:Lnet/minecraft/network/chat/Component;
+         4: areturn
+
+  public net.minecraft.network.chat.Component getAdditionSlotDescription();
+    Code:
+         0: aload_0
+         1: getfield      #19                 // Field additionsSlotDescription:Lnet/minecraft/network/chat/Component;
+         4: areturn
+
+  public java.util.List<net.minecraft.resources.Identifier> getBaseSlotEmptyIcons();
+    Code:
+         0: aload_0
+         1: getfield      #22                 // Field baseSlotEmptyIcons:Ljava/util/List;
+         4: areturn
+
+  public java.util.List<net.minecraft.resources.Identifier> getAdditionalSlotEmptyIcons();
+    Code:
+         0: aload_0
+         1: getfield      #26                 // Field additionalSlotEmptyIcons:Ljava/util/List;
+         4: areturn
+
+  static {};
+    Code:
+         0: getstatic     #171                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+         3: putstatic     #177                // Field TITLE_FORMAT:Lnet/minecraft/ChatFormatting;
+         6: getstatic     #180                // Field net/minecraft/ChatFormatting.BLUE:Lnet/minecraft/ChatFormatting;
+         9: putstatic     #183                // Field DESCRIPTION_FORMAT:Lnet/minecraft/ChatFormatting;
+        12: ldc           #186                // String item
+        14: ldc           #188                // String smithing_template.ingredients
+        16: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        19: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+        22: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        25: getstatic     #177                // Field TITLE_FORMAT:Lnet/minecraft/ChatFormatting;
+        28: invokevirtual #206                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+        31: putstatic     #168                // Field INGREDIENTS_TITLE:Lnet/minecraft/network/chat/Component;
+        34: ldc           #186                // String item
+        36: ldc           #210                // String smithing_template.applies_to
+        38: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        41: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+        44: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        47: getstatic     #177                // Field TITLE_FORMAT:Lnet/minecraft/ChatFormatting;
+        50: invokevirtual #206                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+        53: putstatic     #155                // Field APPLIES_TO_TITLE:Lnet/minecraft/network/chat/Component;
+        56: ldc           #186                // String item
+        58: ldc           #212                // String smithing_template
+        60: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        63: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+        66: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        69: getstatic     #177                // Field TITLE_FORMAT:Lnet/minecraft/ChatFormatting;
+        72: invokevirtual #206                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+        75: putstatic     #141                // Field SMITHING_TEMPLATE_SUFFIX:Lnet/minecraft/network/chat/Component;
+        78: ldc           #186                // String item
+        80: ldc           #214                // String smithing_template.armor_trim.applies_to
+        82: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        85: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+        88: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+        91: getstatic     #183                // Field DESCRIPTION_FORMAT:Lnet/minecraft/ChatFormatting;
+        94: invokevirtual #206                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+        97: putstatic     #29                 // Field ARMOR_TRIM_APPLIES_TO:Lnet/minecraft/network/chat/Component;
+       100: ldc           #186                // String item
+       102: ldc           #216                // String smithing_template.armor_trim.ingredients
+       104: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       107: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+       110: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       113: getstatic     #183                // Field DESCRIPTION_FORMAT:Lnet/minecraft/ChatFormatting;
+       116: invokevirtual #206                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+       119: putstatic     #32                 // Field ARMOR_TRIM_INGREDIENTS:Lnet/minecraft/network/chat/Component;
+       122: ldc           #186                // String item
+       124: ldc           #218                // String smithing_template.armor_trim.base_slot_description
+       126: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       129: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+       132: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       135: putstatic     #35                 // Field ARMOR_TRIM_BASE_SLOT_DESCRIPTION:Lnet/minecraft/network/chat/Component;
+       138: ldc           #186                // String item
+       140: ldc           #220                // String smithing_template.armor_trim.additions_slot_description
+       142: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       145: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+       148: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       151: putstatic     #38                 // Field ARMOR_TRIM_ADDITIONS_SLOT_DESCRIPTION:Lnet/minecraft/network/chat/Component;
+       154: ldc           #186                // String item
+       156: ldc           #222                // String smithing_template.netherite_upgrade.applies_to
+       158: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       161: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+       164: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       167: getstatic     #183                // Field DESCRIPTION_FORMAT:Lnet/minecraft/ChatFormatting;
+       170: invokevirtual #206                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+       173: putstatic     #51                 // Field NETHERITE_UPGRADE_APPLIES_TO:Lnet/minecraft/network/chat/Component;
+       176: ldc           #186                // String item
+       178: ldc           #224                // String smithing_template.netherite_upgrade.ingredients
+       180: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       183: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+       186: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       189: getstatic     #183                // Field DESCRIPTION_FORMAT:Lnet/minecraft/ChatFormatting;
+       192: invokevirtual #206                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+       195: putstatic     #54                 // Field NETHERITE_UPGRADE_INGREDIENTS:Lnet/minecraft/network/chat/Component;
+       198: ldc           #186                // String item
+       200: ldc           #226                // String smithing_template.netherite_upgrade.base_slot_description
+       202: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       205: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+       208: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       211: putstatic     #57                 // Field NETHERITE_UPGRADE_BASE_SLOT_DESCRIPTION:Lnet/minecraft/network/chat/Component;
+       214: ldc           #186                // String item
+       216: ldc           #228                // String smithing_template.netherite_upgrade.additions_slot_description
+       218: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       221: invokestatic  #194                // Method net/minecraft/util/Util.makeDescriptionId:(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Ljava/lang/String;
+       224: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       227: putstatic     #60                 // Field NETHERITE_UPGRADE_ADDITIONS_SLOT_DESCRIPTION:Lnet/minecraft/network/chat/Component;
+       230: ldc           #230                // String container/slot/helmet
+       232: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       235: putstatic     #69                 // Field EMPTY_SLOT_HELMET:Lnet/minecraft/resources/Identifier;
+       238: ldc           #232                // String container/slot/chestplate
+       240: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       243: putstatic     #73                 // Field EMPTY_SLOT_CHESTPLATE:Lnet/minecraft/resources/Identifier;
+       246: ldc           #234                // String container/slot/leggings
+       248: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       251: putstatic     #76                 // Field EMPTY_SLOT_LEGGINGS:Lnet/minecraft/resources/Identifier;
+       254: ldc           #236                // String container/slot/boots
+       256: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       259: putstatic     #79                 // Field EMPTY_SLOT_BOOTS:Lnet/minecraft/resources/Identifier;
+       262: ldc           #238                // String container/slot/hoe
+       264: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       267: putstatic     #123                // Field EMPTY_SLOT_HOE:Lnet/minecraft/resources/Identifier;
+       270: ldc           #240                // String container/slot/axe
+       272: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       275: putstatic     #120                // Field EMPTY_SLOT_AXE:Lnet/minecraft/resources/Identifier;
+       278: ldc           #242                // String container/slot/sword
+       280: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       283: putstatic     #114                // Field EMPTY_SLOT_SWORD:Lnet/minecraft/resources/Identifier;
+       286: ldc           #244                // String container/slot/shovel
+       288: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       291: putstatic     #126                // Field EMPTY_SLOT_SHOVEL:Lnet/minecraft/resources/Identifier;
+       294: ldc           #246                // String container/slot/spear
+       296: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       299: putstatic     #132                // Field EMPTY_SLOT_SPEAR:Lnet/minecraft/resources/Identifier;
+       302: ldc           #248                // String container/slot/pickaxe
+       304: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       307: putstatic     #117                // Field EMPTY_SLOT_PICKAXE:Lnet/minecraft/resources/Identifier;
+       310: ldc           #250                // String container/slot/ingot
+       312: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       315: putstatic     #88                 // Field EMPTY_SLOT_INGOT:Lnet/minecraft/resources/Identifier;
+       318: ldc           #252                // String container/slot/redstone_dust
+       320: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       323: putstatic     #91                 // Field EMPTY_SLOT_REDSTONE_DUST:Lnet/minecraft/resources/Identifier;
+       326: ldc           #254                // String container/slot/quartz
+       328: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       331: putstatic     #97                 // Field EMPTY_SLOT_QUARTZ:Lnet/minecraft/resources/Identifier;
+       334: ldc_w         #256                // String container/slot/emerald
+       337: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       340: putstatic     #103                // Field EMPTY_SLOT_EMERALD:Lnet/minecraft/resources/Identifier;
+       343: ldc_w         #258                // String container/slot/diamond
+       346: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       349: putstatic     #100                // Field EMPTY_SLOT_DIAMOND:Lnet/minecraft/resources/Identifier;
+       352: ldc_w         #260                // String container/slot/lapis_lazuli
+       355: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       358: putstatic     #94                 // Field EMPTY_SLOT_LAPIS_LAZULI:Lnet/minecraft/resources/Identifier;
+       361: ldc_w         #262                // String container/slot/amethyst_shard
+       364: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       367: putstatic     #106                // Field EMPTY_SLOT_AMETHYST_SHARD:Lnet/minecraft/resources/Identifier;
+       370: ldc_w         #264                // String container/slot/nautilus_armor
+       373: invokestatic  #190                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+       376: putstatic     #129                // Field EMPTY_SLOT_NAUTILUS_ARMOR:Lnet/minecraft/resources/Identifier;
+       379: return
+}

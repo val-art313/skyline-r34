@@ -1,0 +1,526 @@
+Compiled from "ServerClockManager.java"
+public class net.minecraft.world.clock.ServerClockManager extends net.minecraft.world.level.saveddata.SavedData implements net.minecraft.world.clock.ClockManager {
+  public static final net.minecraft.world.level.saveddata.SavedDataType<net.minecraft.world.clock.ServerClockManager> TYPE;
+
+  private final net.minecraft.world.clock.PackedClockStates packedClockStates;
+
+  private net.minecraft.server.MinecraftServer server;
+
+  private final java.util.Map<net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, net.minecraft.world.clock.ServerClockManager$ServerClockInstance> clocks;
+
+  private net.minecraft.world.clock.ServerClockManager(net.minecraft.world.clock.PackedClockStates);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method net/minecraft/world/level/saveddata/SavedData."<init>":()V
+         4: aload_0
+         5: new           #7                  // class java/util/HashMap
+         8: dup
+         9: invokespecial #9                  // Method java/util/HashMap."<init>":()V
+        12: putfield      #10                 // Field clocks:Ljava/util/Map;
+        15: aload_0
+        16: aload_1
+        17: putfield      #16                 // Field packedClockStates:Lnet/minecraft/world/clock/PackedClockStates;
+        20: return
+
+  public void init(net.minecraft.server.MinecraftServer);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #20                 // Field server:Lnet/minecraft/server/MinecraftServer;
+         5: aload_1
+         6: invokevirtual #24                 // Method net/minecraft/server/MinecraftServer.registryAccess:()Lnet/minecraft/core/RegistryAccess$Frozen;
+         9: getstatic     #30                 // Field net/minecraft/core/registries/Registries.WORLD_CLOCK:Lnet/minecraft/resources/ResourceKey;
+        12: invokeinterface #36,  2           // InterfaceMethod net/minecraft/core/RegistryAccess$Frozen.lookupOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry;
+        17: invokeinterface #42,  1           // InterfaceMethod net/minecraft/core/Registry.listElements:()Ljava/util/stream/Stream;
+        22: aload_0
+        23: invokedynamic #48,  0             // InvokeDynamic #0:accept:(Lnet/minecraft/world/clock/ServerClockManager;)Ljava/util/function/Consumer;
+        28: invokeinterface #52,  2           // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+        33: aload_1
+        34: invokevirtual #24                 // Method net/minecraft/server/MinecraftServer.registryAccess:()Lnet/minecraft/core/RegistryAccess$Frozen;
+        37: getstatic     #58                 // Field net/minecraft/core/registries/Registries.TIMELINE:Lnet/minecraft/resources/ResourceKey;
+        40: invokeinterface #36,  2           // InterfaceMethod net/minecraft/core/RegistryAccess$Frozen.lookupOrThrow:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry;
+        45: invokeinterface #42,  1           // InterfaceMethod net/minecraft/core/Registry.listElements:()Ljava/util/stream/Stream;
+        50: aload_0
+        51: invokedynamic #61,  0             // InvokeDynamic #1:accept:(Lnet/minecraft/world/clock/ServerClockManager;)Ljava/util/function/Consumer;
+        56: invokeinterface #52,  2           // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V
+        61: aload_0
+        62: getfield      #16                 // Field packedClockStates:Lnet/minecraft/world/clock/PackedClockStates;
+        65: invokevirtual #62                 // Method net/minecraft/world/clock/PackedClockStates.clocks:()Ljava/util/Map;
+        68: aload_0
+        69: invokedynamic #67,  0             // InvokeDynamic #2:accept:(Lnet/minecraft/world/clock/ServerClockManager;)Ljava/util/function/BiConsumer;
+        74: invokeinterface #70,  2           // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+        79: return
+
+  private void registerTimeMarker(net.minecraft.resources.ResourceKey<net.minecraft.world.clock.ClockTimeMarker>, net.minecraft.world.clock.ClockTimeMarker);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: invokevirtual #75                 // Method net/minecraft/world/clock/ClockTimeMarker.clock:()Lnet/minecraft/core/Holder;
+         5: invokevirtual #81                 // Method getInstance:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/clock/ServerClockManager$ServerClockInstance;
+         8: getfield      #85                 // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.timeMarkers:Ljava/util/Map;
+        11: aload_1
+        12: aload_2
+        13: invokeinterface #90,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        18: pop
+        19: return
+
+  public net.minecraft.world.clock.PackedClockStates packState();
+    Code:
+         0: new           #63                 // class net/minecraft/world/clock/PackedClockStates
+         3: dup
+         4: aload_0
+         5: getfield      #10                 // Field clocks:Ljava/util/Map;
+         8: invokedynamic #94,  0             // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+        13: invokestatic  #98                 // Method net/minecraft/util/Util.mapValues:(Ljava/util/Map;Ljava/util/function/Function;)Ljava/util/Map;
+        16: invokespecial #104                // Method net/minecraft/world/clock/PackedClockStates."<init>":(Ljava/util/Map;)V
+        19: areturn
+
+  public void tick();
+    Code:
+         0: aload_0
+         1: getfield      #20                 // Field server:Lnet/minecraft/server/MinecraftServer;
+         4: invokevirtual #107                // Method net/minecraft/server/MinecraftServer.getGlobalGameRules:()Lnet/minecraft/world/level/gamerules/GameRules;
+         7: getstatic     #111                // Field net/minecraft/world/level/gamerules/GameRules.ADVANCE_TIME:Lnet/minecraft/world/level/gamerules/GameRule;
+        10: invokevirtual #117                // Method net/minecraft/world/level/gamerules/GameRules.get:(Lnet/minecraft/world/level/gamerules/GameRule;)Ljava/lang/Object;
+        13: checkcast     #121                // class java/lang/Boolean
+        16: invokevirtual #123                // Method java/lang/Boolean.booleanValue:()Z
+        19: istore_1
+        20: iload_1
+        21: ifeq          47
+        24: aload_0
+        25: getfield      #10                 // Field clocks:Ljava/util/Map;
+        28: invokeinterface #127,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        33: invokedynamic #131,  0            // InvokeDynamic #4:accept:()Ljava/util/function/Consumer;
+        38: invokeinterface #134,  2          // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+        43: aload_0
+        44: invokevirtual #137                // Method setDirty:()V
+        47: return
+
+  public net.minecraft.world.clock.ServerClockManager$ServerClockInstance getInstance(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field clocks:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #140,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #86                 // class net/minecraft/world/clock/ServerClockManager$ServerClockInstance
+        13: astore_2
+        14: aload_2
+        15: ifnonnull     35
+        18: new           #143                // class java/lang/IllegalStateException
+        21: dup
+        22: aload_1
+        23: invokestatic  #145                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        26: invokedynamic #151,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        31: invokespecial #155                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+        34: athrow
+        35: aload_2
+        36: areturn
+
+  public void setTotalTicks(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, long);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: lload_2
+         3: invokedynamic #158,  0            // InvokeDynamic #6:accept:(J)Ljava/util/function/Consumer;
+         8: invokevirtual #161                // Method modifyClock:(Lnet/minecraft/core/Holder;Ljava/util/function/Consumer;)V
+        11: return
+
+  public net.minecraft.world.clock.ServerClockManager$MoveResult moveToTimeMarker(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, net.minecraft.resources.ResourceKey<net.minecraft.world.clock.ClockTimeMarker>);
+    Code:
+         0: new           #165                // class org/apache/commons/lang3/mutable/MutableObject
+         3: dup
+         4: invokespecial #167                // Method org/apache/commons/lang3/mutable/MutableObject."<init>":()V
+         7: astore_3
+         8: aload_0
+         9: aload_1
+        10: aload_2
+        11: aload_3
+        12: invokedynamic #168,  0            // InvokeDynamic #7:accept:(Lnet/minecraft/resources/ResourceKey;Lorg/apache/commons/lang3/mutable/MutableObject;)Ljava/util/function/Consumer;
+        17: invokevirtual #161                // Method modifyClock:(Lnet/minecraft/core/Holder;Ljava/util/function/Consumer;)V
+        20: aload_3
+        21: invokevirtual #171                // Method org/apache/commons/lang3/mutable/MutableObject.get:()Ljava/lang/Object;
+        24: checkcast     #174                // class net/minecraft/world/clock/ServerClockManager$MoveResult
+        27: areturn
+
+  public void addTicks(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokedynamic #176,  0            // InvokeDynamic #8:accept:(I)Ljava/util/function/Consumer;
+         8: invokevirtual #161                // Method modifyClock:(Lnet/minecraft/core/Holder;Ljava/util/function/Consumer;)V
+        11: return
+
+  public void setPaused(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokedynamic #179,  0            // InvokeDynamic #9:accept:(Z)Ljava/util/function/Consumer;
+         8: invokevirtual #161                // Method modifyClock:(Lnet/minecraft/core/Holder;Ljava/util/function/Consumer;)V
+        11: return
+
+  public void setRate(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: fload_2
+         3: invokedynamic #182,  0            // InvokeDynamic #10:accept:(F)Ljava/util/function/Consumer;
+         8: invokevirtual #161                // Method modifyClock:(Lnet/minecraft/core/Holder;Ljava/util/function/Consumer;)V
+        11: return
+
+  private void modifyClock(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, java.util.function.Consumer<? super net.minecraft.world.clock.ServerClockManager$ServerClockInstance>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #81                 // Method getInstance:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/clock/ServerClockManager$ServerClockInstance;
+         5: astore_3
+         6: aload_2
+         7: aload_3
+         8: invokeinterface #185,  2          // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        13: aload_1
+        14: aload_3
+        15: aload_0
+        16: getfield      #20                 // Field server:Lnet/minecraft/server/MinecraftServer;
+        19: invokevirtual #190                // Method net/minecraft/world/clock/ServerClockManager$ServerClockInstance.packNetworkState:(Lnet/minecraft/server/MinecraftServer;)Lnet/minecraft/world/clock/ClockNetworkState;
+        22: invokestatic  #194                // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+        25: astore        4
+        27: aload_0
+        28: getfield      #20                 // Field server:Lnet/minecraft/server/MinecraftServer;
+        31: invokevirtual #198                // Method net/minecraft/server/MinecraftServer.getPlayerList:()Lnet/minecraft/server/players/PlayerList;
+        34: new           #202                // class net/minecraft/network/protocol/game/ClientboundSetTimePacket
+        37: dup
+        38: aload_0
+        39: invokevirtual #204                // Method getGameTime:()J
+        42: aload         4
+        44: invokespecial #208                // Method net/minecraft/network/protocol/game/ClientboundSetTimePacket."<init>":(JLjava/util/Map;)V
+        47: invokevirtual #211                // Method net/minecraft/server/players/PlayerList.broadcastAll:(Lnet/minecraft/network/protocol/Packet;)V
+        50: aload_0
+        51: invokevirtual #137                // Method setDirty:()V
+        54: aload_0
+        55: getfield      #20                 // Field server:Lnet/minecraft/server/MinecraftServer;
+        58: invokevirtual #217                // Method net/minecraft/server/MinecraftServer.getAllLevels:()Ljava/lang/Iterable;
+        61: invokeinterface #221,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+        66: astore        5
+        68: aload         5
+        70: invokeinterface #227,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+        75: ifeq          101
+        78: aload         5
+        80: invokeinterface #232,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        85: checkcast     #235                // class net/minecraft/server/level/ServerLevel
+        88: astore        6
+        90: aload         6
+        92: invokevirtual #237                // Method net/minecraft/server/level/ServerLevel.environmentAttributes:()Lnet/minecraft/world/attribute/EnvironmentAttributeSystem;
+        95: invokevirtual #241                // Method net/minecraft/world/attribute/EnvironmentAttributeSystem.invalidateTickCache:()V
+        98: goto          68
+       101: return
+
+  public net.minecraft.network.protocol.game.ClientboundSetTimePacket createFullSyncPacket();
+    Code:
+         0: new           #202                // class net/minecraft/network/protocol/game/ClientboundSetTimePacket
+         3: dup
+         4: aload_0
+         5: invokevirtual #204                // Method getGameTime:()J
+         8: aload_0
+         9: getfield      #10                 // Field clocks:Ljava/util/Map;
+        12: aload_0
+        13: invokedynamic #246,  0            // InvokeDynamic #11:apply:(Lnet/minecraft/world/clock/ServerClockManager;)Ljava/util/function/Function;
+        18: invokestatic  #98                 // Method net/minecraft/util/Util.mapValues:(Ljava/util/Map;Ljava/util/function/Function;)Ljava/util/Map;
+        21: invokespecial #208                // Method net/minecraft/network/protocol/game/ClientboundSetTimePacket."<init>":(JLjava/util/Map;)V
+        24: areturn
+
+  private long getGameTime();
+    Code:
+         0: aload_0
+         1: getfield      #20                 // Field server:Lnet/minecraft/server/MinecraftServer;
+         4: invokevirtual #249                // Method net/minecraft/server/MinecraftServer.overworld:()Lnet/minecraft/server/level/ServerLevel;
+         7: invokevirtual #253                // Method net/minecraft/server/level/ServerLevel.getGameTime:()J
+        10: lreturn
+
+  public boolean isAtTimeMarker(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>, net.minecraft.resources.ResourceKey<net.minecraft.world.clock.ClockTimeMarker>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #81                 // Method getInstance:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/clock/ServerClockManager$ServerClockInstance;
+         5: astore_3
+         6: aload_3
+         7: getfield      #85                 // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.timeMarkers:Ljava/util/Map;
+        10: aload_2
+        11: invokeinterface #140,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        16: checkcast     #76                 // class net/minecraft/world/clock/ClockTimeMarker
+        19: astore        4
+        21: aload         4
+        23: ifnull        42
+        26: aload         4
+        28: aload_3
+        29: getfield      #254                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.totalTicks:J
+        32: invokevirtual #258                // Method net/minecraft/world/clock/ClockTimeMarker.occursAt:(J)Z
+        35: ifeq          42
+        38: iconst_1
+        39: goto          43
+        42: iconst_0
+        43: ireturn
+
+  public java.util.stream.Stream<net.minecraft.resources.ResourceKey<net.minecraft.world.clock.ClockTimeMarker>> commandTimeMarkersForClock(net.minecraft.core.Holder<net.minecraft.world.clock.WorldClock>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #81                 // Method getInstance:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/clock/ServerClockManager$ServerClockInstance;
+         5: getfield      #85                 // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.timeMarkers:Ljava/util/Map;
+         8: invokeinterface #262,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        13: invokeinterface #266,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+        18: invokedynamic #271,  0            // InvokeDynamic #12:test:()Ljava/util/function/Predicate;
+        23: invokeinterface #275,  2          // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+        28: invokedynamic #279,  0            // InvokeDynamic #13:apply:()Ljava/util/function/Function;
+        33: invokeinterface #280,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        38: areturn
+
+  public net.minecraft.world.clock.ClockInstance getInstance(net.minecraft.core.Holder);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #81                 // Method getInstance:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/clock/ServerClockManager$ServerClockInstance;
+         5: areturn
+
+  private static boolean lambda$commandTimeMarkersForClock$0(java.util.Map$Entry);
+    Code:
+         0: aload_0
+         1: invokeinterface #284,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+         6: checkcast     #76                 // class net/minecraft/world/clock/ClockTimeMarker
+         9: invokevirtual #289                // Method net/minecraft/world/clock/ClockTimeMarker.showInCommands:()Z
+        12: ireturn
+
+  private net.minecraft.world.clock.ClockNetworkState lambda$createFullSyncPacket$0(net.minecraft.world.clock.ServerClockManager$ServerClockInstance);
+    Code:
+         0: aload_1
+         1: aload_0
+         2: getfield      #20                 // Field server:Lnet/minecraft/server/MinecraftServer;
+         5: invokevirtual #190                // Method net/minecraft/world/clock/ServerClockManager$ServerClockInstance.packNetworkState:(Lnet/minecraft/server/MinecraftServer;)Lnet/minecraft/world/clock/ClockNetworkState;
+         8: areturn
+
+  private static void lambda$setRate$0(float, net.minecraft.world.clock.ServerClockManager$ServerClockInstance);
+    Code:
+         0: aload_1
+         1: fload_0
+         2: putfield      #292                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.rate:F
+         5: return
+
+  private static void lambda$setPaused$0(boolean, net.minecraft.world.clock.ServerClockManager$ServerClockInstance);
+    Code:
+         0: aload_1
+         1: iload_0
+         2: putfield      #296                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.paused:Z
+         5: return
+
+  private static void lambda$addTicks$0(int, net.minecraft.world.clock.ServerClockManager$ServerClockInstance);
+    Code:
+         0: aload_1
+         1: aload_1
+         2: getfield      #254                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.totalTicks:J
+         5: iload_0
+         6: i2l
+         7: ladd
+         8: lconst_0
+         9: invokestatic  #300                // Method java/lang/Math.max:(JJ)J
+        12: putfield      #254                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.totalTicks:J
+        15: return
+
+  private static void lambda$moveToTimeMarker$0(net.minecraft.resources.ResourceKey, org.apache.commons.lang3.mutable.MutableObject, net.minecraft.world.clock.ServerClockManager$ServerClockInstance);
+    Code:
+         0: aload_2
+         1: getfield      #85                 // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.timeMarkers:Ljava/util/Map;
+         4: aload_0
+         5: invokeinterface #140,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #76                 // class net/minecraft/world/clock/ClockTimeMarker
+        13: astore_3
+        14: aload_3
+        15: ifnonnull     26
+        18: aload_1
+        19: getstatic     #306                // Field net/minecraft/world/clock/ServerClockManager$MoveResult.NO_TIME_MARKER_FOUND:Lnet/minecraft/world/clock/ServerClockManager$MoveResult;
+        22: invokevirtual #310                // Method org/apache/commons/lang3/mutable/MutableObject.setValue:(Ljava/lang/Object;)V
+        25: return
+        26: aload_3
+        27: aload_2
+        28: getfield      #254                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.totalTicks:J
+        31: invokevirtual #258                // Method net/minecraft/world/clock/ClockTimeMarker.occursAt:(J)Z
+        34: ifeq          45
+        37: aload_1
+        38: getstatic     #313                // Field net/minecraft/world/clock/ServerClockManager$MoveResult.NOT_MOVED:Lnet/minecraft/world/clock/ServerClockManager$MoveResult;
+        41: invokevirtual #310                // Method org/apache/commons/lang3/mutable/MutableObject.setValue:(Ljava/lang/Object;)V
+        44: return
+        45: aload_2
+        46: aload_3
+        47: aload_2
+        48: getfield      #254                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.totalTicks:J
+        51: invokevirtual #316                // Method net/minecraft/world/clock/ClockTimeMarker.resolveTimeToMoveTo:(J)J
+        54: putfield      #254                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.totalTicks:J
+        57: aload_2
+        58: fconst_0
+        59: putfield      #320                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.partialTick:F
+        62: aload_1
+        63: getstatic     #323                // Field net/minecraft/world/clock/ServerClockManager$MoveResult.MOVED:Lnet/minecraft/world/clock/ServerClockManager$MoveResult;
+        66: invokevirtual #310                // Method org/apache/commons/lang3/mutable/MutableObject.setValue:(Ljava/lang/Object;)V
+        69: return
+
+  private static void lambda$setTotalTicks$0(long, net.minecraft.world.clock.ServerClockManager$ServerClockInstance);
+    Code:
+         0: aload_2
+         1: lload_0
+         2: putfield      #254                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.totalTicks:J
+         5: aload_2
+         6: fconst_0
+         7: putfield      #320                // Field net/minecraft/world/clock/ServerClockManager$ServerClockInstance.partialTick:F
+        10: return
+
+  private void lambda$init$2(net.minecraft.core.Holder, net.minecraft.world.clock.ClockState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #81                 // Method getInstance:(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/clock/ServerClockManager$ServerClockInstance;
+         5: astore_3
+         6: aload_3
+         7: aload_2
+         8: invokevirtual #326                // Method net/minecraft/world/clock/ServerClockManager$ServerClockInstance.loadFrom:(Lnet/minecraft/world/clock/ClockState;)V
+        11: return
+
+  private void lambda$init$1(net.minecraft.core.Holder$Reference);
+    Code:
+         0: aload_1
+         1: invokevirtual #330                // Method net/minecraft/core/Holder$Reference.value:()Ljava/lang/Object;
+         4: checkcast     #335                // class net/minecraft/world/timeline/Timeline
+         7: aload_0
+         8: invokedynamic #337,  0            // InvokeDynamic #14:accept:(Lnet/minecraft/world/clock/ServerClockManager;)Ljava/util/function/BiConsumer;
+        13: invokevirtual #338                // Method net/minecraft/world/timeline/Timeline.registerTimeMarkers:(Ljava/util/function/BiConsumer;)V
+        16: return
+
+  private void lambda$init$0(net.minecraft.core.Holder$Reference);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field clocks:Ljava/util/Map;
+         4: aload_1
+         5: new           #86                 // class net/minecraft/world/clock/ServerClockManager$ServerClockInstance
+         8: dup
+         9: invokespecial #341                // Method net/minecraft/world/clock/ServerClockManager$ServerClockInstance."<init>":()V
+        12: invokeinterface #90,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        17: pop
+        18: return
+
+  private static net.minecraft.world.clock.ServerClockManager lambda$static$0();
+    Code:
+         0: new           #11                 // class net/minecraft/world/clock/ServerClockManager
+         3: dup
+         4: getstatic     #342                // Field net/minecraft/world/clock/PackedClockStates.EMPTY:Lnet/minecraft/world/clock/PackedClockStates;
+         7: invokespecial #345                // Method "<init>":(Lnet/minecraft/world/clock/PackedClockStates;)V
+        10: areturn
+
+  static {};
+    Code:
+         0: new           #348                // class net/minecraft/world/level/saveddata/SavedDataType
+         3: dup
+         4: ldc_w         #350                // String world_clocks
+         7: invokestatic  #352                // Method net/minecraft/resources/Identifier.withDefaultNamespace:(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;
+        10: invokedynamic #358,  0            // InvokeDynamic #15:get:()Ljava/util/function/Supplier;
+        15: getstatic     #361                // Field net/minecraft/world/clock/PackedClockStates.CODEC:Lcom/mojang/serialization/Codec;
+        18: invokedynamic #365,  0            // InvokeDynamic #16:apply:()Ljava/util/function/Function;
+        23: invokedynamic #366,  0            // InvokeDynamic #17:apply:()Ljava/util/function/Function;
+        28: invokeinterface #367,  3          // InterfaceMethod com/mojang/serialization/Codec.xmap:(Ljava/util/function/Function;Ljava/util/function/Function;)Lcom/mojang/serialization/Codec;
+        33: getstatic     #373                // Field net/minecraft/util/datafix/DataFixTypes.SAVED_DATA_WORLD_CLOCKS:Lnet/minecraft/util/datafix/DataFixTypes;
+        36: invokespecial #379                // Method net/minecraft/world/level/saveddata/SavedDataType."<init>":(Lnet/minecraft/resources/Identifier;Ljava/util/function/Supplier;Lcom/mojang/serialization/Codec;Lnet/minecraft/util/datafix/DataFixTypes;)V
+        39: putstatic     #382                // Field TYPE:Lnet/minecraft/world/level/saveddata/SavedDataType;
+        42: return
+}
+Compiled from "EnvironmentAttributeProbe.java"
+public class net.minecraft.world.attribute.EnvironmentAttributeProbe {
+  private final java.util.Map<net.minecraft.world.attribute.EnvironmentAttribute<?>, net.minecraft.world.attribute.EnvironmentAttributeProbe$ValueProbe<?>> valueProbes;
+
+  private final java.util.function.Function<net.minecraft.world.attribute.EnvironmentAttribute<?>, net.minecraft.world.attribute.EnvironmentAttributeProbe$ValueProbe<?>> valueProbeFactory;
+
+  private net.minecraft.world.level.Level level;
+
+  private net.minecraft.world.phys.Vec3 position;
+
+  private final net.minecraft.world.attribute.SpatialAttributeInterpolator biomeInterpolator;
+
+  public net.minecraft.world.attribute.EnvironmentAttributeProbe();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #7                  // class it/unimi/dsi/fastutil/objects/Reference2ObjectOpenHashMap
+         8: dup
+         9: invokespecial #9                  // Method it/unimi/dsi/fastutil/objects/Reference2ObjectOpenHashMap."<init>":()V
+        12: putfield      #10                 // Field valueProbes:Ljava/util/Map;
+        15: aload_0
+        16: aload_0
+        17: invokedynamic #16,  0             // InvokeDynamic #0:apply:(Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;)Ljava/util/function/Function;
+        22: putfield      #20                 // Field valueProbeFactory:Ljava/util/function/Function;
+        25: aload_0
+        26: new           #24                 // class net/minecraft/world/attribute/SpatialAttributeInterpolator
+        29: dup
+        30: invokespecial #26                 // Method net/minecraft/world/attribute/SpatialAttributeInterpolator."<init>":()V
+        33: putfield      #27                 // Field biomeInterpolator:Lnet/minecraft/world/attribute/SpatialAttributeInterpolator;
+        36: return
+
+  public void reset();
+    Code:
+         0: aload_0
+         1: aconst_null
+         2: putfield      #31                 // Field level:Lnet/minecraft/world/level/Level;
+         5: aload_0
+         6: aconst_null
+         7: putfield      #35                 // Field position:Lnet/minecraft/world/phys/Vec3;
+        10: aload_0
+        11: getfield      #27                 // Field biomeInterpolator:Lnet/minecraft/world/attribute/SpatialAttributeInterpolator;
+        14: invokevirtual #39                 // Method net/minecraft/world/attribute/SpatialAttributeInterpolator.clear:()V
+        17: aload_0
+        18: getfield      #10                 // Field valueProbes:Ljava/util/Map;
+        21: invokeinterface #42,  1           // InterfaceMethod java/util/Map.clear:()V
+        26: return
+
+  public void tick(net.minecraft.world.level.Level, net.minecraft.world.phys.Vec3);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: putfield      #31                 // Field level:Lnet/minecraft/world/level/Level;
+         5: aload_0
+         6: aload_2
+         7: putfield      #35                 // Field position:Lnet/minecraft/world/phys/Vec3;
+        10: aload_0
+        11: getfield      #10                 // Field valueProbes:Ljava/util/Map;
+        14: invokeinterface #45,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        19: invokedynamic #49,  0             // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+        24: invokeinterface #53,  2           // InterfaceMethod java/util/Collection.removeIf:(Ljava/util/function/Predicate;)Z
+        29: pop
+        30: aload_0
+        31: getfield      #27                 // Field biomeInterpolator:Lnet/minecraft/world/attribute/SpatialAttributeInterpolator;
+        34: aload_1
+        35: aload_2
+        36: invokevirtual #59                 // Method net/minecraft/world/attribute/SpatialAttributeInterpolator.sampleBiomes:(Lnet/minecraft/world/level/biome/BiomeResolver;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/attribute/SpatialAttributeInterpolator;
+        39: pop
+        40: return
+
+  public <Value> Value getValue(net.minecraft.world.attribute.EnvironmentAttribute<Value>, float);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field valueProbes:Ljava/util/Map;
+         4: aload_1
+         5: aload_0
+         6: getfield      #20                 // Field valueProbeFactory:Ljava/util/function/Function;
+         9: invokeinterface #63,  3           // InterfaceMethod java/util/Map.computeIfAbsent:(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+        14: checkcast     #67                 // class net/minecraft/world/attribute/EnvironmentAttributeProbe$ValueProbe
+        17: astore_3
+        18: aload_3
+        19: aload_1
+        20: fload_2
+        21: invokevirtual #69                 // Method net/minecraft/world/attribute/EnvironmentAttributeProbe$ValueProbe.get:(Lnet/minecraft/world/attribute/EnvironmentAttribute;F)Ljava/lang/Object;
+        24: areturn
+
+  private net.minecraft.world.attribute.EnvironmentAttributeProbe$ValueProbe lambda$valueProbeFactory$0(net.minecraft.world.attribute.EnvironmentAttribute);
+    Code:
+         0: new           #67                 // class net/minecraft/world/attribute/EnvironmentAttributeProbe$ValueProbe
+         3: dup
+         4: aload_0
+         5: aload_1
+         6: invokespecial #73                 // Method net/minecraft/world/attribute/EnvironmentAttributeProbe$ValueProbe."<init>":(Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;Lnet/minecraft/world/attribute/EnvironmentAttribute;)V
+         9: areturn
+}
