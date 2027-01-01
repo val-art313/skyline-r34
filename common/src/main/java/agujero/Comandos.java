@@ -5,6 +5,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
 /** /agujero: para no esperar 67 dias. Hace falta tener los trucos prendidos. */
@@ -12,7 +13,7 @@ public final class Comandos {
     private Comandos() { }
     private static int dice(CommandSourceStack s, String k, Object... a) { s.sendSuccess(() -> Component.translatable("agujero_negro.comando." + k, a), false); return 1; }
     public static void registrar(CommandDispatcher<CommandSourceStack> d) {
-        d.register(Commands.literal("agujero").requires(s -> s.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+        d.register(Commands.literal("agujero").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
             .then(Commands.literal("empezar").executes(c -> dice(c.getSource(), Sueno.empezar(c.getSource().getServer()) ? "empezar" : "ya")))
             .then(Commands.literal("abrir").executes(c -> { Sueno.saltar(c.getSource().getServer(), Fases.LLEGA - 80); return dice(c.getSource(), "abrir"); }))
             .then(Commands.literal("despertar").executes(c -> { if (!Estado.de(c.getSource().getServer()).sueno()) return dice(c.getSource(), "nada"); Sueno.saltar(c.getSource().getServer(), Fases.TRAGA); return dice(c.getSource(), "despertar"); }))
