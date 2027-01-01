@@ -31,7 +31,7 @@ abstract class ManosMixin {
     private float vivo$sinGolpe(float g, PlayerRenderState p) { AvatarRenderState a = p.avatarRenderState; return !Cliente.manos() || a == null || a.currentSwing != null && a.currentSwing.animation().type() != SwingAnimationType.WHACK ? g : 0; }
     /** Colgado de un borde se guarda lo que lleva. */
     @ModifyVariable(method = ARMA, at = @At("HEAD"), argsOnly = true, ordinal = 3)
-    private float vivo$guarda(float b, PlayerRenderState p, FirstPersonHandsAndItemsRenderState f, float pt, float x, InteractionHand h, float g, ItemStack s) { return b + (!Cliente.manos() || s.isEmpty() ? 0 : Cliente.guardada() * 1.8F) + Primera.guardada() * 1.3F; }
+    private float vivo$guarda(float b, PlayerRenderState p, FirstPersonHandsAndItemsRenderState f, float pt, float x, InteractionHand h, float g, ItemStack s) { if (h == InteractionHand.MAIN_HAND && Cliente.manos()) b = Cliente.sinHundir(s, b); return b + (!Cliente.manos() || s.isEmpty() ? 0 : Cliente.guardada() * 1.8F) + Primera.guardada() * 1.3F; }
     /** Mirando para abajo los brazos se ven en el cuerpo: en la pantalla no queda ninguno. */
     @Inject(method = ARMA, at = @At("HEAD"), cancellable = true)
     private void vivo$soloCuerpo(PlayerRenderState p, FirstPersonHandsAndItemsRenderState f, float pt, float x, InteractionHand h, float g, ItemStack i, float b, PoseStack s, SubmitNodeCollector c, int luz, CallbackInfo ci) { if (Primera.brazos()) ci.cancel(); }

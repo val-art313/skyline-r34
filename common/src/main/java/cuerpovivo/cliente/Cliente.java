@@ -100,11 +100,19 @@ public final class Cliente {
     private static int herramienta(ItemStack s) {
         return s.is(ItemTags.PICKAXES) ? Acciones.PICO : s.is(ItemTags.AXES) ? Acciones.HACHA : s.is(ItemTags.SHOVELS) ? Acciones.PALA : s.is(ItemTags.HOES) ? Acciones.AZADA : s.is(ItemTags.SWORDS) ? Acciones.FILO : Acciones.MANO;
     }
+    private static net.minecraft.world.item.Item golpeo; private static int golpeTick, golpeLugar;
+    /** El juego hunde la mano mientras se recarga el golpe y eso tapaba el movimiento. Cambiar de objeto si la baja, como siempre. */
+    public static float sinHundir(ItemStack s, float b) {
+        net.minecraft.client.player.LocalPlayer p = Minecraft.getInstance().player; if (golpeo == null || p == null) return b; int t = p.tickCount - golpeTick;
+        if (s.getItem() != golpeo || p.getInventory().getSelectedSlot() != golpeLugar || t < 0 || t > 3 && b < .02F) { golpeo = null; return b; }
+        return 0;
+    }
     public static void golpe(Avatar a, InteractionHand h, SwingAnimationType tipo) {
         if (tipo != SwingAnimationType.WHACK) return; // las lanzas tienen su propio movimiento
         Ficha f = de(a); boolean propio = a == Minecraft.getInstance().player; int t = a.tickCount;
         if (!propio && t >= f.avisado && t - f.avisado < 12) return; // ya aviso el servidor que era
         ItemStack s = a.getItemInHand(h); int l = lado(a, h), c = propio ? contexto : PEGA, q;
+        if (propio && h == InteractionHand.MAIN_HAND && (c == PEGA || c == ROMPE)) { golpeo = s.getItem(); golpeTick = t; golpeLugar = Minecraft.getInstance().player.getInventory().getSelectedSlot(); }
         if (!propio) { if (s.getItem() instanceof BlockItem) c = USA; else if (t >= f.ultimoGolpe && t - f.ultimoGolpe < 6) c = ROMPE; }
         if (c == ROMPE) { f.ultimoGolpe = t; trabaja(a, h); return; }
         if (c == USA) { ItemStack u = !propio ? s : h == InteractionHand.MAIN_HAND ? usadoD : usadoI; q = u.getItem() instanceof BlockItem ? Acciones.PONER : tira(u) ? Acciones.LANZAR : Acciones.USAR; }
