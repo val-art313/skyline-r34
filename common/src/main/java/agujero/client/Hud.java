@@ -14,6 +14,7 @@ public final class Hud {
     private static int negro(float k, int rgb) { return (int) (255 * Math.clamp(k, 0, 1)) << 24 | rgb; }
     public static void draw(GuiGraphicsExtractor g) {
         Minecraft m = Minecraft.getInstance(); if (m.player == null || m.level == null) return; int w = g.guiWidth(), h = g.guiHeight(); Font f = m.font; float pt = g.partialTicks(), t = Cliente.ahora(pt);
+        if (Cliente.tecla() != null && !m.player.isSpectator() && m.gui.screen() == null && agujero.Poder.cuantas(m.player) > 0) { boolean si = Cliente.prendida(m.player.getId()); Component k = Cliente.tecla().getTranslatedKeyMessage(); int x = w / 2 + 98, y = h - 15, l = f.width(k) + 6; g.fill(x, y - 3, x + l, y + 10, si ? 0xC0E0560F : 0xA0302A34); g.fill(x + 1, y - 2, x + l - 1, y + 9, 0xD0141017); g.text(f, k, x + 3, y, si ? 0xFFFFC35A : 0xFF857A88, true); }
         if (t >= 0) {
             if (t >= Fases.ABRE) { borde(g, w, h, (int) (34 * Fases.fuerza(t) + 130 * Cliente.pulso(pt)), 0xB03008); float d = (t - Fases.ABRE) / 40; if (d < 1) g.fill(0, 0, w, h, negro((1 - d) * (1 - d) * .9F, 0xFFC890)); } if (t > Fases.TRAGA) g.fill(0, 0, w, h, negro((t - Fases.TRAGA - 90) / 80F, 0));
             int a = Cliente.atento(); if (a > 0) { borde(g, w, h, (int) (70 + 50 * Math.sin(a * .55)), 0xFF5010); centro(g, f, Component.translatable("agujero_negro.agachate", m.options.keyShift.getTranslatedKeyMessage()), h / 2 + 34, a / 4 % 2 == 0 ? 0xFFFFE0B0 : 0xFFFF8A3C); }

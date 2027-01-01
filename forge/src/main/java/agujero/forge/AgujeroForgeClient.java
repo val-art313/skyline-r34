@@ -15,7 +15,7 @@ final class AgujeroForgeClient {
     private static final DeferredRegister<EntityRendererProvider<?>> DIBUJOS = DeferredRegister.create(ClientRegistries.ENTITY_RENDERER, Agujero.ID);
     static void recibir(Aviso m) { Cliente.recibir(m); }
     static void init(BusGroup bus) {
-        DIBUJOS.register("devorado", () -> (EntityRendererProvider<Devorado>) DevoradoRenderer::new); DIBUJOS.register("caida", () -> (EntityRendererProvider<Caida>) CaidaRenderer::new); DIBUJOS.register(bus);
+        DIBUJOS.register("devorado", () -> (EntityRendererProvider<Devorado>) DevoradoRenderer::new); DIBUJOS.register("caida", () -> (EntityRendererProvider<Caida>) CaidaRenderer::new); for (String n : Agujero.MONSTRUOS) DIBUJOS.register(n, () -> (EntityRendererProvider<Monstruo>) c -> new MonstruoRenderer(c, n)); net.minecraftforge.client.event.RegisterKeyMappingsEvent.BUS.addListener(e -> { e.register(Cliente.tecla(net.minecraft.client.KeyMapping.Category.register(Agujero.id("teclas")))); }); Cliente.pedir = () -> AgujeroForge.IDA.send(new Tecla(), net.minecraftforge.network.PacketDistributor.SERVER.noArg()); DIBUJOS.register(bus);
         TickEvent.ClientTickEvent.Post.BUS.addListener(e -> { Cliente.tick(Minecraft.getInstance()); }); AddGuiOverlayLayersEvent.BUS.addListener(e -> { e.getLayeredDraw().add(Agujero.id("pantalla"), (g, t) -> Hud.draw(g)); });
     }
 }

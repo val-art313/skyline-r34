@@ -4,6 +4,6 @@
   "package": "agujero.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": ["BloqueMixin", "UsaMixin", "SerMixin", "VidaMixin", "JugadorMixin", "MuerteMixin", "MundoMixin", "ItemMixin"],
-  "client": ["AmbienteMixin", "CieloMixin", "CamaraMixin"],
+  "client": ["AmbienteMixin", "CieloMixin", "CamaraMixin", "ArmaduraMixin"],
   "injectors": { "defaultRequire": 1 }
 }

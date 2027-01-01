@@ -60,7 +60,7 @@ public final class Diario {
     static void volver(ServerLevel n, Estado e) {
         volviendo = true;
         try {
-            List<Entity> fuera = new ArrayList<>(); for (Entity x : n.getAllEntities()) if (!(x instanceof Player) && (x instanceof Devorado || x.entityTags().contains(MARCA))) fuera.add(x); fuera.forEach(Entity::discard);
+            List<Entity> fuera = new ArrayList<>(); for (Entity x : n.getAllEntities()) if (!(x instanceof Player) && (x instanceof DelSueno || x.entityTags().contains(MARCA))) fuera.add(x); fuera.forEach(Entity::discard);
             int banderas = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS | Block.UPDATE_SKIP_ON_PLACE; var lista = n.registryAccess().lookupOrThrow(Registries.BLOCK);
             for (Map.Entry<Long, CompoundTag> x : e.bloques.entrySet()) {
                 BlockPos p = BlockPos.of(x.getKey()); BlockState s = NbtUtils.readBlockState(lista, x.getValue().getCompoundOrEmpty("s")); if (n.getBlockState(p) != s) { n.removeBlockEntity(p); n.setBlock(p, s, banderas, 512); }

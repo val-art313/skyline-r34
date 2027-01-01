@@ -20,9 +20,10 @@ public final class AgujeroFabric implements ModInitializer {
         for (String n : Agujero.ITEMS) item(n); for (String n : Agujero.BLOQUES) item(n);
         var cofre = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Agujero.id("cofre_estelar"), Agujero.crearCofre()); Agujero.cofre = () -> cofre;
         var dev = Registry.register(BuiltInRegistries.ENTITY_TYPE, Agujero.id("devorado"), Agujero.crearDevorado()); Agujero.devorado = () -> dev; FabricDefaultAttributeRegistry.register(dev, Devorado.atributos());
+        for (String n : Agujero.MONSTRUOS) { var m = Registry.register(BuiltInRegistries.ENTITY_TYPE, Agujero.id(n), Agujero.crearMonstruo(n)); Agujero.monstruos.put(n, () -> m); FabricDefaultAttributeRegistry.register(m, Agujero.atributos(n)); }
         var cae = Registry.register(BuiltInRegistries.ENTITY_TYPE, Agujero.id("caida"), Agujero.crearCaida()); Agujero.caida = () -> cae;
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(o -> { for (String n : Agujero.ITEMS) o.accept(Agujero.item(n)); for (String n : Agujero.BLOQUES) o.accept(Agujero.item(n)); });
-        PayloadTypeRegistry.clientboundPlay().register(Aviso.TYPE, Aviso.CODEC); Agujero.alCliente = (p, m) -> { if (ServerPlayNetworking.canSend(p, m.type())) ServerPlayNetworking.send(p, m); };
+        PayloadTypeRegistry.clientboundPlay().register(Aviso.TYPE, Aviso.CODEC); PayloadTypeRegistry.serverboundPlay().register(Tecla.TYPE, Tecla.CODEC); ServerPlayNetworking.registerGlobalReceiver(Tecla.TYPE, (m, x) -> Poder.alternar(x.player())); Agujero.alCliente = (p, m) -> { if (ServerPlayNetworking.canSend(p, m.type())) ServerPlayNetworking.send(p, m); };
         ServerTickEvents.END_SERVER_TICK.register(Sueno::tick); ServerLifecycleEvents.SERVER_STOPPED.register(s -> Sueno.cerrar()); CommandRegistrationCallback.EVENT.register((d, c, e) -> Comandos.registrar(d));
     }
     private static void item(String n) { var i = Registry.register(BuiltInRegistries.ITEM, Agujero.id(n), Agujero.crearItem(n)); Agujero.items.put(n, () -> i); }

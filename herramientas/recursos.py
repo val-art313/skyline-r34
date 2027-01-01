@@ -144,7 +144,10 @@ oOyyo000000oyyOo
 0Oo0........0...
 .00.............
 ................'''}
-for n,t in ITEM.items(): img('item/'+n,dib(t)); js(A+f'items/{n}.json',{'model':{'type':'minecraft:model','model':I+'item/'+n}}); js(A+f'models/item/{n}.json',{'parent':'minecraft:item/'+('handheld' if n[:3] in('esp','pic') else 'generated'),'textures':{'layer0':I+'item/'+n}})
+VEST=('casco_singularita','pechera_singularita','grebas_singularita','botas_horizonte') # estos iconos los dibuja armadura.py
+for n,t in ITEM.items():
+    if n not in VEST: img('item/'+n,dib(t))
+    js(A+f'items/{n}.json',{'model':{'type':'minecraft:model','model':I+'item/'+n}}); js(A+f'models/item/{n}.json',{'parent':'minecraft:item/'+('handheld' if n[:3] in('esp','pic') else 'generated'),'textures':{'layer0':I+'item/'+n}})
 # ---- bloques
 def mancha(n,k,s=16): # ruido que se repite
     a=np.zeros((s,s))
@@ -209,6 +212,7 @@ yy,xx=(np.mgrid[:32,:32]-15.5)/15.5; d=np.hypot(xx,yy); an=np.exp(-((d-.55)*7)**
 yy,xx=(np.mgrid[:64,:64]-31.5)/31.5; d=np.clip(1-np.hypot(xx,yy),0,1); img('entity/brillo',negro(np.repeat((255*d**2.2)[...,None],3,2)))
 yy=np.linspace(0,1,64)[:,None]; xx=np.linspace(-1,1,32)[None]; w=np.clip(1-np.abs(xx),0,1)**1.5*yy**1.6; rr=np.array(Image.fromarray((r.random((16,8))*255).astype('uint8')).resize((32,64),Image.BICUBIC),float)/255; img('entity/fuego',negro(np.repeat((255*w*(.45+.75*rr))[...,None],3,2)))
 img('entity/rayo',negro(np.repeat((255*np.clip(1-np.abs(xx),0,1)**2.2*yy)[...,None],3,2)))
+img('entity/hebra',np.full((8,8,4),255.))
 g3=np.zeros((32,32))
 for _ in range(11):
     x,y,a=r.random()*32,r.random()*32,r.random()*6.28
@@ -224,14 +228,10 @@ def plano(legs):
         for x,W,c in((u,p,.8),(u+p,w,1.),(u+p+w,p,.8),(u+2*p+w,w,.9)): cara(x,v+p+y0,W,y1-y0,c)
     def px(l,c): 
         for x,y in l: a[y,x]=P[c]
-    if not legs:
-        caja(0,0,8,8,8,0,7); a[12:15,10:14]=0; a[11,9:15]=P['o']; a[10,9:15]=P['1']; px([(9,12),(14,12),(9,13),(14,13)],'R'); px([(11,8),(12,8),(11,9),(12,9)],'O'); px([(x,14) for x in range(0,8,2)]+[(x,14) for x in range(16,32,2)],'R')
-        caja(16,16,8,12,4); yy,xx=np.mgrid[:32,:64]; d=np.hypot(xx-23.5,yy-24.5); a[(d<3.1)&(d>=2.1)]=P['O']; a[d<2.1]=P['0']; px([(20,21),(21,22),(26,22),(27,21),(20,28),(21,27),(26,27),(27,28)],'R'); d=np.hypot(xx-35.5,yy-24.5); a[(d<2.6)&(d>=1.6)]=P['o']
-        caja(40,16,4,12,4,0,7); px([(x,26) for x in range(40,56)],'R'); px([(45,21),(46,22),(50,21),(54,22),(41,22)],'o')
-        caja(0,16,4,12,4,7,12,False); px([(x,27) for x in range(0,16)],'O'); px([(x,31) for x in range(0,16)],'o'); px([(5,29),(6,29),(13,29),(1,29)],'y')
-    else:
-        caja(16,16,8,12,4,7,12,False); px([(x,28) for x in range(16,40)],'R'); px([(23,28),(24,28),(23,29),(24,29)],'O')
-        caja(0,16,4,12,4,0,9); px([(5,23),(6,23),(5,25),(6,25),(1,24),(9,24),(13,24)],'o'); px([(5,24),(6,24)],'y')
+    # solo la malla oscura de abajo: las placas van en 3D (armadura.py)
+    if not legs: caja(0,0,8,8,8,0,8); caja(16,16,8,12,4); caja(40,16,4,12,4,0,9); caja(0,16,4,12,4,7,12,False)
+    else: caja(16,16,8,12,4,6,12,False); caja(0,16,4,12,4,0,10)
+    a[...,:3]*=.62; a[1::2,:,:3]*=.8
     return a
 img('entity/equipment/humanoid/singularita',plano(0)); img('entity/equipment/humanoid_leggings/singularita',plano(1))
 # bebes (zombis chiquitos): el juego pide otra imagen; se usa la misma
@@ -258,8 +258,9 @@ ES={'item.'+b+'singularita':'Singularita','item.'+b+'plantilla_singularita':'Pla
 b+'cofre':'Era un sueño... pero algo está cayendo del cielo.',b+'mapa':'Mapa del sueño',b+'mapa.lugar':'X: %s   Z: %s',b+'mapa.ayuda':'Algo va a caer ahí cuando llegues',b+'agachate':'¡Te va a levantar! Agachate con %s o metete bajo techo',b+'lluvia':'El cielo se prende fuego...',
 b+'comando.empezar':'La luna empieza a moverse hacia el sol',b+'comando.ya':'El evento ya está pasando',b+'comando.abrir':'El agujero negro está por abrirse',b+'comando.nada':'No hay ningún evento ahora',b+'comando.despertar':'Te vas a despertar',b+'comando.cuando':'Faltan %s días para el agujero negro',
 'subtitles.'+b+'apertura':'El cielo se abre','subtitles.'+b+'aviso':'El agujero negro toma fuerza','subtitles.'+b+'pulso':'El agujero negro tira','subtitles.'+b+'colapso':'El agujero negro se traga todo','subtitles.'+b+'despertar':'Te despertás','subtitles.'+b+'meteorito':'Cae un meteorito','subtitles.'+b+'impacto':'Choca un meteorito','subtitles.'+b+'cofre_cae':'Algo baja del cielo','subtitles.'+b+'cofre_llega':'Se apoya un cofre','subtitles.'+b+'devorado':'Un Devorado gime','subtitles.'+b+'devorado_muere':'Un Devorado se deshace'}
-NEU=dict(ES); NEU.update({'item.'+b+'plantilla_singularita.base':'Pon una pieza de armadura, una espada o un pico de netherita','item.'+b+'plantilla_singularita.agregado':'Pon una singularita','item.'+b+'botas_horizonte.ayuda':'Saltas más alto y las caídas no te lastiman',b+'agachate':'¡Te va a levantar! Agáchate con %s o métete bajo techo','subtitles.'+b+'despertar':'Te despiertas'})
-EN=dict(zip(ES,['Singularite','Singularite Template','Netherite Equipment','Singularite','Add a netherite armor piece, sword or pickaxe','Add a singularite','Singularite Helmet','Singularite Chestplate','Singularite Leggings','Horizon Boots','Jump higher and take no fall damage','Singularite Sword','Singularite Pickaxe','Singularite Ore','Meteorite Core','Meteorite Stone','Stellar Chest','Devoured','Falling Thing','It was a dream... but something is falling from the sky.','Dream Map','X: %s   Z: %s','Something will fall there when you arrive','It will lift you! Crouch with %s or get under a roof','The sky is on fire...','The moon starts moving toward the sun','The event is already happening','The black hole is about to open','There is no event right now','You are about to wake up','%s days until the black hole','The sky opens','Black hole gathers strength','Black hole pulls','Black hole swallows everything','You wake up','Meteorite falls','Meteorite crashes','Something descends','Chest lands','Devoured groans','Devoured crumbles'])); assert len(EN)==len(ES)
+ES.update({'item.'+b+'casco_singularita.ayuda':'Ves en la oscuridad','item.'+b+'pechera_singularita.ayuda':'Atrae lo que está tirado y devuelve los disparos','item.'+b+'grebas_singularita.ayuda':'Corrés más rápido y subís bloques sin saltar',b+'armadura.completa':'Las 4 piezas: el agujero negro no te levanta',b+'armadura.tecla':'%s: prende y apaga las habilidades',b+'armadura.prende':'Habilidades de la armadura: PRENDIDAS',b+'armadura.apaga':'Habilidades de la armadura: APAGADAS','key.'+b+'armadura':'Habilidades de la armadura','key.category.'+b+'teclas':'Agujero Negro','entity.'+b+'aullador':'Aullador','entity.'+b+'cuchillas':'Cuchillas','entity.'+b+'tejedora':'Tejedora','subtitles.'+b+'aullador':'Un Aullador grazna','subtitles.'+b+'chillido':'Un Aullador chilla','subtitles.'+b+'cuchillas':'Cuchillas gruñe','subtitles.'+b+'tajo':'Silba un filo','subtitles.'+b+'tejedora':'Una Tejedora chasquea','subtitles.'+b+'hebra':'Una Tejedora lanza una hebra','subtitles.'+b+'armadura_prende':'La armadura se prende','subtitles.'+b+'armadura_apaga':'La armadura se apaga'})
+NEU=dict(ES); NEU.update({'item.'+b+'grebas_singularita.ayuda':'Corres más rápido y subes bloques sin saltar','item.'+b+'plantilla_singularita.base':'Pon una pieza de armadura, una espada o un pico de netherita','item.'+b+'plantilla_singularita.agregado':'Pon una singularita','item.'+b+'botas_horizonte.ayuda':'Saltas más alto y las caídas no te lastiman',b+'agachate':'¡Te va a levantar! Agáchate con %s o métete bajo techo','subtitles.'+b+'despertar':'Te despiertas'})
+EN=dict(zip(ES,['Singularite','Singularite Template','Netherite Equipment','Singularite','Add a netherite armor piece, sword or pickaxe','Add a singularite','Singularite Helmet','Singularite Chestplate','Singularite Leggings','Horizon Boots','Jump higher and take no fall damage','Singularite Sword','Singularite Pickaxe','Singularite Ore','Meteorite Core','Meteorite Stone','Stellar Chest','Devoured','Falling Thing','It was a dream... but something is falling from the sky.','Dream Map','X: %s   Z: %s','Something will fall there when you arrive','It will lift you! Crouch with %s or get under a roof','The sky is on fire...','The moon starts moving toward the sun','The event is already happening','The black hole is about to open','There is no event right now','You are about to wake up','%s days until the black hole','The sky opens','Black hole gathers strength','Black hole pulls','Black hole swallows everything','You wake up','Meteorite falls','Meteorite crashes','Something descends','Chest lands','Devoured groans','Devoured crumbles','See in the dark','Pulls dropped items and returns projectiles','Run faster and step up full blocks','All 4 pieces: the black hole cannot lift you','%s: toggles the abilities','Armor abilities: ON','Armor abilities: OFF','Armor abilities','Black Hole','Screamer','Blades','Weaver','Screamer squawks','Screamer shrieks','Blades growls','Blade whistles','Weaver clicks','Weaver shoots a strand','Armor powers up','Armor powers down'])); assert len(EN)==len(ES)
 for l in('es_ar','es_uy'): js(A+f'lang/{l}.json',ES)
 for l in('es_es','es_mx'): js(A+f'lang/{l}.json',NEU)
 js(A+'lang/en_us.json',EN)

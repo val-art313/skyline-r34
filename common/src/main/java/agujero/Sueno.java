@@ -48,7 +48,7 @@ public final class Sueno {
             if (!e.duermen.isEmpty()) for (ServerPlayer p : List.copyOf(s.getPlayerList().getPlayers())) if (e.duermen.containsKey(p.getUUID())) { despertar(n, e, p); e.levanta = 50; } // se habia ido en la mitad
             if (e.premios < 0 && e.levanta < 0 && dia >= e.proximo && h >= 1500 && h <= 3500 && n.players().stream().anyMatch(p -> p.isAlive() && !p.isSpectator())) empezar(s);
         }
-        Premios.tick(n, e);
+        Premios.tick(n, e); Poder.tick(s);
     }
 
     public static boolean empezar(MinecraftServer s) {
@@ -61,12 +61,12 @@ public final class Sueno {
     private static void soniar(MinecraftServer s, ServerLevel n, Estado e) {
         if (n.players().isEmpty()) return; e.hora++; e.setDirty(); int t = e.hora; float f = Fases.fuerza(t); RandomSource r = n.getRandom();
         for (ServerPlayer p : n.players()) entra(e, p); if (t % 20 == 1) avisar(n, Aviso.HORA, t);
-        if (f > 0) { if (t % 10 == 0) aliviar(n, f); empujar(n, e, t); if (t % 440 == 0 && t < Fases.TRAGA - 200) traer(n, r); }
+        if (f > 0) { if (t % 10 == 0) aliviar(n, f); empujar(n, e, t); if (t > Fases.ABRE + 80 && t % 110 == 0 && t < Fases.TRAGA - 100) traer(n, r, f > .85F && r.nextBoolean() ? 2 : 1); }
         if (t >= Fases.FIN) despertarTodos(n, e);
     }
     /** Cada vez se pesa menos. */
     private static void aliviar(ServerLevel n, float f) {
-        List<LivingEntity> q = new ArrayList<>(n.players()); for (ServerPlayer p : n.players()) for (LivingEntity v : n.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(48))) if (!(v instanceof Player) && !(v instanceof Devorado)) q.add(v);
+        List<LivingEntity> q = new ArrayList<>(n.players()); for (ServerPlayer p : n.players()) for (LivingEntity v : n.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(48))) if (!(v instanceof Player) && !(v instanceof DelSueno)) q.add(v);
         for (LivingEntity v : q) { var g = v.getAttribute(Attributes.GRAVITY); var c = v.getAttribute(Attributes.SAFE_FALL_DISTANCE); if (g != null) g.addOrUpdateTransientModifier(new AttributeModifier(LIVIANO, -.5 * f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)); if (c != null) c.addOrUpdateTransientModifier(new AttributeModifier(BLANDO, 14, AttributeModifier.Operation.ADD_VALUE)); livianos.add(v); }
     }
     private static void pesar(ServerLevel n) { livianos.addAll(n.getServer().getPlayerList().getPlayers()); for (Entity x : livianos) if (x instanceof LivingEntity v) { var g = v.getAttribute(Attributes.GRAVITY); var c = v.getAttribute(Attributes.SAFE_FALL_DISTANCE); if (g != null) g.removeModifier(LIVIANO); if (c != null) c.removeModifier(BLANDO); } livianos.clear(); }
@@ -74,14 +74,16 @@ public final class Sueno {
     /** Hacia donde esta el agujero. */
     public static Vec3 rumbo(ServerLevel n) { double a = Math.toRadians(n.environmentAttributes().getDimensionValue(EnvironmentAttributes.SUN_ANGLE)); return new Vec3(-Math.sin(a), Math.max(.2, Math.cos(a)), 0).normalize(); }
     /** Se salva el que esta bajo techo o agachado. */
-    public static boolean expuesto(Entity e) { return e.level().canSeeSky(BlockPos.containing(e.getX(), e.getBoundingBox().maxY, e.getZ())) && !(e instanceof Player p && (p.isShiftKeyDown() || p.isSpectator() || p.isCreative() && p.getAbilities().flying)); }
+    public static boolean expuesto(Entity e) { return !Poder.anclado(e) && e.level().canSeeSky(BlockPos.containing(e.getX(), e.getBoundingBox().maxY, e.getZ())) && !(e instanceof Player p && (p.isShiftKeyDown() || p.isSpectator() || p.isCreative() && p.getAbilities().flying)); }
     private static void empujar(ServerLevel n, Estado e, int t) {
         if (e.pulso < 0 || t >= Fases.TRAGA) return; if (t == e.pulso - 60) avisar(n, Aviso.OJO, 60); if (t < e.pulso) return; e.pulso = t + 440 + n.getRandom().nextInt(260); avisar(n, Aviso.PULSO, 0); Vec3 d = rumbo(n); Set<Entity> q = new HashSet<>(); for (ServerPlayer p : n.players()) { q.add(p); q.addAll(n.getEntities(p, p.getBoundingBox().inflate(40, 30, 40), v -> v instanceof LivingEntity || v instanceof ItemEntity)); }
-        for (Entity v : q) { if (v instanceof Devorado || v.isPassenger() || !expuesto(v)) continue; v.setDeltaMovement(v.getDeltaMovement().multiply(.4, 0, .4).add(d.x * .42, .82, d.z * .42)); v.setOnGround(false); v.resetFallDistance(); v.syncVelocity = true; if (v instanceof ServerPlayer p) p.connection.send(new ClientboundSetEntityMotionPacket(p)); }
+        for (Entity v : q) { if (v instanceof DelSueno || v.isPassenger() || !expuesto(v)) continue; v.setDeltaMovement(v.getDeltaMovement().multiply(.4, 0, .4).add(d.x * .42, .82, d.z * .42)); v.setOnGround(false); v.resetFallDistance(); v.syncVelocity = true; if (v instanceof ServerPlayer p) p.connection.send(new ClientboundSetEntityMotionPacket(p)); }
     }
-    private static void traer(ServerLevel n, RandomSource r) {
-        if (n.getDifficulty() == Difficulty.PEACEFUL) return; for (ServerPlayer p : n.players()) { if (p.isSpectator() || n.getEntitiesOfClass(Devorado.class, p.getBoundingBox().inflate(48)).size() >= 4) continue;
-            for (int i = 0; i < 12; i++) { double a = r.nextDouble() * Math.PI * 2, k = 14 + r.nextInt(12); int x = (int) (p.getX() + Math.cos(a) * k), z = (int) (p.getZ() + Math.sin(a) * k); if (!n.hasChunkAt(x, z)) continue; BlockPos b = new BlockPos(x, n.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z); if (Math.abs(b.getY() - p.getY()) > 14 || !n.getFluidState(b.below()).isEmpty()) continue; Devorado d = new Devorado(Agujero.devorado.get(), n); d.snapTo(x + .5, b.getY(), z + .5, r.nextFloat() * 360, 0); if (n.noCollision(d)) { n.addFreshEntity(d); break; } } }
+    /** Cuantos puede haber cerca de cada jugador. */ public static final int MAXIMO = 9;
+    private static net.minecraft.world.entity.Mob elegir(ServerLevel n, RandomSource r, int vuelan) { int q = r.nextInt(100); String m = q < 25 ? null : q < 52 ? "cuchillas" : q < 78 || vuelan >= 3 ? "tejedora" : "aullador"; return m == null ? new Devorado(Agujero.devorado.get(), n) : Agujero.nuevo(m, n); }
+    private static void traer(ServerLevel n, RandomSource r, int cuantos) {
+        if (n.getDifficulty() == Difficulty.PEACEFUL) return; for (ServerPlayer p : n.players()) { if (p.isSpectator()) continue; for (int c = 0; c < cuantos; c++) { var cerca = n.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(48), m -> m instanceof DelSueno); if (cerca.size() >= MAXIMO) break; var d = elegir(n, r, (int) cerca.stream().filter(m -> m instanceof Aullador).count()); if (d == null) continue;
+            for (int i = 0; i < 14; i++) { double a = r.nextDouble() * Math.PI * 2, k = 13 + r.nextInt(13); int x = (int) Math.floor(p.getX() + Math.cos(a) * k), z = (int) Math.floor(p.getZ() + Math.sin(a) * k); if (!n.hasChunkAt(x, z)) continue; BlockPos b = new BlockPos(x, n.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z); if (Math.abs(b.getY() - p.getY()) > 14 || !(d instanceof Aullador) && !n.getFluidState(b.below()).isEmpty()) continue; d.snapTo(x + .5, b.getY() + (d instanceof Aullador ? 12 : 0), z + .5, r.nextFloat() * 360, 0); if (!n.noCollision(d)) continue; n.addFreshEntity(d); n.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, d.getX(), d.getY() + 1, d.getZ(), 40, .4, .9, .4, .1); break; } } }
     }
 
     /** Morirse adentro del suenio no es morirse. Devuelve true si no hay que morir. */

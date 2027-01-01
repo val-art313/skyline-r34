@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class AgujeroNeoForgeClient {
     private static final DeferredRegister<EntityRendererProvider<?>> DIBUJOS = DeferredRegister.create(ClientRegistries.ENTITY_RENDERER, Agujero.ID);
     public AgujeroNeoForgeClient(IEventBus bus) {
-        AgujeroNeoForge.llega = Cliente::recibir; DIBUJOS.register("devorado", () -> (EntityRendererProvider<Devorado>) DevoradoRenderer::new); DIBUJOS.register("caida", () -> (EntityRendererProvider<Caida>) CaidaRenderer::new); DIBUJOS.register(bus);
+        AgujeroNeoForge.llega = Cliente::recibir; DIBUJOS.register("devorado", () -> (EntityRendererProvider<Devorado>) DevoradoRenderer::new); DIBUJOS.register("caida", () -> (EntityRendererProvider<Caida>) CaidaRenderer::new); for (String n : Agujero.MONSTRUOS) DIBUJOS.register(n, () -> (EntityRendererProvider<Monstruo>) c -> new MonstruoRenderer(c, n)); bus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent e) -> { var c = new net.minecraft.client.KeyMapping.Category(Agujero.id("teclas")); e.registerCategory(c); e.register(Cliente.tecla(c)); }); Cliente.pedir = () -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Tecla()); DIBUJOS.register(bus);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> { Cliente.tick(Minecraft.getInstance()); }); bus.addListener((RegisterHudLayersEvent e) -> e.registerAboveAll(Agujero.id("pantalla"), Hud::draw));
     }
 }

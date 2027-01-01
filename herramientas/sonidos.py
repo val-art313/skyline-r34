@@ -43,4 +43,18 @@ esc('cofre_llega',sala(x,1.6,.35,200,7000),.85,lejos=32)
 # criatura
 def voz(s,h0,h1,g): k=t(s); hz=np.interp(k,[0,s*.4,s],[h0,h1,h0*.7])*(1+.05*f(ru(s),None,9)*9); ph=np.cumsum(hz)/F; x=np.exp(-(ph%1)*7); return (f(x,180,700)*1.3+f(x,900,1900)*.5+f(ru(s),300,2600)*.35*(.4+.6*np.exp(-(ph%1)*3)))*np.sin(np.pi*k/s)**.7*g
 esc('devorado',sala(voz(1.5,62,84,1)+.7*voz(1.5,93,70,1)[::-1],1.5,.45),.8,lejos=20); x=np.zeros(int(F*2.2)); pon(x,voz(1.4,110,48,1),0); a=t(.9); pon(x,f(ru(.9),200,5000)*(a/.9)**3,.7,.9); esc('devorado_muere',sala(x,1.2,.4),.85,lejos=20)
+# monstruos
+def grito(s,h,ruge=.5): k=t(s); hz=np.interp(k,[0,.06*s,.3*s,.8*s,s],h)*(1+.035*np.sin(2*np.pi*31*k)+.02*f(ru(s),None,20)*6); ph=np.cumsum(hz)/F; x=np.tanh(3*np.sin(2*np.pi*ph))+.6*np.tanh(3*np.sin(2*np.pi*ph*1.503+1)); return (f(x,500,5200)+ruge*f(ru(s),900,7000)*(.5+.5*np.sign(np.sin(2*np.pi*ph/4))))*np.interp(k,[0,.03*s,.7*s,s],[0,1,.8,0])
+esc('aullador',sala(f(grito(.8,[380,720,640,420,300],.35),300,4200),1.2,.35),.7,lejos=28)
+esc('chillido',sala(sat(grito(1.7,[500,1350,1250,1120,500],.7),1.6),2,.35),.95,lejos=40)
+x=voz(1.2,120,210,1)*.8; 
+for i in range(14): pon(x,f(ru(.03),1500,7000)*np.exp(-t(.03)*160),.1+i*.07+r.random()*.03,.6)
+esc('cuchillas',sala(x,1.,.3),.75,lejos=20)
+k=t(.7); x=f(ru(.7),900,8000)*np.exp(-((k-.14)/.07)**2)*1.1+sum(np.sin(2*np.pi*h*k)*g for h,g in((2310,.3),(3470,.22),(5210,.15)))*np.exp(-np.maximum(0,k-.14)*9)*(k>.12); esc('tajo',sala(x,.6,.2,200,8000),.8,lejos=20)
+x=voz(1.3,48,66,1)
+for i in range(18): pon(x,f(ru(.02),600,3500)*np.exp(-t(.02)*220),.05+i*.06+r.random()*.02,.9)
+esc('tejedora',sala(x,1.,.3),.75,lejos=20)
+k=t(.9); x=f(ru(.9),400,5000)*np.exp(-k*9)+tono(np.interp(k,[0,.25,.9],[900,240,170]))*np.exp(-k*5)*.6*(1+.4*np.sin(2*np.pi*38*k)); esc('hebra',sala(x,.8,.25),.8,lejos=24)
+k=t(1.3); esc('armadura_prende',sala(sum(tono(np.interp(k,[0,.35,1.3],[h*.5,h,h]))*g for h,g in((110,.8),(165,.5),(220,.5),(440,.25),(660,.15)))*np.interp(k,[0,.3,1.3],[0,1,0])+f(ru(1.3),800,6000)*np.exp(-((k-.3)/.06)**2)*.7,1.2,.35),.7)
+k=t(.9); esc('armadura_apaga',sala(sum(tono(np.interp(k,[0,.8],[h,h*.4]))*g for h,g in((110,.8),(165,.5),(220,.5),(440,.2)))*np.exp(-k*3.5),1.,.3),.6)
 json.dump(S,open(R+'sounds.json','w'),indent=1); print(len(S))

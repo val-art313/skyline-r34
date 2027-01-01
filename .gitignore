@@ -5,3 +5,4 @@ listo/
 registro-*.txt
 bin/
 .idea/
+__pycache__

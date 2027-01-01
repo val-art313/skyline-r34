@@ -105,5 +105,77 @@
    }
   ],
   "subtitle": "subtitles.agujero_negro.devorado_muere"
+ },
+ "aullador": {
+  "sounds": [
+   {
+    "name": "agujero_negro:aullador",
+    "attenuation_distance": 28
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.aullador"
+ },
+ "chillido": {
+  "sounds": [
+   {
+    "name": "agujero_negro:chillido",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.chillido"
+ },
+ "cuchillas": {
+  "sounds": [
+   {
+    "name": "agujero_negro:cuchillas",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.cuchillas"
+ },
+ "tajo": {
+  "sounds": [
+   {
+    "name": "agujero_negro:tajo",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.tajo"
+ },
+ "tejedora": {
+  "sounds": [
+   {
+    "name": "agujero_negro:tejedora",
+    "attenuation_distance": 20
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.tejedora"
+ },
+ "hebra": {
+  "sounds": [
+   {
+    "name": "agujero_negro:hebra",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.hebra"
+ },
+ "armadura_prende": {
+  "sounds": [
+   {
+    "name": "agujero_negro:armadura_prende",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.armadura_prende"
+ },
+ "armadura_apaga": {
+  "sounds": [
+   {
+    "name": "agujero_negro:armadura_apaga",
+    "attenuation_distance": 16
+   }
+  ],
+  "subtitle": "subtitles.agujero_negro.armadura_apaga"
  }
 }
