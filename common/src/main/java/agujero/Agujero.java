@@ -32,7 +32,6 @@ import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -68,7 +67,7 @@ public final class Agujero {
         return switch (n) {
             case "mena_singularita" -> new DropExperienceBlock(UniformInt.of(4, 9), p.lightLevel(s -> 7));
             case "nucleo_meteorito" -> new DropExperienceBlock(UniformInt.of(12, 20), p.lightLevel(s -> 12));
-            case "cofre_estelar" -> new CofreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(ResourceKey.create(Registries.BLOCK, id(n))).strength(1.5F, 1200).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(s -> 9));
+            case "cofre_estelar" -> new CofreBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).setId(ResourceKey.create(Registries.BLOCK, id(n))).strength(1.5F, 1200).noOcclusion().lightLevel(s -> 9));
             default -> new Block(p);
         };
     }

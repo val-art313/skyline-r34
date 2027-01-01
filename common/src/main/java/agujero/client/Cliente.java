@@ -19,7 +19,7 @@ public final class Cliente {
     public static float temblor(float pt) { return tiemblaO + (tiembla - tiemblaO) * pt; }
     /** Ticks desde que se desperto, o -1. */ public static float despierta(float pt) { return abre < 0 ? -1 : abre - 1 + pt; }
     public static int atento() { return atento; } public static int lluvia() { return lluvia; }
-    private static void sonar(Minecraft m, String n, float v, float tono) { m.getSoundManager().play(SimpleSoundInstance.forUI(Agujero.sonido(n), tono, v)); }
+    private static void sonar(Minecraft m, String n, float v, float tono) { m.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(Agujero.sonido(n)), tono, v)); }
 
     public static void recibir(Aviso a) {
         Minecraft m = Minecraft.getInstance(); switch (a.que()) {
