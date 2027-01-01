@@ -117,7 +117,7 @@ def aullador():
         if lazo: q=mats(ini+dur)-mats(ini); C-=q*(np.arange(n)/n)[:,None,None,None]
         clips.append(C)
     N=np.zeros_like(P); m=clips[0][0]; X=pos(P,W,m); N=normales(X,O,T); R=np.einsum('vb,bij->vij',W,m[:,:,:3]); N=np.einsum('vji,vj->vi',R,N); N/=np.linalg.norm(N,axis=1)[:,None]+1e-20
-    guardar('aullador',P,U,N,W,T,[-1]*len(e.clu),np.zeros((len(e.clu),3)),clips); im=np.array(Image.open(d+'textures/REBIRD.png').convert('RGBA'),float); im[...,:3]=255*(im[...,:3]/255)**.8; im[im[...,3]==0]=0; Image.fromarray(im.clip(0,255).astype('uint8')).save(A+'textures/entity/aullador.png',optimize=True); return P,U,T,W,clips
+    guardar('aullador',P,U,N,W,T,[-1]*len(e.clu),np.zeros((len(e.clu),3)),clips); im=np.array(Image.open(d+'textures/REBIRD.png').convert('RGBA'),float); im[...,:3]=255*(im[...,:3]/255)**.52; im[im[...,3]==0]=0; Image.fromarray(im.clip(0,255).astype('uint8')).save(A+'textures/entity/aullador.png',optimize=True); return P,U,T,W,clips
 def pos(P,W,m): H=np.c_[P,np.ones(len(P))]; return np.einsum('vb,bij,vj->vi',W,m,H)
 if __name__=='__main__':
     from PIL import ImageDraw

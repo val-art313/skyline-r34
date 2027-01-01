@@ -60,6 +60,6 @@ public class MonstruoRenderer extends EntityRenderer<Monstruo, EstadoMonstruo> {
     }
     private void hebra(EstadoMonstruo s, PoseStack p, SubmitNodeCollector out, CameraRenderState c) {
         float k = Math.min(1, (s.lleva - 9) / 3); Vector3f ojo = new Vector3f((float) (c.pos.x - s.x), (float) (c.pos.y - s.y), (float) (c.pos.z - s.z)); double g = Math.toRadians(s.cuerpo); Vector3f a = new Vector3f((float) (-Math.sin(g) * .55), 1.35F, (float) (Math.cos(g) * .55)), b = new Vector3f((float) s.presa.x, (float) s.presa.y, (float) s.presa.z).lerp(a, 1 - k);
-        out.submitCustomGeometry(p, HEBRA, (q, o) -> { for (int h = 0; h < 3; h++) { Vector3f u = new Vector3f(a); for (int i = 1; i <= 10; i++) { float t = i / 10F, z = (float) Math.sin(t * Math.PI), f = (float) Math.sin(t * 9 + h * 2.1 + s.edad * .8) * .09F * z * (1.3F - k); Vector3f v = new Vector3f(a).lerp(b, t).add(f, -.12F * z * (h - 1) + f, f); Cajas.cinta(q, o, u, v, ojo, .035F, .035F, 0xFFF2E6E2); u = v; } } });
+        out.submitCustomGeometry(p, HEBRA, (q, o) -> { for (int h = 0; h < 3; h++) { Vector3f u = new Vector3f(a); for (int i = 1; i <= 10; i++) { float t = i / 10F, z = (float) Math.sin(t * Math.PI), f = (float) Math.sin(t * 9 + h * 2.1 + s.edad * .8) * .09F * z * (1.3F - k); Vector3f v = new Vector3f(a).lerp(b, t).add(f, -.12F * z * (h - 1) + f, f); Cajas.cinta(q, o, u, v, ojo, .013F, .013F, h == 1 ? 0xFFD8B4A6 : 0xFFA8705F); u = v; } } });
     }
 }
