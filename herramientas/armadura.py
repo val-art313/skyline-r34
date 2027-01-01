@@ -4,7 +4,7 @@ A='common/src/main/resources/assets/agujero_negro/'; CAB,CUE,BD,BI,PD,PI=range(6
 hx=lambda s:tuple(int(s[i:i+2],16) for i in(0,2,4))+(255,)
 # 1-6 placas (oscuro a claro)  q,Q tela de brasa  B bronce  N negro  G,g,Y gema  W ojo  w raya del ojo  k borde rojizo
 P={'.':(0,)*4,'1':hx('1f1b23'),'2':hx('2d2832'),'3':hx('3d3743'),'4':hx('504956'),'5':hx('6b6271'),'6':hx('938896'),'r':hx('33201c'),'q':hx('4a1d12'),'Q':hx('8a3312'),'E':hx('b8480f'),'B':hx('5a3718'),'b':hx('3f2612'),'N':hx('08070a'),'n':hx('121015'),'G':hx('8f3a0e'),'g':hx('6e2a0b'),'Y':hx('c06a24'),'W':hx('b9a692'),'w':hx('6b5f58'),'k':hx('5a1c0c')}
-LUZ={'G':(255,128,24,255),'g':(232,84,10,255),'Y':(255,206,110,255),'W':(255,246,222,255),'w':(255,190,110,150),'E':(255,110,20,120),'Q':(230,70,10,70),'k':(255,80,10,90)}
+LUZ={'G':(255,128,24,255),'g':(232,84,10,255),'Y':(255,206,110,255),'W':(255,252,238,255),'w':(255,190,110,150),'E':(255,110,20,120),'Q':(230,70,10,70),'k':(255,80,10,90)}
 CARAS={
  # casco: frente, costado (el frente esta a la derecha), atras, arriba
  'cF':'4N5444N4 444gG444 445GY445 4N4444N4 4WWNNWW4 4NNNNNN4 54NNNN45 54NNNN45'.replace('444gG444','444GY444').replace('445GY445','445gG445'),
@@ -73,7 +73,9 @@ im8(at).save(A+'textures/entity/armadura.png',optimize=True); im8(lz).save(A+'te
 with open(A+'modelos/armadura.bin','wb') as f:
     for s in range(4):
         q=[x for x in Q if x[0]==s]; f.write(struct.pack('>i',len(q))); print('pieza',s,len(q),'caras')
-        for _,p,l,Pt,uv,n in q: f.write(struct.pack('>bb3f',p,l,*n)); f.write(np.hstack([Pt/16,uv]).astype('>f4').tobytes())
+        for _,p,l,Pt,uv,n in q:
+            if np.cross(Pt[1]-Pt[0],Pt[2]-Pt[0])@n<0: Pt,uv=Pt[::-1],uv[::-1] # siempre en el mismo sentido visto de afuera, si no la luz no se ve
+            f.write(struct.pack('>bb3f',p,l,*n)); f.write(np.hstack([Pt/16,uv]).astype('>f4').tobytes())
 # ---- dibujo para mirar y para los iconos
 OR={CAB:(0,0,0),CUE:(0,0,0),BD:(-5,2,0),BI:(5,2,0),PD:(-1.9,12,0),PI:(1.9,12,0)}
 def dib(ran,yaw,pit,S,caja,ss=2,on=True):

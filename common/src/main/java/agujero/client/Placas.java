@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 /** La armadura en 3D, pegada a cada parte del cuerpo. Con las habilidades prendidas, las luces laten y las llamas del casco se mueven. */
 public final class Placas {
     /** [pieza][parte][0 placa, 1 llama] : 23 numeros por cara, normal y cuatro puntos con su imagen. */ private static float[][][][] caras; public static int dibujos;
-    private static final RenderType METAL = RenderTypes.entityCutout(Agujero.id("textures/entity/armadura.png")), LUZ = RenderTypes.entityTranslucentEmissive(Agujero.id("textures/entity/armadura_luz.png")), BRILLO = RenderTypes.eyes(Agujero.id("textures/entity/brillo.png"));
+    private static final RenderType METAL = RenderTypes.entityCutout(Agujero.id("textures/entity/armadura.png")), LUZ = RenderTypes.eyes(Agujero.id("textures/entity/armadura_luz.png")), BRILLO = RenderTypes.eyes(Agujero.id("textures/entity/brillo.png"));
     private Placas() { }
     private static void leer() {
         float[][][][] r = new float[4][6][2][]; try (DataInputStream d = new DataInputStream(new BufferedInputStream(Placas.class.getResourceAsStream("/assets/" + Agujero.ID + "/modelos/armadura.bin")))) {
