@@ -1,0 +1,710 @@
+Compiled from "HumanoidArmorLayer.java"
+public class net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<S extends net.minecraft.client.renderer.entity.state.HumanoidRenderState, M extends net.minecraft.client.model.HumanoidModel<S>, A extends net.minecraft.client.model.HumanoidModel<S>> extends net.minecraft.client.renderer.entity.layers.RenderLayer<S, M> {
+  private final net.minecraft.client.renderer.entity.ArmorModelSet<A> modelSet;
+
+  private final net.minecraft.client.renderer.entity.ArmorModelSet<A> babyModelSet;
+
+  private final net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer equipmentRenderer;
+
+  public net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M>, net.minecraft.client.renderer.entity.ArmorModelSet<A>, net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_2
+         4: aload_3
+         5: invokespecial #24                 // Method "<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/renderer/entity/ArmorModelSet;Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;)V
+         8: return
+
+  public net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M>, net.minecraft.client.renderer.entity.ArmorModelSet<A>, net.minecraft.client.renderer.entity.ArmorModelSet<A>, net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #33                 // Method net/minecraft/client/renderer/entity/layers/RenderLayer."<init>":(Lnet/minecraft/client/renderer/entity/RenderLayerParent;)V
+         5: aload_0
+         6: aload_2
+         7: putfield      #35                 // Field modelSet:Lnet/minecraft/client/renderer/entity/ArmorModelSet;
+        10: aload_0
+        11: aload_3
+        12: putfield      #37                 // Field babyModelSet:Lnet/minecraft/client/renderer/entity/ArmorModelSet;
+        15: aload_0
+        16: aload         4
+        18: putfield      #39                 // Field equipmentRenderer:Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        21: return
+
+  public static boolean shouldRender(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.EquipmentSlot);
+    Code:
+         0: aload_0
+         1: getstatic     #49                 // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: invokevirtual #55                 // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+         7: checkcast     #57                 // class net/minecraft/world/item/equipment/Equippable
+        10: astore_2
+        11: aload_2
+        12: ifnull        27
+        15: aload_2
+        16: aload_1
+        17: invokestatic  #60                 // Method shouldRender:(Lnet/minecraft/world/item/equipment/Equippable;Lnet/minecraft/world/entity/EquipmentSlot;)Z
+        20: ifeq          27
+        23: iconst_1
+        24: goto          28
+        27: iconst_0
+        28: ireturn
+
+  private static boolean shouldRender(net.minecraft.world.item.equipment.Equippable, net.minecraft.world.entity.EquipmentSlot);
+    Code:
+         0: aload_0
+         1: invokevirtual #68                 // Method net/minecraft/world/item/equipment/Equippable.assetId:()Ljava/util/Optional;
+         4: invokevirtual #74                 // Method java/util/Optional.isPresent:()Z
+         7: ifeq          22
+        10: aload_0
+        11: invokevirtual #77                 // Method net/minecraft/world/item/equipment/Equippable.slot:()Lnet/minecraft/world/entity/EquipmentSlot;
+        14: aload_1
+        15: if_acmpne     22
+        18: iconst_1
+        19: goto          23
+        22: iconst_0
+        23: ireturn
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, S, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload         4
+         5: getfield      #91                 // Field net/minecraft/client/renderer/entity/state/HumanoidRenderState.chestEquipment:Lnet/minecraft/world/item/ItemStack;
+         8: getstatic     #96                 // Field net/minecraft/world/entity/EquipmentSlot.CHEST:Lnet/minecraft/world/entity/EquipmentSlot;
+        11: iload_3
+        12: aload         4
+        14: invokevirtual #100                // Method renderArmorPiece:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V
+        17: aload_0
+        18: aload_1
+        19: aload_2
+        20: aload         4
+        22: getfield      #103                // Field net/minecraft/client/renderer/entity/state/HumanoidRenderState.legsEquipment:Lnet/minecraft/world/item/ItemStack;
+        25: getstatic     #106                // Field net/minecraft/world/entity/EquipmentSlot.LEGS:Lnet/minecraft/world/entity/EquipmentSlot;
+        28: iload_3
+        29: aload         4
+        31: invokevirtual #100                // Method renderArmorPiece:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V
+        34: aload_0
+        35: aload_1
+        36: aload_2
+        37: aload         4
+        39: getfield      #109                // Field net/minecraft/client/renderer/entity/state/HumanoidRenderState.feetEquipment:Lnet/minecraft/world/item/ItemStack;
+        42: getstatic     #112                // Field net/minecraft/world/entity/EquipmentSlot.FEET:Lnet/minecraft/world/entity/EquipmentSlot;
+        45: iload_3
+        46: aload         4
+        48: invokevirtual #100                // Method renderArmorPiece:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V
+        51: aload_0
+        52: aload_1
+        53: aload_2
+        54: aload         4
+        56: getfield      #115                // Field net/minecraft/client/renderer/entity/state/HumanoidRenderState.headEquipment:Lnet/minecraft/world/item/ItemStack;
+        59: getstatic     #118                // Field net/minecraft/world/entity/EquipmentSlot.HEAD:Lnet/minecraft/world/entity/EquipmentSlot;
+        62: iload_3
+        63: aload         4
+        65: invokevirtual #100                // Method renderArmorPiece:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V
+        68: return
+
+  private void renderArmorPiece(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.EquipmentSlot, int, S);
+    Code:
+         0: aload_3
+         1: getstatic     #49                 // Field net/minecraft/core/component/DataComponents.EQUIPPABLE:Lnet/minecraft/core/component/DataComponentType;
+         4: invokevirtual #55                 // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+         7: checkcast     #57                 // class net/minecraft/world/item/equipment/Equippable
+        10: astore        7
+        12: aload         7
+        14: ifnull        27
+        17: aload         7
+        19: aload         4
+        21: invokestatic  #60                 // Method shouldRender:(Lnet/minecraft/world/item/equipment/Equippable;Lnet/minecraft/world/entity/EquipmentSlot;)Z
+        24: ifne          28
+        27: return
+        28: aload_0
+        29: aload         6
+        31: aload         4
+        33: invokevirtual #129                // Method getArmorModel:(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/client/model/HumanoidModel;
+        36: astore        8
+        38: aload         6
+        40: getfield      #133                // Field net/minecraft/client/renderer/entity/state/HumanoidRenderState.isBaby:Z
+        43: ifeq          63
+        46: aload         6
+        48: getfield      #137                // Field net/minecraft/client/renderer/entity/state/HumanoidRenderState.entityType:Lnet/minecraft/world/entity/EntityType;
+        51: getstatic     #142                // Field net/minecraft/world/entity/EntityTypes.ARMOR_STAND:Lnet/minecraft/world/entity/EntityType;
+        54: if_acmpeq     63
+        57: getstatic     #146                // Field net/minecraft/client/resources/model/EquipmentClientInfo$LayerType.HUMANOID_BABY:Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+        60: goto          81
+        63: aload_0
+        64: aload         4
+        66: invokevirtual #152                // Method usesInnerModel:(Lnet/minecraft/world/entity/EquipmentSlot;)Z
+        69: ifeq          78
+        72: getstatic     #155                // Field net/minecraft/client/resources/model/EquipmentClientInfo$LayerType.HUMANOID_LEGGINGS:Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+        75: goto          81
+        78: getstatic     #158                // Field net/minecraft/client/resources/model/EquipmentClientInfo$LayerType.HUMANOID:Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+        81: astore        9
+        83: aload_0
+        84: getfield      #39                 // Field equipmentRenderer:Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;
+        87: aload         9
+        89: aload         7
+        91: invokevirtual #68                 // Method net/minecraft/world/item/equipment/Equippable.assetId:()Ljava/util/Optional;
+        94: invokevirtual #162                // Method java/util/Optional.orElseThrow:()Ljava/lang/Object;
+        97: checkcast     #164                // class net/minecraft/resources/ResourceKey
+       100: aload         8
+       102: aload         6
+       104: aload_3
+       105: aload_1
+       106: aload_2
+       107: iload         5
+       109: aload         6
+       111: getfield      #167                // Field net/minecraft/client/renderer/entity/state/HumanoidRenderState.outlineColor:I
+       114: invokevirtual #173                // Method net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer.renderLayers:(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;II)I
+       117: pop
+       118: return
+
+  private A getArmorModel(S, net.minecraft.world.entity.EquipmentSlot);
+    Code:
+         0: aload_1
+         1: getfield      #133                // Field net/minecraft/client/renderer/entity/state/HumanoidRenderState.isBaby:Z
+         4: ifeq          14
+         7: aload_0
+         8: getfield      #37                 // Field babyModelSet:Lnet/minecraft/client/renderer/entity/ArmorModelSet;
+        11: goto          18
+        14: aload_0
+        15: getfield      #35                 // Field modelSet:Lnet/minecraft/client/renderer/entity/ArmorModelSet;
+        18: aload_2
+        19: invokevirtual #183                // Method net/minecraft/client/renderer/entity/ArmorModelSet.get:(Lnet/minecraft/world/entity/EquipmentSlot;)Ljava/lang/Object;
+        22: checkcast     #148                // class net/minecraft/client/model/HumanoidModel
+        25: areturn
+
+  private boolean usesInnerModel(net.minecraft.world.entity.EquipmentSlot);
+    Code:
+         0: aload_1
+         1: getstatic     #106                // Field net/minecraft/world/entity/EquipmentSlot.LEGS:Lnet/minecraft/world/entity/EquipmentSlot;
+         4: if_acmpne     11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: aload         4
+         6: checkcast     #88                 // class net/minecraft/client/renderer/entity/state/HumanoidRenderState
+         9: fload         5
+        11: fload         6
+        13: invokevirtual #186                // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/HumanoidRenderState;FF)V
+        16: return
+}
+#### net.minecraft.client.renderer.entity.LivingEntityRenderer.submit
+  public void submit(S, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_2
+         1: invokevirtual #138                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+         4: aload_1
+         5: getstatic     #144                // Field net/minecraft/world/entity/Pose.SLEEPING:Lnet/minecraft/world/entity/Pose;
+         8: invokevirtual #150                // Method net/minecraft/client/renderer/entity/state/LivingEntityRenderState.hasPose:(Lnet/minecraft/world/entity/Pose;)Z
+        11: ifeq          59
+        14: aload_1
+        15: getfield      #154                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.bedOrientation:Lnet/minecraft/core/Direction;
+        18: astore        5
+        20: aload         5
+        22: ifnull        59
+        25: aload_1
+        26: getfield      #157                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.eyeHeight:F
+        29: ldc           #28                 // float 0.1f
+        31: fsub
+        32: fstore        6
+        34: aload_2
+        35: aload         5
+        37: invokevirtual #163                // Method net/minecraft/core/Direction.getStepX:()I
+        40: ineg
+        41: i2f
+        42: fload         6
+        44: fmul
+        45: fconst_0
+        46: aload         5
+        48: invokevirtual #166                // Method net/minecraft/core/Direction.getStepZ:()I
+        51: ineg
+        52: i2f
+        53: fload         6
+        55: fmul
+        56: invokevirtual #170                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+        59: aload_1
+        60: getfield      #173                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.scale:F
+        63: fstore        5
+        65: aload_2
+        66: fload         5
+        68: fload         5
+        70: fload         5
+        72: invokevirtual #175                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        75: aload_0
+        76: aload_1
+        77: aload_2
+        78: aload_1
+        79: getfield      #178                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.bodyRot:F
+        82: fload         5
+        84: invokevirtual #182                // Method setupRotations:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V
+        87: aload_2
+        88: ldc           #183                // float -1.0f
+        90: ldc           #183                // float -1.0f
+        92: fconst_1
+        93: invokevirtual #175                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        96: aload_0
+        97: aload_1
+        98: aload_2
+        99: invokevirtual #186                // Method scale:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;)V
+       102: aload_2
+       103: fconst_0
+       104: ldc           #187                // float -1.501f
+       106: fconst_0
+       107: invokevirtual #170                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       110: aload_0
+       111: aload_1
+       112: invokevirtual #191                // Method isBodyVisible:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Z
+       115: istore        6
+       117: iload         6
+       119: ifne          133
+       122: aload_1
+       123: getfield      #195                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.isInvisibleToPlayer:Z
+       126: ifne          133
+       129: iconst_1
+       130: goto          134
+       133: iconst_0
+       134: istore        7
+       136: aload_0
+       137: aload_1
+       138: iload         6
+       140: iload         7
+       142: aload_1
+       143: invokevirtual #199                // Method net/minecraft/client/renderer/entity/state/LivingEntityRenderState.appearsGlowing:()Z
+       146: invokevirtual #203                // Method getRenderType:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;ZZZ)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       149: astore        8
+       151: aload         8
+       153: ifnull        219
+       156: aload_1
+       157: aload_0
+       158: aload_1
+       159: invokevirtual #207                // Method getWhiteOverlayProgress:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)F
+       162: invokestatic  #211                // Method getOverlayCoords:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)I
+       165: istore        9
+       167: iload         7
+       169: ifeq          177
+       172: ldc           #212                // int 654311423
+       174: goto          178
+       177: iconst_m1
+       178: istore        10
+       180: iload         10
+       182: aload_0
+       183: aload_1
+       184: invokevirtual #218                // Method getModelTint:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)I
+       187: invokestatic  #224                // Method net/minecraft/util/ARGB.multiply:(II)I
+       190: istore        11
+       192: aload_3
+       193: aload_0
+       194: getfield      #59                 // Field model:Lnet/minecraft/client/model/EntityModel;
+       197: aload_1
+       198: aload_2
+       199: aload         8
+       201: aload_1
+       202: getfield      #228                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.lightCoords:I
+       205: iload         9
+       207: iload         11
+       209: aconst_null
+       210: aload_1
+       211: getfield      #231                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.outlineColor:I
+       214: invokeinterface #237,  10         // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V
+       219: aload_0
+       220: aload_1
+       221: invokevirtual #240                // Method shouldRenderLayers:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Z
+       224: ifeq          303
+       227: aload_0
+       228: getfield      #51                 // Field layers:Ljava/util/List;
+       231: invokeinterface #243,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+       236: ifne          303
+       239: aload_0
+       240: getfield      #59                 // Field model:Lnet/minecraft/client/model/EntityModel;
+       243: aload_1
+       244: invokevirtual #249                // Method net/minecraft/client/model/EntityModel.setupAnim:(Ljava/lang/Object;)V
+       247: aload_0
+       248: getfield      #51                 // Field layers:Ljava/util/List;
+       251: invokeinterface #253,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       256: astore        9
+       258: aload         9
+       260: invokeinterface #258,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       265: ifeq          303
+       268: aload         9
+       270: invokeinterface #262,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       275: checkcast     #264                // class net/minecraft/client/renderer/entity/layers/RenderLayer
+       278: astore        10
+       280: aload         10
+       282: aload_2
+       283: aload_3
+       284: aload_1
+       285: getfield      #228                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.lightCoords:I
+       288: aload_1
+       289: aload_1
+       290: getfield      #267                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.yRot:F
+       293: aload_1
+       294: getfield      #270                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.xRot:F
+       297: invokevirtual #273                // Method net/minecraft/client/renderer/entity/layers/RenderLayer.submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/EntityRenderState;FF)V
+       300: goto          258
+       303: aload_2
+       304: invokevirtual #276                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       307: aload_0
+       308: aload_1
+       309: aload_2
+       310: aload_3
+       311: aload         4
+       313: invokespecial #279                // Method net/minecraft/client/renderer/entity/EntityRenderer.submit:(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+       316: return
+
+  public void submit(net.minecraft.client.renderer.entity.state.EntityRenderState, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #146                // class net/minecraft/client/renderer/entity/state/LivingEntityRenderState
+         5: aload_2
+         6: aload_3
+         7: aload         4
+         9: invokevirtual #774                // Method submit:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V
+        12: return
+
+#### net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer.renderLayers
+  public <S> int renderLayers(net.minecraft.client.resources.model.EquipmentClientInfo$LayerType, net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset>, net.minecraft.client.model.Model<? super S>, S, net.minecraft.world.item.ItemStack, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: aload         5
+         8: aload         6
+        10: aload         7
+        12: iload         8
+        14: aconst_null
+        15: iload         9
+        17: iconst_1
+        18: invokevirtual #109                // Method renderLayers:(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I
+        21: ireturn
+
+  public <S> int renderLayers(net.minecraft.client.resources.model.EquipmentClientInfo$LayerType, net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset>, net.minecraft.client.model.Model<? super S>, S, net.minecraft.world.item.ItemStack, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.resources.Identifier, int, int);
+    Code:
+         0: aload_0
+         1: getfield      #52                 // Field equipmentAssets:Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+         4: aload_2
+         5: invokevirtual #129                // Method net/minecraft/client/resources/model/EquipmentAssetManager.get:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/client/resources/model/EquipmentClientInfo;
+         8: astore        12
+        10: aload         12
+        12: aload_1
+        13: invokevirtual #133                // Method net/minecraft/client/resources/model/EquipmentClientInfo.getLayers:(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;)Ljava/util/List;
+        16: astore        13
+        18: aload         13
+        20: invokeinterface #139,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+        25: ifeq          31
+        28: iload         11
+        30: ireturn
+        31: aload         5
+        33: iconst_0
+        34: invokestatic  #145                // Method net/minecraft/world/item/component/DyedItemColor.getOrDefault:(Lnet/minecraft/world/item/ItemStack;I)I
+        37: istore        14
+        39: aload         5
+        41: invokevirtual #150                // Method net/minecraft/world/item/ItemStack.hasFoil:()Z
+        44: istore        15
+        46: aload         5
+        48: getstatic     #156                // Field net/minecraft/core/component/DataComponents.TRIM:Lnet/minecraft/core/component/DataComponentType;
+        51: invokevirtual #159                // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+        54: checkcast     #161                // class net/minecraft/world/item/equipment/trim/ArmorTrim
+        57: astore        16
+        59: aload         16
+        61: ifnull        75
+        64: aload_1
+        65: getstatic     #164                // Field net/minecraft/client/resources/model/EquipmentClientInfo$LayerType.HUMANOID_BABY:Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;
+        68: if_acmpeq     75
+        71: iconst_1
+        72: goto          76
+        75: iconst_0
+        76: istore        17
+        78: iload         15
+        80: ifeq          92
+        83: iload         17
+        85: ifne          92
+        88: iconst_1
+        89: goto          93
+        92: iconst_0
+        93: istore        18
+        95: iload         11
+        97: istore        19
+        99: aload         13
+       101: invokeinterface #168,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       106: astore        20
+       108: aload         20
+       110: invokeinterface #173,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+       115: ifeq          249
+       118: aload         20
+       120: invokeinterface #177,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       125: checkcast     #18                 // class net/minecraft/client/resources/model/EquipmentClientInfo$Layer
+       128: astore        21
+       130: aload         21
+       132: iload         14
+       134: invokestatic  #181                // Method getColorForLayer:(Lnet/minecraft/client/resources/model/EquipmentClientInfo$Layer;I)I
+       137: istore        22
+       139: iload         22
+       141: ifne          147
+       144: goto          108
+       147: aload         21
+       149: invokevirtual #184                // Method net/minecraft/client/resources/model/EquipmentClientInfo$Layer.usePlayerTexture:()Z
+       152: ifeq          165
+       155: aload         9
+       157: ifnull        165
+       160: aload         9
+       162: goto          187
+       165: aload_0
+       166: getfield      #79                 // Field layerTextureLookup:Ljava/util/function/Function;
+       169: new           #11                 // class net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer$LayerTextureKey
+       172: dup
+       173: aload_1
+       174: aload         21
+       176: invokespecial #187                // Method net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer$LayerTextureKey."<init>":(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/client/resources/model/EquipmentClientInfo$Layer;)V
+       179: invokeinterface #191,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+       184: checkcast     #193                // class net/minecraft/resources/Identifier
+       187: astore        23
+       189: iload         18
+       191: ifeq          202
+       194: aload         23
+       196: invokestatic  #199                // Method net/minecraft/client/renderer/rendertype/RenderTypes.armorCutoutNoCullGlint:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       199: goto          207
+       202: aload         23
+       204: invokestatic  #202                // Method net/minecraft/client/renderer/rendertype/RenderTypes.armorCutoutNoCull:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       207: astore        24
+       209: aload         7
+       211: iload         19
+       213: iinc          19, 1
+       216: invokeinterface #209,  2          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+       221: aload_3
+       222: aload         4
+       224: aload         6
+       226: aload         24
+       228: iload         8
+       230: getstatic     #214                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       233: iload         22
+       235: aconst_null
+       236: iload         10
+       238: invokeinterface #220,  10         // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V
+       243: iconst_0
+       244: istore        18
+       246: goto          108
+       249: iload         17
+       251: ifeq          380
+       254: aload_0
+       255: getfield      #91                 // Field trimTextureLookup:Ljava/util/function/Function;
+       258: new           #7                  // class net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer$TrimTextureKey
+       261: dup
+       262: aload         16
+       264: aload_1
+       265: aload         12
+       267: invokespecial #229                // Method net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer$TrimTextureKey."<init>":(Lnet/minecraft/world/item/equipment/trim/ArmorTrim;Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/client/resources/model/EquipmentClientInfo;)V
+       270: invokeinterface #191,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+       275: checkcast     #23                 // class net/minecraft/client/resources/palette/PalettedTextureManager$Handle
+       278: astore        20
+       280: aload         20
+       282: invokeinterface #233,  1          // InterfaceMethod net/minecraft/client/resources/palette/PalettedTextureManager$Handle.textureLocation:()Lnet/minecraft/resources/Identifier;
+       287: aload         16
+       289: invokevirtual #237                // Method net/minecraft/world/item/equipment/trim/ArmorTrim.pattern:()Lnet/minecraft/core/Holder;
+       292: invokeinterface #242,  1          // InterfaceMethod net/minecraft/core/Holder.value:()Ljava/lang/Object;
+       297: checkcast     #244                // class net/minecraft/world/item/equipment/trim/TrimPattern
+       300: invokevirtual #247                // Method net/minecraft/world/item/equipment/trim/TrimPattern.decal:()Z
+       303: invokestatic  #251                // Method net/minecraft/client/renderer/rendertype/RenderTypes.armorTrim:(Lnet/minecraft/resources/Identifier;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       306: astore        21
+       308: aload         7
+       310: iload         19
+       312: iinc          19, 1
+       315: invokeinterface #209,  2          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+       320: aload_3
+       321: aload         4
+       323: aload         6
+       325: aload         21
+       327: iload         8
+       329: getstatic     #214                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       332: iconst_m1
+       333: aload         20
+       335: iload         10
+       337: invokeinterface #220,  10         // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V
+       342: iload         15
+       344: ifeq          380
+       347: aload         7
+       349: iload         19
+       351: iinc          19, 1
+       354: invokeinterface #209,  2          // InterfaceMethod net/minecraft/client/renderer/SubmitNodeCollector.order:(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;
+       359: aload_3
+       360: aload         4
+       362: aload         6
+       364: invokestatic  #255                // Method net/minecraft/client/renderer/rendertype/RenderTypes.trimmedArmorGlint:()Lnet/minecraft/client/renderer/rendertype/RenderType;
+       367: iload         8
+       369: getstatic     #214                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       372: iconst_m1
+       373: aconst_null
+       374: iconst_0
+       375: invokeinterface #220,  10         // InterfaceMethod net/minecraft/client/renderer/OrderedSubmitNodeCollector.submitModel:(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V
+       380: iload         19
+       382: ireturn
+
+#### net.minecraft.client.renderer.entity.layers.CustomHeadLayer.submit
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, S, float, float);
+    Code:
+         0: aload         4
+         2: getfield      #112                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.headItem:Lnet/minecraft/client/renderer/item/ItemStackRenderState;
+         5: invokevirtual #118                // Method net/minecraft/client/renderer/item/ItemStackRenderState.isEmpty:()Z
+         8: ifeq          20
+        11: aload         4
+        13: getfield      #122                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadType:Lnet/minecraft/world/level/block/SkullBlock$Type;
+        16: ifnonnull     20
+        19: return
+        20: aload_1
+        21: invokevirtual #128                // Method com/mojang/blaze3d/vertex/PoseStack.pushPose:()V
+        24: aload_1
+        25: aload_0
+        26: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        29: invokevirtual #132                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.horizontalScale:()F
+        32: aload_0
+        33: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        36: invokevirtual #135                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.verticalScale:()F
+        39: aload_0
+        40: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+        43: invokevirtual #132                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.horizontalScale:()F
+        46: invokevirtual #139                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        49: aload_0
+        50: invokevirtual #143                // Method getParentModel:()Lnet/minecraft/client/model/EntityModel;
+        53: astore        7
+        55: aload         7
+        57: invokevirtual #149                // Method net/minecraft/client/model/EntityModel.root:()Lnet/minecraft/client/model/geom/ModelPart;
+        60: aload_1
+        61: invokevirtual #155                // Method net/minecraft/client/model/geom/ModelPart.translateAndRotate:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        64: aload         7
+        66: checkcast     #157                // class net/minecraft/client/model/HeadedModel
+        69: aload_1
+        70: invokeinterface #160,  2          // InterfaceMethod net/minecraft/client/model/HeadedModel.translateToHead:(Lcom/mojang/blaze3d/vertex/PoseStack;)V
+        75: aload         7
+        77: checkcast     #157                // class net/minecraft/client/model/HeadedModel
+        80: invokeinterface #163,  1          // InterfaceMethod net/minecraft/client/model/HeadedModel.getCustomHeadLayerScale:()F
+        85: fstore        8
+        87: aload_1
+        88: fload         8
+        90: fload         8
+        92: fload         8
+        94: invokevirtual #139                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+        97: aload         4
+        99: getfield      #122                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadType:Lnet/minecraft/world/level/block/SkullBlock$Type;
+       102: ifnull        185
+       105: aload_1
+       106: fconst_0
+       107: aload_0
+       108: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+       111: invokevirtual #166                // Method net/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms.skullYOffset:()F
+       114: fconst_0
+       115: invokevirtual #169                // Method com/mojang/blaze3d/vertex/PoseStack.translate:(FFF)V
+       118: aload_1
+       119: ldc           #37                 // float 1.1875f
+       121: ldc           #37                 // float 1.1875f
+       123: ldc           #37                 // float 1.1875f
+       125: invokevirtual #139                // Method com/mojang/blaze3d/vertex/PoseStack.scale:(FFF)V
+       128: aload         4
+       130: getfield      #122                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadType:Lnet/minecraft/world/level/block/SkullBlock$Type;
+       133: astore        9
+       135: aload_0
+       136: getfield      #95                 // Field skullModels:Ljava/util/function/Function;
+       139: aload         9
+       141: invokeinterface #173,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+       146: checkcast     #175                // class net/minecraft/client/model/object/skull/SkullModelBase
+       149: astore        10
+       151: aload_0
+       152: aload         4
+       154: aload         9
+       156: invokevirtual #179                // Method resolveSkullRenderType:(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lnet/minecraft/world/level/block/SkullBlock$Type;)Lnet/minecraft/client/renderer/rendertype/RenderType;
+       159: astore        11
+       161: aload         4
+       163: getfield      #182                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.wornHeadAnimationPos:F
+       166: aload_1
+       167: aload_2
+       168: iload_3
+       169: aload         10
+       171: aload         11
+       173: aload         4
+       175: getfield      #186                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.outlineColor:I
+       178: aconst_null
+       179: invokestatic  #192                // Method net/minecraft/client/renderer/blockentity/SkullBlockRenderer.submitSkull:(FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/model/object/skull/SkullModelBase;Lnet/minecraft/client/renderer/rendertype/RenderType;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V
+       182: goto          212
+       185: aload_1
+       186: aload_0
+       187: getfield      #67                 // Field transforms:Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;
+       190: invokestatic  #195                // Method translateToHead:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/entity/layers/CustomHeadLayer$Transforms;)V
+       193: aload         4
+       195: getfield      #112                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.headItem:Lnet/minecraft/client/renderer/item/ItemStackRenderState;
+       198: aload_1
+       199: aload_2
+       200: iload_3
+       201: getstatic     #200                // Field net/minecraft/client/renderer/texture/OverlayTexture.NO_OVERLAY:I
+       204: aload         4
+       206: getfield      #186                // Field net/minecraft/client/renderer/entity/state/LivingEntityRenderState.outlineColor:I
+       209: invokevirtual #203                // Method net/minecraft/client/renderer/item/ItemStackRenderState.submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V
+       212: aload_1
+       213: invokevirtual #206                // Method com/mojang/blaze3d/vertex/PoseStack.popPose:()V
+       216: return
+
+  public void submit(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector, int, net.minecraft.client.renderer.entity.state.EntityRenderState, float, float);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: iload_3
+         4: aload         4
+         6: checkcast     #108                // class net/minecraft/client/renderer/entity/state/LivingEntityRenderState
+         9: fload         5
+        11: fload         6
+        13: invokevirtual #261                // Method submit:(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;FF)V
+        16: return
+
+#### net.minecraft.world.entity.monster.spider.Spider.tick
+  public void tick();
+    Code:
+         0: aload_0
+         1: invokespecial #109                // Method net/minecraft/world/entity/monster/Monster.tick:()V
+         4: aload_0
+         5: invokevirtual #113                // Method level:()Lnet/minecraft/world/level/Level;
+         8: invokevirtual #117                // Method net/minecraft/world/level/Level.isClientSide:()Z
+        11: ifne          22
+        14: aload_0
+        15: aload_0
+        16: getfield      #123                // Field horizontalCollision:Z
+        19: invokevirtual #127                // Method setClimbing:(Z)V
+        22: return
+
+#### net.minecraft.world.entity.LivingEntity.travel
+  public void travel(net.minecraft.world.phys.Vec3);
+    Code:
+         0: aload_0
+         1: aload_0
+         2: invokevirtual #685                // Method level:()Lnet/minecraft/world/level/Level;
+         5: aload_0
+         6: invokevirtual #730                // Method blockPosition:()Lnet/minecraft/core/BlockPos;
+         9: invokevirtual #3672               // Method net/minecraft/world/level/Level.getFluidState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
+        12: invokevirtual #3675               // Method shouldTravelInFluid:(Lnet/minecraft/world/level/material/FluidState;)Z
+        15: ifeq          26
+        18: aload_0
+        19: aload_1
+        20: invokevirtual #3678               // Method travelInFluid:(Lnet/minecraft/world/phys/Vec3;)V
+        23: goto          46
+        26: aload_0
+        27: invokevirtual #1448               // Method isFallFlying:()Z
+        30: ifeq          41
+        33: aload_0
+        34: aload_1
+        35: invokevirtual #3681               // Method travelFallFlying:(Lnet/minecraft/world/phys/Vec3;)V
+        38: goto          46
+        41: aload_0
+        42: aload_1
+        43: invokevirtual #3684               // Method travelInAir:(Lnet/minecraft/world/phys/Vec3;)V
+        46: return
+
