@@ -107,7 +107,7 @@ public final class Animo {
         float[] ho = rota(rota(rota(new float[]{0, 0}, A, m[2] - m[0], m[3] - m[1]), A + T, m[4] - m[2], m[5] - m[3]), S, m[6] - m[4], m[7] - m[5]), an = rota(new float[]{0, 0}, A, m[10] - m[0], m[11] - m[1]);
         float alto = m[17] + brazo * .95F - ho[0] + (Math.abs(sen(w + .5F)) * 3.2F - 1.6F) * (1 + .5F * corre) * v + res * .25F - Math.max(-.4F, d.amortigua) * 9, z = -(ho[1] + an[1]) / 2 - 3; ho[0] += alto; ho[1] += z; an[0] += alto; an[1] += z;
         p.y = alto + SUELO - m[0]; p.z = z - m[1]; float me = sen(d.edad * (.32F + .3F * v)) * (3 + 3 * v); /* menea la cadera */ p.x = sen(w) * .5F * v; p.de(CADERA, A, me, 0); p.de(TORSO, T, -me, 0); p.de(PECHO, P, 0, 0); p.de(CABEZA, -S - 6 + 5 * sen(w * 2 + 1) * v, 0, sen(d.edad * .05F) * 5 * q);
-        float mu = (float) Math.hypot(m[12] - m[10], m[13] - m[11]), pi = (float) Math.hypot(m[14] - m[12], m[15] - m[13]), rm = (float) Math.toDegrees(Math.atan2(m[11] - m[13], m[10] - m[12])), rp = (float) Math.toDegrees(Math.atan2(m[13] - m[15], m[12] - m[14])), tob = m[14] - SUELO - 2, atras = 9 + Math.max(0, mu + pi - 54) * .9F; // piernas mas largas: los pies mas atras
+        float mu = (float) Math.hypot(m[12] - m[10], m[13] - m[11]), pi = (float) Math.hypot(m[14] - m[12], m[15] - m[13]), rm = (float) Math.toDegrees(Math.atan2(m[11] - m[13], m[10] - m[12])), rp = (float) Math.toDegrees(Math.atan2(m[13] - m[15], m[12] - m[14])), tob = m[14] - SUELO - 2, atras = 9 + Math.max(0, mu + pi - 54) * (d.m.id.equals("chunli") ? 1.6F : .9F); // piernas mas largas: los pies mas atras
         for (int l = 0; l < 2; l++) {
             float e = l == 0 ? 1 : -1, k = l * .5F, zan = 12 + 3 * corre; float[] h = pata(f + k), a = pata(f + k + .5F); // al trote: cada pata de atras va junto con la de adelante del otro lado
             // atras: apoya la punta del pie, con el talon levantado
@@ -153,7 +153,7 @@ public final class Animo {
     /** Lleva la mano derecha a la boca y tira el beso. Sirve parada, sentada o en la cama. */
     private static void besoVolador(Pose p, Datos d) {
         float[] m = d.m.patas; float t = d.beso, boca = tramo(t, 0, 9) * (1 - tramo(t, TIRA - 5, TIRA + 1)), tira = tramo(t, TIRA - 5, TIRA + 1) * (1 - tramo(t, 36, VOLADOR)), mua = tramo(t, 9, 12) * (1 - tramo(t, 14, 17)), largo = m[8] + m[9];
-        float[] bo = {m[22] - 3.5F, m[20] - m[6] - 6.5F, m[21] - m[7] + 3.5F}, ti = {largo * .1F, largo * .22F, largo * .9F};
+        float[] bo = {m[22] - 3.5F, m[20] - m[6] - (d.m.id.equals("chunli") ? 13 : 6.5F) /* manos mas largas */, m[21] - m[7] + 3.5F}, ti = {largo * .1F, largo * .22F, largo * .9F};
         if (boca > 0) mano(p, m, bo, new float[]{.45F, .85F, -.3F}, boca); if (tira > 0) mano(p, m, ti, new float[]{0, .45F, .9F}, tira);
         p.suma(CABEZA, 7 * mua - 6 * tira, 0, 8 * boca - 6 * tira); p.suma(PECHO, 4 * boca - 3 * tira, 0, 0); p.suma(BRAZO_I, 0, 0, 0);
     }
