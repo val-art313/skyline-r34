@@ -135,7 +135,7 @@ public class Novia extends PathfinderMob {
     /** Lo que pasa durante un gesto. */
     private void durante(ServerLevel n, ServerPlayer p, double d) {
         switch (gesto) {
-            case ABRAZO -> { quedarse(p, .74); if (t == 14) { decir(Frases.De.ABRAZO); p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1), this); querer(p, 2); } if (t > 12 && t % 12 == 0) n.sendParticles(ParticleTypes.HEART, getX(), getY() + 2.3, getZ(), 2, .5, .2, .5, 0); }
+            case ABRAZO -> { quedarse(p, 1.02); if (t == 14) { decir(Frases.De.ABRAZO); p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1), this); querer(p, 2); } if (t > 12 && t % 12 == 0) n.sendParticles(ParticleTypes.HEART, getX(), getY() + 2.3, getZ(), 2, .5, .2, .5, 0); }
             case BESO -> { quedarse(p, .92); if (t == Gesto.TOCA) { n.playSound(null, getX(), getY() + 1.5, getZ(), Amor.BESO, getSoundSource(), .8F, .96F + random.nextFloat() * .1F); Vec3 o = p.position().add(position()).scale(.5); n.sendParticles(ParticleTypes.HEART, o.x, getY() + 2.3, o.z, 5, .45, .15, .45, 0); querer(p, 2); } if (t == 30) decir(Frases.De.BESO); }
             case BESO_VOLADOR -> { if (t == Gesto.TOCA) { n.playSound(null, getX(), getY() + 1.5, getZ(), Amor.BESO, getSoundSource(), .7F, 1.1F); Vec3 a = new Vec3(getX(), getY() + (sentada() ? 1.3 : 2.1), getZ()), l = p.getEyePosition().subtract(a); double w = Math.max(.1, l.length()); for (double k = .6; k < w - .4; k += .5) { Vec3 v = a.add(l.scale(k / w)); n.sendParticles(ParticleTypes.HEART, v.x, v.y, v.z, 1, .05, .05, .05, 0); } } }
             case BAILE -> { bailar(p); if (t == 1) n.playSound(null, this, Amor.BAILE, getSoundSource(), 1, 1); if (t == 20) decir(Frases.De.BAILE); if (t % 16 == 0) n.sendParticles(t % 32 == 0 ? ParticleTypes.HEART : ParticleTypes.NOTE, getX(), getY() + 2.6, getZ(), 2, .6, .25, .6, t % 32 == 0 ? 0 : 1); if (t == gesto.dura - 1) { querer(p, 4); yendo = Gesto.BESO; plazo = 60; } }
@@ -143,7 +143,7 @@ public class Novia extends PathfinderMob {
             case RECEPCION -> { if (t == 42 || t == 52) n.playSound(null, getX(), getY() + 1, getZ(), Amor.TIMBRE, getSoundSource(), .6F, 1); }
             default -> { }
         }
-        if (gesto.pegada() && (d > (gesto == Gesto.BAILE ? 3.6 : 2.5) || p.isPassenger() || p.isSleeping())) hacer(Gesto.NADA);
+        if (gesto.pegada() && (d > (gesto == Gesto.BAILE ? 3.9 : 2.5) || p.isPassenger() || p.isSleeping())) hacer(Gesto.NADA);
     }
 
     // ---- el recuerdo de como se conocieron: se pone el uniforme y lo cuenta entero
@@ -203,14 +203,14 @@ public class Novia extends PathfinderMob {
     }
     private boolean entra(Vec3 v) { return level().noBlockCollision(this, new AABB(v.x - .28, v.y + .05, v.z - .28, v.x + .28, v.y + 1.74, v.z + .28)) && !level().noBlockCollision(this, new AABB(v.x - .2, v.y - .6, v.z - .2, v.x + .2, v.y, v.z + .2)); }
     private void acercarse(ServerPlayer p) {
-        double l = yendo == Gesto.BAILE ? 1.35 : yendo == Gesto.BESO ? .92 : .74; Vec3 q = frente(p, l); if (q == null || --plazo <= 0 || p.isPassenger() || p.isSleeping()) { tirar(p); return; } mirar(p); double x = q.x - getX(), z = q.z - getZ(), h = Math.sqrt(x * x + z * z);
+        double l = yendo == Gesto.BAILE ? 1.7 : yendo == Gesto.BESO ? .92 : 1.02; Vec3 q = frente(p, l); if (q == null || --plazo <= 0 || p.isPassenger() || p.isSleeping()) { tirar(p); return; } mirar(p); double x = q.x - getX(), z = q.z - getZ(), h = Math.sqrt(x * x + z * z);
         if (h > 1.2 || Math.abs(getY() - p.getY()) > 1.2) { if (tickCount % 5 == 0) getNavigation().moveTo(q.x, q.y, q.z, 1.1); return; } getNavigation().stop(); double k = Math.min(1, .17 / Math.max(h, 1e-4)); deslizar(x * k, z * k); girar(p); if (h < .1 && onGround()) { Gesto y = yendo; yendo = Gesto.NADA; vuelta = Math.atan2(getX() - p.getX(), getZ() - p.getZ()); hacer(y); }
     }
     private void girar(ServerPlayer p) { float g = hacia(position(), p.position()); setYRot(g); setYBodyRot(g); }
     /** Se queda a esa distancia, mirandolo. */
     private void quedarse(ServerPlayer p, double l) { Vec3 o = position().subtract(p.position()).multiply(1, 0, 1); double h = o.length(); if (h > .05 && Math.abs(h - l) > .03) deslizar(o.x * (l - h) / h * .5, o.z * (l - h) / h * .5); setDeltaMovement(0, getDeltaMovement().y, 0); girar(p); mirar(p); }
     /** Da vueltas despacio alrededor de el. */
-    private void bailar(ServerPlayer p) { double a = vuelta + .026 * arranca(t); Vec3 v = p.position().add(Math.sin(a) * 1.35, 0, Math.cos(a) * 1.35); if (entra(v)) vuelta = a; else v = p.position().add(Math.sin(vuelta) * 1.35, 0, Math.cos(vuelta) * 1.35); Vec3 o = v.subtract(position()).multiply(1, 0, 1); double h = o.length(); if (h > .005) deslizar(o.x * Math.min(1, .2 / h), o.z * Math.min(1, .2 / h)); setDeltaMovement(0, getDeltaMovement().y, 0); girar(p); mirar(p); }
+    private void bailar(ServerPlayer p) { double a = vuelta + .026 * arranca(t); Vec3 v = p.position().add(Math.sin(a) * 1.7, 0, Math.cos(a) * 1.7); if (entra(v)) vuelta = a; else v = p.position().add(Math.sin(vuelta) * 1.7, 0, Math.cos(vuelta) * 1.7); Vec3 o = v.subtract(position()).multiply(1, 0, 1); double h = o.length(); if (h > .005) deslizar(o.x * Math.min(1, .2 / h), o.z * Math.min(1, .2 / h)); setDeltaMovement(0, getDeltaMovement().y, 0); girar(p); mirar(p); }
     private static double arranca(int t) { return Math.min(1, t / 20.0); }
     /** Aparece al lado del jugador, si hay lugar. */
     private boolean traer(ServerPlayer p) { Vec3 v = lugar(p); if (v == null) return false; getNavigation().stop(); snapTo(v.x, v.y, v.z, hacia(v, p.position()), 0); setDeltaMovement(Vec3.ZERO); fallDistance = 0; return true; }
