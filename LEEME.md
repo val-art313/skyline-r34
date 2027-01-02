@@ -7,4 +7,4 @@ Mod para Fabric (y Quilt), NeoForge y Forge: Agostina te acompaña a todos lados
 - **G** abrazo, **B** beso, **J** ir de la mano (se cambian en Controles).
 - Las frases se cambian en `config/agostina_frases.txt`.
 
-El cuerpo y el pantalon salen de un modelo 3D que paso val_313 ("stylized cyber streetwear girl"), simplificado, con otra forma, y con cara, pelo, ropa y colores nuevos (`herramientas/cuerpo.py`).
+El cuerpo, las manos y la forma del pelo salen de un modelo 3D que paso val_313 ("anime angel girl", sin alas, aureola ni orejas); el pantalon y las zapatillas, de otro ("stylized cyber streetwear girl"). Estan simplificados y con otras proporciones. La cara, la ropa y los colores son nuevos (`herramientas/cuerpo.py`).

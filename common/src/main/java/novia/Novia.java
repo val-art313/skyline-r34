@@ -44,7 +44,7 @@ import novia.core.Gesto;
 
 /** Agostina: acompania a su novio, charla, lo abraza, baila y se acuerda de cuando se conocieron. */
 public class Novia extends PathfinderMob {
-    public static final int ROPAS = 5, UNIFORME = 4, LLENO = 100;
+    public static final int ROPAS = 6, UNIFORME = 4, LLENO = 100;
     private static final EntityDataAccessor<Integer> ROPA = SynchedEntityData.defineId(Novia.class, EntityDataSerializers.INT), CARINIO = SynchedEntityData.defineId(Novia.class, EntityDataSerializers.INT), /** seccion << 20 | numero, y arriba un contador para que dos iguales se noten. */ FRASE = SynchedEntityData.defineId(Novia.class, EntityDataSerializers.INT), /** El novio, para que su pantalla lo sepa. */ DE = SynchedEntityData.defineId(Novia.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> SENTADA = SynchedEntityData.defineId(Novia.class, EntityDataSerializers.BOOLEAN), MANO = SynchedEntityData.defineId(Novia.class, EntityDataSerializers.BOOLEAN), PEGADA = SynchedEntityData.defineId(Novia.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> GIRO = SynchedEntityData.defineId(Novia.class, EntityDataSerializers.FLOAT);

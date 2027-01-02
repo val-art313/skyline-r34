@@ -8,10 +8,10 @@ import java.io.InputStream;
 public final class Figura {
     public static final int TORSO = 0, CABEZA = 1, MECHON_D = 2, MECHON_I = 3, PELO_ATRAS = 4, BRAZO_D = 5, ANTEBRAZO_D = 6, FLOR = 7, BRAZO_I = 8, ANTEBRAZO_I = 9, PIERNA_D = 10, CANILLA_D = 11, PIERNA_I = 12, CANILLA_I = 13, CUANTOS = 14;
     private static final int[] PADRE = {-1, TORSO, CABEZA, CABEZA, CABEZA, TORSO, BRAZO_D, ANTEBRAZO_D, TORSO, BRAZO_I, -1, PIERNA_D, -1, PIERNA_I};
-    private static final float[][] EJE = {{0, 16.4F, .5F}, {0, 26.2F, .2F}, {-2.3F, 29, 1.3F}, {2.3F, 29, 1.3F}, {0, 29, -1.2F}, {-2.5F, 24.9F, 0}, {-3.8F, 21, 0}, {-5.5F, 13.7F, 0}, {2.5F, 24.9F, 0}, {3.8F, 21, 0}, {-1.6F, 16.3F, .2F}, {-3, 9.8F, -.5F}, {1.6F, 16.3F, .2F}, {3, 9.8F, -.5F}};
-    /** El modelo viene con los brazos y las piernas un poco abiertos: esto los junta. */ private static final float[] CIERRA = {0, 0, 0, 0, 0, .07F, 0, 0, -.07F, 0, .065F, -.02F, -.065F, .02F};
-    /** Lo que mide, en bloques, y cuanto ocupa un pixel del modelo. */ public static final float ALTO = 2.5F, ESCALA = ALTO / 32.64F;
-    private static final float CARA = 160 / 1024F;
+    private static final float[][] EJE = {{0, 16.2F, 0}, {0, 26, -.3F}, {-2.3F, 28.6F, 1}, {2.3F, 28.6F, 1}, {0, 28.6F, -1.2F}, {-2.25F, 24.5F, -.3F}, {-4.69F, 19.55F, -.3F}, {-6.88F, 14.7F, .2F}, {2.25F, 24.5F, -.3F}, {4.69F, 19.55F, -.3F}, {-1.7F, 15.6F, -.2F}, {-1.3F, 8.45F, .3F}, {1.7F, 15.6F, -.2F}, {1.3F, 8.45F, .3F}};
+    /** El modelo viene con los brazos abiertos y las piernas juntas: esto lo acomoda. */ private static final float[] CIERRA = {0, 0, 0, 0, 0, .2F, 0, 0, -.2F, 0, -.05F, 0, .05F, 0};
+    /** Lo que mide, en bloques, y cuanto ocupa un pixel del modelo. */ public static final float ALTO = 2.5F, ESCALA = ALTO / 31.92F;
+    private static final float CARA = 224 / 1536F;
     public interface Salida { void punto(float x, float y, float z, float u, float v, float nx, float ny, float nz); }
     private final int n; private final float[] p, nn, uv; private final byte[] h, w, cara, ropa; private final char[] tri; private final float[] q, m;
     public Figura(InputStream en) throws IOException {
@@ -33,7 +33,7 @@ public final class Figura {
             for (int j = 0; j < 3; j++) { int g = w[a + j] & 255; if (g == 0) continue; float f = g / 255F; Mat t = k[h[a + j]]; X += f * (t.a * x + t.b * y + t.c * z + t.x); Y += f * (t.d * x + t.e * y + t.f * z + t.y); Z += f * (t.g * x + t.h * y + t.i * z + t.z); U += f * (t.a * u + t.b * v + t.c * o); V += f * (t.d * u + t.e * v + t.f * o); O += f * (t.g * u + t.h * v + t.i * o); }
             q[a] = X; q[a + 1] = Y; q[a + 2] = Z; m[a] = U * e; m[a + 1] = V * e; m[a + 2] = O * e;
         }
-        int quiere = 1 << ropa | (p.flor ? 32 : 0); float du = p.cara * CARA;
+        int quiere = 1 << ropa | (p.flor ? 64 : 0); float du = p.cara * CARA;
         for (int i = 0; i < this.ropa.length; i++) { if ((this.ropa[i] & quiere) == 0) continue; int a = tri[i * 3], b = tri[i * 3 + 1], c = tri[i * 3 + 2]; uno(s, a, du); uno(s, b, du); uno(s, c, du); uno(s, c, du); }
     }
     private void uno(Salida s, int i, float du) { int a = i * 3; s.punto(q[a], q[a + 1], q[a + 2], uv[i * 2] + (cara[i] != 0 ? du : 0), uv[i * 2 + 1], m[a], m[a + 1], m[a + 2]); }

@@ -22,8 +22,8 @@ PIEL, SOMBRA, RUBOR = hx('F1CBB2'), hx('CF977B'), hx('E67F80')
 def espejo(p, lado): return [(x if lado < 0 else 64-x, y) for x, y in p]
 def ojo(P, lado, abre, mira=0):
     """El de la izquierda de la imagen; lado=1 lo espeja. abre: 0 cerrado, 1 abierto, 2 sonrisa."""
-    E = lambda p: espejo(p, lado); LIN = hx('2E1B1A'); cx = 20.5 if lado < 0 else 43.5
-    P.elip(cx, 30.5, 8, 4, hx('C98A86'), .42, 1.6)                                # sombra rosada del párpado
+    E = lambda p: espejo([(20.5+(x-20.5)*.84, 33+(y-33)*.80) for x, y in p], lado); LIN = hx('2E1B1A'); cx = 20.5 if lado < 0 else 43.5
+    P.elip(cx, 30.8, 7, 3.2, hx('C98A86'), .42, 1.6)                                # sombra rosada del párpado
     if abre == 0:
         P.poli(E(bez((13.5,33),(17,28.5),(24,28.5),(27.3,34))+bez((27.3,34),(22,38),(17,37.5),(13.5,33))), hx('E3AFA0'), .8, .5)
         p = E(bez((12.6,33),(16.5,38.2),(23.5,38.2),(27.4,34.6))); P.linea(p, .8, 1.1, LIN)
@@ -33,29 +33,29 @@ def ojo(P, lado, abre, mira=0):
         p = E(bez((13,36),(16.5,29.4),(24,29.4),(27.4,35.6))); P.linea(p, 1.0, 1.0, LIN); P.linea(E([(13.3,35.5),(10.8,33.2)]), 1.0, .3, LIN); P.linea(E(bez((15,38.2),(20,39.8),(25.5,38))), .5, .5, SOMBRA, .7, .4); return
     sup = bez((13.4,34.2),(16.4,27.2),(24,27),(27.6,35)); inf = bez((27.6,35),(23,39.4),(17,38.9),(13.4,34.2)); forma = E(sup+inf)
     dentro = P.masc(lambda d: d.polygon([(x*Z,y*Z) for x,y in forma], fill=255), .12); G = Papel(hx('F7F1EC')); ix, iy = cx+mira, 32.9
-    G.elip(ix, iy, 4.25, 4.35, hx('3A3320'), 1, .25); G.elip(ix, iy, 3.7, 3.8, hx('77703F'), 1, .3); G.elip(ix, iy+1.2, 2.9, 2.4, hx('A39B5A'), .75, .7); G.elip(ix, iy, 2.2, 2.2, hx('A07A3E'), .7, .5); G.elip(ix, iy, 1.55, 1.6, hx('15100E'), 1, .15)
+    G.elip(ix, iy, 3.55, 3.6, hx('3A3320'), 1, .25); G.elip(ix, iy, 3.05, 3.1, hx('77703F'), 1, .3); G.elip(ix, iy+1, 2.4, 1.9, hx('A39B5A'), .75, .7); G.elip(ix, iy, 2.2, 2.2, hx('A07A3E'), .7, .5); G.elip(ix, iy, 1.25, 1.3, hx('15100E'), 1, .15)
     G.elip(cx, 28.9, 8, 3, hx('4A3632'), .62, .8); G.elip(ix-1.4, iy-1.6, .95, .95, hx('FFFFFF'), 1, .12); G.elip(ix+1.5, iy+1.5, .5, .5, hx('FFFFFF'), .65, .15); P.a = P.a*(1-dentro) + G.a*dentro
     P.linea(E(bez((14,31.6),(17,25.6),(24,25.4),(27,31.6))), .55, .4, hx('A9705F'), .75, .25)     # pliegue
     P.linea(E(sup), 1.25, .75, LIN, 1, .15); P.linea(E([(13.8,33.4),(12,32),(10,30.2)]), 1.3, .3, LIN, .95, .15)  # delineado
     for i, l in ((1,2.2),(5,2.1),(9,1.9),(13,1.7),(18,1.5),(24,1.2)): x, y = E(sup)[i]; P.linea([(x,y),(x+(-1 if lado<0 else 1)*(1.3-i*.05), y-l)], .5, .2, LIN, .85, .12)
     P.linea(E(inf), .35, .45, hx('8A544C'), .75, .2)
 def ceja(P, lado, sube=0):
-    R = np.random.default_rng(5); E = lambda p: espejo(p, lado); C = hx('6B4A38')
-    P.poli(E([(x,y-sube) for x,y in bez((12,27.2),(17,22.6),(23,23.6),(27.6,24.6))+bez((27.6,26.4),(23,25.6),(17,24.8),(12,27.2))]), C, .5, .4)
-    for x in np.arange(12.6, 27.6, .55): t = (x-12)/15.6; y = 27.2-7.2*t*(1-t)*1.5-1.6*t-sube+R.uniform(-.4,.5); P.linea(E([(x,y+.7),(x-.9,y-.5)]), .4, .2, C, .75, .12)
+    R = np.random.default_rng(5); E = lambda p: espejo(p, lado); C = hx('57392B')
+    P.poli(E([(x,y-sube) for x,y in bez((12,27.2),(17,22.6),(23,23.6),(27.6,24.6))+bez((27.6,26.4),(23,25.6),(17,24.8),(12,27.2))]), C, .72, .45)
+    for x in np.arange(12.6, 27.6, .55): t = (x-12)/15.6; y = 27.2-7.2*t*(1-t)*1.5-1.6*t-sube+R.uniform(-.4,.5); P.linea(E([(x,y+.7),(x-.9,y-.5)]), .5, .25, C, .8, .12)
 def cara(que, lado=64):
     """0 normal, 1 pestañeo, 2 feliz, 3 beso, 4 habla, 5 tierna."""
     P = Papel(PIEL); R = np.random.default_rng(2)
-    P.pon(P.masc(lambda d: d.rectangle((0,0,N,N), fill=255))-P.masc(lambda d: d.ellipse((-4*Z,-14*Z,68*Z,66*Z), fill=255), 3), SOMBRA, .5)      # contorno
+    P.pon(P.masc(lambda d: d.rectangle((0,0,N,N), fill=255))-P.masc(lambda d: d.ellipse((-8*Z,-20*Z,72*Z,76*Z), fill=255), 3), SOMBRA, .5)      # contorno
     P.elip(32, 20, 20, 9, hx('D8A68C'), .45, 3)                                    # sombra del flequillo
     P.elip(32, 27, 6, 7, hx('F8DCC8'), .5, 2.5); P.elip(32, 61, 8, 3, hx('F8DCC8'), .4, 2)
     k = 1.25 if que in (2,3,5) else 1
-    for x in (12, 52): P.elip(x, 42, 8, 5.2, RUBOR, .55*k, 3.2); P.elip(x+(3 if x < 32 else -3), 38.6, 4, 1.6, hx('FBE3D4'), .5, 1.3)
+    for x in (12, 52): P.elip(x, 42, 8.5, 5, RUBOR, .40*k, 3.4); P.elip(x+(3 if x < 32 else -3), 38.6, 4, 1.6, hx('FBE3D4'), .5, 1.3)
     P.elip(32, 43, 4, 2.6, RUBOR, .3, 2)
     for l in (-1, 1): ojo(P, l, 0 if que in (1,3) else 2 if que == 2 else 1); ceja(P, l, 1.4 if que == 4 else .7 if que == 2 else 0)
     # nariz
-    P.linea(bez((29,31),(29.4,37),(28.6,41)), 1.2, 1.2, SOMBRA, .32, 1); P.linea(bez((32.2,30),(32.3,36),(32.2,42)), 1.6, 2.6, hx('FBE6D8'), .75, .9); P.elip(32.1, 43, 1.9, 1.5, hx('FFF0E6'), .7, .7)
-    P.linea(bez((27.4,43),(26.6,46),(29.2,46.6)), .7, .5, hx('B87A64'), .8, .35); P.linea(bez((36.6,43),(37.4,46),(34.8,46.6)), .7, .5, hx('B87A64'), .8, .35); P.linea(bez((29,46.8),(32,48.2),(35,46.8)), .7, .7, hx('B87A64'), .65, .4)
+    P.linea(bez((29,31),(29.4,37),(28.6,41)), 1.2, 1.2, SOMBRA, .32, 1); P.linea(bez((32.2,30),(32.3,36),(32.2,42)), 1.6, 2.6, hx('FBE6D8'), .75, .9); P.elip(32.1, 43.2, 2.4, 1.8, hx('FFF0E6'), .7, .7)
+    P.linea(bez((27,42.8),(25.9,46),(28.9,46.7)), .7, .5, hx('B87A64'), .8, .35); P.linea(bez((37,42.8),(38.1,46),(35.1,46.7)), .7, .5, hx('B87A64'), .8, .35); P.linea(bez((29,46.8),(32,48.2),(35,46.8)), .7, .7, hx('B87A64'), .65, .4)
     for x in (29.9, 34.1): P.elip(x, 46.3, 1.15, .6, hx('6E3A30'), .85, .25)
     P.linea([(37.1+1.25*np.cos(a), 45.6+1.35*np.sin(a)) for a in np.linspace(-1.9,2.3,24)], .6, .6, hx('F4F6FA'), 1, .1); P.linea([(37.1+1.25*np.cos(a), 45.6+1.35*np.sin(a)) for a in np.linspace(.4,2.3,12)], .35, .35, hx('8D93A2'), .8, .1)   # arito
     # labios

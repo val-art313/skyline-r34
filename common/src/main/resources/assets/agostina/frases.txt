@@ -93,6 +93,9 @@ Me puse linda. ¿A dónde me vas a llevar?
 [ropa4]
 ¿Te acordás de este uniforme, amor? Así me conociste.
 
+[ropa5]
+¡Este me encantó, amor! Con brillitos y todo. ¿Me queda lindo?
+
 [te_espera]
 Dale, te espero acá sentadita. No tardes, amor.
 Me quedo acá. Volvé pronto, ¿sí?

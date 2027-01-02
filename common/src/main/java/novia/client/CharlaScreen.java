@@ -31,7 +31,7 @@ public final class CharlaScreen extends Screen {
         g.fill(x - 2, y - 2, x + w + 2, y + H + 2, 0xFF7A2C4B); g.fill(x - 1, y - 1, x + w + 1, y + H + 1, 0xFFFFB3CB); g.fillGradient(x, y, x + w, y + H, 0xF04A1F36, 0xF0331527); g.fill(x + 6, y + 6, x + 8 + CARA, y + 8 + CARA, 0xFFFFB3CB); g.fillGradient(x + 7, y + 7, x + 7 + CARA, y + 7 + CARA, 0xFFFFD6E2, 0xFFF2A2BE);
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g) {
-        int c = cara(), r = n.ropa(), in = x + CARA + 16, an = w - CARA - 22; g.blit(RETRATOS, x + 7, y + 7, x + 7 + CARA, y + 7 + CARA, c / 6F, (c + 1) / 6F, r / 5F, (r + 1) / 5F); g.text(font, title, in, y + 7, 0xFFFFB3CB, true);
+        int c = cara(), r = n.ropa(), in = x + CARA + 16, an = w - CARA - 22; g.blit(RETRATOS, x + 7, y + 7, x + 7 + CARA, y + 7 + CARA, c / 6F, (c + 1) / 6F, r / 6F, (r + 1) / 6F); g.text(font, title, in, y + 7, 0xFFFFB3CB, true);
         int a = n.carinio(), cx = x + w - 6 - 10 * 9; for (int i = 0; i < 10; i++) corazon(g, cx + i * 9, y + 7, a >= (i + 1) * 10 ? 2 : a >= i * 10 + 5 ? 1 : 0);
         g.fill(in, y + 18, in + an, y + 50, 0xFFFFF8FA); String t = n.fraseT < 9999 ? n.frase.substring(0, Math.min(n.frase.length(), n.fraseT * 2)) : Component.translatable("agostina.que_hacemos").getString(); int k = 0; for (var l : font.split(Component.literal(t), an - 10)) { if (k > 2) break; g.text(font, l, in + 5, y + 20 + 10 * k++, 0xFF4A2438, false); }
         super.extractRenderState(g);

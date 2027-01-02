@@ -12,7 +12,7 @@ import java.util.Map;
 
 /** Lo que dice. Se puede cambiar sin tocar el mod: config/agostina_frases.txt. */
 public final class Frases {
-    public enum De { SALUDO, CHARLA, LINDO, RECUERDO, ABRAZO, BESO, FLOR, SIN_FLOR, DA_FLOR, BAILE, ROPA0, ROPA1, ROPA2, ROPA3, ROPA4, TE_ESPERA, TE_SIGUE, MANO, SUELTA, DIA, NOCHE, LLUVIA, ATARDECER, HERIDO, VUELVE, GOLPE, NETHER, END, SIN_LUGAR, TODO_EL_AMOR }
+    public enum De { SALUDO, CHARLA, LINDO, RECUERDO, ABRAZO, BESO, FLOR, SIN_FLOR, DA_FLOR, BAILE, ROPA0, ROPA1, ROPA2, ROPA3, ROPA4, ROPA5, TE_ESPERA, TE_SIGUE, MANO, SUELTA, DIA, NOCHE, LLUVIA, ATARDECER, HERIDO, VUELVE, GOLPE, NETHER, END, SIN_LUGAR, TODO_EL_AMOR }
     private static Map<De, List<String>> propias; /** La carpeta del juego. Lo completa el lado del jugador. */ public static Path carpeta;
     private Frases() { }
     /** Lineas "[seccion]" y una frase por linea; lo que empieza con # no cuenta. */
