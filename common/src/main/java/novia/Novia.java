@@ -231,7 +231,7 @@ public class Novia extends PathfinderMob {
     // ---- lado del jugador
     @Override public void handleEntityEvent(byte b) { int g = b - EVENTO; if (g >= 0 && g < Gesto.values().length) { haciendo = Gesto.de(g); gestoT = g == 0 ? -1 : 0; } else super.handleEntityEvent(b); }
     private void verse() {
-        int f = entityData.get(FRASE); if (fraseVista == -1 && tickCount < 3) fraseVista = f; if (f != fraseVista) { fraseVista = f; if (f != -1) { frase = Frases.decir(Frases.De.values()[Math.min(f >> 20 & 63, Frases.De.values().length - 1)], f & 0xFFFFF); fraseT = 0; fraseDura = 56 + frase.length() * 2; } } if (fraseT < 9999) fraseT++;
+        int f = entityData.get(FRASE); if (f != fraseVista) { fraseVista = f; if (f != -1) { frase = Frases.decir(Frases.De.values()[Math.min(f >> 20 & 63, Frases.De.values().length - 1)], f & 0xFFFFF); fraseT = 0; fraseDura = 56 + frase.length() * 2; } } if (fraseT < 9999) fraseT++;
         if (gestoT >= 0 && ++gestoT >= haciendo.dura) { gestoT = -1; haciendo = Gesto.NADA; } sientaO = sienta; sienta = Math.clamp(sienta + (sentada() ? .1F : -.14F), 0, 1); manoO = mano; mano = Math.clamp(mano + (deLaMano() && !sentada() && gestoT < 0 ? .12F : -.16F), 0, 1);
         aireO = aire; aire = Math.clamp(aire + (!onGround() && !isInWater() && !sentada() && !onClimbable() && Math.abs(getY() - yo) > .06 ? .25F : -.25F), 0, 1);
         double x = getX() - xo, z = getZ() - zo, g = Math.toRadians(yBodyRot); if (sienta > 0) fisica.quieta(); else fisica.paso((float) (getY() - yo), (float) (-Math.sin(g) * x + Math.cos(g) * z), (float) (-Math.cos(g) * x - Math.sin(g) * z), Mth.wrapDegrees(yBodyRot - yBodyRotO), onGround() || isInWater());

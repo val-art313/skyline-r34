@@ -126,7 +126,7 @@ print('triangulos', {q['n']: len(q['F']) for q in PIEZAS}, sum(len(q['F']) for q
 T = 1024; DEN = 118; CARA = 160; FX, FY0, FE = .272, 3.372, .0082   # el dibujo de la cara en la cabeza
 DIR = {'f': lambda P: (P[:,0], P[:,1]), 'a': lambda P: (-P[:,0], P[:,1]), 'i': lambda P: (-P[:,2], P[:,1]), 'd': lambda P: (P[:,2], P[:,1])}
 CH = []; CHICAS = {'aro': 'E8EAF0', 'tallo': '3F8A38', 'petalo': 'D8303C', 'centro': 'F2C640', 'nudo': 'D8343F'}
-V = {k: [] for k in ('p','n','uv','w','cara')}; TRI = []; nv = 0
+V = {k: [] for k in ('p','n','uv','w','cara','liso')}; TRI = []; nv = 0
 for q in PIEZAS:
     P, F, N = q['P'], q['F'], q['N']; fn = np.cross(P[F[:,1]]-P[F[:,0]], P[F[:,2]]-P[F[:,0]]); fn /= np.linalg.norm(fn, axis=1, keepdims=True)+1e-12
     if q['doble']:                                                # para afuera
@@ -158,7 +158,7 @@ for c in CH:
     if c.get('rostro'): uv = np.stack([np.clip((a+FX)/(2*FX), .004, .996)*CARA, FIL+np.clip(1-(b-FY0)/(64*FE), .004, .996)*CARA], 1)
     elif c['z']: uv = np.stack([c['xy'][0]+2+(a-c['o'][0])*c['z'], c['xy'][1]+2+(c['o'][1]-b)*c['z']], 1)
     else: uv = np.tile(np.array(c['xy'])+4., (len(u),1))
-    V['p'].append(P); V['n'].append(q['N'][u]); V['uv'].append(uv/T); V['w'].append(q['W'][u]); V['cara'].append(np.full(len(u), bool(c.get('rostro')))); c['ini'] = nv; c['tri'] = r.reshape(-1,3)+nv; nv += len(u)
+    V['p'].append(P); V['n'].append(q['N'][u]); V['uv'].append(uv/T); V['w'].append(q['W'][u]); V['cara'].append(np.full(len(u), bool(c.get('rostro')))); V['liso'].append(np.full(len(u), 1. if q['n'] in ('cabeza','torso') else 0.)); c['ini'] = nv; c['tri'] = r.reshape(-1,3)+nv; nv += len(u)
 V = {k: np.concatenate(v) for k, v in V.items()}
 # ---- colores
 def hx(s): return np.array([int(s[i:i+2], 16) for i in (0,2,4)], float)
@@ -284,6 +284,7 @@ for c in CH:
     if L: mask[id(c)] = np.array([int(m) & ~sum(1 << r for r in range(5) if int(t) in L and L[int(t)][r]) for m, t in zip(mask[id(c)], c['t'])])
 # ---- guardar
 TR_ = np.concatenate([c['tri'] for c in CH]); MA = np.concatenate([mask[id(c)] for c in CH]); k = MA > 0; TR_, MA = TR_[k], MA[k]; us, r = np.unique(TR_, return_inverse=True); TR_ = r.reshape(-1,3); V = {a: b[us] for a, b in V.items()}
+cab_ = np.clip((V['p'][:,1]-3.15)/.1, 0, 1)*V['liso']; V['n'] = V['n']+np.stack([cab_*0, .75*cab_, cab_*0], 1); V['n'] /= np.linalg.norm(V['n'], axis=1, keepdims=True)   # la luz del juego viene de arriba: asi la cara no queda oscura
 P = V['p'].copy(); q = np.clip((P[:,1]-3.16)/.18, 0, 1); P[:,1] -= .075*q*q*(3-2*q); pi_ = P[:,1] < .19; P[:,2] = np.where(pi_, -.26+(P[:,2]+.26)*.88, P[:,2]); P[:,2] += .06; P[:,1] += .03; P = P*K; W = V['w']; i3 = np.argsort(-W, 1)[:,:3]; w3 = np.take_along_axis(W, i3, 1); w3 /= w3.sum(1, keepdims=True); w3 = np.round(w3*255).astype(int); w3[:,0] += 255-w3.sum(1)
 with open(AS+'/agostina.bin', 'wb') as f:
     f.write(struct.pack('>ii', len(P), len(TR_)))
