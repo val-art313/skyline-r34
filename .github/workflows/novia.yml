@@ -67,6 +67,7 @@ jobs:
           chmod +x gradlew; mkdir -p $L/run/mods $L/run/saves salida; echo eula=true > $L/run/eula.txt; printf 'level-type=minecraft\\:flat\nonline-mode=false\nspawn-monsters=false\ndifficulty=peaceful\n' > $L/run/server.properties
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\n' > $L/run/options.txt
           sed -i -f herramientas/prueba-$L.sed $L/src/main/java/novia/$L/*Client.java
+          for i in $(seq 1 8); do timeout 300 ./gradlew -p $L help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 30; done
           set +e; ./gradlew -p $L -Pprueba jar --console=plain > salida/jarfinal-armado.txt 2>&1; mv $L/build/libs/*.jar $L/run/mods/; rm -rf $L/build; ls -la $L/run/mods >> salida/jarfinal-armado.txt
           timeout 600 ./gradlew -p $L -PjarFinal runServer --console=plain > salida/jarfinal-servidor.txt 2>&1 < /dev/null &
           for i in $(seq 1 280); do grep -q 'Done (' salida/jarfinal-servidor.txt && break; jobs %1 | grep -q Running || break; sleep 2; done; sleep 5; pkill -TERM -f 'nogui'; sleep 8; pkill java; sleep 2; cp -r $L/run/world $L/run/saves/prueba
