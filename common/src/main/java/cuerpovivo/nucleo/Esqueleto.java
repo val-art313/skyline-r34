@@ -16,12 +16,12 @@ public final class Esqueleto {
         lugar(s, Pose.CABEZA, nx, ny, nz); s.giro[Pose.CABEZA].grados(miraX + v[KP], miraY + v[KG], v[KR]);
         for (int l = 0; l < 2; l++) {
             int i = PIERNA + l * POR_PIERNA, parte = Pose.PIERNA_D + l, e = l == 0 ? 1 : -1;
-            a.grados(0, v[CG], v[CR] * .5F).girar(-1.9F * e, 0, 0, p); lugar(s, parte, p[0] + hx, p[1] + hy + v[i + LY], p[2] + hz + v[i + LZ]);
+            a.grados(0, v[CG], v[CR] * .5F).girar(-1.9F * e, 0, 0, p); lugar(s, parte, p[0] + hx + v[i + LX], p[1] + hy + v[i + LY], p[2] + hz + v[i + LZ]);
             s.giro[parte].grados(v[i], (v[i + LG]) * e + v[CG] * .4F, v[i + LR] * e);
         }
         for (int l = 0; l < 2; l++) {
             int i = BRAZO + l * POR_BRAZO, parte = Pose.BRAZO_D + l, e = l == 0 ? 1 : -1;
-            pecho.girar(-5 * e, 2 * alto - v[i + HA], -v[i + HF], p); float x = p[0] + nx, y = p[1] + ny, z = p[2] + nz; lugar(s, parte, x, y, z);
+            pecho.girar(-5 * e + v[i + HX], 2 * alto - v[i + HA], -v[i + HF], p); float x = p[0] + nx, y = p[1] + ny, z = p[2] + nz; lugar(s, parte, x, y, z);
             Giro g = s.giro[parte].por(pecho, b.grados(v[i], v[i + BG] * e, v[i + BR] * e)); s.muneca[l] = v[i + BM]; float fija = v[i + FIJA];
             if (fija > .001F) { // apunta el brazo recto a un lugar
                 float tx = v[i + FX] - x, ty = v[i + FY] - sube - y, tz = v[i + FZ] - z, d = (float) Math.sqrt(tx * tx + ty * ty + tz * tz) + 1e-4F;

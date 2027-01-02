@@ -125,7 +125,18 @@ public final class Capturas implements FabricClientGameTest {
         ir(540, 0); cmd("/fill 538 -60 2 542 -60 6 stone_bricks"); espera(5); mantener(o -> o.keyUp); espera(8); tecla(o -> o.keyJump, 4); espera(12); soltar(o -> o.keyUp); ok("un bloque lo salta normal", y() > -59.05 && borde(Datos.LIBRE)); espera(5);
         agarrarse(560, 3); espera(5); cmd("/fill 558 -60 2 562 -58 6 air"); espera(4); ok("si rompen el borde se suelta", borde(Datos.LIBRE)); espera(20);
     }
+    /** Un paquetito propio, escrito aca, para probar que el mod lo encuentra, lo usa y lo suelta. */
+    private void paquete() {
+        ir(690, 0); mano("air"); espera(5); java.nio.file.Path z = c.computeOnClient(m -> m.gameDirectory.toPath().resolve("resourcepacks/prueba.zip"));
+        try { java.nio.file.Files.createDirectories(z.getParent()); try (var o = new java.util.zip.ZipOutputStream(java.nio.file.Files.newOutputStream(z))) {
+            String[][] q = {{"pack.mcmeta", "{}"}, {"assets/minecraft/emf/cem/player.jem", "{\"models\":[{\"model\":\"mio.jpm\"},{\"animations\":[{\"body.rz\":\"var.a\",\"right_arm.rz\":\"if(is_on_ground && !is_in_water, torad(120), 0)\",\"right_arm.tx\":\"-5\"}]}]}"}, {"assets/minecraft/emf/cem/mio.jpm", "{\"animations\":[{\"var.a\":\"torad(10+5*2)\"}]}"}};
+            for (String[] e : q) { o.putNextEntry(new java.util.zip.ZipEntry(e[0])); o.write(e[1].getBytes()); o.closeEntry(); } } } catch (java.io.IOException e) { throw new RuntimeException(e); }
+        espera(60); ok("encuentra el paquete: " + cuerpovivo.nucleo.Paquete.aviso(), cuerpovivo.nucleo.Paquete.hay()); orbita(0, 5, "79-paquete"); var g = c.computeOnClient(m -> { float[] a = new float[3]; cuerpovivo.cliente.Cliente.de(m.player).pose.giro[1].angulos(a); return (float) Math.toDegrees(a[2]); }); ok("usa sus formulas: " + g, Math.abs(g - 20) < 1);
+        try { java.nio.file.Files.delete(z); } catch (java.io.IOException e) { throw new RuntimeException(e); } espera(60); ok("sin paquete vuelve a lo suyo", !cuerpovivo.nucleo.Paquete.hay());
+    }
+
     private void varios() {
+        paquete();
         ir(700, 0); cmd("/fill 700 -60 2 700 -52 2 stone"); cmd("/fill 700 -60 1 700 -53 1 ladder[facing=north]"); espera(5); mirar(0, 0); mantener(o -> o.keyUp); espera(16); for (int k = 0; k < 3; k++) { orbita(150, 5, "70-escalera-" + k); espera(4); } soltar(o -> o.keyUp); espera(5);
         cmd("/effect give @p saturation 1 20 true"); ir(720, 0); cmd("/fill 716 -64 -4 724 -61 24 water"); cmd("/tp @p 720.5 -62 0.5"); espera(20); mantener(o -> o.keyJump); espera(20); orbita(40, 5, "71-agua"); soltar(o -> o.keyJump); espera(5);
         cmd("/fill 726 -60 -4 734 -50 30 glass hollow"); cmd("/fill 727 -59 -3 733 -51 29 water"); cmd("/tp @p 730.5 -56 0.5 0 0"); espera(4); mantener(o -> o.keyUp); mantener(o -> o.keySprint); espera(12); ok("nada", c.computeOnClient(m -> m.player.isSwimming())); for (int k = 0; k < 5; k++) { orbita(90, 5, "72-nada-" + k); espera(2); } vista(CameraType.FIRST_PERSON); mirar(0, 40); espera(3); foto("72-ojos-nada"); mirar(0, 0); vista(CameraType.THIRD_PERSON_BACK); soltar(o -> o.keyUp); soltar(o -> o.keySprint); espera(5);

@@ -10,6 +10,7 @@ import cuerpovivo.HaceOtro;
 import cuerpovivo.nucleo.Acciones;
 import cuerpovivo.nucleo.Animador;
 import cuerpovivo.nucleo.Datos;
+import cuerpovivo.nucleo.Paquete;
 import cuerpovivo.nucleo.Giro;
 import cuerpovivo.nucleo.Manos;
 import cuerpovivo.nucleo.Pose;
@@ -61,11 +62,14 @@ public final class Cliente {
     public static boolean ocupado() { return cubre || Trepar.agarrado(); }
 
     // ---- una vez por tick
+    private static int espera; private static boolean avisar;
     public static void tick(Minecraft m) {
         if (!listo) { listo = true; Config.leer(m.gameDirectory.toPath()); }
+        if (Config.paquete && --espera <= 0) { espera = 40; if (Paquete.buscar(m.gameDirectory.toPath().resolve("resourcepacks"))) { avisar = true; System.out.println("[Cuerpo Vivo] paquete de animaciones: " + (Paquete.hay() ? Paquete.nombre() : "ninguno " + Paquete.aviso())); } }
         contexto = NADA; LocalPlayer p = m.player; if (p == null || m.level == null) { cubre = false; Trepar.olvidar(); return; }
         if (m.isPaused()) return;
         while (verCuerpo != null && verCuerpo.consumeClick()) { Config.cuerpo = !Config.cuerpo; Config.guardar(); }
+        if (avisar && p.tickCount > 40) { avisar = false; p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(Paquete.hay() ? "cuerpo_vivo.paquete" : "cuerpo_vivo.sin_paquete", Paquete.nombre())); }
         Trepar.tick(m);
         boolean c = cubrirse != null && cubrirse.isDown() && !Trepar.agarrado() && p.isAlive() && !p.isUsingItem() && !p.isSpectator() && !p.isPassenger() && !p.isFallFlying() && !p.isSwimming() && !p.isSleeping() && !p.getAbilities().flying;
         if (c) p.setSprinting(false);
@@ -144,7 +148,7 @@ public final class Cliente {
         if (dt > 1e-3F) { f.vuelta = Giro.limitar(Mth.wrapDegrees(s.bodyRot - f.cuerpoAntes) / dt, -40, 40); f.cuerpoAntes = s.bodyRot; }
         d.tiempo = s.ageInTicks; d.ojos = propio && Primera.dibujando() ? Primera.mirandose() : 0; d.miraX = s.xRot; d.miraY = s.yRot; d.vy = (float) (a.getY() - a.yo); d.alto = a.yo + (a.getY() - a.yo) * pt; d.gira = f.vuelta; d.quieto = s.isPassenger;
         d.adelante = (float) (-Math.sin(r) * vx + Math.cos(r) * vz); d.derecha = (float) (-Math.cos(r) * vx - Math.sin(r) * vz);
-        d.piso = a.onGround(); d.agachado = s.isCrouching; d.corre = a.isSprinting(); d.escalera = a.onClimbable() && !d.piso && d.borde == 0; d.agua = s.isInWater; d.nada = s.swimAmount;
+        d.piso = a.onGround(); d.agachado = s.isCrouching; d.corre = a.isSprinting(); d.escalera = a.onClimbable() && !d.piso && d.borde == 0; d.agua = s.isInWater; d.nada = s.swimAmount; if (Paquete.hay()) entorno(a, s, d);
         f.quietoEnAire = d.piso || Math.abs(d.vy) > .02F ? 0 : dt > 0 ? f.quietoEnAire + 1 : f.quietoEnAire; d.vuela = !d.piso && d.borde == 0 && (Convive.sinPeso(a) || propio ? ((LocalPlayer) a).getAbilities().flying : f.quietoEnAire > 60) && !s.isFallFlying;
         d.asiento = !s.isPassenger ? Datos.PARADO : a.getVehicle() instanceof LivingEntity ? Datos.MONTADO : Datos.SENTADO;
         d.bordeAlto = f.alto; d.costado = propio ? Trepar.costado : d.borde == Datos.CUELGA ? Giro.limitar(d.derecha * 16, -1, 1) : 0;
@@ -160,6 +164,13 @@ public final class Cliente {
         f.brazoD = Giro.seguir(f.brazoD, nadie || libre(s.rightArmPose) && !dosI && !(lanza && !zurdo) ? 1 : 0, .45F, dt); f.brazoI = Giro.seguir(f.brazoI, nadie || libre(s.leftArmPose) && !dosD && !(lanza && zurdo) ? 1 : 0, .45F, dt); f.pose.brazo[0] = f.brazoD; f.pose.brazo[1] = f.brazoI;
         java.util.Arrays.fill(f.pose.oculta, false); if (propio) { if (!Primera.dibujando() || dt > 0) Primera.mirar(a, s.xRot, dt); MANOS.calcular(f.animo, d, vista, zurdo ? 1 : 0, !manoLlena, s.isUsingItem, dt); manosListas = true; }
         lleva.vivo$pose().copiar(f.pose);
+    }
+
+    /** Lo que ademas quieren saber los paquetes de animaciones. */
+    private static void entorno(Avatar a, AvatarRenderState s, Datos d) {
+        d.cuerpo = s.bodyRot; d.lava = a.isInLava(); d.hondo = 0; d.pared = 0; net.minecraft.core.BlockPos.MutableBlockPos b = a.blockPosition().mutable();
+        if (d.agua) for (int k = 0; k < 4 && !a.level().getFluidState(b).isEmpty(); k++) { d.hondo++; b.move(0, 1, 0); }
+        if (d.escalera) { var e = a.level().getBlockState(a.blockPosition()); var h = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING; if (e.hasProperty(h)) d.pared = switch (e.getValue(h)) { case NORTH -> 1; case SOUTH -> 2; case EAST -> 3; default -> 4; }; }
     }
 
     // ---- la mano en primera persona

@@ -14,6 +14,8 @@ public final class Datos {
     public double bordeAlto; public float costado;
     /** Usa algo: come o toma con una mano (0 nada, 1 derecha, 2 izquierda) o se cubre con el escudo (igual). */
     public int come, escudo;
+    /** Para los paquetes de animaciones: hacia donde apunta el cuerpo en grados, bloques de agua por encima de los pies, si es lava, y de que lado esta la escalera (1 norte, 2 sur, 3 este, 4 oeste). */
+    public float cuerpo, hondo; public boolean lava; public int pared;
     /** Mirandose el cuerpo en primera persona, 0 a 1: se mueve menos lo que queda pegado a los ojos. */
     public float ojos;
 }

@@ -1,1 +1,7 @@
-{ "key.category.cuerpo_vivo.movimiento": "Cuerpo Vivo", "key.cuerpo_vivo.cubrirse": "Cubrirse", "key.cuerpo_vivo.cuerpo_propio": "Ver el cuerpo en primera persona" }
+{
+  "key.category.cuerpo_vivo.movimiento": "Cuerpo Vivo",
+  "key.cuerpo_vivo.cubrirse": "Cubrirse",
+  "key.cuerpo_vivo.cuerpo_propio": "Ver el cuerpo en primera persona",
+  "cuerpo_vivo.paquete": "Cuerpo Vivo: movimientos de %s",
+  "cuerpo_vivo.sin_paquete": "Cuerpo Vivo: movimientos propios"
+}

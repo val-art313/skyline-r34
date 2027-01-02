@@ -13,7 +13,7 @@ public final class Animador {
     public final Gesto[] gestos = {new Gesto(), new Gesto(), new Gesto()};
 
     private final Cuadro f = new Cuadro(), g = new Cuadro();
-    private final Esqueleto hueso = new Esqueleto();
+    private final Esqueleto hueso = new Esqueleto(); private final Paquete paquete = new Paquete();
     private float vel, dirX, dirZ = -1, paso, quieto = 1, corre, agacha, aire, sube, tAire, escala, agua, nada, vuela, sienta, monta, borde, trepa, come, escudo, gira;
     private float lleva, suelta, adelanteAntes, derechaAntes, ladoCorre, tiempoIdle, braceo, vyAire, costado;
     private int comeMano = 1, escudoMano = 2; private boolean pisoAntes = true, primero = true, armado;
@@ -45,6 +45,8 @@ public final class Animador {
     public void calcular(Datos d, float dt, Pose s) {
         if (primero) { primero = false; dt = Math.max(dt, .05F); pisoAntes = d.piso; agacha = d.agachado ? 1 : 0; }
         if (dt > 0) avanzar(d, Math.min(dt, 10));
+        float mira = mezcla(d.miraX, -45, nada);
+        if (paquete.calcular(d, dt > 0 ? Math.min(dt, 10) : 0, mira, d.miraY, f)) delPaquete(d); else {
         f.limpiar(); suelo(d); float parado = quieto * (1 - agacha); if (parado > .001F) { g.limpiar(); quietud(d); f.hacia(g, parado); }
         if (aire > .001F) { g.limpiar(); aire(d); f.hacia(g, aire); }
         if (escala > .001F) { g.limpiar(); escalera(d); f.hacia(g, escala); }
@@ -52,11 +54,17 @@ public final class Animador {
         if (vuela > .001F) { g.limpiar(); vuela(d); f.hacia(g, vuela); }
         if (nada > .001F) { g.limpiar(); nada(d); f.hacia(g, nada); }
         if (sienta > .001F) { g.limpiar(); sentado(); f.hacia(g, sienta); }
-        peso(d);
+        peso(d); }
         arriba(d);
         if (borde <= .001F) suelta = 0; else { g.limpiar(); borde(d); f.hacia(g, borde); }
-        hueso.armar(f, mezcla(d.miraX, -45, nada), d.miraY, d.agachado ? PX / 8 : 0, s);
+        hueso.armar(f, mira, d.miraY, d.agachado ? PX / 8 : 0, s);
         s.brazo[0] = s.brazo[1] = 1;
+    }
+
+    /** Lo que se suma a los movimientos del paquete: el golpe recibido, y en primera persona moverse menos cerca de los ojos. */
+    private void delPaquete(Datos d) {
+        float[] v = f.v; v[PP] -= empuja.v * 9; v[CZ] += empuja.v * 1.6F; if (d.ojos <= 0) return; float k = d.ojos;
+        v[PG] *= 1 - .65F * k; if (!d.agachado) v[PP] *= 1 - .5F * k; for (int l = 0; l < 2; l++) { int b = BRAZO + l * POR_BRAZO; if (v[b] > 0) v[b] *= 1 - .7F * k; v[b + HF] *= 1 - .6F * k; v[b + HX] *= 1 - .6F * k; }
     }
 
     private void avanzar(Datos d, float dt) {
