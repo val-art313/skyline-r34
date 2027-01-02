@@ -1,7 +1,7 @@
 """Arma la figura (figura.txt) y pinta las texturas de Agostina: una por cada ropa. 2 pixeles de textura por pixel de Minecraft."""
 import random, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 AS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../common/src/main/resources/assets/agostina')
 # nombre, hueso, x0 y0 z0 x1 y1 z1 (en pixeles; frente = +z; su derecha = -x), ancho alto fondo en la textura
 CAJAS = []
@@ -35,10 +35,18 @@ for c in orden:
     w, h = 2*(c[8]+c[10]), c[9]+c[10]
     if x + w > T: x, y, fila = 0, y + fila, 0
     c += [x, y]; x += w; fila = max(fila, h)
-CARAS = y + fila; assert CARAS + CARA <= T, CARAS
+CARAS = y + fila
+# la textura final: la ropa y la piel se pasan a 3 veces mas detalle
+PELUDAS = ('pelo', 'flequillo', 'mechon_d', 'mechon_i', 'atras'); G = 1024; ALTA = {}; x = y = fila = 0
+def por(c): return 1 if c[0] in PELUDAS else 3
+for c in sorted(CAJAS, key=lambda c: -(c[9]+c[10])*por(c)):
+    k = por(c); w, h = 2*(c[8]+c[10])*k, (c[9]+c[10])*k
+    if x + w > G: x, y, fila = 0, y + fila, 0
+    ALTA[c[0]] = (x, y, k); x += w; fila = max(fila, h)
+CARAS_ALTA = y + fila; assert CARAS + CARA <= T and CARAS_ALTA + CARA <= G, (CARAS, CARAS_ALTA)
 with open(AS + '/figura.txt', 'w', encoding='utf-8') as f:
-    f.write('# caja hueso x0 y0 z0 x1 y1 z1 ancho alto fondo u v. Lo escribe herramientas/piel.py\ncaras %d\n' % CARAS)
-    for c in CAJAS: f.write(' '.join(str(round(v, 3)) if isinstance(v, float) else str(v) for v in c) + '\n')
+    f.write('# caja hueso x0 y0 z0 x1 y1 z1 ancho alto fondo u v. Lo escribe herramientas/piel.py\ncaras %d\n' % CARAS_ALTA)
+    for c in CAJAS: u, v, k = ALTA[c[0]]; f.write(' '.join(str(round(q, 3)) for q in c[2:8]).join((c[0]+' '+c[1]+' ', ' ')) + ' '.join(map(str, (c[8]*k, c[9]*k, c[10]*k, u, v))) + '\n')
 C = {c[0]: c for c in CAJAS}
 
 def hx(s): return tuple(int(s[i:i+2], 16) for i in (0, 2, 4))
@@ -146,10 +154,6 @@ def frutillas():
     g = base(); J = hx('B9B7AC'); R.seed(2); pantalon(g, jean(J, hx('97958A')), pie=hx('2E2C30'), suela=hx('E8E6E2')); t = tela(hx('232126'), .08)
     g.pinta('cuerpo', lambda f,x,y,w,h: None if f == 'arriba' or y > 20 or y < (2 if f in ('frente','atras') and 4 <= x <= 11 else 0) else t(f,x,y,w,h)); cintura(g, J, hx('C9A24A'))
     for l in 'di': g.pinta('manga_'+l, lambda f,x,y,w,h: t(f,x,y,w,h) if y < 9 or f == 'arriba' else None, LADOS+('arriba',))
-    for cx in (4, 8, 12):                                     # tres frutillas
-        oy = 11 if cx != 8 else 10
-        for dx, dy, c in ((-1,0,'D8323C'),(0,0,'E8444C'),(1,0,'D8323C'),(-1,1,'E8444C'),(0,1,'F6C9A0'),(1,1,'C22832'),(0,2,'B8222C'),(-1,-1,'3F8F46'),(0,-1,'56AE58'),(1,-1,'3F8F46')): g.px('cuerpo','frente',cx+dx-1,oy+dy,hx(c))
-    for x, y in ((3,6),(4,5),(5,6),(6,6),(7,5),(8,6),(9,6),(10,5),(11,6),(12,6)): g.px('cuerpo','frente',x,y,hx('EE7C80'))
     cadenita(g); return g
 def buzo():
     g = base(); R.seed(3); J = hx('35405A'); pantalon(g, jean(J, hx('27304A')), pie=hx('F0EEEA'), suela=hx('C9C5BE')); t = tela(hx('1E1E22'), .1)
@@ -189,7 +193,48 @@ def recepcion():
         elif y: g.px('pañuelo','frente',x,y,P,0); g.px('pañuelo','atras',5-x,y,P,0)
     for f in ('der','izq','abajo'): g._b('pañuelo', f)
     return g
+def suave_ruido(w, h, cx, cy, r):
+    """Manchas suaves: pliegues de la tela."""
+    a = Image.fromarray((r.random((max(2,h//cy+2), max(2,w//cx+2)))*255).astype('uint8')).resize((w, h), Image.BICUBIC); return np.asarray(a, float)/127.5-1
+def detalle(n, f, a, trama, r):
+    """Pliegues, trama, costuras y sombras para una cara ya agrandada. Lo que es piel queda liso."""
+    h, w = a.shape[:2]; c = a[...,:3].astype(float); piel_ = np.abs(c-np.array(PIEL)).sum(-1) < 95; y, x = np.mgrid[0:h,0:w]; X = x/max(1,w-1); Y = y/max(1,h-1)
+    borde = 1-.17*np.exp(-np.minimum(X,1-X)*w/3.2)*(w > 8) if f in LADOS else np.ones((h,w)); k = borde.copy()
+    if f in LADOS:
+        pl = suave_ruido(w, h, 9, 22, r)*.07 + np.sin((y*.55+suave_ruido(w,h,10,12,r)*7+(x-w/2)*.16)*.5)*.05*np.clip(1-np.abs(Y-(.9 if n[:4] in ('bota','jean') else .78))*2.6,0,1)*2
+        te = (((x+y*2)%4 < 2)*.07-.035) if trama == 'jean' else (((x+y)%2)*.035-.017); k = k*np.where(piel_, 1+suave_ruido(w,h,14,16,r)*.02, 1+pl+te+r.normal(0,.014,(h,w)))
+        if n in ('cuerpo','ropa') and f in ('frente','atras'):
+            cintura_ = np.exp(-((Y-.56)/.2)**2); k *= 1-.10*cintura_*np.abs(X-.5)*2
+            if f == 'atras': k *= 1-.07*np.exp(-((X-.5)*w/2.2)**2)
+        if n.startswith(('brazo','mano')): k *= 1-.10*np.abs(X-.5)**2*4
+        if n.startswith('bota'): k *= 1-.18*np.clip((Y-.86)*7,0,1)*(~piel_)
+    o = a.copy(); o[...,:3] = np.clip(c*k[...,None], 0, 255); return o
+def frutilla(d, x, y, e):
+    d.polygon([(x-3.6*e,y-2*e),(x+3.6*e,y-2*e),(x+3.3*e,y+1.2*e),(x+1.4*e,y+4*e),(x,y+5*e),(x-1.4*e,y+4*e),(x-3.3*e,y+1.2*e)], fill=(206,38,50,255)); d.ellipse((x-2.6*e,y-1.8*e,x-.4*e,y+1.2*e), fill=(236,84,88,255))
+    for sx, sy in ((-1.8,.2),(0,-.3),(1.8,.2),(-.9,1.9),(.9,1.9),(0,3.5)): d.ellipse((x+sx*e-.32*e,y+sy*e-.45*e,x+sx*e+.32*e,y+sy*e+.45*e), fill=(250,214,140,255))
+    for a in (-3.2,-1.6,0,1.6,3.2): d.polygon([(x-.9*e,y-2.3*e),(x+.9*e,y-2.3*e),(x+a*e,y-.6*e-abs(a)*.35*e)], fill=(70,140,66,255))
+    d.line((x,y-2.4*e,x+.8*e,y-4*e), fill=(60,120,58,255), width=max(1,round(.7*e)))
+def alta(g, k):
+    """Pasa lo pintado a la textura grande, con detalle."""
+    o = Image.new('RGBA', (G, G), (0,0,0,0)); r = np.random.default_rng(50+k); trama = {0:'jean',1:'jean',2:'jean'}.get(k, '')
+    for c in CAJAS:
+        n = c[0]; U, V, z = ALTA[n]; w, h, d = c[8:11]
+        for f, (a, b) in {'der': (0, d), 'frente': (d, d), 'izq': (d+w, d), 'atras': (2*d+w, d), 'arriba': (d, 0), 'abajo': (d+w, 0)}.items():
+            X, Y, fw, fh = g.cara(n, f); q = g.i.crop((X, Y, X+fw, Y+fh))
+            if z > 1:
+                m = np.asarray(q); al = m[...,3] > 0
+                if al.any() and not al.all():                                           # rellena lo transparente para que el borde no se ensucie
+                    p = m.copy(); p[~al,:3] = m[al][:,:3].mean(0); q = Image.fromarray(p)
+                t = (fw*z, fh*z); A = np.asarray(q.convert('RGB').resize(t, Image.BICUBIC)); L = np.asarray(Image.fromarray((al*255).astype('uint8')).resize(t, Image.BICUBIC)); m = np.dstack([A, np.where(L > 127, 255, 0).astype('uint8')])
+                if n not in ('aro_d','aro_i','tallo','petalos'): m = detalle(n, f, m, trama if n.startswith(('pierna','pie','jean','bota')) else '', r)
+                q = Image.fromarray(m.astype('uint8'))
+                if k == 1 and n == 'cuerpo' and f == 'frente':
+                    B = Image.new('RGBA', (fw*z*6, fh*z*6)); dd = ImageDraw.Draw(B); [frutilla(dd, x*6, y*6, 1.15*6) for x, y in ((12,37),(24,33),(36,37))]
+                    pts = [(9+i*.5, 22+2.2*np.sin(i*1.05)*(1-.3*np.sin(i*.4))) for i in range(61)]; dd.line([(a*6,b*6) for a,b in pts], fill=(238,120,128,255), width=6); q.alpha_composite(B.resize(q.size, Image.LANCZOS))
+            o.paste(q, (U+a*z, V+b*z))
+    for i in range(6): o.paste(ROSTROS[i], (CARA*i, CARAS_ALTA))
+    return o
 ROPAS = [rosa, frutillas, buzo, brillos, recepcion]
 if __name__ == '__main__':
-    for k, r in enumerate(ROPAS): r().i.save(f'{AS}/textures/entity/ropa_{k}.png', optimize=True)
-    print('caras en', CARAS)
+    for k, r in enumerate(ROPAS): alta(r(), k).save(f'{AS}/textures/entity/ropa_{k}.png', optimize=True)
+    print('caras en', CARAS_ALTA)

@@ -44,9 +44,10 @@ jobs:
           # solo en esta copia: la prueba se cuelga del tick del mod
           sed -i -f herramientas/prueba-$L.sed $L/src/main/java/novia/$L/*Client.java
           mkdir -p $L/run/saves; cp -r $L/run/world $L/run/saves/prueba
-          Xvfb :99 -screen 0 1280x720x24 & export DISPLAY=:99; (timeout 600 ./gradlew -p $L -Pprueba runClient --console=plain > salida/juego-$L.txt 2>&1; echo fin >> salida/juego-$L.txt) &
+          Xvfb :99 -screen 0 1280x720x24 & export DISPLAY=:99; (timeout 360 ./gradlew -p $L -Pprueba runClient --console=plain > salida/juego-$L.txt 2>&1; echo fin >> salida/juego-$L.txt) &
           for n in FOTO FOTO2; do for i in $(seq 1 280); do grep -qE "$n\$" salida/juego-$L.txt && break; grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; [ $n = FOTO2 ] || sleep 1; ffmpeg -loglevel error -y -f x11grab -video_size 1280x720 -i :99 -frames:v 1 salida/$L-$n.png; done
           for i in $(seq 1 40); do grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null
+          grep -E 'BIEN  |MAL  |TERMINO|^Caused' salida/juego-$L.txt | head -60; tail -n 25 salida/juego-$L.txt | cut -c1-300; tail -n 5 salida/servidor-$L.txt
           grep -q 'TERMINO con 0 fallas' salida/juego-$L.txt
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -69,8 +70,8 @@ jobs:
           set +e; ./gradlew -p $L -Pprueba jar --console=plain > salida/jarfinal-armado.txt 2>&1; mv $L/build/libs/*.jar $L/run/mods/; rm -rf $L/build; ls -la $L/run/mods >> salida/jarfinal-armado.txt
           timeout 600 ./gradlew -p $L -PjarFinal runServer --console=plain > salida/jarfinal-servidor.txt 2>&1 < /dev/null &
           for i in $(seq 1 280); do grep -q 'Done (' salida/jarfinal-servidor.txt && break; jobs %1 | grep -q Running || break; sleep 2; done; sleep 5; pkill -TERM -f 'nogui'; sleep 8; pkill java; sleep 2; cp -r $L/run/world $L/run/saves/prueba
-          export DISPLAY=:99; Xvfb :99 -screen 0 1280x720x24 & sleep 1; timeout 1500 ./gradlew -p $L -PjarFinal runClient --console=plain > salida/jarfinal-juego.txt 2>&1
-          find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null; grep -q 'TERMINO con 0 fallas' salida/jarfinal-juego.txt
+          export DISPLAY=:99; Xvfb :99 -screen 0 1280x720x24 & sleep 1; timeout 420 ./gradlew -p $L -PjarFinal runClient --console=plain > salida/jarfinal-juego.txt 2>&1
+          find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null; grep -E 'BIEN  |MAL  |TERMINO|^Caused' salida/jarfinal-juego.txt | head -60; tail -n 25 salida/jarfinal-juego.txt | cut -c1-300; grep -q 'TERMINO con 0 fallas' salida/jarfinal-juego.txt
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with: { name: otros-jarfinal, path: salida }

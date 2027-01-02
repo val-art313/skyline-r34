@@ -14,7 +14,7 @@ public final class Figura {
     private static final List<String> NOMBRES = List.of("torso", "cabeza", "mechon_d", "mechon_i", "pelo_atras", "brazo_d", "antebrazo_d", "flor", "brazo_i", "antebrazo_i", "pierna_d", "canilla_d", "pierna_i", "canilla_i");
     private static final int[] PADRE = {-1, TORSO, CABEZA, CABEZA, CABEZA, TORSO, BRAZO_D, ANTEBRAZO_D, TORSO, BRAZO_I, -1, PIERNA_D, -1, PIERNA_I};
     private static final float[][] EJE = {{0, 12, 0}, {0, 24, 0}, {-4.5F, 31.5F, .8F}, {4.5F, 31.5F, .8F}, {0, 31.5F, -3}, {-5, 22.5F, 0}, {-5.5F, 18, 0}, {-5.5F, 12, 1}, {5, 22.5F, 0}, {5.5F, 18, 0}, {-2, 12, 0}, {-2, 6, 0}, {2, 12, 0}, {2, 6, 0}};
-    /** Un pixel de Minecraft en bloques: mide casi lo mismo que el jugador, un poquito menos. */ private static final float T = 512; public static final float ESCALA = .0545F, ALTO = 32.5F * ESCALA;
+    /** Un pixel de Minecraft en bloques: mide casi lo mismo que el jugador, un poquito menos. */ private static final float T = 1024; public static final float ESCALA = .0545F, ALTO = 32.5F * ESCALA;
     public interface Salida { void punto(float x, float y, float z, float u, float v, float nx, float ny, float nz); }
     /** Un lado de una caja: cuatro esquinas (x, y, z, u, v) y hacia donde mira. */
     private record Lado(int hueso, boolean rostro, float[] p, float nx, float ny, float nz) { }
@@ -28,6 +28,11 @@ public final class Figura {
         }
         caras = ca / T;
     }
+    /** La forma del cuerpo: la cintura mas fina que los hombros, y los brazos que se afinan hasta la muñeca. Devuelve cuanto se angosta a esa altura. */
+    private static float forma(int h, float y) {
+        if (h == TORSO) return y > 21.5F || y < 11.9F ? 1 : 1 - .125F * (float) Math.exp(-Math.pow((y - 16.6F) / 2.7F, 2)); if (h == BRAZO_D || h == BRAZO_I) return y > 23 ? .93F : 1 - .008F * (24 - y); if (h == ANTEBRAZO_D || h == ANTEBRAZO_I) return .952F - .019F * (18 - y); return 1;
+    }
+    private static final float[] TIRAS = {21.5F, 20, 18.6F, 17.3F, 16, 14.6F, 13.2F, 11.9F};
     private void caja(int h, boolean cabeza, float[] n) {
         float x = n[0], y = n[1], z = n[2], X = n[3], Y = n[4], Z = n[5], w = n[6], a = n[7], d = n[8], u = n[9], v = n[10];
         lado(h, false, u, v + d, d, a, x, Y, z, x, Y, Z, x, y, Z, x, y, z, -1, 0, 0); lado(h, cabeza, u + d, v + d, w, a, x, Y, Z, X, Y, Z, X, y, Z, x, y, Z, 0, 0, 1);
@@ -36,8 +41,14 @@ public final class Figura {
     }
     /** Esquinas: arriba izquierda, arriba derecha, abajo derecha, abajo izquierda, como se ve la textura. */
     private void lado(int h, boolean rostro, float u, float v, float w, float a, float... q) {
-        float e = .02F; float[][] t = {{u + e, v + e}, {u + w - e, v + e}, {u + w - e, v + a - e}, {u + e, v + a - e}}; float[] p = new float[20]; boolean abajo = q[13] < 0;
-        for (int i = 0; i < 4; i++) { int k = abajo ? i : 3 - i; /* en sentido contrario a las agujas */ p[i * 5] = q[k * 3]; p[i * 5 + 1] = q[k * 3 + 1]; p[i * 5 + 2] = q[k * 3 + 2]; p[i * 5 + 3] = rostro ? (k == 1 || k == 2 ? 63.98F : .02F) / T : t[k][0] / T; p[i * 5 + 4] = rostro ? (k >= 2 ? 63.98F : .02F) / T : t[k][1] / T; }
+        float arriba = q[1], abajo = q[7]; if (h == TORSO && q[13] == 0 && arriba > 21.5F && abajo < 13) { // parte el torso en tiras para poder darle forma
+            float de = arriba; for (int i = 0; i <= TIRAS.length; i++) { float a2 = i < TIRAS.length ? Math.max(TIRAS[i], abajo) : abajo; if (de - a2 < .01F) continue; float[] r = q.clone(); r[1] = r[4] = de; r[7] = r[10] = a2; cuatro(h, false, u, v + (arriba - de) / (arriba - abajo) * a, w, (de - a2) / (arriba - abajo) * a, r); de = a2; } return;
+        }
+        cuatro(h, rostro, u, v, w, a, q);
+    }
+    private void cuatro(int h, boolean rostro, float u, float v, float w, float a, float[] q) {
+        float e = .03F; float[][] t = {{u + e, v + e}, {u + w - e, v + e}, {u + w - e, v + a - e}, {u + e, v + a - e}}; float[] p = new float[20]; boolean abajo = q[13] < 0; float cx = h == BRAZO_D || h == ANTEBRAZO_D ? -5.5F : h == BRAZO_I || h == ANTEBRAZO_I ? 5.5F : 0;
+        for (int i = 0; i < 4; i++) { int k = abajo ? i : 3 - i; /* en sentido contrario a las agujas */ float f = forma(h, q[k * 3 + 1]); p[i * 5] = cx + (q[k * 3] - cx) * f; p[i * 5 + 1] = q[k * 3 + 1]; p[i * 5 + 2] = q[k * 3 + 2] * (h == TORSO ? .5F + f * .5F : f); p[i * 5 + 3] = (rostro ? (k == 1 || k == 2 ? 63.98F : .02F) : t[k][0]) / T; p[i * 5 + 4] = (rostro ? (k >= 2 ? 63.98F : .02F) : t[k][1]) / T; }
         lados.add(new Lado(h, rostro, p, q[12], q[13], q[14]));
     }
     /** Donde queda cada hueso en esta pose. */

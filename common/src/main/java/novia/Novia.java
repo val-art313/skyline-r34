@@ -170,6 +170,8 @@ public class Novia extends PathfinderMob {
     private void saltar(ServerPlayer p, double d) { boolean s = p.onGround(); if (estaba && !s && p.getY() - altoAntes > .1 && d < 6 && onGround() && !sentada() && !ocupada() && gesto == Gesto.NADA && !p.getAbilities().flying && level().noBlockCollision(this, getBoundingBox().inflate(-.05).expandTowards(0, 1, 0))) jumpFromGround(); estaba = s; altoAntes = p.getY(); }
 
     // ---- moverse
+    /** Un pasito. El poquito hacia abajo es para que el juego sepa que sigue parada en el piso. */
+    private void deslizar(double x, double z) { move(MoverType.SELF, new Vec3(x, onGround() ? -.03 : 0, z)); }
     private void seguir(ServerPlayer p, double d) {
         boolean corre = anda.lengthSqr() > .015; if (d < 2.6 && !corre) { getNavigation().stop(); trabada = 0; marca = null; return; }
         // sin camino (una torre, un pozo): si en dos segundos no se acerco, aparece al lado
@@ -181,7 +183,7 @@ public class Novia extends PathfinderMob {
     /** De la mano: pegada a su izquierda, al mismo paso. */
     private void caminarJuntos(ServerPlayer p, double d) {
         double g = Math.toRadians(p.getYRot()); Vec3 al = p.position().add(Math.cos(g) * .82, 0, Math.sin(g) * .82).add(anda.scale(1.2)); double x = al.x - getX(), z = al.z - getZ(), h = Math.sqrt(x * x + z * z);
-        if (h > 2.6 || Math.abs(getY() - p.getY()) > 1.6) { seguir(p, Math.max(d, 4)); return; } getNavigation().stop(); marca = null; if (h > .04) { double k = Math.min(h, Math.max(.16, anda.length() * 1.6 + .06)) / h; move(MoverType.SELF, new Vec3(x * k, 0, z * k)); } float q = Mth.rotLerp(.35F, getYRot(), p.getYRot()); setYRot(q); setYBodyRot(q);
+        if (h > 2.6 || Math.abs(getY() - p.getY()) > 1.6) { seguir(p, Math.max(d, 4)); return; } getNavigation().stop(); marca = null; if (h > .04) { double k = Math.min(h, Math.max(.16, anda.length() * 1.6 + .06)) / h; deslizar(x * k, z * k); } float q = Mth.rotLerp(.35F, getYRot(), p.getYRot()); setYRot(q); setYBodyRot(q);
     }
     /** Adelante del jugador si hay lugar; si no, del lado en que ya esta. */
     private Vec3 frente(ServerPlayer p, double l) {
@@ -190,13 +192,13 @@ public class Novia extends PathfinderMob {
     private boolean entra(Vec3 v) { return level().noBlockCollision(this, new AABB(v.x - .28, v.y + .05, v.z - .28, v.x + .28, v.y + 1.74, v.z + .28)) && !level().noBlockCollision(this, new AABB(v.x - .2, v.y - .6, v.z - .2, v.x + .2, v.y, v.z + .2)); }
     private void acercarse(ServerPlayer p) {
         double l = yendo == Gesto.BAILE ? 1.05 : .62; Vec3 q = frente(p, l); if (q == null || --plazo <= 0 || p.isPassenger() || p.isSleeping()) { tirar(p); return; } mirar(p); double x = q.x - getX(), z = q.z - getZ(), h = Math.sqrt(x * x + z * z);
-        if (h > 1.2 || Math.abs(getY() - p.getY()) > 1.2) { if (tickCount % 5 == 0) getNavigation().moveTo(q.x, q.y, q.z, 1.1); return; } getNavigation().stop(); double k = Math.min(1, .17 / Math.max(h, 1e-4)); move(MoverType.SELF, new Vec3(x * k, 0, z * k)); girar(p); if (h < .1 && onGround()) { Gesto y = yendo; yendo = Gesto.NADA; vuelta = Math.atan2(getX() - p.getX(), getZ() - p.getZ()); hacer(y); }
+        if (h > 1.2 || Math.abs(getY() - p.getY()) > 1.2) { if (tickCount % 5 == 0) getNavigation().moveTo(q.x, q.y, q.z, 1.1); return; } getNavigation().stop(); double k = Math.min(1, .17 / Math.max(h, 1e-4)); deslizar(x * k, z * k); girar(p); if (h < .1 && onGround()) { Gesto y = yendo; yendo = Gesto.NADA; vuelta = Math.atan2(getX() - p.getX(), getZ() - p.getZ()); hacer(y); }
     }
     private void girar(ServerPlayer p) { float g = hacia(position(), p.position()); setYRot(g); setYBodyRot(g); }
     /** Se queda a esa distancia, mirandolo. */
-    private void quedarse(ServerPlayer p, double l) { Vec3 o = position().subtract(p.position()).multiply(1, 0, 1); double h = o.length(); if (h > .05 && Math.abs(h - l) > .03) move(MoverType.SELF, o.scale((l - h) / h * .5)); setDeltaMovement(0, getDeltaMovement().y, 0); girar(p); mirar(p); }
+    private void quedarse(ServerPlayer p, double l) { Vec3 o = position().subtract(p.position()).multiply(1, 0, 1); double h = o.length(); if (h > .05 && Math.abs(h - l) > .03) deslizar(o.x * (l - h) / h * .5, o.z * (l - h) / h * .5); setDeltaMovement(0, getDeltaMovement().y, 0); girar(p); mirar(p); }
     /** Da vueltas despacio alrededor de el. */
-    private void bailar(ServerPlayer p) { double a = vuelta + .026 * arranca(t); Vec3 v = p.position().add(Math.sin(a) * 1.05, 0, Math.cos(a) * 1.05); if (entra(v)) vuelta = a; else v = p.position().add(Math.sin(vuelta) * 1.05, 0, Math.cos(vuelta) * 1.05); Vec3 o = v.subtract(position()).multiply(1, 0, 1); double h = o.length(); if (h > .005) move(MoverType.SELF, o.scale(Math.min(1, .2 / h))); setDeltaMovement(0, getDeltaMovement().y, 0); girar(p); mirar(p); }
+    private void bailar(ServerPlayer p) { double a = vuelta + .026 * arranca(t); Vec3 v = p.position().add(Math.sin(a) * 1.05, 0, Math.cos(a) * 1.05); if (entra(v)) vuelta = a; else v = p.position().add(Math.sin(vuelta) * 1.05, 0, Math.cos(vuelta) * 1.05); Vec3 o = v.subtract(position()).multiply(1, 0, 1); double h = o.length(); if (h > .005) deslizar(o.x * Math.min(1, .2 / h), o.z * Math.min(1, .2 / h)); setDeltaMovement(0, getDeltaMovement().y, 0); girar(p); mirar(p); }
     private static double arranca(int t) { return Math.min(1, t / 20.0); }
     /** Aparece al lado del jugador, si hay lugar. */
     private boolean traer(ServerPlayer p) { Vec3 v = lugar(p); if (v == null) return false; getNavigation().stop(); snapTo(v.x, v.y, v.z, hacia(v, p.position()), 0); setDeltaMovement(Vec3.ZERO); fallDistance = 0; return true; }
@@ -214,7 +216,7 @@ public class Novia extends PathfinderMob {
     /** El jugador camina contra ella: se corre a su paso, sin que la atraviese. */
     private void empujon(ServerPlayer p) {
         Vec3 m = p.position().subtract(pisada); pisada = p.position(); if (!isPushable() || p.isPassenger() || m.horizontalDistanceSqr() > 1 || Math.abs(p.getY() - getY()) > 1.5) return; double x = getX() - p.getX(), z = getZ() - p.getZ(), l = Math.sqrt(x * x + z * z); if (l > .65 || l < .05) return;
-        double f = (m.x * x + m.z * z) / l; if (f < .02) return; f = Math.min(.45, f + (.65 - l) * .4); move(MoverType.SELF, new Vec3(x / l * f, 0, z / l * f));
+        double f = (m.x * x + m.z * z) / l; if (f < .02) return; f = Math.min(.45, f + (.65 - l) * .4); deslizar(x / l * f, z / l * f);
     }
     @Override public boolean isPushable() { return isAlive() && !pegada() && !deLaMano() && !sentada(); }
     @Override protected void doPush(Entity e) { }
