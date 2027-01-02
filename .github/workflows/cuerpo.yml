@@ -100,7 +100,7 @@ jobs:
   # con todos los otros mods del autor puestos a la vez
   juntos:
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -111,7 +111,7 @@ jobs:
           set -o pipefail; chmod +x gradlew; mkdir -p fotos; r=0
           mkdir -p otros-mods; for b in ajedrez alas apagon calabaza clown-rat companera garras parlante portales tabla taladradora; do git clone -q --depth 1 -b $b-descargas https://github.com/${GITHUB_REPOSITORY} /tmp/m/$b; cp /tmp/m/$b/*-fabric-*.jar otros-mods/; done; git clone -q --depth 1 -b descargas https://github.com/${GITHUB_REPOSITORY} /tmp/m/autos; cp /tmp/m/autos/*-fabric-*.jar otros-mods/ || true; ls otros-mods
           printf '[general]\ndrivers = wave\nfrequency = 44100\n[wave]\nfile = /tmp/juego.wav\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=wave
-          timeout -k 20 2400 ./gradlew -p fabric capturas --stacktrace > fotos/registro-juego.txt 2>&1 || r=1; pkill java || true; tail -30 fotos/registro-juego.txt
+          timeout -k 20 840 ./gradlew -p fabric capturas --stacktrace > fotos/registro-juego.txt 2>&1 || r=1; pkill java || true; tail -30 fotos/registro-juego.txt
           find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
           find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
           exit $r

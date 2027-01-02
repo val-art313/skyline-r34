@@ -122,15 +122,15 @@ public final class Animador {
         float alto = -1; for (int s = 0; s < 2; s++) { int i = PIERNA + s * POR_PIERNA; alto = Math.max(alto, cos(v[i] * RAD) * cos(v[i + LR] * RAD)); }
         float o = onda(paso + .25F), c2 = cos(paso * 4 * (float) Math.PI), vuelo = .5F + .5F * cos((paso - .03F) * 4 * (float) Math.PI), resp = onda(tiempoIdle / 78), resp2 = onda(tiempoIdle / 78 - .12F), tarde = onda(paso + .22F) * -dz;
         v[CY] = 12 * (1 - alto) * mezcla(mezcla(1, .8F, w), .62F, r) - vuelo * mezcla(.9F * w, 3, r) * m; v[CX] = -onda(paso) * mezcla(.8F, .4F, r) * m; v[CZ] = 1.6F * a - .6F * r * m; v[BAJA] = 4.2F * a; v[ALTO] = -.14F * a + resp * .008F * quieto + c2 * mezcla(.012F, .03F, r) * m;
-        float cadera = mezcla(mezcla(6, 12, w), 17, r) * (1 - .4F * a), pecho = mezcla(mezcla(mezcla(8, 21, w), 28, r), 15, a);
+        float cadera = mezcla(mezcla(6, 12, w), 17, r) * (1 - .4F * a), pecho = mezcla(mezcla(mezcla(8, 21, w), 28, r), 15, a) * (1 - .65F * d.ojos); // en primera persona gira menos: el hombro no tapa la vista
         v[CG] = -cadera * o * dz * m + dx * 34 * (dz > .2F ? 1 : -1) * -(1 - r * .25F) * m; v[CR] = (onda(paso) * mezcla(2.6F, 4, r) + dx * -mezcla(3, 7, Math.max(w, r)) * (1 - a * .5F)) * m;
         v[PP] = (mezcla(mezcla(3, 9, w), 19, r) * (dz > 0 ? 1 - 1.5F * dz : 1) + 12 * a) * m + 22 * a + resp * .9F * quieto - c2 * mezcla(1.4F, 3, r) * m;
         v[PG] = -v[CG] * (1 - .55F * lado) - pecho * tarde * m; v[PR] = -onda(paso) * mezcla(3.4F, 5, r) * m; v[KR] = -v[CR] * .35F; v[KP] = -2.5F * c2 * r * m;
         for (int s = 0; s < 2; s++) { // el brazo de atras se abre, el de adelante cruza el pecho; los dos rectos
             float e = s == 0 ? 1 : -1, y = tarde * e, at = Math.max(0, y), ad = Math.max(0, -y); boolean lleno = s == 0 ? d.llenaD : d.llenaI; float k = (lleno ? .75F : 1) * (1 - .3F * a) * (1 - .3F * lado);
             f.brazo(s, mezcla(mezcla(y * 24, y * 46 - 3, w), y * 60 - 8, r) * k * m - 21 * a * quieto - 6 * a * m - (lleno ? 11 : 0), -ad * mezcla(10 + 10 * w, 30, r) * k * m,
-                (3.2F + resp2 * .9F) * quieto + (3 + at * mezcla(6 + 12 * w, 24, r) + ad * 3 + lado * 7) * m + 7 * a, lleno ? 4 : 0);
-            f.hombro(s, resp * .2F * quieto, -y * mezcla(.35F, .8F, r) * m);
+                (3.2F + resp2 * .9F) * quieto + (3 + at * mezcla(6 + 12 * w, 24, r) * (1 - .6F * d.ojos) + ad * 3 + lado * 7) * m + 7 * a, lleno ? 4 : 0);
+            f.hombro(s, resp * .2F * quieto, -y * mezcla(.35F, .8F, r) * m * (1 - .6F * d.ojos));
         }
     }
     private static float lado(float x) { return Math.max(0, -x); }
