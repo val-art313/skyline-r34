@@ -2,7 +2,8 @@
 
 Movimiento nuevo para Fabric (con Fabric API), NeoForge y Forge, hecho desde cero.
 
-- **Quieto, caminar y correr con los modelos del autor:** con la mano vacia, quieto y caminar salen de "minecraft idle and walking animation"; correr, y todo lo de llevar algo en la mano, de "steve from minecraft". Al correr los brazos van uno y uno. Se pasan con `herramientas/clips.py`.
+- **Caminar, correr, de costado, agachado, saltar, escalera y agua:** el torso gira contra las piernas, el cuerpo rebota y se vuelca en las curvas, el brazo de atras se abre y el de adelante cruza el pecho. Formulas propias, con el estilo de Fresh Animations Player Extension como inspiracion (no se uso ningun archivo suyo).
+- **Quieto:** la animacion de los modelos del autor, pasada con `herramientas/clips.py`.
 - **Animaciones fluidas:** parado, caminar, correr, agacharse, saltar, caer, pegar, romper y poner bloques, lanzar, comer, escudo, escaleras, agua, volar y sentarse. Brazos y piernas siempre rectos. Se pega y se pica con una sola mano.
 - **Agachado:** el torso baja, se inclina y se achica, con una pierna adelante.
 - **Cuerpo en primera persona:** mirando para abajo se ven el torso, las piernas y los brazos pegados al cuerpo, con la armadura y lo que lleven en las manos; ahi no queda ninguna mano suelta en la pantalla. **Y** lo prende y lo apaga.

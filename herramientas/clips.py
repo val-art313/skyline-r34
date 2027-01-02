@@ -40,5 +40,5 @@ public final class Clips {
     private static float en(float[] a, float[] b, int j, float k) { return a[j] + (b[j] - a[j]) * k; }
 }
 '''
-c={'QUIETO_1':('g_still_test',0,'Modelo 1, quieto: 2 segundos.'),'CAMINA_1':('g_walking_test',0,'Modelo 1, caminar.'),'QUIETO_2':('s_Idle',0,'Modelo 2, quieto: 3 segundos.'),'CAMINA_2':('s_Walk',.25,'Modelo 2, caminar.'),'CORRE_2':('s_Run',.25,'Modelo 2, correr.')}
+c={'QUIETO_1':('g_still_test',0,'Modelo 1, quieto: 2 segundos.'),'QUIETO_2':('s_Idle',0,'Modelo 2, quieto: 3 segundos.')}
 open('common/src/main/java/cuerpovivo/nucleo/Clips.java','w').write(java(c))
