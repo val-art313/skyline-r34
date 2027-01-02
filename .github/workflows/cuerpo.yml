@@ -16,7 +16,7 @@ jobs:
           set -o pipefail
           chmod +x gradlew; for i in $(seq 1 12); do timeout 300 ./gradlew -p ${{ matrix.loader }} help --console=plain > /dev/null 2>&1 && break; echo reintento $i; sleep 40; done
           ./gradlew -p ${{ matrix.loader }} build --stacktrace 2>&1 | tee registro-${{ matrix.loader }}.txt
-      - if: ${{ !cancelled() }}
+      - if: always()
         uses: actions/upload-artifact@v7
         with:
           name: jar-${{ matrix.loader }}
@@ -50,7 +50,7 @@ jobs:
           for n in FOTO FOTO2; do for i in $(seq 1 280); do grep -qE "$n\$" salida/juego-$L.txt && break; grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; [ $n = FOTO2 ] || sleep 1; ffmpeg -loglevel error -y -f x11grab -video_size 1280x720 -i :99 -frames:v 1 salida/$L-$n.png; done
           for i in $(seq 1 40); do grep -q '^fin' salida/juego-$L.txt && break; sleep 2; done; find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null
           for f in salida/*; do mv $f salida/${{ matrix.con }}-$(basename $f); done; grep -q 'TERMINO con 0 fallas' salida/${{ matrix.con }}-juego-$L.txt
-      - if: ${{ !cancelled() }}
+      - if: always()
         uses: actions/upload-artifact@v7
         with: { name: "otros-${{ matrix.loader }}-${{ matrix.con }}", path: salida }
   # Forge con el .jar en la carpeta mods, igual que lo usa un jugador
@@ -74,7 +74,7 @@ jobs:
           for i in $(seq 1 280); do grep -q 'Done (' salida/jarfinal-servidor.txt && break; jobs %1 | grep -q Running || break; sleep 2; done; sleep 5; pkill -TERM -f 'nogui'; sleep 8; pkill java; sleep 2; cp -r $L/run/world $L/run/saves/prueba
           export DISPLAY=:99; Xvfb :99 -screen 0 1280x720x24 & sleep 1; timeout 600 ./gradlew -p $L -PjarFinal runClient --console=plain > salida/jarfinal-juego.txt 2>&1
           find $L/run/crash-reports -name '*.txt' -exec cp {} salida/ \; 2>/dev/null; grep -q 'TERMINO con 0 fallas' salida/jarfinal-juego.txt
-      - if: ${{ !cancelled() }}
+      - if: always()
         uses: actions/upload-artifact@v7
         with: { name: otros-jarfinal, path: salida }
   fotos:
@@ -90,11 +90,11 @@ jobs:
         run: |
           set -o pipefail; chmod +x gradlew; mkdir -p fotos; r=0
           printf '[general]\ndrivers = null\n' > /tmp/alsoft.conf; export ALSOFT_CONF=/tmp/alsoft.conf ALSOFT_DRIVERS=null PARTE=${{ matrix.parte }}
-          timeout -k 20 2400 ./gradlew -p fabric capturas --stacktrace > fotos/registro-juego.txt 2>&1 || r=1; pkill java || true; tail -30 fotos/registro-juego.txt
+          timeout -k 20 720 ./gradlew -p fabric capturas --stacktrace > fotos/registro-juego.txt 2>&1 || r=1; pkill java || true; tail -30 fotos/registro-juego.txt
           find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
           find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
           exit $r
-      - if: ${{ !cancelled() }}
+      - if: always()
         uses: actions/upload-artifact@v7
         with: { name: 'fotos-${{ matrix.parte }}', path: fotos }
   # con todos los otros mods del autor puestos a la vez
@@ -115,12 +115,12 @@ jobs:
           find fabric -path '*screenshots*' -name '*.png' -exec cp {} fotos/ \;
           find fabric \( -path '*crash-reports*' -o -name latest.log \) -type f -exec cp {} fotos/ \;
           exit $r
-      - if: ${{ !cancelled() }}
+      - if: always()
         uses: actions/upload-artifact@v7
         with: { name: juntos, path: fotos }
   guardar:
     needs: [jar, fotos, juntos, otros, jarfinal]
-    if: ${{ !cancelled() }}
+    if: always()
     runs-on: ubuntu-24.04
     permissions: { contents: write }
     steps:
