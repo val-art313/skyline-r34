@@ -48,6 +48,7 @@ public final class Primera {
     public static float guardada() { return Giro.suave(paso * 2); }
     /** Cuantos grados puede quedar girado el cuerpo respecto de la vista: mirando para abajo casi nada, asi ningun hombro tapa la pantalla. */
     static float gira() { return Giro.mezcla(22, 4, Giro.suave(paso)); }
+    public static float mirandose() { return Giro.suave(paso); }
     /** Los brazos se ven en el cuerpo, y no hay ninguna mano en la pantalla. */
     public static boolean brazos() { return paso > .5F; }
 

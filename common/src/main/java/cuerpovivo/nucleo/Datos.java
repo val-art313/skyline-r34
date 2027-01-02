@@ -14,6 +14,6 @@ public final class Datos {
     public double bordeAlto; public float costado;
     /** Usa algo: come o toma con una mano (0 nada, 1 derecha, 2 izquierda) o se cubre con el escudo (igual). */
     public int come, escudo;
-    /** Primera persona: 0 a 1. */
+    /** Mirandose el cuerpo en primera persona, 0 a 1: se mueve menos lo que queda pegado a los ojos. */
     public float ojos;
 }

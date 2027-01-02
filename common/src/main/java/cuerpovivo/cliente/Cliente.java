@@ -142,7 +142,7 @@ public final class Cliente {
         if (propio && Primera.dibujando()) { s.bodyRot = vista - Giro.limitar(Mth.wrapDegrees(vista - s.bodyRot), -Primera.gira(), Primera.gira()); s.yRot = Mth.wrapDegrees(vista - s.bodyRot); }
         double vx = a.getX() - a.xo, vz = a.getZ() - a.zo, r = Math.toRadians(s.bodyRot); if (vx * vx + vz * vz > 9) vx = vz = 0;
         if (dt > 1e-3F) { f.vuelta = Giro.limitar(Mth.wrapDegrees(s.bodyRot - f.cuerpoAntes) / dt, -40, 40); f.cuerpoAntes = s.bodyRot; }
-        d.tiempo = s.ageInTicks; d.miraX = s.xRot; d.miraY = s.yRot; d.vy = (float) (a.getY() - a.yo); d.alto = a.yo + (a.getY() - a.yo) * pt; d.gira = f.vuelta; d.quieto = s.isPassenger;
+        d.tiempo = s.ageInTicks; d.ojos = propio && Primera.dibujando() ? Primera.mirandose() : 0; d.miraX = s.xRot; d.miraY = s.yRot; d.vy = (float) (a.getY() - a.yo); d.alto = a.yo + (a.getY() - a.yo) * pt; d.gira = f.vuelta; d.quieto = s.isPassenger;
         d.adelante = (float) (-Math.sin(r) * vx + Math.cos(r) * vz); d.derecha = (float) (-Math.cos(r) * vx - Math.sin(r) * vz);
         d.piso = a.onGround(); d.agachado = s.isCrouching; d.corre = a.isSprinting(); d.escalera = a.onClimbable() && !d.piso && d.borde == 0; d.agua = s.isInWater; d.nada = s.swimAmount;
         f.quietoEnAire = d.piso || Math.abs(d.vy) > .02F ? 0 : dt > 0 ? f.quietoEnAire + 1 : f.quietoEnAire; d.vuela = !d.piso && d.borde == 0 && (Convive.sinPeso(a) || propio ? ((LocalPlayer) a).getAbilities().flying : f.quietoEnAire > 60) && !s.isFallFlying;
