@@ -18,4 +18,6 @@ public final class Datos {
     public float cuerpo, hondo; public boolean lava; public int pared;
     /** Mirandose el cuerpo en primera persona, 0 a 1: se mueve menos lo que queda pegado a los ojos. */
     public float ojos;
+    /** El golpe en marcha, 0 a 1, y con que mano. Lo llena el animador. */
+    public float golpe; public int golpeLado;
 }

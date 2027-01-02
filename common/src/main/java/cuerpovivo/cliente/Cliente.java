@@ -68,7 +68,7 @@ public final class Cliente {
         if (Config.paquete && --espera <= 0) { espera = 40; if (Paquete.buscar(m.gameDirectory.toPath().resolve("resourcepacks"))) { avisar = true; System.out.println("[Cuerpo Vivo] paquete de animaciones: " + (Paquete.hay() ? Paquete.nombre() : "ninguno " + Paquete.aviso())); } }
         contexto = NADA; LocalPlayer p = m.player; if (p == null || m.level == null) { cubre = false; Trepar.olvidar(); return; }
         if (m.isPaused()) return;
-        while (verCuerpo != null && verCuerpo.consumeClick()) { Config.cuerpo = !Config.cuerpo; Config.guardar(); }
+        while (verCuerpo != null && verCuerpo.consumeClick()) { Config.cuerpo = !Config.cuerpo; Config.guardar(); p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(Config.cuerpo ? "cuerpo_vivo.cuerpo_si" : "cuerpo_vivo.cuerpo_no", verCuerpo.getTranslatedKeyMessage())); }
         if (avisar && p.tickCount > 40) { avisar = false; p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable(Paquete.hay() ? "cuerpo_vivo.paquete" : "cuerpo_vivo.sin_paquete", Paquete.nombre())); }
         Trepar.tick(m);
         boolean c = cubrirse != null && cubrirse.isDown() && !Trepar.agarrado() && p.isAlive() && !p.isUsingItem() && !p.isSpectator() && !p.isPassenger() && !p.isFallFlying() && !p.isSwimming() && !p.isSleeping() && !p.getAbilities().flying;
@@ -174,6 +174,7 @@ public final class Cliente {
     }
 
     // ---- la mano en primera persona
+    public static float golpeSimple(int lado) { return Paquete.pega() ? de(Minecraft.getInstance().player).animo.golpe(lado) : 0; }
     public static boolean manos() { return manosListas && Config.manos; }
     public static float guardada() { return de(Minecraft.getInstance().player).animo.bordeDe(); }
     /** Mueve la mano: primero desde el hombro, despues lo que lleva, y al final la corre. */

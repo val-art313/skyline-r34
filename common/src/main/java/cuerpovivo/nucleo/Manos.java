@@ -61,8 +61,9 @@ public final class Manos {
         // cubrirse: el brazo recto cruzado adelante de la cara
         float g = a.guarda; if (vacia) sumar(o, -.10F * g, .36F * g, .02F * g, 6 * g, 10 * g, 34 * g, 0, 0, 0); else sumar(o, -.30F * g, .10F * g, -.04F * g, 0, 4 * g, 0, -8 * g, 0, 62 * g);
         // trabajo y gestos, de la mano que corresponda
+        if (!Paquete.pega()) {
         if (a.trabajo > .001F) { curva(T[a.cualTrabajo], resto(a.vuelta), true, k); poner(a.trabajoLado == 0 ? derecha : izquierda, k, a.trabajo); }
-        for (int n = 2; n >= 0; n--) { Animador.Gesto x = a.gestos[n]; if (x.cual == 0) continue; curva(G[x.cual], x.t, false, k); poner(x.lado == 0 ? derecha : izquierda, k, x.peso); }
+        for (int n = 2; n >= 0; n--) { Animador.Gesto x = a.gestos[n]; if (x.cual == 0) continue; curva(G[x.cual], x.t, false, k); poner(x.lado == 0 ? derecha : izquierda, k, x.peso); } }
         float b = a.bordeDe() * (1 - a.apoyado()); if (b > 0) for (int i = 0; i < 9; i++) { float w = i == 0 ? -.12F : i == 1 ? .33F : i == 2 ? -.06F : i == 3 ? 4 : 0; o[i] += (w - o[i]) * b; }
     }
     /** Mientras dura el gesto, el balanceo se aquieta. */

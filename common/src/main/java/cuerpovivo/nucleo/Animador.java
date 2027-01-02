@@ -24,14 +24,19 @@ public final class Animador {
 
     // ---- avisos
     public void gesto(int cual, int lado) {
+        if (cual != Acciones.SOLTAR) { golpeLado = lado; golpeT = .01F; }
         Gesto n = gestos[2]; gestos[2] = gestos[1]; gestos[1] = gestos[0]; gestos[0] = n; n.cual = cual; n.lado = lado; n.t = 0; n.entra = 0; n.peso = 0;
     }
     /** Sigue rompiendo: hay que avisar en cada golpe del juego. */
     public void trabaja(int cual, int lado) {
         if (trabajo < .05F) vuelta = .12F;
         else if (cual != cualTrabajo) vuelta = resto(vuelta);
+        if (golpeT <= 0) { golpeT = .01F; golpeLado = lado; }
         cualTrabajo = cual; trabajoLado = lado; resta = 9;
     }
+    /** El golpe simple, 0 a 1: lo usan los paquetes de animaciones y la mano en primera persona. Al picar da la vuelta entera, sin cortarse por la mitad. */
+    private float golpeT; private int golpeLado;
+    public float golpe(int lado) { return golpeT > 0 && golpeLado == lado ? Math.min(1, golpeT) : 0; }
     public boolean trabajando() { return resta > 0; }
     /** Recibio un golpe mientras se cubria. */
     public void aguanta(float fuerza) { empuja.vel += fuerza; }
@@ -45,7 +50,7 @@ public final class Animador {
     public void calcular(Datos d, float dt, Pose s) {
         if (primero) { primero = false; dt = Math.max(dt, .05F); pisoAntes = d.piso; agacha = d.agachado ? 1 : 0; }
         if (dt > 0) avanzar(d, Math.min(dt, 10));
-        float mira = mezcla(d.miraX, -45, nada);
+        float mira = mezcla(d.miraX, -45, nada); d.golpe = Math.min(1, golpeT); d.golpeLado = golpeLado;
         if (paquete.calcular(d, dt > 0 ? Math.min(dt, 10) : 0, mira, d.miraY, f)) delPaquete(d); else {
         f.limpiar(); suelo(d); float parado = quieto * (1 - agacha); if (parado > .001F) { g.limpiar(); quietud(d); f.hacia(g, parado); }
         if (aire > .001F) { g.limpiar(); aire(d); f.hacia(g, aire); }
@@ -64,7 +69,7 @@ public final class Animador {
     /** Lo que se suma a los movimientos del paquete: el golpe recibido, y en primera persona moverse menos cerca de los ojos. */
     private void delPaquete(Datos d) {
         float[] v = f.v; v[PP] -= empuja.v * 9; v[CZ] += empuja.v * 1.6F; if (d.ojos <= 0) return; float k = d.ojos;
-        v[PG] *= 1 - .65F * k; if (!d.agachado) v[PP] *= 1 - .5F * k; for (int l = 0; l < 2; l++) { int b = BRAZO + l * POR_BRAZO; if (v[b] > 0) v[b] *= 1 - .7F * k; v[b + HF] *= 1 - .6F * k; v[b + HX] *= 1 - .6F * k; }
+        v[PG] *= 1 - .65F * k; if (!d.agachado) v[PP] *= 1 - .5F * k; for (int l = 0; l < 2; l++) { int b = BRAZO + l * POR_BRAZO; if (v[b] > 0) v[b] *= 1 - .7F * k; else if (d.golpe <= 0) v[b] *= 1 - .35F * k; if (d.agachado) v[b] -= 32 * k; v[b + HF] *= 1 - .6F * k; v[b + HX] *= 1 - .6F * k; }
     }
 
     private void avanzar(Datos d, float dt) {
@@ -95,6 +100,7 @@ public final class Animador {
         tuerce.mover(limitar(-gira * .9F, -16, 16), dt); hombros.mover(limitar(gira * 1.3F, -18, 18), dt);
         cae.mover(0, dt); brazos.mover(limitar(-d.vy * 14, -10, 16) * enPiso(cae1), dt); empuja.mover(0, dt);
         // gestos y trabajo
+        if (golpeT > 0) { golpeT += dt / 7; if (golpeT >= 1) golpeT = resta > 4 ? golpeT - 1 + .001F : 0; }
         for (Gesto x : gestos) { if (x.cual == 0) continue; x.t += dt; x.entra = Math.min(1, x.entra + dt / 1.6F); if (x.t >= Acciones.DURA[x.cual]) { x.cual = 0; x.peso = 0; } }
         resta = Math.max(0, resta - dt); trabajo = seguir(trabajo, resta > 0 ? 1 : 0, resta > 0 ? .5F : .3F, dt); if (trabajo > .01F || resta > 0) vuelta += dt / Acciones.VUELTA[cualTrabajo]; else trabajo = 0;
     }
@@ -203,11 +209,12 @@ public final class Animador {
     // ---- brazos: romper, pegar, poner, comer, cubrirse
     private void arriba(Datos d) {
         float[] v = f.v; float libre = 1 - borde;
+        if (!Paquete.pega()) {
         if (trabajo > .001F) { float w = trabajo * libre; Acciones.trabajo(cualTrabajo, vuelta, tv); aplicar(tv, w, trabajoLado); apuntar(d, w, trabajoLado, .6F); }
         for (int n = 2; n >= 0; n--) {
             Gesto x = gestos[n]; if (x.cual == 0) continue; float sale = 1 - suave(x.t, Acciones.SUELTA[x.cual], Acciones.DURA[x.cual]); x.peso = suave(x.entra) * sale * libre;
             Acciones.gesto(x.cual, x.t, x.v); aplicar(x.v, x.peso, x.lado); apuntar(d, x.peso, x.lado, .75F);
-        }
+        } }
         if (come > .001F) { float m = onda(tiempoIdle / 4), w = come * libre; brazo(comeMano - 1, -108 + d.miraX * .7F + m * 6, -38 + d.miraY * (comeMano == 1 ? .5F : -.5F), 0, 24, w); v[KP] += (m * 2.5F - 3) * w; v[PP] += 2 * w; }
         if (guarda > .001F) { // los dos brazos rectos cruzados adelante de la cara
             float w = guarda * libre; v[PP] += 9 * w; v[KP] += 5 * w; v[CZ] += .8F * w; v[BAJA] += .8F * w; v[PIERNA + LP] += -13 * w * quieto; v[PIERNA + POR_PIERNA + LP] += 13 * w * quieto; v[CY] += .3F * w * quieto;

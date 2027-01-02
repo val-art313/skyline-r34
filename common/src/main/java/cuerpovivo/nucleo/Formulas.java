@@ -16,10 +16,12 @@ public final class Formulas {
     private final Map<String, Integer> lugares = new HashMap<>();
     private final List<Integer> destinos = new ArrayList<>(); private final List<Nodo> cuentas = new ArrayList<>();
     private String s; private int i;
+    /** Si mira el golpe del juego, sabe pegar. */
+    public final boolean pega;
 
     public Formulas(String archivo, Archivos a) throws java.io.IOException {
         String t = a.leer(archivo); if (t == null) throw new java.io.IOException("falta " + archivo); juntar(t, a, 0);
-        if (cuentas.isEmpty()) throw new java.io.IOException("sin animaciones");
+        if (cuentas.isEmpty()) throw new java.io.IOException("sin animaciones"); pega = lugares.containsKey("swing_progress");
     }
     private void juntar(String t, Archivos a, int hondo) throws java.io.IOException {
         Matcher m = LINEA.matcher(t);

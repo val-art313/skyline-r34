@@ -24,6 +24,8 @@ public final class Paquete {
     private static volatile Formulas actual; private static String nombre = "", aviso = ""; private static long visto = -1;
 
     public static boolean hay() { return actual != null; }
+    /** El paquete trae su propia manera de pegar y picar. */
+    public static boolean pega() { Formulas g = actual; return g != null && g.pega; }
     public static String nombre() { return nombre; }
     /** Que paso la ultima vez que se busco. */
     public static String aviso() { return aviso; }
@@ -79,9 +81,10 @@ public final class Paquete {
         pon("move_forward", l < 5e-3 ? 0 : d.adelante / l); pon("move_strafing", l < 5e-3 ? 0 : d.derecha / l);
         pon("is_on_ground", d.piso); pon("is_jumping", sube && !d.vuela && !d.escalera); pon("is_in_water", agua); pon("is_wet", agua); pon("fluid_depth_up", d.hondo); pon("is_in_lava", d.lava); pon("is_swimming", nadando); pon("is_crawling", gatea); pon("is_climbing", d.escalera);
         pon("is_sprinting", d.corre || nadando); pon("is_sneaking", d.agachado); pon("is_riding", d.asiento > 0); pon("is_right_handed", !d.zurdo); pon("is_holding_item_right", d.llenaD); pon("is_holding_item_left", d.llenaI); pon("is_alive", true); pon("vivo.vuela", d.vuela);
+        boolean pega = d.golpe > 0; double tuerce = pega ? Math.sin(Math.sqrt(d.golpe) * Math.PI * 2) * .2 * (d.golpeLado == 0 ? 1 : -1) : 0; pon("swing_progress", d.golpe); pon("is_swinging_right_arm", pega && d.golpeLado == 0); pon("is_swinging_left_arm", pega && d.golpeLado == 1);
         // como deja el juego las partes antes de que el paquete las toque
         for (int[] q : parte) for (int k : q) v[k] = 0; for (int k : raiz) v[k] = 0;
-        v[parte[0][0]] = Giro.mezcla((float) mx, (float) -Math.PI / 4, agua ? d.nada : 0); v[parte[0][1]] = my; v[parte[0][4]] = 4.2 * ag; v[parte[1][0]] = .5 * ag; v[parte[1][4]] = 3.2 * ag;
+        v[parte[0][0]] = Giro.mezcla((float) mx, (float) -Math.PI / 4, agua ? d.nada : 0); v[parte[0][1]] = my; v[parte[0][4]] = 4.2 * ag; v[parte[1][0]] = .5 * ag; v[parte[1][1]] = tuerce; v[parte[1][4]] = 3.2 * ag;
         for (int i = 2; i < 4; i++) { v[parte[i][0]] = .4 * ag; v[parte[i][3]] = i == 2 ? -5 : 5; v[parte[i][4]] = 2 + 3.2 * ag; } for (int i = 4; i < 6; i++) { v[parte[i][3]] = i == 4 ? -1.9 : 1.9; v[parte[i][4]] = 12; }
         f.calcular(v);
     }

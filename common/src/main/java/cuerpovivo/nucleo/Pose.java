@@ -22,6 +22,9 @@ public final class Pose {
     }
     /** Si se aplasta se ensancha un poco, y al reves. */
     public float ancho() { return 1 + (1 - torso) * .35F; }
+    /** Visto desde los ojos: cuantos bloques queda el cuello detras de la vista, y cuanto se adelantan los brazos en grados, segun cuanto se mira para abajo. */
+    public static float atras(float baja) { return .02F + .22F * Giro.suave(baja, 38, 92); }
+    public static float brazosAdelante(float baja) { return Giro.mezcla(-30, -10, Giro.suave(baja, 45, 85)); }
     /** Un punto de una parte, ya en su lugar. */
     public void punto(int parte, float x, float y, float z, float[] o) {
         if (parte == TORSO) { y *= torso; x *= ancho(); z *= ancho(); }

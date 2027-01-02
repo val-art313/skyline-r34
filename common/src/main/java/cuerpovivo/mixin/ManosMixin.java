@@ -26,9 +26,9 @@ abstract class ManosMixin {
     @Unique private static final String ARMA = "submitArmWithItem(Lnet/minecraft/client/renderer/state/level/PlayerRenderState;Lnet/minecraft/client/renderer/state/level/FirstPersonHandsAndItemsRenderState;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V";
     @Shadow private void submitPlayerArm(PoseStack s, SubmitNodeCollector c, int luz, float baja, float golpe, InteractionHand h, HumanoidArm l, PlayerRenderState p) { throw new AssertionError(); }
     @Unique private static HumanoidArm vivo$lado(PlayerRenderState p, InteractionHand h) { HumanoidArm m = p.avatarRenderState.mainArm; return h == InteractionHand.MAIN_HAND ? m : m.getOpposite(); }
-    /** El golpe lo hace el mod (menos el de las lanzas). */
+    /** El golpe lo hace el mod (menos el de las lanzas). Con un paquete que sabe pegar, el arco clasico al mismo tiempo que el cuerpo. */
     @ModifyVariable(method = ARMA, at = @At("HEAD"), argsOnly = true, ordinal = 2)
-    private float vivo$sinGolpe(float g, PlayerRenderState p) { AvatarRenderState a = p.avatarRenderState; return !Cliente.manos() || a == null || a.currentSwing != null && a.currentSwing.animation().type() != SwingAnimationType.WHACK ? g : 0; }
+    private float vivo$sinGolpe(float g, PlayerRenderState p, FirstPersonHandsAndItemsRenderState f, float pt, float x, InteractionHand h) { AvatarRenderState a = p.avatarRenderState; return !Cliente.manos() || a == null || a.currentSwing != null && a.currentSwing.animation().type() != SwingAnimationType.WHACK ? g : Cliente.golpeSimple(vivo$lado(p, h) == HumanoidArm.RIGHT ? 0 : 1); }
     /** Colgado de un borde se guarda lo que lleva. */
     @ModifyVariable(method = ARMA, at = @At("HEAD"), argsOnly = true, ordinal = 3)
     private float vivo$guarda(float b, PlayerRenderState p, FirstPersonHandsAndItemsRenderState f, float pt, float x, InteractionHand h, float g, ItemStack s) { if (h == InteractionHand.MAIN_HAND && Cliente.manos()) b = Cliente.sinHundir(s, b); return b + (!Cliente.manos() || s.isEmpty() ? 0 : Cliente.guardada() * 1.8F) + Primera.guardada() * 1.3F; }

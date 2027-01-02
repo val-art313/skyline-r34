@@ -18,7 +18,7 @@ import net.minecraft.world.item.Items;
  */
 public final class Primera {
     /** Desde que inclinacion de la vista se pasa a los brazos del cuerpo, y desde cual se vuelve. */
-    private static final float BAJA = 46, SUBE = 41;
+    private static final float BAJA = 38, SUBE = 33;
     private static boolean ahora, mirando; private static double ojos; private static int ultimo = -99;
     /** 0: la mano en pantalla. 1: los brazos en el cuerpo. */
     private static float paso;
@@ -58,10 +58,10 @@ public final class Primera {
         p.oculta[Pose.CABEZA] = true; p.oculta[Pose.BRAZO_D] = p.oculta[Pose.BRAZO_I] = !con;
         if (con) { // entran desde atras, y quedan apenas adelante para que se vean
             Giro g = new Giro(), h = new Giro(); float k = Giro.suave(paso * 2 - 1);
-            for (int i = Pose.BRAZO_D; i <= Pose.BRAZO_I; i++) p.giro[i].poner(h.por(g.grados(Giro.mezcla(55, -9, k), 0, 0), p.giro[i]));
+            for (int i = Pose.BRAZO_D; i <= Pose.BRAZO_I; i++) p.giro[i].poner(h.por(g.grados(Giro.mezcla(45, Pose.brazosAdelante(s.xRot), k), 0, 0), p.giro[i]));
         }
         float[] n = p.lugar[Pose.TORSO], t = Convive.piezas(s); float nx = n[0], ny = n[1], nz = n[2], w = p.peso; if (t != null) { nx = t[6]; ny = t[7]; nz = t[8]; } else { nx *= w; ny *= w; nz *= w; }
-        float k = s.scale / Animador.PX, vista = Minecraft.getInstance().player.getYRot(), atras = (.13F + .13F * Giro.suave(s.xRot, 45, 95) + (s.chestEquipment.isEmpty() ? 0 : .09F) + (t == null ? 0 : .24F)) * s.scale; double b = Math.toRadians(s.bodyRot), v = Math.toRadians(vista);
+        float k = s.scale / Animador.PX, vista = Minecraft.getInstance().player.getYRot(), atras = (Pose.atras(s.xRot) + (s.chestEquipment.isEmpty() ? 0 : .09F) + (t == null ? 0 : .24F)) * s.scale; double b = Math.toRadians(s.bodyRot), v = Math.toRadians(vista);
         double der = Math.cos(b) * nx * k + Math.sin(b) * nz * k, fre = Math.sin(b) * nx * k - Math.cos(b) * nz * k; // lo que se corrio el cuello, en el mundo
         s.x += -der + Math.sin(v) * atras; s.z += -fre - Math.cos(v) * atras;
         float cuello = (24 - ny) * k - (s.isCrouching ? .125F * s.scale : 0), tope = (float) (ojos - s.y) - .19F * s.scale; if (cuello > tope) s.y -= cuello - tope;

@@ -3,5 +3,7 @@
   "key.cuerpo_vivo.cubrirse": "Cubrirse",
   "key.cuerpo_vivo.cuerpo_propio": "Ver el cuerpo en primera persona",
   "cuerpo_vivo.paquete": "Cuerpo Vivo: movimientos de %s",
-  "cuerpo_vivo.sin_paquete": "Cuerpo Vivo: movimientos propios"
+  "cuerpo_vivo.sin_paquete": "Cuerpo Vivo: movimientos propios",
+  "cuerpo_vivo.cuerpo_si": "Ver mi cuerpo: sí (tecla %s)",
+  "cuerpo_vivo.cuerpo_no": "Ver mi cuerpo: no (tecla %s para volver a verlo)"
 }

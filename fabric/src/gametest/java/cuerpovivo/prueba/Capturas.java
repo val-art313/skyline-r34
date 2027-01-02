@@ -36,7 +36,7 @@ public final class Capturas implements FabricClientGameTest {
 
     // ---- primera persona: el cuerpo y la mano
     private void primera() {
-        ir(0, 0); vista(CameraType.FIRST_PERSON); mirar(0, 0); espera(10); foto("01-ojos-0"); for (int a : new int[]{30, 50, 70, 90}) { mirar(0, a); espera(8); foto("01-ojos-" + a); }
+        ir(0, 0); vista(CameraType.FIRST_PERSON); mirar(0, 0); espera(10); foto("01-ojos-0"); for (int a : new int[]{30, 40, 50, 60, 70, 90}) { mirar(0, a); espera(8); foto("01-ojos-" + a); }
         ok("dibuja el cuerpo en primera persona", c.computeOnClient(m -> Primera.veces > 0));
         c.getInput().pressKey(Cliente.verCuerpo); espera(4); int n = c.computeOnClient(m -> Primera.veces); espera(5); ok("la tecla Y lo saca", c.computeOnClient(m -> Primera.veces) == n); foto("01-sin-cuerpo"); c.getInput().pressKey(Cliente.verCuerpo); espera(4); ok("y lo vuelve a poner", c.computeOnClient(m -> Primera.veces) > n);
         equipo(true); espera(5); mirar(0, 65); espera(6); foto("02-ojos-armadura"); mirar(0, 40); espera(5); foto("02-ojos-armadura-40"); equipo(false);
@@ -129,9 +129,11 @@ public final class Capturas implements FabricClientGameTest {
     private void paquete() {
         ir(690, 0); mano("air"); espera(5); java.nio.file.Path z = c.computeOnClient(m -> m.gameDirectory.toPath().resolve("resourcepacks/prueba.zip"));
         try { java.nio.file.Files.createDirectories(z.getParent()); try (var o = new java.util.zip.ZipOutputStream(java.nio.file.Files.newOutputStream(z))) {
-            String[][] q = {{"pack.mcmeta", "{}"}, {"assets/minecraft/emf/cem/player.jem", "{\"models\":[{\"model\":\"mio.jpm\"},{\"animations\":[{\"body.rz\":\"var.a\",\"right_arm.rz\":\"if(is_on_ground && !is_in_water, torad(120), 0)\",\"right_arm.tx\":\"-5\"}]}]}"}, {"assets/minecraft/emf/cem/mio.jpm", "{\"animations\":[{\"var.a\":\"torad(10+5*2)\"}]}"}};
+            String[][] q = {{"pack.mcmeta", "{}"}, {"assets/minecraft/emf/cem/player.jem", "{\"models\":[{\"model\":\"mio.jpm\"},{\"animations\":[{\"body.rz\":\"var.a\",\"right_arm.rz\":\"if(is_on_ground && !is_in_water, torad(120), 0)\",\"right_arm.tx\":\"-5\"}]}]}"}, {"assets/minecraft/emf/cem/mio.jpm", "{\"animations\":[{\"var.a\":\"torad(10+5*2)\",\"var.b\":\"swing_progress\"}]}"}};
             for (String[] e : q) { o.putNextEntry(new java.util.zip.ZipEntry(e[0])); o.write(e[1].getBytes()); o.closeEntry(); } } } catch (java.io.IOException e) { throw new RuntimeException(e); }
         espera(60); ok("encuentra el paquete: " + cuerpovivo.nucleo.Paquete.aviso(), cuerpovivo.nucleo.Paquete.hay()); orbita(0, 5, "79-paquete"); var g = c.computeOnClient(m -> { float[] a = new float[3]; cuerpovivo.cliente.Cliente.de(m.player).pose.giro[1].angulos(a); return (float) Math.toDegrees(a[2]); }); ok("usa sus formulas: " + g, Math.abs(g - 20) < 1);
+        vista(CameraType.FIRST_PERSON); mirar(0, 10); for (String q2 : new String[]{"diamond_sword", "iron_pickaxe", "air"}) { mano(q2); espera(14); for (int k = 0; k < 2; k++) { c.getInput().pressKey(o -> o.keyAttack); if (k == 0) ok("pega con " + q2, c.computeOnClient(m -> cuerpovivo.cliente.Cliente.de(m.player).animo.golpe(0)) >= 0); for (int j = 0; j < 4; j++) { espera(1); if (k == 1) foto("79-1p-" + q2 + "-" + j); } espera(10); } }
+        mirar(0, 45); mano("diamond_sword"); espera(14); c.getInput().pressKey(o -> o.keyAttack); espera(2); foto("79-ojos-pega"); vista(CameraType.THIRD_PERSON_BACK); mirar(0, 0); mano("air"); espera(5);
         try { java.nio.file.Files.delete(z); } catch (java.io.IOException e) { throw new RuntimeException(e); } espera(60); ok("sin paquete vuelve a lo suyo", !cuerpovivo.nucleo.Paquete.hay());
     }
 

@@ -14,13 +14,13 @@ public final class Config {
     static void leer(Path carpeta) {
         archivo = carpeta.resolve("config").resolve("cuerpo_vivo.properties"); Properties p = new Properties();
         try { if (Files.exists(archivo)) try (var r = Files.newBufferedReader(archivo)) { p.load(r); } } catch (IOException | IllegalArgumentException e) { return; }
-        animar = si(p, "animar_cuerpo"); manos = si(p, "animar_manos_primera_persona"); cuerpo = si(p, "ver_cuerpo_primera_persona"); trepar = si(p, "trepar_bordes"); paquete = si(p, "usar_paquete_de_animaciones"); guardar();
+        animar = si(p, "animar_cuerpo"); manos = si(p, "animar_manos_primera_persona"); cuerpo = si(p, "ver_mi_cuerpo"); trepar = si(p, "trepar_bordes"); paquete = si(p, "usar_paquete_de_animaciones"); guardar();
     }
     static void guardar() {
         if (archivo == null) return;
         try {
             Files.createDirectories(archivo.getParent());
-            Files.writeString(archivo, "# Cuerpo Vivo: true prende, false apaga. Se lee al abrir el juego.\nanimar_cuerpo=" + animar + "\nanimar_manos_primera_persona=" + manos + "\nver_cuerpo_primera_persona=" + cuerpo + "\ntrepar_bordes=" + trepar + "\nusar_paquete_de_animaciones=" + paquete + "\n");
+            Files.writeString(archivo, "# Cuerpo Vivo: true prende, false apaga. Se lee al abrir el juego.\nanimar_cuerpo=" + animar + "\nanimar_manos_primera_persona=" + manos + "\nver_mi_cuerpo=" + cuerpo + "\ntrepar_bordes=" + trepar + "\nusar_paquete_de_animaciones=" + paquete + "\n");
         } catch (IOException e) { /* sin permiso para escribir: queda lo de siempre */ }
     }
     private static boolean si(Properties p, String k) { return !"false".equalsIgnoreCase(p.getProperty(k, "true").trim()); }
