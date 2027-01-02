@@ -43,7 +43,7 @@ def ceja(P, lado, sube=0):
     R = np.random.default_rng(5); E = lambda p: espejo(p, lado); C = hx('6B4A38')
     P.poli(E([(x,y-sube) for x,y in bez((12,27.2),(17,22.6),(23,23.6),(27.6,24.6))+bez((27.6,26.4),(23,25.6),(17,24.8),(12,27.2))]), C, .5, .4)
     for x in np.arange(12.6, 27.6, .55): t = (x-12)/15.6; y = 27.2-7.2*t*(1-t)*1.5-1.6*t-sube+R.uniform(-.4,.5); P.linea(E([(x,y+.7),(x-.9,y-.5)]), .4, .2, C, .75, .12)
-def cara(que):
+def cara(que, lado=64):
     """0 normal, 1 pestañeo, 2 feliz, 3 beso, 4 habla, 5 tierna."""
     P = Papel(PIEL); R = np.random.default_rng(2)
     P.pon(P.masc(lambda d: d.rectangle((0,0,N,N), fill=255))-P.masc(lambda d: d.ellipse((-4*Z,-14*Z,68*Z,66*Z), fill=255), 3), SOMBRA, .5)      # contorno
@@ -67,7 +67,7 @@ def cara(que):
         P.poli(bez((22.5,51.4),(28,51.2),(30,50.2),(32,51))+bez((32,51),(34,50.2),(36,51.2),(41.5,51.4))+bez((41.5,51.4),(38,60.5),(26,60.5),(22.5,51.4)), L1, 1, .3); P.poli(bez((24.4,52.3),(29,52.4),(35,52.4),(39.6,52.3))+bez((39.6,52.3),(37,58),(27,58),(24.4,52.3)), OS, 1, .2); P.poli(bez((25,52.4),(30,52.5),(34,52.5),(39,52.4))+bez((39,52.4),(37,56.6),(27,56.6),(25,52.4)), hx('FBF7F2'), 1, .2); P.linea(bez((28,58.3),(32,59.2),(36,58.3)), .8, .8, hx('EDA3A6'), .8, .4)
         for x in (20.9, 43.1): P.linea([(x,49.8),(x+(.5 if x < 32 else -.5),52.6)], .5, .5, SOMBRA, .6, .4)
     else:
-        c, s, a = (1.3, 0, 0) if que == 5 else (0, 0, 1.9) if que == 4 else (.5, 0, 0)     # comisuras, -, apertura
+        c, s, a = (1.3, 0, 0) if que == 5 else (0, 0, 1.9) if que == 4 else (1.1, 0, 0)     # comisuras, -, apertura
         P.poli(bez((23.6,53.8-c),(28.4,51.6),(30.2,50),(32,51.3))+bez((32,51.3),(33.8,50),(35.6,51.6),(40.4,53.8-c))+bez((40.4,53.8-c),(36,54.6),(28,54.6),(23.6,53.8-c)), L1, 1, .28)
         P.poli(bez((24.2,53.9-c),(29,54.2+a),(35,54.2+a),(39.8,53.9-c))+bez((39.8,53.9-c),(36.5,59.6+a),(27.5,59.6+a),(24.2,53.9-c)), L2, 1, .3); P.elip(31, 56.4+a*.8, 3.2, .8, hx('F2B5B5'), .75, .5)
         if a: P.poli(bez((26,53.8),(30,52.8),(34,52.8),(38,53.8))+bez((38,53.8),(35,57.6),(29,57.6),(26,53.8)), OS, 1, .25); P.poli(bez((27.4,53.6),(31,53),(33,53),(36.6,53.6))+bez((36.6,53.6),(34,55.2),(30,55.2),(27.4,53.6)), hx('F8F2EC'), 1, .2)
@@ -75,7 +75,7 @@ def cara(que):
         P.linea(bez((28.5,60.6+a*.5),(32,61.2+a*.5),(35.5,60.6+a*.5)), .8, .8, SOMBRA, .4, .7)
     for x, y, r in ((26.5,49.4,.55),(21.4,47,.3),(45,46.4,.3),(41,48.6,.28)): P.elip(x, y, r, r, hx('8C5440'), .75, .15)           # lunares
     for _ in range(14): x, y = R.uniform(14,50), R.uniform(37,45); P.elip(x, y, .28, .28, hx('B97C60'), .3, .15)
-    return Image.fromarray(np.clip(P.a, 0, 255).astype('uint8')).resize((64,64), Image.LANCZOS).convert('RGBA')
+    return Image.fromarray(np.clip(P.a, 0, 255).astype('uint8')).resize((lado,lado), Image.LANCZOS).convert('RGBA')
 if __name__ == '__main__':
     o = Image.new('RGB', (64*6*5, 64*5))
     for i in range(6): o.paste(cara(i).convert('RGB').resize((320,320), Image.NEAREST), (i*320,0))

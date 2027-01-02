@@ -27,8 +27,8 @@ import org.joml.Matrix4fc;
 
 /** Dibuja a Agostina y su globo de texto. */
 public class NoviaRenderer extends EntityRenderer<Novia, EstadoNovia> {
-    private static final Figura FIGURA; static { try (InputStream e = NoviaRenderer.class.getResourceAsStream("/assets/agostina/figura.txt")) { if (e == null) throw new IOException("figura.txt"); FIGURA = new Figura(e); } catch (IOException x) { throw new IllegalStateException("falta la figura de Agostina", x); } }
-    private static final RenderType[] PIEL = new RenderType[Novia.ROPAS]; static { for (int i = 0; i < PIEL.length; i++) PIEL[i] = RenderTypes.entityCutoutCull(Amor.id("textures/entity/ropa_" + i + ".png")); }
+    private static final Figura FIGURA; static { try (InputStream e = NoviaRenderer.class.getResourceAsStream("/assets/agostina/agostina.bin")) { if (e == null) throw new IOException("agostina.bin"); FIGURA = new Figura(e); } catch (IOException x) { throw new IllegalStateException("falta la figura de Agostina", x); } }
+    private static final RenderType[] PIEL = new RenderType[Novia.ROPAS]; static { for (int i = 0; i < PIEL.length; i++) PIEL[i] = RenderTypes.entityCutout(Amor.id("textures/entity/ropa_" + i + ".png")); }
     private static final RenderType GLOBO = RenderTypes.text(Amor.id("textures/gui/globo.png"));
     public NoviaRenderer(EntityRendererProvider.Context c) { super(c); shadowRadius = .4F; }
     @Override public EstadoNovia createRenderState() { return new EstadoNovia(); }
@@ -45,7 +45,7 @@ public class NoviaRenderer extends EntityRenderer<Novia, EstadoNovia> {
     private static Mat mat(PoseStack.Pose q) { Matrix4fc m = q.pose(); Mat r = new Mat(); r.a = m.m00(); r.b = m.m10(); r.c = m.m20(); r.x = m.m30(); r.d = m.m01(); r.e = m.m11(); r.f = m.m21(); r.y = m.m31(); r.g = m.m02(); r.h = m.m12(); r.i = m.m22(); r.z = m.m32(); return r; }
     @Override public void submit(EstadoNovia s, PoseStack p, SubmitNodeCollector out, CameraRenderState c) {
         super.submit(s, p, out, c); Pose pose = Animo.pose(s.d); int luz = s.lightCoords; float giro = (float) Math.toRadians(-s.cuerpo);
-        out.submitCustomGeometry(p, PIEL[s.ropa], (q, v) -> FIGURA.dibujar((x, y, z, a, b, nx, ny, nz) -> v.addVertex(x, y, z, -1, a, b, OverlayTexture.NO_OVERLAY, luz, nx, ny, nz), mat(q).girar(0, giro, 0), pose)); if (s.globo > .02F && !s.frase.isEmpty()) globo(s, p, out, c);
+        out.submitCustomGeometry(p, PIEL[s.ropa], (q, v) -> FIGURA.dibujar((x, y, z, a, b, nx, ny, nz) -> v.addVertex(x, y, z, -1, a, b, OverlayTexture.NO_OVERLAY, luz, nx, ny, nz), mat(q).girar(0, giro, 0), pose, s.ropa)); if (s.globo > .02F && !s.frase.isEmpty()) globo(s, p, out, c);
     }
     /** Arriba de la cabeza, siempre de frente a quien mira. */
     private void globo(EstadoNovia s, PoseStack p, SubmitNodeCollector out, CameraRenderState c) {
