@@ -1,0 +1,774 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :downloadAssets
+
+> Task :compileJava
+Note: /home/runner/work/skyline-r34/skyline-r34/common/src/main/java/novia/TimbreItem.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :processIncludeJars
+> Task :jar
+> Task :compileGametestJava
+> Task :processGametestResources
+> Task :gametestClasses
+> Task :pruebaJar
+
+> Task :capturas
+[04:38:02] [main/INFO]: Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[04:38:02] [main/INFO]: Mappings not present!
+[04:38:02] [main/INFO]: Loading 54 mods:
+	- agostina 1.3.1
+	- agostina_prueba 1.0.0
+	- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	- fabric-api 0.170.0+26.4.1
+	- fabric-api-base 2.2.0+d014d2f6ed
+	- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	- fabric-biome-api-v1 20.2.11+d014d2f6ed
+	- fabric-block-api-v1 3.2.1+d014d2f6ed
+	- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	- fabric-client-gametest-api-v1 6.0.27+d014d2f6ed
+	- fabric-command-api-v2 4.0.6+d014d2f6ed
+	- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	- fabric-data-attachment-api-v1 2.2.55+d014d2f6ed
+	- fabric-data-generation-api-v1 28.0.17+a5185b5eed
+	- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	- fabric-gametest-api-v1 4.0.56+d014d2f6ed
+	- fabric-item-api-v1 15.0.7+d014d2f6ed
+	- fabric-key-mapping-api-v1 2.1.5+d014d2f6ed
+	- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	- fabric-menu-api-v1 2.0.50+d014d2f6ed
+	- fabric-message-api-v1 7.1.5+d014d2f6ed
+	- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	- fabric-model-loading-api-v1 8.1.6+d014d2f6ed
+	- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	- fabric-object-builder-api-v1 25.0.20+d014d2f6ed
+	- fabric-particles-v1 5.0.43+d014d2f6ed
+	- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	- fabric-registry-sync-v0 8.1.16+d014d2f6ed
+	- fabric-renderer-api-v1 18.0.5+d014d2f6ed
+	- fabric-renderer-indigo 10.0.5+d014d2f6ed
+	- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	- fabric-rendering-v1 30.0.4+d014d2f6ed
+	- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	- fabric-screen-api-v1 6.0.9+d014d2f6ed
+	- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	- fabric-sound-api-v1 2.0.12+d014d2f6ed
+	- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 25
+	- minecraft 26.4.1
+[04:38:02] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.19.1-mojang/59e5a15d6668ae720cd25c3623e7a0fd95c18388/jna-5.19.1-mojang.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.lwjgl.system.MemoryBackendUnsafeLegacy (file:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.4.3-mojang/bf4235b75bf1925989f832cd6953d001aff8dd86/lwjgl-3.4.3-mojang.jar)
+WARNING: Please consider reporting this to the maintainers of class org.lwjgl.system.MemoryBackendUnsafeLegacy
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[04:38:05] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[04:38:06] [Datafixer Bootstrap #0/INFO]: 313 Datafixer optimizations took 545 milliseconds
+[04:38:12] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[04:38:12] [Render thread/INFO]: Setting user: Player133
+[04:38:12] [Render thread/INFO]: [Indigo] Registering Indigo renderer!
+[04:38:12] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:67)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:165)
+	at knot//net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:455)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:186)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:163)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:101)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:85)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:115)
+	... 5 more
+[04:38:13] [Render thread/ERROR]: Illegal option value 0 for Anisotropic Filtering
+[04:38:13] [Render thread/INFO]: Backend library: LWJGL version 3.4.3-snapshot
+[04:38:13] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[04:38:13] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.4.1
+[04:38:13] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[04:38:13] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[04:38:15] [Render thread/INFO]: Enabling optional FeatureSet [Calibrated Timestamps]
+[04:38:15] [Render thread/INFO]: Enabling optional FeatureSet [EXT MultiDraw]
+[04:38:15] [Render thread/INFO]: Optional FeatureSet [AMD Buffer Marker] not supported
+[04:38:15] [Render thread/INFO]: Enabling optional FeatureSet [Wireframe]
+[04:38:15] [Render thread/INFO]: Optional FeatureSet [DXGI Surface] not supported
+[04:38:15] [Render thread/INFO]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[04:38:16] [Render thread/INFO]: Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
+[04:38:16] [Render thread/INFO]: Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
+[04:38:16] [Render thread/INFO]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I)
+[04:38:16] [Render thread/INFO]: Created window using SDL video driver: x11
+[04:38:17] [Download-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[04:38:17] [Download-1/ERROR]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:703)
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:674)
+	at knot//com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:222)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[04:38:17] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, agostina, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader
+[04:38:18] [Worker-Main-3/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[04:38:18] [Worker-Main-1/INFO]: Found unifont_pua-17.0.01.hex, loading
+[04:38:18] [Worker-Main-3/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[04:38:18] [Signaling/WARN]: Signaling authentication rejected; reconnect disabled for this service
+java.util.concurrent.CompletionException: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+	at java.base/java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:359)
+	at java.base/java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:364)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:670)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:531)
+	at java.base/java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:635)
+	at java.base/java.util.concurrent.CompletableFuture$UniWhenComplete.tryFire(CompletableFuture.java:865)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.exec(CompletableFuture.java:504)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:511)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1450)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:2019)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:187)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+	at knot//com.mojang.authlib.services.signaling.MinecraftServicesSignalingService.lambda$fetchConfiguration$2(MinecraftServicesSignalingService.java:332)
+	at java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:667)
+	... 8 more
+[04:38:20] [Render thread/INFO]: OpenAL initialized on device Wave File Writer
+[04:38:20] [Render thread/INFO]: Sound engine started
+[04:38:20] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[04:38:20] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[04:38:20] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[04:38:20] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[04:38:20] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[04:38:20] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[04:38:20] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[04:38:21] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[04:38:21] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[04:38:21] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[04:38:21] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[04:38:21] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[04:38:21] [Download-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[04:38:21] [Download-1/ERROR]: Couldn't connect to realms
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:703)
+	at knot//com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:674)
+	at knot//com.mojang.realmsclient.client.RealmsClient.clientCompatible(RealmsClient.java:372)
+	at knot//com.mojang.realmsclient.RealmsAvailability.lambda$check$0(RealmsAvailability.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[04:38:26] [Worker-Main-1/INFO]: Loaded 1920 advancements
+[04:38:26] [Render thread/INFO]: Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]: Failed to acquire image, swapchain out of date
+[04:38:26] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@40575852
+[04:38:26] [Render thread/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 1.562 ms
+[04:38:26] [Server thread/INFO]: Starting integrated minecraft server version 26.4.1
+[04:38:27] [Server thread/INFO]: Selecting global world spawn...
+[04:38:27] [Server thread/INFO]: Loading 0 persistent chunks...
+[04:38:27] [Server thread/INFO]: Preparing spawn area: 16%
+[04:38:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[04:38:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[04:38:27] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[04:38:27] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:27] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:28] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:28] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:28] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:28] [Server thread/INFO]: Loading 48 chunks for player spawn...
+[04:38:28] [Server thread/INFO]: Preparing spawn area: 16%
+[04:38:28] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:28] [Server thread/INFO]: Preparing spawn area: 16%
+[04:38:28] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:28] [Server thread/INFO]: Preparing spawn area: 16%
+[04:38:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:29] [Server thread/INFO]: Preparing spawn area: 16%
+[04:38:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:29] [Server thread/INFO]: Preparing spawn area: 58%
+[04:38:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:29] [Server thread/INFO]: Time elapsed: 2673 ms
+[04:38:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:30] [Server thread/INFO]: Player133[local:E:20f8a815] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[04:38:30] [Server thread/INFO]: System chat: Player133 joined the game
+[04:38:30] [Server thread/INFO]: Changing view distance to 5, from 10
+[04:38:30] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[04:38:30] [Render thread/INFO]: Loaded 2 advancements
+[04:38:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:30] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[04:38:30] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[04:38:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:30] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2542ms or 50 ticks behind
+[04:38:30] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[04:38:31] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:31] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04:38:31] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:31] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[04:38:31] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[04:38:31] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:32] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[04:38:32] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[04:38:32] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@492b94f6
+[04:38:32] [Render thread/INFO]: World loading finished: ClientLevel screen: null
+[04:38:32] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04:38:32] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04:38:32] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[04:38:32] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[04:38:34] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[04:38:34] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[04:38:34] [Server thread/INFO]: System chat: Game rule spawn_mobs is already set to false
+[04:38:34] [Server thread/INFO]: System chat: Game rule show_advancement_messages is now set to false
+[04:38:34] [Server thread/INFO]: System chat: Set minecraft:overworld to 3000 tick(s)
+[04:38:34] [Server thread/INFO]: System chat: Set the weather to clear
+[04:38:34] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla, agostina, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-mod-protocol-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader
+[04:38:35] [Server thread/INFO]: Changing view distance to 8, from 5
+[04:38:35] [Server thread/INFO]: Saving and pausing game...
+[04:38:35] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[04:38:35] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[04:38:35] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[04:38:35] [Worker-Main-3/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[04:38:35] [Worker-Main-2/INFO]: Found unifont_pua-17.0.01.hex, loading
+[04:38:35] [Worker-Main-3/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[04:38:37] [Render thread/INFO]: OpenAL initialized on device Wave File Writer
+[04:38:37] [Render thread/INFO]: Sound engine started
+[04:38:37] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[04:38:37] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[04:38:38] [Render thread/WARN]: Requested post effect does not exist: minecraft:end_of_frame
+[04:38:39] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  todas las secciones tienen frases
+[04:38:39] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  el recuerdo tiene 7 renglones
+[04:38:39] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  deja el archivo para cambiar las frases
+[04:38:39] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  lee las propias
+[04:38:39] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  usa la frase propia y conserva las demas
+[04:38:39] [Server thread/INFO]: System chat: No se encontraron ítems en el inventario de Player133
+[04:38:39] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:38:39] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:38:39] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:38:39] [Server thread/INFO]: System chat: Player133 teletransportado a 0.500000, -60.000000, 0.500000
+[04:38:41] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:38:41] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  la receta existe
+[04:38:41] [Server thread/INFO]: System chat: Player133 recibió 1 de [Timbre de recepción]
+[04:38:41] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  todavia no esta
+[04:38:42] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[04:38:42] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[04:38:43] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  clic derecho la trae
+[04:38:44] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[04:38:44] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  te habla al llegar
+[04:38:49] [Test thread/INFO]: [STDERR]: [Agostina] mide 2.5014386
+[04:38:49] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  mide 2,5 bloques
+[04:38:49] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  y su caja tambien
+[04:38:50] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  agachado se despide
+[04:38:51] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  y no vuelve sola
+[04:38:52] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  otra vez viene
+[04:38:52] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 7177ms or 143 ticks behind
+[04:38:54] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  nunca hay dos
+[04:38:54] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:38:54] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:38:54] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:38:54] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:38:54] [Server thread/INFO]: System chat: Player133 teletransportado a 100.500000, -60.000000, 0.500000
+[04:38:56] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:39:00] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  clic derecho abre la charla
+[04:39:02] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  charla
+[04:39:06] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  no repite la misma frase
+[04:39:09] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  suma amor
+[04:39:12] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 4533ms or 90 ticks behind
+[04:39:13] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  sin flor te la pide
+[04:39:14] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  se cambia desde el menu
+[04:39:19] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  se sienta
+[04:39:20] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  se para
+[04:39:21] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  Escape cierra
+[04:39:21] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:39:21] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:39:21] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:39:21] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:39:21] [Server thread/INFO]: System chat: Player133 teletransportado a 200.500000, -60.000000, 0.500000
+[04:39:23] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:39:27] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  G: abrazo
+[04:39:30] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  esta pegada a vos
+[04:39:30] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  el abrazo cura
+[04:39:31] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 4551ms or 91 ticks behind
+[04:39:34] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  el abrazo termina
+[04:39:34] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:39:34] [Server thread/INFO]: System chat: Se borraron todos los efectos de Player133
+[04:39:34] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:39:34] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:39:34] [Server thread/INFO]: System chat: Player133 teletransportado a 220.500000, -60.000000, 0.500000
+[04:39:36] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:39:41] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  B: beso
+[04:39:42] [Render thread/INFO]: Resizing Chunk Sections Command Buffer, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[04:39:42] [Render thread/INFO]: Resizing Chunk Sections Instanced, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[04:39:45] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  el beso termina
+[04:39:45] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:39:45] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:39:45] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:39:45] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:39:45] [Server thread/INFO]: System chat: Player133 teletransportado a 240.500000, -60.000000, 0.500000
+[04:39:47] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:39:49] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2676ms or 53 ticks behind
+[04:39:51] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  bailan
+[04:39:59] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  da vueltas alrededor tuyo
+[04:40:07] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2523ms or 50 ticks behind
+[04:40:09] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  y termina con un beso
+[04:40:13] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:40:13] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:40:13] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:40:13] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:40:13] [Server thread/INFO]: System chat: Player133 teletransportado a 260.500000, -60.000000, 0.500000
+[04:40:15] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:40:18] [Server thread/INFO]: System chat: Se rellenaron 48 bloque(s)
+[04:40:19] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  con techo de dos bloques llega igual
+[04:40:24] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2449ms or 48 ticks behind
+[04:40:28] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  si salis corriendo no se traba
+[04:40:33] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  y te sigue
+[04:40:44] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  apretar muchas veces no la traba
+[04:40:44] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:40:44] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:40:44] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:40:44] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:40:44] [Server thread/INFO]: System chat: Player133 teletransportado a 300.500000, -60.000000, 0.500000
+[04:40:47] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:40:47] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2006ms or 40 ticks behind
+[04:40:54] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  se pone el uniforme
+[04:40:54] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  habla del hotel
+[04:41:05] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2903ms or 58 ticks behind
+[04:41:23] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2673ms or 53 ticks behind
+[04:41:30] [Test thread/INFO]: [STDERR]: [Agostina] [¿Te acordás de cuando nos conocimos, amor? Fue en un hotel..., Yo era la recepcionista. Estaba ahí, como cualquier otro día., Y entraste vos., "Bienvenido al hotel, ¿en qué lo puedo ayudar?" Bien profesional, yo., ¡Y por dentro me moría de nervios!, Te di la llave de la habitación... y sin darme cuenta, la de mi corazón., Y el check-out no te lo pienso hacer nunca. Te amo, amor.]
+[04:41:30] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  cuenta los 7 renglones
+[04:41:36] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  y vuelve a su ropa
+[04:41:37] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  otro toque adelanta
+[04:41:38] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  se puede cortar con un abrazo
+[04:41:41] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2692ms or 53 ticks behind
+[04:41:43] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:41:43] [Server thread/INFO]: System chat: Se borraron todos los efectos de Player133
+[04:41:43] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:41:43] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:41:43] [Server thread/INFO]: System chat: Player133 teletransportado a 400.500000, -60.000000, 0.500000
+[04:41:45] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:41:54] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  recuerda la ropa 0
+[04:41:54] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:41:54] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:41:54] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:41:54] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:41:54] [Server thread/INFO]: System chat: Player133 teletransportado a 420.500000, -60.000000, 0.500000
+[04:41:56] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:41:58] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2145ms or 42 ticks behind
+[04:42:05] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  recuerda la ropa 1
+[04:42:05] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:42:05] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:05] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:05] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:05] [Server thread/INFO]: System chat: Player133 teletransportado a 440.500000, -60.000000, 0.500000
+[04:42:07] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:15] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2456ms or 49 ticks behind
+[04:42:16] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  recuerda la ropa 2
+[04:42:16] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:42:16] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:16] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:16] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:16] [Server thread/INFO]: System chat: Player133 teletransportado a 460.500000, -60.000000, 0.500000
+[04:42:17] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:26] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  recuerda la ropa 3
+[04:42:26] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:42:26] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:26] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:26] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:26] [Server thread/INFO]: System chat: Player133 teletransportado a 480.500000, -60.000000, 0.500000
+[04:42:28] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:35] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2020ms or 40 ticks behind
+[04:42:37] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  recuerda la ropa 4
+[04:42:37] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:42:37] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:37] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:37] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:37] [Server thread/INFO]: System chat: Player133 teletransportado a 500.500000, -60.000000, 0.500000
+[04:42:39] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:48] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  recuerda la ropa 5
+[04:42:48] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:42:48] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:48] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:48] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:48] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:42:50] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:52] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2000ms or 40 ticks behind
+[04:42:55] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:42:55] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:42:55] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:55] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:42:55] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:42:57] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:02] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:43:02] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:02] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:02] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:02] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:43:04] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:09] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2014ms or 40 ticks behind
+[04:43:10] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:43:10] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:10] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:10] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:10] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:43:12] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:17] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:43:17] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:17] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:17] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:17] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:43:19] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:25] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:43:25] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:25] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:25] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:25] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:43:26] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2296ms or 45 ticks behind
+[04:43:27] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:32] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:43:32] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:32] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:32] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:32] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:43:34] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:39] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:43:39] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:39] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:39] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:39] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:43:41] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:44] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2185ms or 43 ticks behind
+[04:43:47] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:43:47] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:47] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:47] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:47] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:43:49] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:54] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:43:54] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:43:54] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:54] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:43:54] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:43:56] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:01] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2014ms or 40 ticks behind
+[04:44:01] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:44:01] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:01] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:01] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:01] [Server thread/INFO]: System chat: Player133 teletransportado a 520.500000, -60.000000, 0.500000
+[04:44:03] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:09] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:44:09] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:09] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:09] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:09] [Server thread/INFO]: System chat: Player133 teletransportado a 600.500000, -60.000000, 0.500000
+[04:44:11] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:15] [Render thread/INFO]: Loaded 5 advancements
+[04:44:16] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  recibe la flor
+[04:44:19] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2432ms or 48 ticks behind
+[04:44:21] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  con la flor en la mano, clic se la da
+[04:44:25] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:44:25] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:25] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:25] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:25] [Server thread/INFO]: System chat: Player133 teletransportado a 620.500000, -60.000000, 0.500000
+[04:44:27] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:33] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  a veces te regala una
+[04:44:36] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2253ms or 45 ticks behind
+[04:44:37] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  y la flor llega
+[04:44:37] [Server thread/INFO]: System chat: Se eliminaron 2 objeto(s) del jugador Player133
+[04:44:37] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:37] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:37] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:37] [Server thread/INFO]: System chat: Player133 teletransportado a 700.500000, -60.000000, 0.500000
+[04:44:39] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:44] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  J: de la mano
+[04:44:52] [Test thread/INFO]: [STDERR]: [Agostina] de la mano, lo mas lejos: 0.9422281980514526
+[04:44:52] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  no se sueltan
+[04:44:53] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2068ms or 41 ticks behind
+[04:44:53] [Server thread/INFO]: System chat: Se rellenaron 77 bloque(s)
+[04:44:53] [Server thread/INFO]: System chat: Player133 teletransportado a 700.500000, -60.000000, 56.500000
+[04:44:59] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  sube un escalon de la mano
+[04:44:59] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  J otra vez la suelta
+[04:44:59] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:44:59] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:44:59] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:59] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:44:59] [Server thread/INFO]: System chat: Player133 teletransportado a 770.500000, -60.000000, 0.500000
+[04:45:02] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:45:05] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  parada derecha
+[04:45:05] [Server thread/INFO]: System chat: Se rellenaron 588 bloque(s)
+[04:45:05] [Server thread/INFO]: System chat: Se rellenaron 14 bloque(s)
+[04:45:05] [Server thread/INFO]: System chat: Player133 teletransportado a 770.500000, -60.000000, 12.500000
+[04:45:08] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  se agacha en el pasillo
+[04:45:08] [Server thread/INFO]: System chat: Player133 teletransportado a 770.500000, -60.000000, 19.500000
+[04:45:10] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2005ms or 40 ticks behind
+[04:45:16] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  cruza y se endereza
+[04:45:16] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:45:16] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:45:16] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:45:16] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:45:16] [Server thread/INFO]: System chat: Player133 teletransportado a 800.500000, -60.000000, 0.500000
+[04:45:18] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:45:28] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2610ms or 52 ticks behind
+[04:45:29] [Test thread/INFO]: [STDERR]: [Agostina] corriendo, lo mas lejos: 3.0674753189086914
+[04:45:29] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  corre a la par
+[04:45:32] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  lo alcanza
+[04:45:32] [Server thread/INFO]: System chat: Player133 teletransportado a 860.500000, -60.000000, 40.500000
+[04:45:34] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  aparece si queda lejos
+[04:45:34] [Server thread/INFO]: System chat: Player133 teletransportado a 2100.500000, -60.000000, 0.500000
+[04:45:37] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  tambien si queda lejisimos
+[04:45:38] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  salta con vos
+[04:45:40] [Server thread/INFO]: System chat: Se rellenaron 51 bloque(s)
+[04:45:40] [Server thread/INFO]: System chat: Se cambió el bloque en 2110, -60, 0
+[04:45:40] [Server thread/INFO]: System chat: Se cambió el bloque en 2110, -59, 0
+[04:45:40] [Server thread/INFO]: System chat: Player133 teletransportado a 2106.500000, -60.000000, 0.500000
+[04:45:41] [Server thread/INFO]: System chat: Player133 teletransportado a 2116.500000, -60.000000, 0.500000
+[04:45:50] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  abre la puerta o rodea
+[04:45:50] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:45:50] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:45:50] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:45:50] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:45:50] [Server thread/INFO]: System chat: Player133 teletransportado a 900.500000, -60.000000, 0.500000
+[04:45:52] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:45:53] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2000ms or 40 ticks behind
+[04:45:57] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  se sienta
+[04:45:59] [Server thread/INFO]: System chat: Player133 teletransportado a 930.500000, -60.000000, 0.500000
+[04:46:02] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  te espera aunque te alejes
+[04:46:02] [Server thread/INFO]: System chat: Player133 teletransportado a 902.500000, -60.000000, 2.500000
+[04:46:04] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  sentada tira un beso
+[04:46:05] [Server thread/INFO]: System chat: Player133 teletransportado a 940.500000, -60.000000, 0.500000
+[04:46:08] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  el timbre la hace venir
+[04:46:08] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:46:08] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:08] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:08] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:08] [Server thread/INFO]: System chat: Player133 teletransportado a 1000.500000, -60.000000, 0.500000
+[04:46:10] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2001ms or 40 ticks behind
+[04:46:10] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:17] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  a veces te mima sola
+[04:46:17] [Server thread/INFO]: System chat: Se ha establecido minecraft:overworld a 12000 tic(s)
+[04:46:17] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:46:17] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:17] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:17] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:17] [Server thread/INFO]: System chat: Player133 teletransportado a 1020.500000, -60.000000, 0.500000
+[04:46:19] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:27] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  habla sola: 70-atardecer
+[04:46:28] [Server thread/INFO]: System chat: Se ha establecido minecraft:overworld a 15000 tic(s)
+[04:46:28] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:46:28] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:28] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:28] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:28] [Server thread/INFO]: System chat: Player133 teletransportado a 1020.500000, -60.000000, 0.500000
+[04:46:28] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2001ms or 40 ticks behind
+[04:46:30] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:39] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  habla sola: 70-noche
+[04:46:40] [Server thread/INFO]: System chat: Se ha establecido minecraft:overworld a 500 tic(s)
+[04:46:40] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:46:40] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:40] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:40] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:40] [Server thread/INFO]: System chat: Player133 teletransportado a 1020.500000, -60.000000, 0.500000
+[04:46:42] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:45] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2042ms or 40 ticks behind
+[04:46:52] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  habla sola: 70-manana
+[04:46:53] [Server thread/INFO]: System chat: Cambiando el tiempo atmosférico a lluvia...
+[04:46:53] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:46:53] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:46:53] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:53] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:46:53] [Server thread/INFO]: System chat: Player133 teletransportado a 1040.500000, -60.000000, 0.500000
+[04:46:56] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:47:07] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 6997ms or 139 ticks behind
+[04:47:13] [Server thread/INFO]: System chat: Cambiando el tiempo atmosférico a despejado...
+[04:47:13] [Server thread/INFO]: System chat: Se ha establecido minecraft:overworld a 3000 tic(s)
+[04:47:13] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:47:13] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:47:13] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:47:13] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:47:13] [Server thread/INFO]: System chat: Player133 teletransportado a 1060.500000, -60.000000, 0.500000
+[04:47:15] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:47:21] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  te cuida si estas lastimado
+[04:47:29] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 7164ms or 143 ticks behind
+[04:47:41] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  llena el corazon
+[04:47:42] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  nada la lastima
+[04:47:42] [Server thread/INFO]: System chat: Agostina desapareció
+[04:47:44] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  ni con /kill se pierde
+[04:47:44] [Server thread/INFO]: System chat: Se eliminaron 41 objeto(s) del jugador Player133
+[04:47:44] [Server thread/INFO]: System chat: Se borraron todos los efectos de Player133
+[04:47:44] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:47:44] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:47:44] [Server thread/INFO]: System chat: Player133 teletransportado a 1200.500000, -60.000000, 0.500000
+[04:47:46] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:47:46] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2181ms or 43 ticks behind
+[04:47:49] [Server thread/INFO]: System chat: Se rellenaron 273 bloque(s)
+[04:47:49] [Server thread/INFO]: System chat: Player133 teletransportado a 1236.500000, -60.000000, 0.500000
+[04:47:56] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  cruza o rodea el agua
+[04:47:56] [Server thread/INFO]: System chat: Se rellenaron 1331 bloque(s)
+[04:47:56] [Server thread/INFO]: System chat: Player133 teletransportado a 1241.500000, -49.000000, 11.500000
+[04:48:01] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  sube con vos arriba de una torre
+[04:48:02] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:48:02] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:02] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:02] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:02] [Server thread/INFO]: System chat: Player133 teletransportado a 1300.500000, -60.000000, 0.500000
+[04:48:04] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:05] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2004ms or 40 ticks behind
+[04:48:07] [Server thread/INFO]: System chat: Se rellenaron 112 bloque(s)
+[04:48:07] [Server thread/INFO]: System chat: Player133 teletransportado a 1300.500000, -59.000000, 0.500000
+[04:48:11] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  en un cuarto chico no se rompe nada
+[04:48:11] [Server thread/INFO]: System chat: Se rellenaron 112 bloque(s)
+[04:48:11] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:48:11] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:11] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:11] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:11] [Server thread/INFO]: System chat: Player133 teletransportado a 1320.500000, -60.000000, 0.500000
+[04:48:13] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:16] [Server thread/INFO]: System chat: Se rellenaron 120 bloque(s)
+[04:48:16] [Server thread/INFO]: System chat: Se rellenaron 2 bloque(s)
+[04:48:16] [Server thread/INFO]: System chat: Player133 teletransportado a 1320.500000, -60.000000, 0.500000
+[04:48:20] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  encerrado en un pozo tampoco
+[04:48:20] [Server thread/INFO]: System chat: Se rellenaron 118 bloque(s)
+[04:48:22] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  y vuelve
+[04:48:22] [Test thread/INFO]: [STDERR]: [Agostina] dibujarla: 0.925294 ms
+[04:48:22] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  no baja los fps
+[04:48:22] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:48:22] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:22] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:22] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:22] [Server thread/INFO]: System chat: Player133 teletransportado a 2000.500000, -60.000000, 0.500000
+[04:48:22] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2454ms or 49 ticks behind
+[04:48:24] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:29] [Server thread/INFO]: System chat: Carga forzosa activada para el chunk [0, 0] de minecraft:the_nether
+[04:48:34] [Server thread/INFO]: System chat: Se rellenaron 121 bloque(s)
+[04:48:34] [Server thread/INFO]: System chat: Se rellenaron 61 bloque(s)
+[04:48:34] [Server thread/INFO]: System chat: Player133 teletransportado a 0.500000, 100.000000, 0.500000
+[04:48:34] [Render thread/INFO]: Loaded 32 advancements
+[04:48:34] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  va al Nether con vos
+[04:48:34] [Render thread/INFO]: Loaded 32 advancements
+[04:48:38] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  no queda otra en el mundo
+[04:48:38] [Server thread/INFO]: System chat: Player133 teletransportado a 2000.500000, -60.000000, 0.500000
+[04:48:39] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  y vuelve con vos
+[04:48:40] [Server thread/INFO]: System chat: Se eliminaron 1 objeto(s) del jugador Player133
+[04:48:40] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:40] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:40] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:40] [Server thread/INFO]: System chat: Player133 teletransportado a 2040.500000, -60.000000, 0.500000
+[04:48:42] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:43] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 5341ms or 106 ticks behind
+[04:48:46] [Server thread/INFO]: System chat: Player133 fue asesinado/a
+[04:48:46] [Server thread/INFO]: System chat: Player133 desapareció
+[04:48:46] [Render thread/INFO]: [System] [CHAT] Player133 fue asesinado/a
+[04:48:47] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  si moris se va
+[04:48:50] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  sin timbre no vuelve
+[04:48:50] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  las teclas sin ella no rompen nada
+[04:48:50] [Server thread/INFO]: System chat: No se encontraron ítems en el inventario de Player133
+[04:48:50] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:50] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:50] [Server thread/INFO]: System chat: Se aplicaron 1 efecto(s) a Player133 entidades
+[04:48:50] [Server thread/INFO]: System chat: Player133 teletransportado a 3000.500000, -60.000000, 0.500000
+[04:48:52] [Server thread/INFO]: System chat: El objetivo no tiene efectos para borrar
+[04:48:57] [Server thread/INFO]: Player133 lost connection: Desconectado/a
+[04:48:57] [Server thread/INFO]: System chat: Player133 se desconectó
+[04:48:57] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[04:48:57] [Server thread/INFO]: Stopping server
+[04:48:57] [Server thread/INFO]: Saving players
+[04:48:57] [Server thread/INFO]: Saving worlds
+[04:48:57] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[04:48:58] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[04:48:58] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[04:48:59] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@fd92a65
+[04:49:00] [Worker-Main-2/INFO]: Loaded 1920 advancements
+[04:49:00] [Render thread/INFO]: Applied 0 biome modifications to 0 of 68 new biomes in 600.7 μs
+[04:49:00] [Server thread/INFO]: Starting integrated minecraft server version 26.4.1
+[04:49:00] [Server thread/INFO]: Loading 25 persistent chunks...
+[04:49:00] [Server thread/INFO]: Preparando zona de aparición: 11%
+[04:49:00] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[04:49:00] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[04:49:00] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[04:49:01] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:01] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:01] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:01] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:01] [Server thread/INFO]: Loading 49 chunks for player spawn...
+[04:49:01] [Server thread/INFO]: Preparando zona de aparición: 41%
+[04:49:01] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:01] [Server thread/INFO]: Preparando zona de aparición: 41%
+[04:49:02] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:02] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:02] [Server thread/INFO]: Preparando zona de aparición: 42%
+[04:49:02] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:02] [Server thread/INFO]: Time elapsed: 1800 ms
+[04:49:02] [Render thread/INFO]: World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:02] [Server thread/INFO]: Player133[local:E:e7646409] logged in with entity id 57 at (3000.5, -60.0, 0.5)
+[04:49:02] [Server thread/INFO]: System chat: Player133 se conectó
+[04:49:02] [Server thread/INFO]: Changing view distance to 8, from 10
+[04:49:02] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[04:49:03] [Render thread/INFO]: Loaded 32 advancements
+[04:49:03] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:03] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:03] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@2b8dd884
+[04:49:03] [Render thread/INFO]: World loading finished: ClientLevel screen: null
+[04:49:03] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2023ms or 40 ticks behind
+[04:49:14] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  al volver a entrar sigue con vos, una sola
+[04:49:14] [Test thread/INFO]: [STDERR]: [Agostina] BIEN  con la misma ropa y el mismo amor
+[04:49:14] [Test thread/INFO]: [STDERR]: [Agostina] TERMINO con 0 fallas
+[04:49:14] [Server thread/INFO]: Player133 lost connection: Desconectado/a
+[04:49:14] [Server thread/INFO]: System chat: Player133 se desconectó
+[04:49:14] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[04:49:14] [Server thread/INFO]: Stopping server
+[04:49:14] [Server thread/INFO]: Saving players
+[04:49:14] [Server thread/INFO]: Saving worlds
+[04:49:14] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[04:49:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[04:49:15] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[04:49:15] [Render thread/INFO]: Stopping!
+
+[Incubating] Problems report is available at: file:///home/runner/work/skyline-r34/skyline-r34/fabric/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 12m 12s
+9 actionable tasks: 9 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
