@@ -1,0 +1,25 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Mi Amor: Agostina"
+iconFile="assets/agostina/icon.png"
+authors="val_313"
+description='''
+Agostina te acompana a todos lados: charla, te abraza, baila y se acuerda de cuando se conocieron. Hecho con amor.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_minimo},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

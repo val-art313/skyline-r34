@@ -1,0 +1,32 @@
+{
+ "timbre": {
+  "subtitle": "subtitles.agostina.timbre",
+  "sounds": [
+   {
+    "name": "agostina:timbre",
+    "volume": 1,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "beso": {
+  "subtitle": "subtitles.agostina.beso",
+  "sounds": [
+   {
+    "name": "agostina:beso",
+    "volume": 1,
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "baile": {
+  "subtitle": "subtitles.agostina.baile",
+  "sounds": [
+   {
+    "name": "agostina:baile",
+    "volume": 1,
+    "attenuation_distance": 24
+   }
+  ]
+ }
+}

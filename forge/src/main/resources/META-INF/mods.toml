@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="agostina"
+version="${version}"
+displayName="Mi Amor: Agostina"
+logoFile="assets/agostina/icon.png"
+authors="val_313"
+description='''Agostina te acompana a todos lados: charla, te abraza, baila y se acuerda de cuando se conocieron. Hecho con amor.'''
+
+[[dependencies.agostina]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.agostina]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1]"
+    ordering="NONE"
+    side="BOTH"

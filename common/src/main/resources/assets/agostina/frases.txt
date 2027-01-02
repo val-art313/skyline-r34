@@ -1,0 +1,157 @@
+# Lo que dice Agostina. Podes cambiar, agregar o borrar frases con el Bloc de notas: una por renglon.
+# No cambies los nombres entre corchetes. Los cambios se ven al volver a entrar al mundo.
+# Si borras este archivo, el mod lo vuelve a crear con las frases de siempre.
+# El [recuerdo] son 7 renglones, en orden: es la historia de como se conocieron.
+
+[saludo]
+¡Hola, amor! Acá estoy.
+¡Amor! Te estaba esperando.
+Hola, mi amor. ¿Qué hacemos hoy?
+¿Me llamaste, amor? Siempre vengo cuando suena el timbre.
+¡Viniste! Digo... ¡vine! Me pongo nerviosa cuando te veo, amor.
+
+[charla]
+¿Viste qué lindo está todo desde que caminamos juntos?
+Si hacemos una casa, quiero una ventana grande para mirar el cielo con vos.
+Vos picá las piedras, que yo te hago compañía.
+No me importa si encontrás diamantes, amor. Yo ya encontré lo mío.
+¿Plantamos flores en la entrada de casa? Muchas, de todos los colores.
+Podríamos adoptar un gatito. O dos. O diez.
+Hoy me dieron ganas de una hamburguesa enorme. ¿Compartimos?
+Si aparece un creeper, vos primero, ¿eh? Mentira, amor. Vamos juntos.
+Me gusta cuando te concentrás. Ponés una carita...
+¿Construimos nuestro propio hotel? Yo atiendo la recepción.
+Contame algo, amor. Lo que sea, me gusta escucharte.
+¿Sacamos una foto acá? Apretá F2, que poso.
+
+[lindo]
+Te amo, amor.
+Sos mi lugar favorito de todo el mundo, y mirá que el mundo es infinito.
+Con vos hasta una casa de tierra es un palacio.
+Si tuviera que elegir de nuevo, te elijo a vos. Siempre a vos.
+Tenés una sonrisa que alumbra más que una antorcha.
+No necesito armadura, amor. Con vos me siento segura.
+Cada día con vos es mi día preferido.
+Mi corazón tiene tu nombre, amor.
+
+[recuerdo]
+¿Te acordás de cuando nos conocimos, amor? Fue en un hotel...
+Yo era la recepcionista. Estaba ahí, como cualquier otro día.
+Y entraste vos.
+"Bienvenido al hotel, ¿en qué lo puedo ayudar?" Bien profesional, yo.
+¡Y por dentro me moría de nervios!
+Te di la llave de la habitación... y sin darme cuenta, la de mi corazón.
+Y el check-out no te lo pienso hacer nunca. Te amo, amor.
+
+[abrazo]
+No me sueltes todavía, amor.
+Acá me quedo a vivir.
+Estos abrazos lo curan todo.
+Cinco minutitos más...
+Te abrazo fuerte, fuerte, fuerte.
+
+[beso]
+¡Muá! Te amo, amor.
+Uno más... y otro más.
+Ese era por hoy. Mañana quiero más.
+Me pongo colorada, amor.
+Listo, ya puedo seguir con mi día.
+
+[flor]
+¿Es para mí? ¡Me encanta, amor! Gracias.
+¡Qué linda! La voy a guardar para siempre.
+Ay, amor... sos lo más tierno que hay.
+Huele riquísimo. Gracias, mi amor.
+
+[sin_flor]
+¿Y la flor, amor? Andá a buscarme una, dale.
+No tenés ninguna flor encima... pero la intención me gusta.
+
+[da_flor]
+Tomá, amor. La vi y me hizo acordar a vos.
+Encontré esto para vos.
+A vos también te tienen que regalar flores, amor.
+
+[baile]
+¿Bailamos, amor? Seguime a mí.
+No me pises, ¿eh?
+Me quedaría bailando con vos toda la noche.
+Así, despacito...
+
+[ropa0]
+¿Te gusta cómo me queda el rosa, amor?
+
+[ropa1]
+¡La de frutillas! Es mi preferida.
+
+[ropa2]
+Bien abrigadita. Aunque igual quiero que me abraces.
+
+[ropa3]
+Me puse linda. ¿A dónde me vas a llevar?
+
+[ropa4]
+¿Te acordás de este uniforme, amor? Así me conociste.
+
+[te_espera]
+Dale, te espero acá sentadita. No tardes, amor.
+Me quedo acá. Volvé pronto, ¿sí?
+
+[te_sigue]
+¡Voy con vos, amor!
+¿A dónde vamos?
+
+[mano]
+Dame la mano, amor. No me sueltes.
+Así, juntos. Despacito.
+
+[suelta]
+Bueno, te la devuelvo. Pero después me la das de nuevo.
+Andá tranquilo, yo te sigo.
+
+[dia]
+¡Buen día, amor! ¿Dormiste bien?
+Buen día, mi amor. Hoy va a ser un día hermoso.
+Recién amanece y ya me hiciste sonreír.
+
+[noche]
+Mirá las estrellas, amor. Son un montón.
+Se hizo de noche... quedate cerquita, ¿sí?
+¿No tenés sueño? Ya es hora de ir a dormir, amor.
+Con vos no me da miedo la oscuridad.
+
+[lluvia]
+Está lloviendo... qué lindo para quedarnos adentro, abrazados.
+Me estoy mojando toda, amor. ¡Pero con vos no me importa!
+Me encanta el ruido de la lluvia. Y vos.
+
+[atardecer]
+Mirá qué atardecer, amor. Quedate un ratito acá conmigo.
+Qué cielo hermoso. Igual yo te estoy mirando a vos.
+
+[herido]
+¡Amor! ¿Estás bien? Vení que te cuido.
+¡Cuidado, mi amor! No me hagas asustar así.
+
+[vuelve]
+¡Ey, no me dejes atrás, amor!
+¡Te alcancé! Corrés muy rápido.
+
+[golpe]
+¡Ey! Eso fue sin querer, ¿no?
+¡Amor! Mejor dame un beso.
+¿Me estás haciendo cosquillas?
+
+[nether]
+Qué calor hace acá, amor... Para la luna de miel elijamos la playa, ¿sí?
+Acá da un poco de miedo. Dame la mano.
+
+[end]
+Vinimos hasta el fin del mundo juntos, amor.
+Hasta acá te acompaño. Y más lejos también.
+
+[sin_lugar]
+Acá no hay lugar, amor. Vamos a un lugar más cómodo.
+
+[todo_el_amor]
+¿Sabés qué, amor? Mi corazón ya está lleno. Y es todo tuyo. Te amo.

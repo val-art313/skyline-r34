@@ -1,0 +1,13 @@
+{
+ "schemaVersion": 1,
+ "id": "agostina",
+ "version": "${version}",
+ "name": "Mi Amor: Agostina",
+ "description": "Agostina te acompana a todos lados: charla, te abraza, baila y se acuerda de cuando se conocieron. Hecho con amor.",
+ "authors": ["val_313"],
+ "license": "All-Rights-Reserved",
+ "icon": "assets/agostina/icon.png",
+ "environment": "*",
+ "entrypoints": { "main": ["novia.fabric.NoviaFabric"], "client": ["novia.fabric.NoviaFabricClient"] },
+ "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

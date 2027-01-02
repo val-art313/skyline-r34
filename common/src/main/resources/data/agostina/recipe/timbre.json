@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " F ",
+  " O ",
+  "HHH"
+ ],
+ "key": {
+  "F": "minecraft:poppy",
+  "O": "minecraft:gold_ingot",
+  "H": "minecraft:iron_ingot"
+ },
+ "result": {
+  "id": "agostina:timbre",
+  "count": 1
+ }
+}
