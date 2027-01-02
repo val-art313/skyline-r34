@@ -10,7 +10,7 @@ public final class Figura {
     private static final int[] PADRE = {-1, TORSO, CABEZA, CABEZA, CABEZA, TORSO, BRAZO_D, ANTEBRAZO_D, TORSO, BRAZO_I, -1, PIERNA_D, -1, PIERNA_I};
     private static final float[][] EJE = {{0, 16.4F, .5F}, {0, 26.2F, .2F}, {-2.3F, 29, 1.3F}, {2.3F, 29, 1.3F}, {0, 29, -1.2F}, {-2.5F, 24.9F, 0}, {-3.8F, 21, 0}, {-5.5F, 13.7F, 0}, {2.5F, 24.9F, 0}, {3.8F, 21, 0}, {-1.6F, 16.3F, .2F}, {-3, 9.8F, -.5F}, {1.6F, 16.3F, .2F}, {3, 9.8F, -.5F}};
     /** El modelo viene con los brazos y las piernas un poco abiertos: esto los junta. */ private static final float[] CIERRA = {0, 0, 0, 0, 0, .07F, 0, 0, -.07F, 0, .065F, -.02F, -.065F, .02F};
-    /** Un pixel de Minecraft en bloques: mide casi lo mismo que el jugador. */ public static final float ESCALA = .0545F, ALTO = 32.2F * ESCALA;
+    /** Lo que mide, en bloques, y cuanto ocupa un pixel del modelo. */ public static final float ALTO = 2.5F, ESCALA = ALTO / 32.64F;
     private static final float CARA = 160 / 1024F;
     public interface Salida { void punto(float x, float y, float z, float u, float v, float nx, float ny, float nz); }
     private final int n; private final float[] p, nn, uv; private final byte[] h, w, cara, ropa; private final char[] tri; private final float[] q, m;
