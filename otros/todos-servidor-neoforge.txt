@@ -1,0 +1,193 @@
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts
+Loaded 136 artifacts from /home/runner/work/skyline-r34/skyline-r34/neoforge/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadManifest[23;0m[23;0m
+  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+ [1m[92m✓[23;0m Completed [4mdownloadManifest[23;0m in 0.21s
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+  ↓ https://piston-meta.mojang.com/v1/packages/9e644161ef390571bf01f72f722d6a428aedbbfd/26.4.1.json
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.05s
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar
+  ↓ https://piston-data.mojang.com/v1/objects/c51ee711a01fe08367403248f57ab6be85b372ac/client.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.56s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.63s
+[1m*** Started working on [4mpreProcessJar[23;0m[23;0m
+ ↳ Running external tool net.neoforged.installertools:installertools:4.0.17:fatjar
+ [1m[92m✓[23;0m Completed [4mpreProcessJar[23;0m in 2.49s
+[1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+  [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:4.0.17:fatjar is not present in the artifact manifest
+  ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/4.0.17/binarypatcher-4.0.17-fatjar.jar
+ ↳ Running external tool net.neoforged.installertools:binarypatcher:4.0.17:fatjar
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.95s
+[1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 2.62s
+[1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+ ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.80s
+Total runtime: 12.29s
+
+
+> Task :compileJava
+> Task :generateModMetadata
+> Task :processResources
+> Task :classes
+
+> Task :downloadAssets
+Loaded 136 artifacts from /home/runner/work/skyline-r34/skyline-r34/neoforge/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 36
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/da4a23ffdc2e9251e3c2f374ea9ed7b8029a4f6c/36.json
+100/5404 downloads
+200/5404 downloads
+300/5404 downloads
+400/5404 downloads
+500/5404 downloads
+600/5404 downloads
+700/5404 downloads
+800/5404 downloads
+900/5404 downloads
+1000/5404 downloads
+1100/5404 downloads
+1200/5404 downloads
+1300/5404 downloads
+1400/5404 downloads
+1500/5404 downloads
+1600/5404 downloads
+1700/5404 downloads
+1800/5404 downloads
+1900/5404 downloads
+2000/5404 downloads
+2100/5404 downloads
+2200/5404 downloads
+2300/5404 downloads
+2400/5404 downloads
+2500/5404 downloads
+2600/5404 downloads
+2700/5404 downloads
+2800/5404 downloads
+2900/5404 downloads
+3000/5404 downloads
+3100/5404 downloads
+3200/5404 downloads
+3300/5404 downloads
+3400/5404 downloads
+3500/5404 downloads
+3600/5404 downloads
+3700/5404 downloads
+3800/5404 downloads
+3900/5404 downloads
+4000/5404 downloads
+4100/5404 downloads
+4200/5404 downloads
+4300/5404 downloads
+4400/5404 downloads
+4500/5404 downloads
+4600/5404 downloads
+4700/5404 downloads
+4800/5404 downloads
+4900/5404 downloads
+5000/5404 downloads
+5100/5404 downloads
+5200/5404 downloads
+5300/5404 downloads
+5400/5404 downloads
+Downloaded 5404 files with a total size of 462 MiB
+
+> Task :prepareServerRun
+
+> Task :runServer
+2027-01-02T02:55:16.313904208Z main WARN Advanced terminal features are not available in this environment
+[02:55:16] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 78ms
+[02:55:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 13.0.5 (DEDICATED_SERVER in DEV)
+[02:55:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /home/runner/work/skyline-r34/skyline-r34/neoforge/run
+[02:55:16] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 111) in 19ms
+[02:55:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[02:55:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/13.0.5/2653a729f2e6ffb52978a9ba0269f049ec73a2ff/earlydisplay-13.0.5.jar
+[02:55:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/13.0.5/ea0313ce73218e7f6e5027b3b93e04152aeb0daf/loader-13.0.5.jar
+[02:55:16] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[02:55:16] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[02:55:16] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates cuerpo_vivo%%/home/runner/work/skyline-r34/skyline-r34/neoforge/build/classes/java/main:cuerpo_vivo%%/home/runner/work/skyline-r34/skyline-r34/neoforge/build/resources/main from env
+[02:55:16] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[02:55:16] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Ajedrez de Pelusa 1.2.0 (ajedrez_pelusa)
+		Alas de Angel 1.0.0 (alas_de_angel)
+		Amiga Bufona 1.5.0 (amiga_bufona)
+		Apagon 1.0.0 (apagon)
+		Arenas Vivas 1.3.0 (arenas_vivas)
+		Clown Rat Stand 1.0.0 (clown_stand)
+		Cuerpo Vivo 2.5.0 (cuerpo_vivo)
+		Garras Mecanicas 1.0.1 (garras_mecanicas)
+		Minecraft 26.4.1 (minecraft)
+		NeoForge 26.4.1.5-beta (neoforge)
+		Parlante Portatil 1.1.0 (parlante_portatil)
+		Portales Arcanos 1.1.0 (portales_arcanos)
+		Skyline R34, Acura NSX y tractor 1.5.2 (skyline_r34)
+		Tabla Cometa 1.0.2 (tabla_cometa)
+		Taladradora 1.3.0 (taladradora)
+[02:55:17] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=FML Env=SERVER
+[02:55:17] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[02:55:17] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-beta/da3d95780c415c2d2ef78568086d9983c105c950/neoforge-26.4.1.5-beta-universal.jar > net.neoforged.neoforge-coremods-26.4.1.5-beta.jar
+[02:55:17] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - ajedrez_pelusa (jar(mods/ajedrez-de-pelusa-neoforge-26.4.1-1.2.0.jar))
+ - alas_de_angel (jar(mods/alas-de-angel-neoforge-26.4.1-1.0.0.jar))
+ - amiga_bufona (jar(mods/amiga-bufona-neoforge-26.4.1-1.5.0.jar))
+ - apagon (jar(mods/apagon-neoforge-26.4.1-1.0.0.jar))
+ - arenas_vivas (jar(mods/arenas-vivas-neoforge-26.4.1-1.3.0.jar))
+ - clown_stand (jar(mods/clown-rat-stand-neoforge-26.4.1-1.0.0.jar))
+ - cuerpo_vivo (composite(folder(/home/runner/work/skyline-r34/skyline-r34/neoforge/build/classes/java/main), folder(/home/runner/work/skyline-r34/skyline-r34/neoforge/build/resources/main)))
+ - garras_mecanicas (jar(mods/garras-mecanicas-neoforge-26.4.1-1.0.1.jar))
+ - minecraft (composite(filtered(jar(/home/runner/work/skyline-r34/skyline-r34/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.5-beta.jar)), filtered(jar(/home/runner/work/skyline-r34/skyline-r34/neoforge/build/moddev/artifacts/minecraft-patched-26.4.1.5-beta.jar))))
+ - mixinextras.neoforge (jar(/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-beta/da3d95780c415c2d2ef78568086d9983c105c950/neoforge-26.4.1.5-beta-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (composite(filtered(jar(/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-beta/da3d95780c415c2d2ef78568086d9983c105c950/neoforge-26.4.1.5-beta-universal.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - parlante_portatil (jar(mods/parlante-portatil-neoforge-26.4.1-1.1.0.jar))
+ - portales_arcanos (jar(mods/portales-arcanos-neoforge-26.4.1-1.1.0.jar))
+ - skyline_r34 (jar(mods/skyline-r34-neoforge-26.4.1-1.5.2.jar))
+ - tabla_cometa (jar(mods/tabla-cometa-neoforge-26.4.1-1.0.2.jar))
+ - taladradora (jar(mods/taladradora-neoforge-26.4.1-1.3.0.jar))
+[02:55:17] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 27ms
+[02:55:18] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498, @e[type=creeper]]
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [time, set, time] and [time, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [time, set, timemarker] and [time, set, time] with inputs: [012]
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [time, of, clock, set, time] and [time, of, clock, set, timemarker] with inputs: [0, 0s, 0d, 0t]
+[02:55:22] [main/WARN] [minecraft/ParseBox]: Ambiguity between arguments [time, of, clock, set, timemarker] and [time, of, clock, set, time] with inputs: [012]
+[02:55:22] [modloading-worker-2/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.4.1.5-beta, for MC 26.4.1
+[02:55:22] [modloading-worker-2/INFO] [ne.ne.ne.co.VersionChecker/]: No mods enabled for version check
+[02:55:22] [main/INFO] [mojang/MinecraftServicesDiscoveryService]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[02:55:23] [Worker-Main-1/INFO] [minecraft/Main]: No existing world data, creating new world
+[02:55:23] [Worker-Main-1/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[02:55:24] [Worker-Main-3/INFO] [minecraft/AdvancementTree]: Loaded 1947 advancements
+[02:55:24] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[02:55:24] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 26.4.1
+[02:55:24] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[02:55:24] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[02:55:24] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[02:55:24] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[02:55:24] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[02:55:24] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[02:55:24] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[02:55:24] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[02:55:24] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[02:55:25] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[02:55:25] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[02:55:25] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 335 ms
+[02:55:25] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.469s)! For help, type "help"
+[02:55:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:55:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/apagon:cuarto
+[02:55:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:55:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:55:25] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
